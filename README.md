@@ -148,7 +148,7 @@ by itself: you read the report and send it.
 When you install the hooks (Stay Awake tab, or the first-run assistant), ClamStop adds a hook to
 the settings of each supported agent it finds. Your other hooks are kept, and a backup of each
 existing file is written next to it (`.clamstop-backup`). Remove Hooks, or uninstalling
-ClamStop, removes the hook. An agent installed later gets it with Install Hooks.
+ClamStop, removes the hook and that backup. An agent installed later gets it with Install Hooks.
 
 | Agent | File changed |
 |---|---|
@@ -318,7 +318,7 @@ sudo /Applications/ClamStop.app/Contents/MacOS/ClamStopDaemon --restore-defaults
    ```
 
    Then remove the ClamStop entries (commands containing `ClamStop` and `--agent-hook`) from the
-   files listed in [AI agents](#ai-agents).
+   files listed in [AI agents](#ai-agents), and delete the `.clamstop-backup` files next to them.
 
 4. Delete the files of the background service:
 
