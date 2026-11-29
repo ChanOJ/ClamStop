@@ -316,8 +316,9 @@ private struct ServiceSection: View {
     var body: some View {
         Section {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Image(systemName: model.statusIsOK ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                    .foregroundStyle(model.statusIsOK ? .green : .orange)
+                // The service alone: "Do what macOS does" is a choice, not a problem.
+                Image(systemName: model.serviceRunning ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                    .foregroundStyle(model.serviceRunning ? .green : .orange)
                     .accessibilityHidden(true)  // the text says the same
                 Text(model.serviceRunning ? String(localized: "Background service running") : model.statusLine)
                     .fixedSize(horizontal: false, vertical: true)
