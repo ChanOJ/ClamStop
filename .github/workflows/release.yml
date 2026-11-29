@@ -23,8 +23,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Final releases (v1.0.0 and later, no "-rc" or other suffix) get a full CodeQL Swift analysis
+  # first; the findings are in that job's summary before the release job asks for approval.
+  # 0.x versions and release candidates rely on the "core" scope already run on main.
+  codeql:
+    name: CodeQL (full)
+    if: >-
+      github.event_name == 'push' &&
+      !startsWith(github.ref_name, 'v0.') &&
+      !contains(github.ref_name, '-')
+    permissions:
+      contents: read
+      pull-requests: read
+      security-events: write
+    uses: ./.github/workflows/codeql.yml
+    with:
+      swift-scope: full
+
   release:
     name: Build and publish
+    needs: codeql
+    if: ${{ !cancelled() && (needs.codeql.result == 'success' || needs.codeql.result == 'skipped') }}
     runs-on: macos-26
     timeout-minutes: 90
     environment: release # holds the signing secrets
