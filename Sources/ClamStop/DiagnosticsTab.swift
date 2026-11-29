@@ -22,6 +22,21 @@ struct DiagnosticsTab: View {
             }
             JournalSection(model: model)
             ReportSection(model: model)
+            Section {
+                OptionRow(title: "Reset settings",
+                          note: "Go back to the settings of a new installation.") {
+                    Button("Reset…", role: .destructive) { model.confirmReset = true }
+                }
+            }
+        }
+        .confirmationDialog("Reset all settings?", isPresented: $model.confirmReset) {
+            Button("Reset", role: .destructive) { model.resetSettings() }
+        } message: {
+            if Edition.current.hasBackgroundService {
+                Text("Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens.")
+            } else {
+                Text("Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens.")
+            }
         }
         .task { await model.readHealthFacts() }
         .onChange(of: model.serviceState) { Task { await model.readHealthFacts() } }

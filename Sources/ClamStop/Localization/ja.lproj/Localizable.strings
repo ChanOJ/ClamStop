@@ -455,3 +455,12 @@
 "user activity" = "Macの操作";
 "work finished" = "作業完了";
 "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: %@" = "“disablesleep”がオンのため、ふたを閉じてもMacはスリープできません。ほかのツールで必要でなければ、ターミナルでオフにしてください: %@";
+
+/* Diagnostics: reset settings */
+"Reset settings" = "設定をリセット";
+"Go back to the settings of a new installation." = "新しくインストールしたときの設定に戻します。";
+"Reset…" = "リセット…";
+"Reset all settings?" = "すべての設定をリセットしますか？";
+"Reset" = "リセット";
+"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、監視するApp、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。ClamStopはAIエージェントのフックを削除し、「ログイン時に開く」をオフにして、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
+"Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。ClamStopは「ログイン時に開く」をオフにして、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";

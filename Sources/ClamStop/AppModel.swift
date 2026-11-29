@@ -47,6 +47,9 @@ enum DefaultsKey {
     static let all = [showMenuBarIcon, hasLaunchedBefore, pauseAudio, menuBarIconStyle, lastNoticeDate,
                       skipQuitConfirmation, showTimeLeft, animateBadge, savedScreenBrightness, sleepReport,
                       lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose]
+    /// The user's choices, removed by "Reset Settings" (the other keys are state, not settings).
+    static let preferences = [showMenuBarIcon, menuBarIconStyle, skipQuitConfirmation, showTimeLeft,
+                              animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose]
 }
 
 @MainActor
@@ -64,6 +67,7 @@ final class AppModel: ObservableObject {
     // Kept here rather than in a view's @State: with the Command Line Tools alone, the SwiftUI
     // macro plugin behind @State is missing on recent SDKs, and plain `swift build` must work.
     @Published var confirmUninstall = false
+    @Published var confirmReset = false
     @Published var showLidHelp = false
     // Settings tabs, agents, journal (see AppModel+Settings.swift)
     @Published var settingsTab = SettingsTab.initial
@@ -122,6 +126,8 @@ final class AppModel: ObservableObject {
     /// Opens the sleep journal window (set by the app delegate).
     var onShowJournal: () -> Void = {}
     var onShowAwake: () -> Void = {}
+    /// Opens the first-run assistant again, after "Reset Settings".
+    var onShowWelcome: () -> Void = {}
     var onSleepReport: (SleepReport) -> Void = { _ in }
 
     var enabled: Bool { status?.settings.enabled ?? false }
@@ -439,6 +445,25 @@ final class AppModel: ObservableObject {
             errorMessage = String(localized: "Open at login could not be changed: \(error.localizedDescription)")
         }
         launchAtLogin = SMAppService.mainApp.status == .enabled
+    }
+
+    // MARK: Reset
+
+    /// Back to a new installation's settings: the service's settings (rules, watched apps,
+    /// guards…), the app's own preferences, agent hooks and open at login; any Stay Awake session
+    /// ends. The sleep journal stays. The first-run assistant then asks the main choice again.
+    func resetSettings() {
+        guard !Self.previewSettings else { return }
+        DefaultsKey.preferences.forEach(UserDefaults.standard.removeObject(forKey:))
+        if Edition.current.hasBackgroundService { setAgentHooks(installed: false) }
+        if launchAtLogin { setLaunchAtLogin(false) }
+        let fresh = Edition.current.hasBackgroundService ? ClamStopSettings() : .storeEditionFirstLaunch
+        let hadSession = status?.session != nil
+        update { client in
+            if hadSession { _ = try await client.stopSession() }
+            return try await client.setSettings(fresh)
+        }
+        onShowWelcome()
     }
 
     // MARK: Uninstall
