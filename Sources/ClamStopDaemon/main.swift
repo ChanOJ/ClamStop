@@ -22,6 +22,9 @@ final class DaemonService {
     let apps = AppMonitor()
     private(set) var settings: ClamStopSettings
     private(set) var sleepLog: [SleepEvent]
+    /// The code this process was started from (`DaemonTakeover`).
+    private let launchIdentity = SelfUpdate.identity(of: SelfUpdate.executablePath)
+    private var restarting = false
 
     init(store: FileStore, delayOverride: TimeInterval?) {
         self.store = store
@@ -98,6 +101,28 @@ final class DaemonService {
         Log.info("app process \(pid) connected")
         controller.setAppRunning(true)
         updateApps()
+        restartIfUpdated()
+    }
+
+    /// A new app process may come from an update: when a newer daemon of the same team is on
+    /// disk, restore normal sleep and exit so that launchd starts it (`DaemonTakeover`).
+    private func restartIfUpdated() {
+        guard !restarting, let team = launchIdentity?.teamID else { return }
+        let path = SelfUpdate.executablePath
+        // Nil while an update is being copied: the next app launch looks again.
+        guard let onDisk = SelfUpdate.identity(of: path), onDisk != launchIdentity else { return }
+        let valid = SelfUpdate.isValidDaemon(at: path, team: team)
+        guard DaemonTakeover.shouldRestart(running: launchIdentity, onDisk: onDisk, onDiskValid: valid) else {
+            Log.error("daemon on disk changed but is not a valid build of team \(team): keeping this one")
+            return
+        }
+        restarting = true
+        Log.info("a new daemon build is installed (\(onDisk.cdhash)): restoring state and exiting for launchd to start it")
+        // Let the pending reply reach the app first.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            self.controller.stop()
+            exit(0)
+        }
     }
 
     /// Only the watched app counts. A stuck app that reports again makes ClamStop active.

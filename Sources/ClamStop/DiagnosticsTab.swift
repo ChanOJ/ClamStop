@@ -189,6 +189,8 @@ private struct HealthRow: View {
                 : String(localized: "ClamStop is not in the Applications folder")
         case .service:
             return ok ? String(localized: "Background service running") : model.statusLine
+        case .serviceVersion:
+            return String(localized: "The background service is from another version of ClamStop")
         case .appSeen:
             return ok ? String(localized: "The background service sees the app")
                 : String(localized: "The background service does not see the app")
@@ -232,6 +234,8 @@ private struct HealthRow: View {
             default:
                 return nil
             }
+        case .serviceVersion:
+            return String(localized: "Restart your Mac to finish the update.")
         case .appSeen:
             return String(localized: "ClamStop does nothing until it does. Quit ClamStop, then open it again.")
         case .sleepDisabled:
