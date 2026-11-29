@@ -59,7 +59,8 @@ struct StayAwakeTab: View {
                         .fixedSize()  // the note wraps rather than the buttons truncating
                     }
                     // Same rows as the watched apps: name, then what the agent does now.
-                    ForEach(model.agentsFound, id: \.self) { agent in
+                    // Only agents with the hook: the others cannot report anything.
+                    ForEach(model.agentsFound.filter { model.agentHookStates[$0] == .installed }, id: \.self) { agent in
                         HStack(spacing: 10) {
                             Image(systemName: "terminal")
                                 .foregroundStyle(.secondary)
@@ -84,12 +85,10 @@ struct StayAwakeTab: View {
         return "The agents need them to tell ClamStop when they work. You see the change first."
     }
 
-    /// "No hook", "Idle", "Working now" or "Finishing", as for the watched apps.
+    /// "Idle", "Working now" or "Finishing", as for the watched apps.
     @ViewBuilder private func agentState(_ agent: AgentKind) -> some View {
         let sessions = (model.status?.agents ?? []).filter { $0.agent == agent }
-        if model.agentHookStates[agent] != .installed {
-            Text("No hook").foregroundStyle(.secondary)
-        } else if sessions.isEmpty || !model.settings.keepAwakeForAgents {
+        if sessions.isEmpty || !model.settings.keepAwakeForAgents {
             Text("Idle").foregroundStyle(.secondary)
         } else if sessions.allSatisfy(\.finishing) {
             Text("Finishing").foregroundStyle(Color.accentColor)
