@@ -165,7 +165,7 @@ branch from `origin/main`.
 
 - Menu bar icon: template images only (`MenuBarIconStyle` in `Sources/ClamStop/MenuBarIcon.swift`),
   so macOS tints them for light, dark, tinted and opaque ("Reduce transparency") menu bars. The
-  clam is drawn in code (`ClamGlyph`, line art in isometric view); crossed-out variants mean "not working".
+  clam is drawn in code (`ClamGlyph`, line art in isometric view); crossed-out variants mean "not working" (service problem only; "Do what macOS does" keeps the plain icon, user choice 2026-11-29).
 - No screenshots of System Settings in the app: `ApprovalIllustration` draws the row to turn on,
   so it follows the appearance and the language. The README PNGs in `docs/images/` are exports of
   it: `dist/ClamStop.app/Contents/MacOS/ClamStop --appearance light|dark --export-illustration <png>`.
