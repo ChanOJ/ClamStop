@@ -44,7 +44,7 @@ app from `dist/appstore/`.
 | `APPSTORE_INSTALLER_IDENTITY` | "Mac Installer Distribution" certificate (named "3rd Party Mac Developer Installer" in the keychain) |
 | `APPSTORE_PROFILE` | Mac App Store provisioning profile |
 | `BUILD_NUMBER` | Higher than the last upload (default: number of commits) |
-| `APPSTORE_SANDBOX=0` | Screenshot build, without the sandbox (a sandboxed app cannot write images to a folder) |
+| `APPSTORE_SANDBOX=0` | Screenshot build: no sandbox (a sandboxed app cannot write images to a folder), compiled with `-DSCREENSHOTS`; never submitted |
 
 ### Is Xcode needed?
 
@@ -221,8 +221,9 @@ Without CI: build with the three `APPSTORE_*` variables, then drop the `.pkg` in
    for l in en de es fr ja zh-Hans; do swift scripts/appstore-frames.swift tmp/store-screenshots/$l tmp/store-windows/$l/*.png; done
    ```
 
-   (`scripts/screenshots.sh` arrives with the localization work; look at every image before
-   uploading, and rebuild without `APPSTORE_SANDBOX=0` afterwards.)
+   (`scripts/screenshots.sh` and off-screen snapshots arrive with the localization work. The
+   screenshot build holds private calls: look at every image, then rebuild without
+   `APPSTORE_SANDBOX=0`.)
 3. **Support URL**: the Store help page. **Marketing URL**: leave empty (the home page offers the
    full edition and donations). **Copyright**: `2026 MACH 73` (confirm the owner to name).
 4. **Build**: select the TestFlight build.

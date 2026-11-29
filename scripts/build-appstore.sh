@@ -12,7 +12,8 @@
 #   APPSTORE_PROFILE        Mac App Store provisioning profile (.provisionprofile);
 #                           required with APPSTORE_IDENTITY
 #   APPSTORE_BUNDLE_ID      default: io.github.chanoj.clamstop.appstore
-#   APPSTORE_SANDBOX=0      ad-hoc build without the sandbox, for screenshots written to any folder
+#   APPSTORE_SANDBOX=0      ad-hoc screenshot build: no sandbox (images written to any folder) and
+#                           -DSCREENSHOTS (private window drawing calls): never to be submitted
 
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"

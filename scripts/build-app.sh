@@ -36,6 +36,11 @@ if [ "${CLAMSTOP_EDITION:-}" = appstore ]; then
     appstore=1
     DIST="$DIST/appstore"
     build_flags+=(--scratch-path .build/appstore)
+    # Screenshot build only (build-appstore.sh never signs it for distribution): lets snapshots
+    # draw switches and window buttons in color.
+    if [ "${APPSTORE_SANDBOX:-1}" = 0 ]; then
+        build_flags+=(-Xswiftc -DSCREENSHOTS)
+    fi
     # Without Sparkle, SwiftPM rewrites Package.resolved: put it back.
     resolved=$(mktemp)
     cp Package.resolved "$resolved"
