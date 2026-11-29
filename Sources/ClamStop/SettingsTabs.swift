@@ -44,7 +44,8 @@ struct StayAwakeTab: View {
                                 .toggleStyle(.switch)
                         }
                     }
-                    .disabled(!model.serviceRunning)
+                    // Like the watched apps: agents keep nothing awake while ClamStop is off.
+                    .disabled(!model.serviceRunning || !model.settings.enabled)
                     // Always there, so the hooks can be removed with the switch off too (spec I5).
                     OptionRow(title: "AI agent hooks", note: hooksNote) {
                         HStack {
@@ -132,7 +133,7 @@ struct SafetyTab: View {
                     .fixedSize()
                 }
             } footer: {
-                Footnote("These guards are on by default.")
+                Footnote("Except for the longest time, these guards are on by default.")
             }
             .disabled(!model.serviceRunning)
             if Edition.current == .full {
@@ -180,7 +181,7 @@ private struct BatteryLevelSection: View {
     var body: some View {
         Section {
             OptionRow(title: "Sleep when the battery falls below",
-                      note: "Ends staying awake to keep enough battery.",
+                      note: "Ends staying awake with the lid closed, and Stay Awake from the menu, to keep enough battery.",
                       recommended: true) {
                 Picker("Sleep when the battery falls below", selection: setting(model, \.batteryFloorPercent)) {
                     Text("Disabled").tag(ClamStopSettings.noBatteryFloor)
@@ -192,7 +193,7 @@ private struct BatteryLevelSection: View {
             .disabled(!model.serviceRunning)
             if Edition.current.hasBackgroundService {
                 OptionRow(title: "Hibernate when the battery is low",
-                          note: "On battery, at this level or below, your Mac stops using the battery completely when you close the lid.") {
+                          note: "On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake.") {
                     HStack {
                         Picker("Battery level for hibernation", selection: setting(model, \.lowBatteryPercent)) {
                             ForEach([5, 10, 15, 20, 25, 30], id: \.self) { Text(verbatim: $0.formatted(.percent)).tag($0) }
@@ -221,7 +222,7 @@ struct AgentHelpView: View {
             Text("Supported: \(AgentKind.allCases.map(\.displayName).formatted(.list(type: .and))).")
             Text("With your agreement, ClamStop adds a small hook to each agent’s settings: the agent tells ClamStop when a task starts and ends. ClamStop also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
             Text("For Aider, add it under “Stay awake while these apps work”.")
-            Text("The guards of the Safety tab still apply: low battery, heat, power adapter unplugged, longest time.")
+            Text("With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time.")
             Text("Based on ideas from clamshut by Ishaan Chamoli (MIT license).")
                 .foregroundStyle(.secondary)
             #if !APPSTORE
