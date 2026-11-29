@@ -72,15 +72,14 @@ of its program (`rsync`) or of its Python or Node.js script.
 
 An app works while it, or one of the processes it started, keeps the Mac from sleeping on its own
 (a power assertion) or uses more than 5 % of a processor core. The Mac then stays awake: with the
-lid open in any case, with the lid closed within the Safety guards (on power adapter only by
-default), and goes to sleep 90
+lid open in any case, with the lid closed within the Safety guards, and goes to sleep 90
 seconds after the work ends. ClamStop checks every 15 seconds while the list is not empty. An app
 that blocks sleep all the time keeps the Mac awake as long as it runs: the list shows "Working
 now", and you can remove it.
 
 The menu bar menu has **Stay Awake**: keep the Mac awake until you turn it off, for 5 minutes to
 8 hours, or until a time of day. It does not sleep when idle, and with the lid closed it stays
-awake within the Safety guards (on power adapter only by default); any sleep ends it. Five
+awake within the Safety guards; any sleep ends it. Five
 minutes before a session longer than 10 minutes ends, a notification offers **+30 min** (also
 **Add 30 Minutes** in the menu). With the lid closed, the Mac goes to sleep at the end.
 
@@ -98,7 +97,8 @@ Turn on **Open at login** so that it starts with your Mac.
 ClamStop sends a notification when a Stay Awake session ends on its own, when a Safety guard
 puts the Mac to sleep (shown when it wakes), and when the background service needs your
 approval; turn them off in System Settings > Notifications. The menu
-also has **Sleep Now** and **Hibernate Now**. While the Mac sleeps with
+also has **Sleep Now** and **Hibernate Now**, also from any app with ⌃⌘S and ⇧⌃⌘S (General:
+Keyboard shortcuts, on by default). While the Mac sleeps with
 hibernation planned, ClamStop pauses audio and video and resumes them on wake, so the short
 wake before hibernation stays silent.
 

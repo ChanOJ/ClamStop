@@ -93,6 +93,11 @@ final class DaemonClient {
         return snapshot()
     }
 
+    func waiveBatteryFloor() async throws -> DaemonStatus {
+        start().waiveBatteryFloor()
+        return snapshot()
+    }
+
     func sleepLog() async throws -> [SleepEvent] { sleepEvents }
 
     func restoreDefaults() async throws -> DaemonStatus {

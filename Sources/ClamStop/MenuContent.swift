@@ -6,6 +6,7 @@ struct MenuContent: View {
     @ObservedObject var model: AppModel
     let openSettings: () -> Void
     let openUntil: () -> Void
+    @AppStorage(DefaultsKey.keyboardShortcuts) private var keyboardShortcuts = true
 
     var body: some View {
         // Header: a normal item with the reasons as its smaller, grey subtitle. While ClamStop holds
@@ -47,9 +48,11 @@ struct MenuContent: View {
         }
         Button { model.sleepNow() } label: { Label("Sleep Now", systemImage: "moon") }
             .disabled(!model.serviceRunning)
+            .keyboardShortcut(keyboardShortcuts ? KeyboardShortcut("s", modifiers: [.control, .command]) : nil)
         if Edition.current.hasBackgroundService {
             Button { model.hibernateNow() } label: { Label("Hibernate Now", systemImage: "snowflake") }
                 .disabled(!model.serviceRunning)
+                .keyboardShortcut(keyboardShortcuts ? KeyboardShortcut("s", modifiers: [.shift, .control, .command]) : nil)
         }
         if Edition.current == .full {
             Divider()

@@ -138,6 +138,44 @@ final class SystemPower: PowerEffects {
         Self.hold(&idleAssertion, prevented, type: kIOPMAssertPreventUserIdleSystemSleep, name: "idle sleep")
     }
 
+    func userIdleTime() -> TimeInterval? {
+        let service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOHIDSystem"))
+        guard service != 0 else { return nil }
+        defer { IOObjectRelease(service) }
+        let value = IORegistryEntryCreateCFProperty(service, "HIDIdleTime" as CFString, kCFAllocatorDefault, 0)?
+            .takeRetainedValue() as? NSNumber
+        return value.map { $0.doubleValue / 1_000_000_000 }
+    }
+
+    /// The `sleep` value (minutes, 0 = never) of the power source in use, as `pmset -g` shows it.
+    func systemIdleSleepDelay() -> TimeInterval? {
+        let (status, output) = Self.pmset(["-g"])
+        guard status == 0 else { return nil }
+        for line in output.split(separator: "\n") {
+            let fields = line.split(whereSeparator: { $0 == " " || $0 == "\t" })
+            if fields.count >= 2, fields[0] == "sleep", let minutes = Int(fields[1]) {
+                return minutes > 0 ? TimeInterval(minutes * 60) : nil
+            }
+        }
+        return nil
+    }
+
+    /// An assertion of another process stops idle sleep (ClamStop's own are left out).
+    func othersPreventIdleSleep() -> Bool {
+        var byProcess: Unmanaged<CFDictionary>?
+        guard IOPMCopyAssertionsByProcess(&byProcess) == kIOReturnSuccess,
+              let map = byProcess?.takeRetainedValue() as? [NSNumber: [[String: Any]]] else { return false }
+        let own = getpid()
+        let types: Set<String> = [kIOPMAssertPreventUserIdleSystemSleep, kIOPMAssertionTypePreventSystemSleep,
+                                  kIOPMAssertionTypeNoIdleSleep]
+        return map.contains { pid, assertions in
+            pid.int32Value != own && assertions.contains {
+                ($0[kIOPMAssertionTypeKey] as? String).map(types.contains) == true
+                    && ($0[kIOPMAssertionLevelKey] as? Int ?? 255) != 0
+            }
+        }
+    }
+
     func setDisplaySleepPrevented(_ prevented: Bool) {
         Self.hold(&displayAssertion, prevented, type: kIOPMAssertPreventUserIdleDisplaySleep, name: "display sleep")
     }

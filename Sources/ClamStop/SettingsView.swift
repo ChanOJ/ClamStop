@@ -174,6 +174,7 @@ struct GeneralTab: View {
     @AppStorage(DefaultsKey.menuBarIconStyle) private var menuBarIconStyle = MenuBarIconStyle.laptop
     @AppStorage(DefaultsKey.showTimeLeft) private var showTimeLeft = false
     @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
+    @AppStorage(DefaultsKey.keyboardShortcuts) private var keyboardShortcuts = true
 
     private var settings: ClamStopSettings { model.settings }
 
@@ -255,6 +256,20 @@ struct GeneralTab: View {
                 Toggle("Animate the icon while staying awake", isOn: $animateBadge)
                     .toggleStyle(.switch)
                     .disabled(!showMenuBarIcon)
+                ToggleRow(title: "Keyboard shortcuts",
+                          note: Edition.current.hasBackgroundService
+                              ? "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app."
+                              : "⌃⌘S: Sleep Now. In every app.",
+                          isOn: $keyboardShortcuts)
+            } header: {
+                Text("Menu bar")
+            } footer: {
+                if !showMenuBarIcon {
+                    Footnote("To change these settings later, open ClamStop again from the Applications folder.")
+                }
+            }
+
+            Section {
                 Toggle(isOn: Binding(
                     get: { model.launchAtLogin },
                     set: { model.setLaunchAtLogin($0) }
@@ -262,10 +277,29 @@ struct GeneralTab: View {
                     RecommendedTitle(title: "Open at login")
                 }
                 .toggleStyle(.switch)
-            } footer: {
-                if !showMenuBarIcon {
-                    Footnote("To change these settings later, open ClamStop again from the Applications folder.")
+                VStack(alignment: .leading, spacing: 4) {
+                    Picker("Language", selection: Binding(
+                        get: { model.appLanguage ?? "" },
+                        set: { model.setAppLanguage($0.isEmpty ? nil : $0) }
+                    )) {
+                        Text("System Language").tag("")
+                        Divider()
+                        ForEach(AppLanguage.choices, id: \.code) { language in
+                            Text(verbatim: language.name).tag(language.code)
+                        }
+                    }
+                    if model.appLanguage != model.launchLanguage {
+                        HStack {
+                            Footnote("ClamStop uses this language after a restart.")
+                            Spacer()
+                            if Edition.current.hasBackgroundService {
+                                Button("Restart ClamStop") { AppLanguage.restart() }
+                            }
+                        }
+                    }
                 }
+            } header: {
+                Text("App")
             }
 
             UpdatesSettingsView(updater: .shared)
@@ -304,6 +338,8 @@ private struct BatterySection: View {
                     .disabled(!settings.battery.enabled)
                 }
             }
+        } header: {
+            Text("On battery")
         }
         .disabled(!model.serviceRunning || !settings.enabled)
     }
@@ -316,8 +352,9 @@ private struct ServiceSection: View {
     var body: some View {
         Section {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Image(systemName: model.statusIsOK ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                    .foregroundStyle(model.statusIsOK ? .green : .orange)
+                // The service alone: "Do what macOS does" is a choice, not a problem.
+                Image(systemName: model.serviceRunning ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                    .foregroundStyle(model.serviceRunning ? .green : .orange)
                     .accessibilityHidden(true)  // the text says the same
                 Text(model.serviceRunning ? String(localized: "Background service running") : model.statusLine)
                     .fixedSize(horizontal: false, vertical: true)
@@ -348,7 +385,7 @@ private struct ServiceSection: View {
             }
         } footer: {
             if Edition.current == .full {
-                DonationLink(text: "ClamStop is free. You can help pay for the developer account, and the time spent building it.")
+                DonationLink(text: "ClamStop is free. You can help pay for the developer account, and thank me for the time spent building it.")
                     .padding(.top, 4)
             }
         }
@@ -366,13 +403,9 @@ struct DonationLink: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            // The "a gift, with nothing in return" line was removed at the user's request
+            // (2026-11-29); the terms stay in the README and on the website.
             Link("Buy me a coffee", destination: Links.donation)
-            // Wording approved by the user on their accountant's advice (2026-11-27); full terms
-            // in the README and on the website. Full edition only, like the link.
-            Text("A gift, with nothing in return: no feature, no priority support, no tax receipt.")
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
         }
         .font(.footnote)
         .frame(maxWidth: .infinity)

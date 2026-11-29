@@ -21,9 +21,12 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     var onClick: () -> Void = {}
     /// Called by "+30 min" on the reminder that a session ends.
     var onExtendSession: () -> Void = {}
+    var onWaiveBatteryFloor: () -> Void = {}
     private nonisolated static let sleepReportID = "sleep-report"
     private nonisolated static let sessionEndingID = "session-ending"
     private nonisolated static let extendActionID = "extend"
+    private nonisolated static let batteryWarningID = "battery-warning"
+    private nonisolated static let dontSleepActionID = "dont-sleep"
     /// The end of the session already reminded of.
     private var remindedEnd: Date?
 
@@ -42,10 +45,16 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     func start() {
         guard available else { return }
         center.delegate = self
-        center.setNotificationCategories([UNNotificationCategory(
-            identifier: Self.sessionEndingID,
-            actions: [UNNotificationAction(identifier: Self.extendActionID, title: String(localized: "+30 min"))],
-            intentIdentifiers: [])])
+        center.setNotificationCategories([
+            UNNotificationCategory(
+                identifier: Self.sessionEndingID,
+                actions: [UNNotificationAction(identifier: Self.extendActionID, title: String(localized: "+30 min"))],
+                intentIdentifiers: []),
+            UNNotificationCategory(
+                identifier: Self.batteryWarningID,
+                actions: [UNNotificationAction(identifier: Self.dontSleepActionID, title: String(localized: "Don't Sleep"))],
+                intentIdentifiers: []),
+        ])
         center.requestAuthorization(options: [.alert, .sound]) { granted, error in
             if let error { logger.error("notifications: \(error.localizedDescription, privacy: .public)") }
             logger.info("notifications allowed: \(granted)")
@@ -61,7 +70,13 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         guard let newest = status.notices?.map(\.date).max(), newest > last else { return }
         lastNoticeDate = newest
         for notice in fresh {
-            post(id: notice.id.uuidString, title: Self.title(notice), body: Self.body(notice))
+            if notice.kind == .batteryWarning {
+                // One at a time, under a fixed identifier the click handler recognizes.
+                post(id: Self.batteryWarningID, title: Self.title(notice), body: Self.body(notice),
+                     category: Self.batteryWarningID)
+            } else {
+                post(id: notice.id.uuidString, title: Self.title(notice), body: Self.body(notice))
+            }
         }
     }
 
@@ -131,11 +146,15 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         switch notice.kind {
         case .sessionEnded: String(localized: "Stay Awake ended")
         case .safetyStop: String(localized: "Your Mac went to sleep")
+        case .batteryWarning: String(localized: "Your Mac will sleep soon (at \(notice.value ?? 0) % battery)")
         }
     }
 
     static func body(_ notice: Notice) -> String {
         let value = notice.value ?? 0
+        if notice.kind == .batteryWarning {
+            return String(localized: "The battery is close to \(value) %: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter.")
+        }
         switch notice.reason {
         case .timeUp:
             return String(localized: "Your Mac can sleep again.")
@@ -171,6 +190,8 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
                 self.onOpenJournal()
             case Self.sessionEndingID:
                 if action == Self.extendActionID { self.onExtendSession() }
+            case Self.batteryWarningID:
+                if action == Self.dontSleepActionID { self.onWaiveBatteryFloor() } else { self.onOpen() }
             default:
                 self.onOpen()
             }

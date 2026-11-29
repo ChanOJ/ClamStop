@@ -11,6 +11,13 @@ final class FakeEffects: PowerEffects {
     var cancelAllCount = 0
     var setModeFails = false
     var timers: [(Date, () -> Void)] = []
+    var idleTime: TimeInterval?
+    var idleSleepDelay: TimeInterval?
+    var othersPreventIdle = false
+
+    func userIdleTime() -> TimeInterval? { idleTime }
+    func systemIdleSleepDelay() -> TimeInterval? { idleSleepDelay }
+    func othersPreventIdleSleep() -> Bool { othersPreventIdle }
 
     func now() -> Date { clock }
     func isLidClosed() -> Bool { lidClosed }

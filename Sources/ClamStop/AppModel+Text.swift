@@ -37,7 +37,10 @@ extension AppModel {
 
     /// Menu bar icon state (spec H1).
     var iconState: MenuBarIconState {
-        guard statusIsOK, let status else { return .inactive }
+        // Crossed out for problems only: "Do what macOS does" is a choice and keeps the plain icon.
+        guard serviceState == .running, let status,
+              status.sleepDisabled == false || status.sleepDisabledByClamStop == true else { return .inactive }
+        guard enabled else { return .active }
         // ClamStop holds sleep off because of the work: lid closed (keepingAwake, disablesleep) or
         // lid open (idle-sleep assertion, outside a session).
         let holding = status.keepingAwake == true || status.sleepDisabledByClamStop == true

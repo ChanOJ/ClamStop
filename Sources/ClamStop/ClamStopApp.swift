@@ -36,6 +36,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var notifierObservers: [AnyCancellable] = []
     private var badgeObserver: AnyCancellable?
     private var menuBarIconObserver: AnyCancellable?
+    private var menuHeaderObserver: AnyCancellable?
+    private var shortcutsObserver: AnyCancellable?
     private var settingsWindow: FittedWindow?
     private var welcomeWindow: FittedWindow?
     private var untilWindow: FittedWindow?
@@ -48,7 +50,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillFinishLaunching(_ notification: Notification) {
         // Tooltips (such as "Why ClamStop?") after 1 s instead of the system's ~2 s.
         UserDefaults.standard.register(defaults: ["NSInitialToolTipDelay": 1000,
-                                                  DefaultsKey.animateBadge: true])
+                                                  DefaultsKey.animateBadge: true,
+                                                  DefaultsKey.keyboardShortcuts: true])
         model.onShowJournal = { [weak self] in self?.showJournal() }
         model.onShowAwake = { [weak self] in self?.showAwake() }
         model.onShowWelcome = { [weak self] in
@@ -64,8 +67,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if runDevelopmentCommands() { return }
         model.start()
         UpdaterModel.shared.start()
+        GlobalHotKeys.shared.onSleep = { [weak self] in self?.model.sleepNow() }
+        GlobalHotKeys.shared.onHibernate = { [weak self] in self?.model.hibernateNow() }
+        shortcutsObserver = NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
+            .map { _ in UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts) }
+            .prepend(UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts))
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { GlobalHotKeys.shared.update(enabled: $0) }
+        // SwiftUI menus ignore font modifiers: make the header item semibold in AppKit when the
+        // menu opens, like the headers of other menu bar apps.
+        menuHeaderObserver = NotificationCenter.default.publisher(for: NSMenu.didBeginTrackingNotification)
+            .compactMap { $0.object as? NSMenu }
+            .sink { [weak self] menu in self?.styleMenuHeader(menu) }
         // Development aid: `--check-for-updates` (testing an appcast).
         if CommandLine.arguments.contains("--check-for-updates") { UpdaterModel.shared.checkForUpdates() }
+        // After "Restart ClamStop" (language change): back on the Settings window.
+        if CommandLine.arguments.contains("--open-settings") { showSettings() }
         #if !APPSTORE
         // Automatic and hidden (spec F1): only to avoid the half second of sound during the
         // wake that leads to hibernation.
@@ -190,6 +208,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// First-run assistant (first launch only).
+    private func styleMenuHeader(_ menu: NSMenu) {
+        let header = model.sleepPreventedTitle ?? model.statusLine
+        guard let item = menu.items.first, item.title == header || item.attributedTitle?.string == header else { return }
+        let size = NSFont.menuFont(ofSize: 0).pointSize
+        item.attributedTitle = NSAttributedString(string: header,
+                                                  attributes: [.font: NSFont.systemFont(ofSize: size, weight: .semibold)])
+    }
+
     func showWelcome() {
         if welcomeWindow == nil {
             welcomeWindow = FittedWindow(title: String(localized: "Welcome to ClamStop"), model: model,
@@ -209,6 +235,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         notifier.onOpenJournal = { [weak self] in self?.showJournalFromNotification() }
         notifier.onClick = { [weak self] in self?.notificationClicked = Date() }
         notifier.onExtendSession = { [model] in model.extendSession() }
+        notifier.onWaiveBatteryFloor = { [model] in model.waiveBatteryFloor() }
         model.onSleepReport = { [notifier] in notifier.sleepEnded($0) }
         notifier.start()
         model.onApprovalReminder = { [notifier] in notifier.serviceStillNeedsApproval() }

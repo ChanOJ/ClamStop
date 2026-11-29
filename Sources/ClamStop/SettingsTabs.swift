@@ -132,17 +132,15 @@ struct SafetyTab: View {
                     .labelsHidden()
                     .fixedSize()
                 }
-            } footer: {
-                Footnote("Except for the longest time, these guards are on by default.")
-            }
-            .disabled(!model.serviceRunning)
-            if Edition.current == .full {
-                Section {
+                if Edition.current == .full {
                     ToggleRow(title: "Lock the screen when the lid closes",
                               note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
                               isOn: $lockOnLidClose)
                 }
+            } header: {
+                Text("These settings apply when the lid is closed")
             }
+            .disabled(!model.serviceRunning)
             BatteryLevelSection(model: model)
         }
     }
@@ -181,7 +179,7 @@ private struct BatteryLevelSection: View {
     var body: some View {
         Section {
             OptionRow(title: "Sleep when the battery falls below",
-                      note: "Ends staying awake with the lid closed, and Stay Awake from the menu, to keep enough battery.",
+                      note: "Ends staying awake with the lid closed, to keep enough battery.",
                       recommended: true) {
                 Picker("Sleep when the battery falls below", selection: setting(model, \.batteryFloorPercent)) {
                     Text("Disabled").tag(ClamStopSettings.noBatteryFloor)

@@ -150,7 +150,8 @@ private final class Probe {
     }
 
     @Test func safetyGuardsApply() {
-        let (c, e) = controller(context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
+        let (c, e) = controller(ClamStopSettings(onlyWhileCharging: true),
+                                context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
         c.appsChanged(working: true)
         #expect(!e.sleepDisabled)
         closeLid(c, e)

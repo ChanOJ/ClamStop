@@ -38,7 +38,7 @@ struct WelcomeView: View {
     private var lidStep: some View {
         VStack(alignment: .leading, spacing: 18) {
             heading("What should happen when you close the lid?",
-                    detail: "You can change this at any time in Settings.")
+                    detail: "You can change and fine-tune this at any time in Settings.")
             VStack(spacing: 10) {
                 ChoiceCard(
                     symbol: "moon.zzz",
@@ -48,15 +48,14 @@ struct WelcomeView: View {
                 ) { model.firstRunChoice = .sleep }
                 ChoiceCard(
                     symbol: "display",
-                    title: "Stay awake with a screen and the power adapter",
-                    detail: "With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps.",
-                    info: "This is what macOS does by default.",
+                    title: "Stay awake when a screen is plugged in",
+                    detail: "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake.",
                     isSelected: model.firstRunChoice == .screen
                 ) { model.firstRunChoice = .screen }
                 ChoiceCard(
                     symbol: "sparkles",
                     title: "Stay awake while AI agents work, then sleep",
-                    detail: "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed on the power adapter, and sleeps when they are done.",
+                    detail: "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done.",
                     info: "ClamStop adds a small hook to the agents’ settings so they can tell it when they work.",
                     warning: "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep.",
                     isSelected: model.firstRunChoice == .agents
@@ -78,7 +77,7 @@ struct WelcomeView: View {
     private var storeStep: some View {
         VStack(alignment: .leading, spacing: 18) {
             heading("What should happen when you close the lid?",
-                    detail: "You can change this at any time in Settings.")
+                    detail: "You can change and fine-tune this at any time in Settings.")
             VStack(spacing: 10) {
                 ChoiceCard(
                     symbol: "moon.zzz",
@@ -234,9 +233,9 @@ struct AboutTab: View {
             }
             .padding(.top, 4)
             if Edition.current == .full {
-                DonationLink(text: "ClamStop is free and open source. You can help pay for the developer account, and the time spent building it.")
+                DonationLink(text: "ClamStop is free and open source. You can help pay for the developer account, and thank me for the time spent building it.")
                     .padding(.top, 4)
-                Text("AI agent support is based on ideas from clamshut by Ishaan Chamoli (MIT license).")
+                Text("AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license).")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

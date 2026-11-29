@@ -57,9 +57,10 @@ What sets ClamStop apart:
   external display, Wi-Fi network, app running, time of day, device connected... Rules are how
   every trigger found in other apps is expressed, without a separate feature for each.
 - **Safety guard**: a limit that ends staying awake with the lid closed and lets the Mac sleep
-  (battery floor, heat, power unplugged, maximum duration, crash recovery). The battery floor
-  also ends a menu session with the lid open; AI agents and watched apps with the lid open are
-  not limited.
+  (battery floor, heat, power unplugged, maximum duration, crash recovery). All are closed-lid
+  guards (2026-11-29): with the lid open nothing is limited. With the lid closed and an external
+  screen, a notification 5 points above the battery floor offers "Don't Sleep", which waives the
+  floor until the power adapter is connected or staying awake ends.
 
 ## 4. Features
 
@@ -125,7 +126,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 
 | ID | Feature | Ed. | Prio | Tech | Seen in |
 |---|---|---|---|---|---|
-| E1 | Battery floor: end any session and sleep below a level on battery (default 20 %, minimum 5 %, can be disabled) | F+S | M | | nearly all keep-awake tools |
+| E1 | Battery floor: with the lid closed, end staying awake and sleep below a level on battery (default 20 %, minimum 5 %, can be disabled) | F+S | M | | nearly all keep-awake tools |
 | E2 | Heat guard: end a lid-closed session when the Mac gets very hot (a hot Mac is normal under a large load, decided 2026-11-28) | F+S | M | Thermal pressure level, `ProcessInfo.thermalState` | clamshut, double-shot, ClamDown, Lidless, Lidwork |
 | E3 | Only while charging: end a lid-closed session when the power adapter is disconnected (option, default on) | F+S | M | | MacMiniMode, Lidless, turnintoserver, Insomnio |
 | E4 | Crash recovery: a watchdog in the daemon restores normal sleep within seconds if the app quits, crashes or hangs; the next launch undoes leftovers | F | M | Daemon heartbeat | Lidless, double-shot, Insomnia (krishhgg), ClamshellToggle, StayAwake, PeachPocket, Lidwork |
@@ -193,8 +194,10 @@ screen offers both directions instead of assuming one.
 1. "What should happen when you close the lid?" Large choices, each with one line of
    explanation:
    - *Sleep, even when a screen is plugged in*;
-   - *Stay awake with a screen and the power adapter* (a "stay awake" rule on the external screen
-     and the power adapter, what macOS does by default; full edition only);
+   - *Stay awake when a screen is plugged in*, on battery too (a "stay awake" rule on the external
+     screen; macOS's idle delay still applies, so ClamStop
+     sleeps the Mac itself after it while it holds `disablesleep`; full edition only). Most
+     clamshell apps do this by default;
    - *Stay awake while AI agents work, then sleep* (Claude Code, Codex...).
    The choice becomes the lid action (A2) or a preset (D5).
    One-off needs ("stay awake for 2 hours while this runs") are not asked here: they live in the

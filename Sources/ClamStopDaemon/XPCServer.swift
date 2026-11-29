@@ -163,6 +163,10 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, ClamStopDaemonXPC {
         control(reply: reply) { self.service.controller.stopSession() }
     }
 
+    func waiveBatteryFloor(reply: @escaping (Data) -> Void) {
+        control(reply: reply) { self.service.controller.waiveBatteryFloor() }
+    }
+
     func restoreDefaults(reply: @escaping (Data) -> Void) {
         control(reply: reply) { self.service.restoreDefaults() }
     }

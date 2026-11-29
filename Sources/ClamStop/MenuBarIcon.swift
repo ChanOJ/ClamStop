@@ -12,7 +12,8 @@ enum MenuBarIconState: Equatable {
     /// The Mac stays awake, with a badge saying why (highest priority first): a Stay Awake
     /// session, AI agents work, another app works (video export, encoding; spec C5).
     case awake(AwakeReason)
-    /// ClamStop is off, inactive or not working: the icon is crossed out.
+    /// The background service is not working (not running, not allowed, or sleep disabled by
+    /// something else): the icon is crossed out. "Do what macOS does" keeps the plain icon.
     case inactive
 }
 

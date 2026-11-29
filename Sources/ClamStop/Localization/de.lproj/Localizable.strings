@@ -16,13 +16,12 @@
 "1 hour" = "1 Stunde";
 "1. Click Open System Settings." = "1. Klicke auf „Systemeinstellungen öffnen“.";
 "2. Under Background App Activity, turn on ClamStop:" = "2. Aktiviere unter „App-Hintergrundaktivitäten“ ClamStop:";
-"A gift, with nothing in return: no feature, no priority support, no tax receipt." = "Ein Geschenk ohne Gegenleistung: keine Funktion, kein bevorzugter Support, keine Spendenquittung.";
 "A rule applies now." = "Gerade gilt eine Regel.";
 "A rule says to stay awake" = "Eine Regel sorgt dafür, dass er wach bleibt";
 "A setting stops your Mac from sleeping" = "Eine Einstellung hindert deinen Mac am Ruhezustand";
 "A wake-up planned by ClamStop is left over" = "Ein von ClamStop geplantes Aufwecken ist übrig geblieben";
 "AI agent hooks" = "Hooks für KI-Agenten";
-"AI agent support is based on ideas from clamshut by Ishaan Chamoli (MIT license)." = "Die Unterstützung für KI-Agenten beruht auf Ideen aus clamshut von Ishaan Chamoli (MIT-Lizenz).";
+"AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "Die Unterstützung für KI-Agenten beruht auf Ideen aus [clamshut](https://github.com/IshaanChamoli/clamshut) von Ishaan Chamoli (MIT-Lizenz).";
 "AI agents without ClamStop’s hook" = "KI-Agenten ohne ClamStop-Hook";
 "AI agents working" = "KI-Agenten arbeiten";
 "About" = "Info";
@@ -85,8 +84,8 @@
 "ClamStop does not open at login" = "ClamStop wird bei der Anmeldung nicht geöffnet";
 "ClamStop does nothing until it does. Quit ClamStop, then open it again." = "Solange das so ist, tut ClamStop nichts. Beende ClamStop und öffne es erneut.";
 "ClamStop does nothing when you close the lid." = "ClamStop tut nichts, wenn du den Deckel schließt.";
-"ClamStop is free and open source. You can help pay for the developer account, and the time spent building it." = "ClamStop ist kostenlos und Open Source. Du kannst helfen, den Developer-Account und die Entwicklungszeit zu bezahlen.";
-"ClamStop is free. You can help pay for the developer account, and the time spent building it." = "ClamStop ist kostenlos. Du kannst helfen, den Developer-Account und die Entwicklungszeit zu bezahlen.";
+"ClamStop is free and open source. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop ist kostenlos und Open Source. Du kannst helfen, den Developer-Account zu bezahlen, und mir für die Zeit danken, die in die Entwicklung geflossen ist.";
+"ClamStop is free. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop ist kostenlos. Du kannst helfen, den Developer-Account zu bezahlen, und mir für die Zeit danken, die in die Entwicklung geflossen ist.";
 "ClamStop is in the Applications folder" = "ClamStop liegt im Ordner „Programme“";
 "ClamStop is not in the Applications folder" = "ClamStop liegt nicht im Ordner „Programme“";
 "ClamStop needs your approval" = "ClamStop braucht deine Zustimmung";
@@ -128,17 +127,16 @@
 "Edit rule: %@" = "Regel bearbeiten: %@";
 "Edit…" = "Bearbeiten …";
 "Ends staying awake with the lid closed after this time." = "Beendet das Wachbleiben bei geschlossenem Deckel nach dieser Zeit.";
-"Ends staying awake with the lid closed, and Stay Awake from the menu, to keep enough battery." = "Beendet das Wachbleiben bei geschlossenem Deckel und „Wach bleiben“ aus dem Menü, damit genug Batterie übrig bleibt.";
+"Ends staying awake with the lid closed, to keep enough battery." = "Beendet das Wachbleiben bei geschlossenem Deckel, damit genug Akku bleibt.";
 "Ends the next day. The days are those it starts on." = "Endet am nächsten Tag. Die Tage sind die, an denen die Regel beginnt.";
 "Every day" = "Jeden Tag";
-"Except for the longest time, these guards are on by default." = "Außer der längsten Wachzeit sind diese Schutzfunktionen standardmäßig aktiviert.";
 "External screen" = "Externer Bildschirm";
 "Finishing" = "Schließt ab";
 "For %lld Hours" = "Für %lld Stunden";
 "For %lld Minutes" = "Für %lld Minuten";
 "For 1 Hour" = "Für 1 Stunde";
 "For Aider, add it under “Stay awake while these apps work”." = "Aider fügst du unter „Wach bleiben, solange diese Apps arbeiten“ hinzu.";
-"For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed on the power adapter, and sleeps when they are done." = "Für Claude Code, Codex, Cursor und weitere: Dein Mac arbeitet weiter, am Netzteil auch bei geschlossenem Deckel, und wechselt in den Ruhezustand, wenn sie fertig sind.";
+"For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "Für Claude Code, Codex, Cursor und weitere: Dein Mac arbeitet weiter, auch bei geschlossenem Deckel, und wechselt in den Ruhezustand, wenn sie fertig sind.";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "Für „Wach bleiben“ aus dem Menü. Bei geschlossenem Deckel geht der integrierte Bildschirm immer aus.";
 "From" = "Von";
 "General" = "Allgemein";
@@ -414,7 +412,7 @@
 "Working now" = "Arbeitet gerade";
 "Xcode Builds" = "Xcode-Builds";
 "Yesterday" = "Gestern";
-"You can change this at any time in Settings." = "Du kannst das jederzeit in den Einstellungen ändern.";
+"You can change and fine-tune this at any time in Settings." = "Du kannst dies jederzeit in den Einstellungen ändern und anpassen.";
 "You can choose another delay in Settings, from immediately to 4 hours." = "In den Einstellungen kannst du eine andere Zeit wählen, von sofort bis 4 Stunden.";
 "Your Mac can sleep again." = "Dein Mac kann wieder in den Ruhezustand wechseln.";
 "Your Mac only sleeps. It wakes up at once, but the battery slowly runs down." = "Dein Mac ruht nur. Er wacht sofort auf, aber die Batterie entlädt sich langsam.";
@@ -465,9 +463,6 @@
 "Step %lld of %lld" = "Schritt %lld von %lld";
 "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "Bei geschlossenem Deckel kann dein Mac heiß werden, besonders in einer Tasche. Wird er zu heiß, versetzt ClamStop ihn in den Ruhezustand.";
 "With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "Bei geschlossenem Deckel kann dein Mac heiß werden: Der Tab „Sicherheit“ versetzt ihn in den Ruhezustand, wenn er zu heiß wird.";
-"Stay awake with a screen and the power adapter" = "Wach bleiben mit Bildschirm und Netzteil";
-"With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "Mit angeschlossenem Bildschirm und Netzteil arbeitet dein Mac bei geschlossenem Deckel weiter. Andernfalls geht er in den Ruhezustand.";
-"This is what macOS does by default." = "So verhält sich macOS standardmäßig.";
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Solange KI-Agenten oder deine ausgewählten Apps arbeiten, bleibt er wach, bei geschlossenem Deckel nur am Netzteil.";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "Solange KI-Agenten arbeiten, bleibt er wach, bei geschlossenem Deckel nur am Netzteil.";
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Solange deine ausgewählten Apps arbeiten, bleibt er wach, bei geschlossenem Deckel nur am Netzteil.";
@@ -476,3 +471,22 @@
 "Sleep prevented for %lld min" = "Ruhezustand verhindert seit %lld min";
 "Sleep prevented for %lld h" = "Ruhezustand verhindert seit %lld h";
 "Sleep prevented for %lld h %lld min" = "Ruhezustand verhindert seit %lld h %lld min";
+"Stay awake when a screen is plugged in" = "Wach bleiben, wenn ein Bildschirm angeschlossen ist";
+"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "Mit angeschlossenem Bildschirm arbeitet dein Mac bei geschlossenem Deckel weiter, auch mit Batterie. Er geht trotzdem nach der in macOS eingestellten Inaktivitätszeit in den Ruhezustand, außer eine App oder ClamStop hält ihn wach.";
+
+/* Global keyboard shortcuts */
+"Keyboard shortcuts" = "Tastaturkurzbefehle";
+"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S: Jetzt in den Ruhezustand. ⇧⌃⌘S: Jetzt in den Tiefschlaf. In jeder App.";
+"⌃⌘S: Sleep Now. In every app." = "⌃⌘S: Jetzt in den Ruhezustand. In jeder App.";
+"These settings apply when the lid is closed" = "Diese Einstellungen gelten bei geschlossenem Deckel";
+
+/* Battery warning */
+"Don't Sleep" = "Nicht in den Ruhezustand";
+"The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "Der Akku nähert sich %lld %%: Dann lässt ClamStop deinen Mac in den Ruhezustand wechseln. Wähle „Nicht in den Ruhezustand“, um ihn wach zu halten, bis du das Netzteil anschließt.";
+"Your Mac will sleep soon (at %lld %% battery)" = "Dein Mac wechselt bald in den Ruhezustand (bei %lld %% Akku)";
+"Menu bar" = "Menüleiste";
+"Language" = "Sprache";
+"System Language" = "Systemsprache";
+"ClamStop uses this language after a restart." = "ClamStop verwendet diese Sprache nach einem Neustart.";
+"Restart ClamStop" = "ClamStop neu starten";
+"App" = "App";
