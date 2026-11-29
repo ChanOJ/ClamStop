@@ -181,7 +181,8 @@ final class DaemonService {
             agents: agents.tracker.sessions, keepingAwake: controller.keepingAwake,
             onPowerAdapter: context.onPowerAdapter, batteryPercent: context.batteryPercent,
             lastLidDecision: controller.lastLidDecision, appRunning: controller.appRunning, session: controller.session,
-            notices: controller.notices, lidPlan: controller.currentPlan, apps: apps.tracker.activity)
+            notices: controller.notices, lidPlan: controller.currentPlan, apps: apps.tracker.activity,
+            idleSleepPrevented: controller.idleSleepPrevented)
     }
 }
 

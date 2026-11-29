@@ -69,8 +69,9 @@ Blender, Aider, ffmpeg, Xcode builds, Ollama and LM Studio, any other app, or a 
 of its program (`rsync`) or of its Python or Node.js script.
 
 An app works while it, or one of the processes it started, keeps the Mac from sleeping on its own
-(a power assertion) or uses more than 5 % of a processor core. The Mac then stays awake, even with
-the lid closed, within the Safety guards (on power adapter only by default), and goes to sleep 90
+(a power assertion) or uses more than 5 % of a processor core. The Mac then stays awake: with the
+lid open in any case, with the lid closed within the Safety guards (on power adapter only by
+default), and goes to sleep 90
 seconds after the work ends. ClamStop checks every 15 seconds while the list is not empty. An app
 that blocks sleep all the time keeps the Mac awake as long as it runs: the list shows "Working
 now", and you can remove it.

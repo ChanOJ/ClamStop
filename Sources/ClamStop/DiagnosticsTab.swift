@@ -33,7 +33,7 @@ struct DiagnosticsTab: View {
             Button("Reset", role: .destructive) { model.resetSettings() }
         } message: {
             if Edition.current.hasBackgroundService {
-                Text("Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens.")
+                Text("Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens.")
             } else {
                 Text("Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens.")
             }

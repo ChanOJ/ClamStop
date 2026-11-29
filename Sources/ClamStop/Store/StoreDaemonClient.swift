@@ -165,7 +165,8 @@ final class DaemonClient {
             agents: [], keepingAwake: controller?.keepingAwake ?? false,
             onPowerAdapter: context.onPowerAdapter, batteryPercent: context.batteryPercent,
             lastLidDecision: controller?.lastLidDecision, appRunning: true, session: controller?.session,
-            notices: controller?.notices ?? [], lidPlan: plan, apps: [])
+            notices: controller?.notices ?? [], lidPlan: plan, apps: [],
+            idleSleepPrevented: controller?.idleSleepPrevented ?? false)
     }
 }
 

@@ -458,7 +458,7 @@
 "Reset…" = "Zurücksetzen …";
 "Reset all settings?" = "Alle Einstellungen zurücksetzen?";
 "Reset" = "Zurücksetzen";
-"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Regeln, überwachte Apps, Sicherheitsgrenzen, Menüleistenoptionen und alle anderen Einstellungen werden auf ihre Standardwerte zurückgesetzt. ClamStop entfernt seine Hooks für KI-Agenten, deaktiviert „Bei Anmeldung öffnen“ und beendet jede „Wach bleiben“-Sitzung. Das Ruheprotokoll bleibt erhalten. Danach öffnet sich der Willkommensassistent.";
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Regeln, überwachte Apps, Sicherheitsgrenzen, Menüleistenoptionen, „Bei Anmeldung öffnen“ und alle anderen Einstellungen werden auf ihre Standardwerte zurückgesetzt. ClamStop entfernt seine Hooks für KI-Agenten und beendet jede „Wach bleiben“-Sitzung. Das Ruheprotokoll bleibt erhalten. Danach öffnet sich der Willkommensassistent.";
 "Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Regeln, Sicherheitsgrenzen, Menüleistenoptionen und alle anderen Einstellungen werden auf ihre Standardwerte zurückgesetzt. ClamStop deaktiviert „Bei Anmeldung öffnen“ und beendet jede „Wach bleiben“-Sitzung. Das Ruheprotokoll bleibt erhalten. Danach öffnet sich der Willkommensassistent.";
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
@@ -468,6 +468,6 @@
 "Stay awake with a screen and the power adapter" = "Wach bleiben mit Bildschirm und Netzteil";
 "With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "Mit angeschlossenem Bildschirm und Netzteil arbeitet dein Mac bei geschlossenem Deckel weiter. Andernfalls geht er in den Ruhezustand.";
 "This is what macOS does by default." = "So verhält sich macOS standardmäßig.";
-"While AI agents or your chosen apps work, it stays awake on the power adapter." = "Solange KI-Agenten oder deine ausgewählten Apps arbeiten, bleibt er am Netzteil wach.";
-"While AI agents work, it stays awake on the power adapter." = "Solange KI-Agenten arbeiten, bleibt er am Netzteil wach.";
-"While your chosen apps work, it stays awake on the power adapter." = "Solange deine ausgewählten Apps arbeiten, bleibt er am Netzteil wach.";
+"While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Solange KI-Agenten oder deine ausgewählten Apps arbeiten, bleibt er wach, bei geschlossenem Deckel nur am Netzteil.";
+"While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "Solange KI-Agenten arbeiten, bleibt er wach, bei geschlossenem Deckel nur am Netzteil.";
+"While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Solange deine ausgewählten Apps arbeiten, bleibt er wach, bei geschlossenem Deckel nur am Netzteil.";

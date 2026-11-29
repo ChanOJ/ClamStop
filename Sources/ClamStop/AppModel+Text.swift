@@ -38,13 +38,15 @@ extension AppModel {
     /// Menu bar icon state (spec H1).
     var iconState: MenuBarIconState {
         guard statusIsOK, let status else { return .inactive }
-        let agentsHolding = !(status.agents ?? []).isEmpty
-            && (status.keepingAwake == true || status.sleepDisabledByClamStop == true)
+        // ClamStop holds sleep off because of the work: lid closed (keepingAwake, disablesleep) or
+        // lid open (idle-sleep assertion, outside a session).
+        let holding = status.keepingAwake == true || status.sleepDisabledByClamStop == true
+            || (status.idleSleepPrevented == true && status.session == nil)
+        let agentsHolding = !(status.agents ?? []).isEmpty && status.settings.keepAwakeForAgents && holding
         // Same precedence as the menu lines: a Stay Awake session first, then AI agents, then apps.
         if status.session != nil { return .awake(.session) }
         if agentsHolding { return .awake(.agents) }
-        if !workingApps.isEmpty,
-           status.keepingAwake == true || status.sleepDisabledByClamStop == true {
+        if !workingApps.isEmpty, holding {
             return .awake(.app)
         }
         return .active
@@ -168,13 +170,13 @@ extension AppModel {
             let adapterOnly = s.onlyWhileCharging
             switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
             case (true, true): parts.append(adapterOnly
-                ? String(localized: "While AI agents or your chosen apps work, it stays awake on the power adapter.")
+                ? String(localized: "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter.")
                 : String(localized: "While AI agents or your chosen apps work, it stays awake."))
             case (true, false): parts.append(adapterOnly
-                ? String(localized: "While AI agents work, it stays awake on the power adapter.")
+                ? String(localized: "While AI agents work, it stays awake; with the lid closed, only on the power adapter.")
                 : String(localized: "While AI agents work, it stays awake."))
             case (false, true): parts.append(adapterOnly
-                ? String(localized: "While your chosen apps work, it stays awake on the power adapter.")
+                ? String(localized: "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter.")
                 : String(localized: "While your chosen apps work, it stays awake."))
             case (false, false): break
             }

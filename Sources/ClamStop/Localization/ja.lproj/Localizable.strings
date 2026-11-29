@@ -458,7 +458,7 @@
 "Reset…" = "リセット…";
 "Reset all settings?" = "すべての設定をリセットしますか？";
 "Reset" = "リセット";
-"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、監視するApp、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。ClamStopはAIエージェントのフックを削除し、「ログイン時に開く」をオフにして、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、監視するApp、安全のための制限、メニューバーのオプション、「ログイン時に開く」など、すべての設定がデフォルトに戻ります。ClamStopはAIエージェントのフックを削除し、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
 "Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。ClamStopは「ログイン時に開く」をオフにして、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
@@ -468,6 +468,6 @@
 "Stay awake with a screen and the power adapter" = "ディスプレイと電源アダプタの接続時はスリープしない";
 "With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "ディスプレイと電源アダプタを接続していれば、ふたを閉じてもMacは動作を続けます。それ以外の場合はスリープします。";
 "This is what macOS does by default." = "macOSのデフォルトの動作です。";
-"While AI agents or your chosen apps work, it stays awake on the power adapter." = "AIエージェントや選んだアプリの作業中は、電源アダプタ接続時にスリープしません。";
-"While AI agents work, it stays awake on the power adapter." = "AIエージェントの作業中は、電源アダプタ接続時にスリープしません。";
-"While your chosen apps work, it stays awake on the power adapter." = "選んだアプリの作業中は、電源アダプタ接続時にスリープしません。";
+"While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "AIエージェントや選んだアプリの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";
+"While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "AIエージェントの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";
+"While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "選んだアプリの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";

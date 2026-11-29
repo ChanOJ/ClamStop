@@ -458,7 +458,10 @@ final class AppModel: ObservableObject {
         guard !Self.previewSettings else { return }
         DefaultsKey.preferences.forEach(UserDefaults.standard.removeObject(forKey:))
         if Edition.current.hasBackgroundService { setAgentHooks(installed: false) }
-        if launchAtLogin { setLaunchAtLogin(false) }
+        // Defaults of a new installation: open at login (full edition only) and update checks.
+        let loginDefault = Edition.current.hasBackgroundService
+        if launchAtLogin != loginDefault { setLaunchAtLogin(loginDefault) }
+        UpdaterModel.shared.automaticallyChecksForUpdates = true
         let fresh = Edition.current.hasBackgroundService ? ClamStopSettings() : .storeEditionFirstLaunch
         let hadSession = status?.session != nil
         firstRunStep = 1

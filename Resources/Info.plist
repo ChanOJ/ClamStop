@@ -45,6 +45,9 @@
 	<string>https://github.com/ChanOJ/ClamStop/releases/latest/download/appcast.xml</string>
 	<!-- The feed itself is signed (scripts/make-appcast.sh), and a download is checked before
 	     it is opened. -->
+	<!-- Check for updates by default, without Sparkle's first-launch question. -->
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
 	<key>SURequireSignedFeed</key>
 	<true/>
 	<key>SUVerifyUpdateBeforeExtraction</key>

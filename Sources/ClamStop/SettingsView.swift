@@ -173,7 +173,7 @@ struct GeneralTab: View {
     @AppStorage(DefaultsKey.showMenuBarIcon) private var showMenuBarIcon = true
     @AppStorage(DefaultsKey.menuBarIconStyle) private var menuBarIconStyle = MenuBarIconStyle.laptop
     @AppStorage(DefaultsKey.showTimeLeft) private var showTimeLeft = false
-    @AppStorage(DefaultsKey.animateBadge) private var animateBadge = false
+    @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
 
     private var settings: ClamStopSettings { model.settings }
 

@@ -458,7 +458,7 @@
 "Reset…" = "Réinitialiser…";
 "Reset all settings?" = "Réinitialiser tous les réglages ?";
 "Reset" = "Réinitialiser";
-"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les apps surveillées, les limites de sécurité, les options de la barre des menus et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop retire ses hooks d’agents IA, désactive « Ouvrir avec la session » et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les apps surveillées, les limites de sécurité, les options de la barre des menus, « Ouvrir avec la session » et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop retire ses hooks d’agents IA et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
 "Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les limites de sécurité, les options de la barre des menus et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop désactive « Ouvrir avec la session » et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
@@ -468,6 +468,6 @@
 "Stay awake with a screen and the power adapter" = "Rester éveillé avec un écran et l’adaptateur secteur";
 "With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "Avec un écran et l’adaptateur secteur branchés, votre Mac continue de travailler capot fermé. Sinon, il se met en veille.";
 "This is what macOS does by default." = "C’est le comportement par défaut de macOS.";
-"While AI agents or your chosen apps work, it stays awake on the power adapter." = "Pendant que les agents IA ou les apps choisies travaillent, il reste en éveil sur secteur.";
-"While AI agents work, it stays awake on the power adapter." = "Pendant que les agents IA travaillent, il reste en éveil sur secteur.";
-"While your chosen apps work, it stays awake on the power adapter." = "Pendant que les apps choisies travaillent, il reste en éveil sur secteur.";
+"While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les agents IA ou les apps choisies travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
+"While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les agents IA travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
+"While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les apps choisies travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";

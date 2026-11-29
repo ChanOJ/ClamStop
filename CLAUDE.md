@@ -280,7 +280,8 @@ branch from `origin/main`.
   a hook (`ClamStop.app/Contents/MacOS/ClamStop --agent-hook <agent> [event]`, entry point
   `Sources/ClamStop/Main.swift`) into the agents' settings; the hook sends the event to the
   daemon over XPC (same binary, so it passes the cdhash requirement). `AgentTracker` keeps one
-  lease per session; while a lease exists the daemon probes every 15 s (libproc: process alive,
+  lease per session (lid open: an idle-sleep assertion whatever the Safety guards, which are for a
+  closed lid; `DaemonStatus.idleSleepPrevented`); while a lease exists the daemon probes every 15 s (libproc: process alive,
   process tree CPU; transcript dates) and holds `pmset -a disablesleep 1`, which must be set
   before the lid closes (a Mac without display sleeps at once otherwise).
   `ClamStopDaemon --foreground --simulate-agent SECONDS` tests it without hooks.

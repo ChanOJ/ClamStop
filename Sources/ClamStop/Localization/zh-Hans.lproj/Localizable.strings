@@ -458,7 +458,7 @@
 "Reset…" = "重置…";
 "Reset all settings?" = "要重置所有设置吗？";
 "Reset" = "重置";
-"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、监视的 App、安全限制、菜单栏选项及其他所有设置都将恢复为默认值。ClamStop 会移除其 AI 代理钩子，关闭“登录时打开”，并结束正在进行的“保持唤醒”。睡眠日志会保留。随后将打开欢迎助理。";
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、监视的 App、安全限制、菜单栏选项、“登录时打开”及其他所有设置都将恢复为默认值。ClamStop 会移除其 AI 代理钩子，并结束正在进行的“保持唤醒”。睡眠日志会保留。随后将打开欢迎助理。";
 "Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、安全限制、菜单栏选项及其他所有设置都将恢复为默认值。ClamStop 会关闭“登录时打开”，并结束正在进行的“保持唤醒”。睡眠日志会保留。随后将打开欢迎助理。";
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
@@ -468,6 +468,6 @@
 "Stay awake with a screen and the power adapter" = "接有显示器和电源适配器时保持唤醒";
 "With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "接有显示器和电源适配器时，合盖后 Mac 继续工作；否则它会睡眠。";
 "This is what macOS does by default." = "这是 macOS 的默认行为。";
-"While AI agents or your chosen apps work, it stays awake on the power adapter." = "AI 代理或所选 App 工作时，接上电源适配器后它保持唤醒。";
-"While AI agents work, it stays awake on the power adapter." = "AI 代理工作时，接上电源适配器后它保持唤醒。";
-"While your chosen apps work, it stays awake on the power adapter." = "所选 App 工作时，接上电源适配器后它保持唤醒。";
+"While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "AI 代理或所选 App 工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";
+"While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "AI 代理工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";
+"While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "所选 App 工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";

@@ -458,7 +458,7 @@
 "Reset…" = "Restablecer…";
 "Reset all settings?" = "¿Restablecer todos los ajustes?";
 "Reset" = "Restablecer";
-"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Las reglas, las apps vigiladas, los límites de seguridad, las opciones de la barra de menús y todos los demás ajustes vuelven a sus valores por omisión. ClamStop elimina sus hooks de agentes de IA, desactiva «Abrir al iniciar sesión» y termina cualquier sesión de «Mantener activo». El diario de reposo se conserva. Después se abre el asistente de bienvenida.";
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Las reglas, las apps vigiladas, los límites de seguridad, las opciones de la barra de menús, «Abrir al iniciar sesión» y todos los demás ajustes vuelven a sus valores por omisión. ClamStop elimina sus hooks de agentes de IA y termina cualquier sesión de «Mantener activo». El diario de reposo se conserva. Después se abre el asistente de bienvenida.";
 "Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Las reglas, los límites de seguridad, las opciones de la barra de menús y todos los demás ajustes vuelven a sus valores por omisión. ClamStop desactiva «Abrir al iniciar sesión» y termina cualquier sesión de «Mantener activo». El diario de reposo se conserva. Después se abre el asistente de bienvenida.";
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
@@ -468,6 +468,6 @@
 "Stay awake with a screen and the power adapter" = "Mantener activo con pantalla y adaptador de corriente";
 "With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "Con una pantalla y el adaptador de corriente conectados, tu Mac sigue trabajando con la tapa cerrada. Si no, entra en reposo.";
 "This is what macOS does by default." = "Es lo que hace macOS por omisión.";
-"While AI agents or your chosen apps work, it stays awake on the power adapter." = "Mientras trabajan los agentes de IA o las apps elegidas, se mantiene activo con el adaptador de corriente.";
-"While AI agents work, it stays awake on the power adapter." = "Mientras trabajan los agentes de IA, se mantiene activo con el adaptador de corriente.";
-"While your chosen apps work, it stays awake on the power adapter." = "Mientras trabajan las apps elegidas, se mantiene activo con el adaptador de corriente.";
+"While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Mientras trabajan los agentes de IA o las apps elegidas, se mantiene activo; con la tapa cerrada, solo con el adaptador de corriente.";
+"While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "Mientras trabajan los agentes de IA, se mantiene activo; con la tapa cerrada, solo con el adaptador de corriente.";
+"While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Mientras trabajan las apps elegidas, se mantiene activo; con la tapa cerrada, solo con el adaptador de corriente.";
