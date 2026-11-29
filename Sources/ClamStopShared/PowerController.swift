@@ -68,6 +68,9 @@ public final class PowerController {
     public private(set) var appsWorking = false
     /// The lid is closed and the Mac stays awake (agents, apps, session or rule).
     public private(set) var keepingAwake = false
+    /// An idle-sleep assertion is held: a Stay Awake session, or, with the lid open, agents or
+    /// watched apps at work (the Safety guards apply to a closed lid only).
+    public private(set) var idleSleepPrevented = false
     public private(set) var lastLidDecision: String?
     /// "Stay awake" session from the menu (spec C1, C2), nil when none runs.
     public private(set) var session: StayAwakeSession?
@@ -185,6 +188,7 @@ public final class PowerController {
         effects.cancelAllOwnWakes()
         restoreHibernateMode()
         releaseSleepPrevention()
+        idleSleepPrevented = false
         effects.setIdleSleepPrevented(false)
         effects.setDisplaySleepPrevented(false)
         update(phase: .idle, pendingWake: nil)
@@ -432,6 +436,7 @@ public final class PowerController {
             let delay: TimeInterval? = after == 0 ? 0 : (delayOverride ?? after)
             plannedDelay = .some(delay)
             releaseSleepPrevention()  // pmset sleepnow does nothing while disablesleep is set
+            updateIdleSleepPrevention()
             if delay == 0, state.phase == .idle {
                 // Switch to hibernatemode 25 before the lid-close sleep. Not in systemWillSleep:
                 // pmset there would wait on powerd, which waits on our reply.
@@ -478,8 +483,20 @@ public final class PowerController {
                 || !(context.externalDisplay && context.onPowerAdapter)
         }
         if want { preventSleep() } else { releaseSleepPrevention() }
-        effects.setIdleSleepPrevented(session != nil)
+        updateIdleSleepPrevention()
         effects.setDisplaySleepPrevented(session != nil && settings.keepScreensOn)
+    }
+
+    private func updateIdleSleepPrevention() {
+        let work = appRunning && settings.enabled
+            && ((settings.keepAwakeForAgents && agentsWorking) || appsWorking)
+        let prevent = session != nil || (work && awake && !effects.isLidClosed())
+        if prevent != idleSleepPrevented {
+            log(prevent ? "idle sleep prevented (\(session != nil ? "session" : "work with the lid open"))"
+                : "idle sleep allowed")
+        }
+        idleSleepPrevented = prevent
+        effects.setIdleSleepPrevented(prevent)
     }
 
     private func preventSleep() {
@@ -682,7 +699,7 @@ public final class PowerController {
 
     /// Something an app that stopped responding could not turn off.
     private var holdsSleepOff: Bool {
-        state.sleepDisabledByClamStop == true || keepingAwake || session != nil
+        state.sleepDisabledByClamStop == true || keepingAwake || session != nil || idleSleepPrevented
     }
 
     private func armWatchdog() {
@@ -777,7 +794,7 @@ public final class PowerController {
         session = nil
         sessionGeneration += 1
         log("stay awake session ended: \(reason)")
-        effects.setIdleSleepPrevented(false)
+        updateIdleSleepPrevention()
         effects.setDisplaySleepPrevented(false)
     }
 

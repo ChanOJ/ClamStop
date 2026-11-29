@@ -47,7 +47,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         // Tooltips (such as "Why ClamStop?") after 1 s instead of the system's ~2 s.
-        UserDefaults.standard.register(defaults: ["NSInitialToolTipDelay": 1000])
+        UserDefaults.standard.register(defaults: ["NSInitialToolTipDelay": 1000,
+                                                  DefaultsKey.animateBadge: true])
         model.onShowJournal = { [weak self] in self?.showJournal() }
         model.onShowAwake = { [weak self] in self?.showAwake() }
         model.onShowWelcome = { [weak self] in
@@ -105,6 +106,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Without an icon the settings window is the only way in, except at login (stay quiet).
         // A development run only renders the window it is asked for.
         if firstLaunch, !Main.isDevelopmentRun {
+            // Full edition: open at login by default. The Store edition leaves it to the user
+            // (App Review guideline 2.4.5(iii)).
+            if Edition.current.hasBackgroundService { model.setLaunchAtLogin(true) }
             showWelcome()
         } else if iconHidden, !Main.isDevelopmentRun, !launchedAsLoginItem(notification) {
             showSettings()

@@ -125,6 +125,17 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
         #expect(decide(low, empty) == .sleep(hibernateAfter: 0, reason: "battery at 20 %"))
     }
 
+    /// As the README and the spec say: a "do what macOS does" rule leaves the lid to macOS, before
+    /// the low battery hibernation, menu sessions and agents.
+    @Test func macOSRuleComesBeforeLowBatteryAndSessions() {
+        let hands = Rule(power: .battery, action: .macOS)
+        let s = ClamStopSettings(lowBatteryHibernation: true, lowBatteryPercent: 30, onlyWhileCharging: false,
+                                 rules: [hands])
+        let empty = PowerContext(onPowerAdapter: false, batteryPercent: 10)
+        #expect(SleepPolicy.decide(settings: s, context: empty, agentsWorking: true, sessionActive: true)
+            == .leaveAlone(reason: "rule: do what macOS does"))
+    }
+
     @Test func rulesSurviveEncoding() throws {
         let s = ClamStopSettings(rules: [deskRule, nightRule])
         let data = try JSONEncoder().encode(s)

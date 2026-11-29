@@ -14,7 +14,6 @@ func setting<Value>(_ model: AppModel, _ keyPath: WritableKeyPath<ClamStopSettin
 /// Stay Awake: the screens (spec C3), AI agents and their hooks (C7, I5), the watched apps (C5).
 struct StayAwakeTab: View {
     @ObservedObject var model: AppModel
-    @AppStorage(DefaultsKey.lockOnLidClose) private var lockOnLidClose = false
 
     var body: some View {
         Form {
@@ -29,11 +28,6 @@ struct StayAwakeTab: View {
                     .fixedSize()
                 }
                 .disabled(!model.serviceRunning)
-                if Edition.current == .full {
-                    ToggleRow(title: "Lock the screen when the lid closes",
-                              note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
-                              isOn: $lockOnLidClose)
-                }
             } footer: {
                 if !Edition.current.hasBackgroundService {
                     Footnote("With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in.")
@@ -50,7 +44,8 @@ struct StayAwakeTab: View {
                                 .toggleStyle(.switch)
                         }
                     }
-                    .disabled(!model.serviceRunning)
+                    // Like the watched apps: agents keep nothing awake while ClamStop is off.
+                    .disabled(!model.serviceRunning || !model.settings.enabled)
                     // Always there, so the hooks can be removed with the switch off too (spec I5).
                     OptionRow(title: "AI agent hooks", note: hooksNote) {
                         HStack {
@@ -64,19 +59,20 @@ struct StayAwakeTab: View {
                         }
                         .fixedSize()  // the note wraps rather than the buttons truncating
                     }
-                    ForEach(model.agentsFound, id: \.self) { agent in
-                        LabeledContent {
-                            Text(model.agentHookStates[agent] == .installed ? "Hook installed" : "No hook")
-                        } label: {
+                    // Same rows as the watched apps: name, then what the agent does now.
+                    // Only agents with the hook: the others cannot report anything.
+                    ForEach(model.agentsFound.filter { model.agentHookStates[$0] == .installed }, id: \.self) { agent in
+                        HStack(spacing: 10) {
+                            AgentIcon(agent: agent)
+                                .frame(width: 22, height: 22)
+                                .accessibilityHidden(true)
                             Text(verbatim: agent.displayName)
+                            Spacer(minLength: 8)
+                            agentState(agent)
                         }
                     }
-                    if model.settings.keepAwakeForAgents, model.agentHooksInstalled, let line = agentActivityLine {
-                        Label(line, systemImage: "sparkles")
-                            .foregroundStyle(.secondary)
-                    }
                 } footer: {
-                    Footnote("With the lid closed, your Mac can get hot. Keep it out in the open while agents work: the Safety tab puts it to sleep if it gets too hot.")
+                    Footnote("With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot.")
                 }
                 WatchedAppsSection(model: model)
             }
@@ -89,13 +85,16 @@ struct StayAwakeTab: View {
         return "The agents need them to tell ClamStop when they work. You see the change first."
     }
 
-    private var agentActivityLine: String? {
-        guard let sessions = model.status?.agents, !sessions.isEmpty else { return nil }
-        let names = Set(sessions.map(\.agent.displayName)).sorted().formatted(.list(type: .and))
-        if model.status?.keepingAwake == true {
-            return String(localized: "Lid closed, staying awake for \(names)")
+    /// "Idle", "Working now" or "Finishing", as for the watched apps.
+    @ViewBuilder private func agentState(_ agent: AgentKind) -> some View {
+        let sessions = (model.status?.agents ?? []).filter { $0.agent == agent }
+        if sessions.isEmpty || !model.settings.keepAwakeForAgents {
+            Text("Idle").foregroundStyle(.secondary)
+        } else if sessions.allSatisfy(\.finishing) {
+            Text("Finishing").foregroundStyle(Color.accentColor)
+        } else {
+            Text("Working now").foregroundStyle(Color.accentColor)
         }
-        return String(localized: "Working now: \(names)")
     }
 }
 
@@ -103,6 +102,7 @@ struct StayAwakeTab: View {
 /// hibernation on a low battery.
 struct SafetyTab: View {
     @ObservedObject var model: AppModel
+    @AppStorage(DefaultsKey.lockOnLidClose) private var lockOnLidClose = false
 
     var body: some View {
         Form {
@@ -133,9 +133,16 @@ struct SafetyTab: View {
                     .fixedSize()
                 }
             } footer: {
-                Footnote("These guards are on by default.")
+                Footnote("Except for the longest time, these guards are on by default.")
             }
             .disabled(!model.serviceRunning)
+            if Edition.current == .full {
+                Section {
+                    ToggleRow(title: "Lock the screen when the lid closes",
+                              note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
+                              isOn: $lockOnLidClose)
+                }
+            }
             BatteryLevelSection(model: model)
         }
     }
@@ -154,13 +161,14 @@ private struct HeatGuardWarning: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.orange)
                 .accessibilityLabel("Warning")
             Text("With this off, your Mac stays awake with the lid closed even when it gets too hot.")
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .font(.footnote)
+        // Same as the warnings of the first-run choices.
+        .font(.callout)
+        .foregroundStyle(.orange)
         .accessibilityElement(children: .combine)
         .onAppear { VoiceOver.say(String(localized: "Warning: the heat guard is off")) }
     }
@@ -173,7 +181,7 @@ private struct BatteryLevelSection: View {
     var body: some View {
         Section {
             OptionRow(title: "Sleep when the battery falls below",
-                      note: "Ends staying awake to keep enough battery.",
+                      note: "Ends staying awake with the lid closed, and Stay Awake from the menu, to keep enough battery.",
                       recommended: true) {
                 Picker("Sleep when the battery falls below", selection: setting(model, \.batteryFloorPercent)) {
                     Text("Disabled").tag(ClamStopSettings.noBatteryFloor)
@@ -185,7 +193,7 @@ private struct BatteryLevelSection: View {
             .disabled(!model.serviceRunning)
             if Edition.current.hasBackgroundService {
                 OptionRow(title: "Hibernate when the battery is low",
-                          note: "On battery, at this level or below, your Mac stops using the battery completely when you close the lid.") {
+                          note: "On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake.") {
                     HStack {
                         Picker("Battery level for hibernation", selection: setting(model, \.lowBatteryPercent)) {
                             ForEach([5, 10, 15, 20, 25, 30], id: \.self) { Text(verbatim: $0.formatted(.percent)).tag($0) }
@@ -214,7 +222,7 @@ struct AgentHelpView: View {
             Text("Supported: \(AgentKind.allCases.map(\.displayName).formatted(.list(type: .and))).")
             Text("With your agreement, ClamStop adds a small hook to each agent’s settings: the agent tells ClamStop when a task starts and ends. ClamStop also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
             Text("For Aider, add it under “Stay awake while these apps work”.")
-            Text("The guards of the Safety tab still apply: low battery, heat, power adapter unplugged, longest time.")
+            Text("With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time.")
             Text("Based on ideas from clamshut by Ishaan Chamoli (MIT license).")
                 .foregroundStyle(.secondary)
             #if !APPSTORE
@@ -265,5 +273,31 @@ struct SessionUntilView: View {
         }
         .padding(20)
         .frame(width: 300)
+    }
+}
+
+/// The icon of the agent's app when it is installed (Claude, Cursor, Codex, Antigravity), read
+/// from the app itself; a terminal for command-line agents.
+private struct AgentIcon: View {
+    let agent: AgentKind
+
+    private static let appNames: [AgentKind: String] = [
+        .claude: "Claude", .cursor: "Cursor", .codex: "Codex", .antigravity: "Antigravity",
+    ]
+
+    var body: some View {
+        if let path = Self.appPath(agent) {
+            Image(nsImage: NSWorkspace.shared.icon(forFile: path))
+                .resizable()
+        } else {
+            Image(systemName: "terminal")
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private static func appPath(_ agent: AgentKind) -> String? {
+        guard let name = appNames[agent] else { return nil }
+        let roots = ["/Applications", NSHomeDirectory() + "/Applications"]
+        return roots.map { "\($0)/\(name).app" }.first { FileManager.default.fileExists(atPath: $0) }
     }
 }

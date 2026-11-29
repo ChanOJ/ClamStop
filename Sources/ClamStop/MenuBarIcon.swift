@@ -126,7 +126,7 @@ struct MenuBarIcon: View {
     @ObservedObject var model: AppModel
     @AppStorage(DefaultsKey.menuBarIconStyle) private var style = MenuBarIconStyle.laptop
     @AppStorage(DefaultsKey.showTimeLeft) private var showTimeLeft = false
-    @AppStorage(DefaultsKey.animateBadge) private var animateBadge = false
+    @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
 
     var body: some View {
         HStack(spacing: 3) {

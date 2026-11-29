@@ -173,9 +173,14 @@ struct GeneralTab: View {
     @AppStorage(DefaultsKey.showMenuBarIcon) private var showMenuBarIcon = true
     @AppStorage(DefaultsKey.menuBarIconStyle) private var menuBarIconStyle = MenuBarIconStyle.laptop
     @AppStorage(DefaultsKey.showTimeLeft) private var showTimeLeft = false
-    @AppStorage(DefaultsKey.animateBadge) private var animateBadge = false
+    @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
 
     private var settings: ClamStopSettings { model.settings }
+
+    /// With separate battery settings, this delay applies on power adapter only.
+    private var hibernateTitle: LocalizedStringKey {
+        settings.separateBatterySettings ? "Hibernate on power adapter" : "Hibernate"
+    }
 
     var body: some View {
         Form {
@@ -212,7 +217,7 @@ struct GeneralTab: View {
                 .disabled(!model.serviceRunning)
                 if Edition.current.hasBackgroundService {
                     VStack(alignment: .leading, spacing: 4) {
-                        Picker("Hibernate", selection: Binding(
+                        Picker(hibernateTitle, selection: Binding(
                             get: { model.delayMinutes },
                             set: { model.setDelay(minutes: $0) }
                         )) {

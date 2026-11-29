@@ -27,7 +27,7 @@ struct WatchedAppsSection: View {
                 WatchedAppRow(model: model, app: app)
             }
         } footer: {
-            Footnote("An app works when it keeps your Mac awake on its own or uses the processor. The guards of the Safety tab apply.")
+            Footnote("An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply.")
         }
         .disabled(!model.serviceRunning || !model.settings.enabled)
         .onAppear { model.findKnownApps() }

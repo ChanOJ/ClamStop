@@ -8,18 +8,20 @@ struct MenuContent: View {
     let openUntil: () -> Void
 
     var body: some View {
-        // Status lines, the one that wins first: Stay Awake, AI agents, lid, hibernation.
-        // A line overridden by one above is struck through.
-        if let line = model.sessionLine {
-            Text(line)
-        }
-        if let awake = model.awakeLine {
-            Text(awake)
-        }
-        Text(model.statusLine)
-            .strikethrough(model.lidLineOverridden)
-        if let detail = model.menuDetail {
-            Text(detail)
+        // Header: a normal item with the reasons as its smaller, grey subtitle. While ClamStop holds
+        // sleep off: "Sleep prevented for 12 min", then the session, the agents or apps and the
+        // lid line (left out when they override it); otherwise the lid line and hibernation.
+        if let title = model.sleepPreventedTitle {
+            Button { model.onShowAwake() } label: {
+                Text(title)
+                Text(reasons([model.sessionLine, model.awakeLine,
+                              model.lidLineOverridden ? nil : model.statusLine, model.menuDetail]))
+            }
+        } else {
+            Button { openSettings() } label: {
+                Text(model.statusLine)
+                if let detail = model.menuDetail { Text(detail) }
+            }
         }
         Divider()
         // Always available, so a running session can be changed in two clicks.
@@ -43,22 +45,25 @@ struct MenuContent: View {
         if model.sessionLine != nil, model.status?.session?.until != nil {
             Button { model.extendSession() } label: { Label("Add 30 Minutes", systemImage: "plus.circle") }
         }
-        Divider()
         Button { model.sleepNow() } label: { Label("Sleep Now", systemImage: "moon") }
             .disabled(!model.serviceRunning)
         if Edition.current.hasBackgroundService {
             Button { model.hibernateNow() } label: { Label("Hibernate Now", systemImage: "snowflake") }
                 .disabled(!model.serviceRunning)
         }
-        Divider()
-        Button { model.onShowAwake() } label: { Label("What Keeps My Mac Awake…", systemImage: "eye") }
-        Button { openSettings() } label: { Label("Settings…", systemImage: "gearshape") }
-            .keyboardShortcut(",")
         if Edition.current == .full {
+            Divider()
             Button { NSWorkspace.shared.open(Links.donation) } label: { Label("Donate…", systemImage: "heart") }
         }
+        Divider()
+        Button { openSettings() } label: { Label("Settings…", systemImage: "gearshape") }
+            .keyboardShortcut(",")
         CheckForUpdatesMenuItem(updater: .shared)
         Button { model.quit() } label: { Label("Quit ClamStop", systemImage: "door.left.hand.open") }
             .keyboardShortcut("q")
+    }
+
+    private func reasons(_ lines: [String?]) -> String {
+        lines.compactMap { $0 }.joined(separator: "\n")
     }
 }

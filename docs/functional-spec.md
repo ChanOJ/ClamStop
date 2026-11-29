@@ -51,12 +51,15 @@ What sets ClamStop apart:
 - **Hibernation**: after the Mac has been asleep for a delay, its memory is saved to disk and
   power is cut, so the battery does not drain. Delay: never, immediately, 5 min to 4 h, custom.
 - **Session**: a temporary "stay awake" period (now, for a duration, until a time, while
-  something runs). Sessions override the lid action until they end.
+  something runs). Sessions override the lid action until they end, except *Do what macOS does*
+  (built: the lid is then left to macOS).
 - **Rule**: "When *conditions*, use *these settings*". Conditions: power source, battery level,
   external display, Wi-Fi network, app running, time of day, device connected... Rules are how
   every trigger found in other apps is expressed, without a separate feature for each.
-- **Safety guard**: a limit that ends any session and lets the Mac sleep (battery floor, heat,
-  power unplugged, maximum duration, crash recovery).
+- **Safety guard**: a limit that ends staying awake with the lid closed and lets the Mac sleep
+  (battery floor, heat, power unplugged, maximum duration, crash recovery). The battery floor
+  also ends a menu session with the lid open; AI agents and watched apps with the lid open are
+  not limited.
 
 ## 4. Features
 
@@ -189,9 +192,9 @@ screen offers both directions instead of assuming one.
 
 1. "What should happen when you close the lid?" Large choices, each with one line of
    explanation:
-   - *Sleep, even when a screen is plugged in* (recommended);
-   - *Keep working when a screen is plugged in, even on battery* (macOS alone requires the
-     power adapter; full edition only, it needs the background service);
+   - *Sleep, even when a screen is plugged in*;
+   - *Stay awake with a screen and the power adapter* (a "stay awake" rule on the external screen
+     and the power adapter, what macOS does by default; full edition only);
    - *Stay awake while AI agents work, then sleep* (Claude Code, Codex...).
    The choice becomes the lid action (A2) or a preset (D5).
    One-off needs ("stay awake for 2 hours while this runs") are not asked here: they live in the
@@ -200,7 +203,7 @@ screen offers both directions instead of assuming one.
    pane, automatic detection when it is done. **Full edition only** (the Store edition has no
    background service).
 3. "When the Mac has been asleep for a while, should it save everything to disk to keep the
-   battery full?" Choices: *After 1 hour (recommended)*, *Never*. **Full edition only**
+   battery full?" Choices: *After 1 hour*, *Never*. **Full edition only**
    (hibernation needs the background service). Done.
 
 ### Main window

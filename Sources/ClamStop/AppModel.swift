@@ -61,7 +61,11 @@ final class AppModel: ObservableObject {
             logger.notice("service \(String(describing: self.serviceState), privacy: .public) (registration \(self.daemonService.status.rawValue), refused \(self.registrationDenied))")
         }
     }
-    @Published private(set) var status: DaemonStatus?
+    @Published private(set) var status: DaemonStatus? {
+        didSet { updateAwakeSince() }
+    }
+    /// Since when ClamStop holds sleep off (menu header), nil while it does not.
+    @Published var awakeSince: Date?
     @Published var launchAtLogin = false
     @Published var errorMessage: String?
     // Kept here rather than in a view's @State: with the Command Line Tools alone, the SwiftUI
@@ -96,6 +100,8 @@ final class AppModel: ObservableObject {
     @Published var firstRunStep = 1
     @Published var firstRunChoice = FirstRunChoice.sleep
     @Published var firstRunDelay = ClamStopSettings.defaultDelayMinutes
+    /// The service was already allowed when screen 1 was left: no approval screen.
+    @Published var firstRunSkipsApproval = false
     /// Choices made in the first-run assistant, sent once the background service answers.
     var pendingFirstRun: FirstRunResult?
 
@@ -456,9 +462,15 @@ final class AppModel: ObservableObject {
         guard !Self.previewSettings else { return }
         DefaultsKey.preferences.forEach(UserDefaults.standard.removeObject(forKey:))
         if Edition.current.hasBackgroundService { setAgentHooks(installed: false) }
-        if launchAtLogin { setLaunchAtLogin(false) }
+        // Defaults of a new installation: open at login (full edition only) and update checks.
+        let loginDefault = Edition.current.hasBackgroundService
+        if launchAtLogin != loginDefault { setLaunchAtLogin(loginDefault) }
+        UpdaterModel.shared.automaticallyChecksForUpdates = true
         let fresh = Edition.current.hasBackgroundService ? ClamStopSettings() : .storeEditionFirstLaunch
         let hadSession = status?.session != nil
+        firstRunStep = 1
+        firstRunChoice = .sleep
+        firstRunDelay = ClamStopSettings.defaultDelayMinutes
         update { client in
             if hadSession { _ = try await client.stopSession() }
             return try await client.setSettings(fresh)

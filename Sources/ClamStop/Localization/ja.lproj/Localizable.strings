@@ -46,7 +46,7 @@
 "Allow ClamStop in System Settings" = "システム設定でClamStopを許可";
 "Allow ClamStop in System Settings > General > Login Items & Extensions: turn the ClamStop switch on." = "“システム設定”>“一般”>“ログイン項目と機能拡張”でClamStopを許可してください。ClamStopのスイッチをオンにします。";
 "Already turned on? After an update, use Reinstall Background Service, then turn ClamStop on again if asked." = "すでにオンですか？ アップデート後は“バックグラウンドサービスを再インストール”を使い、求められたらClamStopをもう一度オンにしてください。";
-"An app works when it keeps your Mac awake on its own or uses the processor. The guards of the Safety tab apply." = "アプリが自分でMacのスリープを防いでいるか、プロセッサを使っている間は、作業中とみなします。“安全”タブの保護機能が適用されます。";
+"An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "アプリが自分でMacのスリープを防いでいるか、プロセッサを使っている間は、作業中とみなします。ふたを閉じている場合は、“安全”タブの保護機能が適用されます。";
 "Animate the icon while staying awake" = "スリープ防止中はアイコンをアニメーション表示";
 "Another tool or setting turned sleep off on this Mac: closing the lid cannot put it to sleep." = "ほかのツールまたは設定によりこのMacのスリープがオフになっているため、ふたを閉じてもスリープできません。";
 "Applies now" = "適用中";
@@ -127,17 +127,18 @@
 "Edit Rule" = "ルールを編集";
 "Edit rule: %@" = "ルールを編集: %@";
 "Edit…" = "編集…";
-"Ends staying awake to keep enough battery." = "バッテリーを残すため、スリープ防止を終了します。";
 "Ends staying awake with the lid closed after this time." = "この時間が過ぎると、ふたを閉じた状態のスリープ防止を終了します。";
+"Ends staying awake with the lid closed, and Stay Awake from the menu, to keep enough battery." = "バッテリーを残すため、ふたを閉じた状態でのスリープ防止と、メニューの“スリープ防止”を終了します。";
 "Ends the next day. The days are those it starts on." = "翌日に終了します。曜日は開始する日を指します。";
 "Every day" = "毎日";
+"Except for the longest time, these guards are on by default." = "最長時間を除き、これらの保護機能はデフォルトでオンです。";
 "External screen" = "外部ディスプレイ";
 "Finishing" = "終了処理中";
 "For %lld Hours" = "%lld時間";
 "For %lld Minutes" = "%lld分間";
 "For 1 Hour" = "1時間";
 "For Aider, add it under “Stay awake while these apps work”." = "Aiderは“これらのアプリの作業中はスリープしない”に追加してください。";
-"For Claude Code, Codex, Cursor and others: your Mac keeps working even with the lid closed and sleeps when they are done." = "Claude Code、Codex、Cursorなど向け。ふたを閉じてもMacは作業を続け、終わるとスリープします。";
+"For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed on the power adapter, and sleeps when they are done." = "Claude Code、Codex、Cursorなど向け。Macは作業を続け、電源アダプタ接続時はふたを閉じても続けます。終わるとスリープします。";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "メニューの“スリープ防止”に適用されます。ふたを閉じると、内蔵ディスプレイは常にオフになります。";
 "From" = "開始";
 "General" = "一般";
@@ -145,6 +146,7 @@
 "Handoff and sharing" = "Handoffと共有";
 "Health check" = "状態チェック";
 "Help" = "ヘルプ";
+"Hibernate on power adapter" = "電源アダプタ使用時のハイバネーション";
 "Hibernate" = "ハイバネーション";
 "Hibernate Now" = "今すぐハイバネーション";
 "Hibernate on battery" = "バッテリー使用時のハイバネーション";
@@ -152,7 +154,6 @@
 "Hibernated" = "ハイバネーション";
 "Hibernation mode as expected" = "ハイバネーションモードは正常です";
 "Hibernation mode is not the macOS default" = "ハイバネーションモードがmacOSのデフォルトと異なります";
-"Hook installed" = "フックあり";
 "Idle" = "待機中";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "オンにしたときにClamStopが終了した場合は、“アプリケーション”フォルダからもう一度開いてください。";
 "If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "この“hibernatemode”を自分で設定していない場合は、ターミナルで元に戻してください: %@";
@@ -174,7 +175,6 @@
 "Laptop" = "ノートパソコン";
 "Let them sleep" = "スリープを許可";
 "Lid closed" = "ふたを閉じた";
-"Lid closed, staying awake for %@" = "ふたを閉じた状態で%@のためにスリープ防止中";
 "Lid opened" = "ふたを開けた";
 "Like a MacBook with nothing connected: close the lid and it sleeps." = "何も接続していないMacBookと同じように、ふたを閉じるとスリープします。";
 "Lock the screen when the lid closes" = "ふたを閉じたら画面をロック";
@@ -196,7 +196,6 @@
 "Never" = "しない";
 "New Rule" = "新規ルール";
 "No AI agent is missing its hook" = "フックのないAIエージェントはありません";
-"No hook" = "フックなし";
 "No leftover setting blocks sleep" = "スリープを妨げる残存設定はありません";
 "No leftover wake-up" = "残っている起動予約はありません";
 "No limit" = "無制限";
@@ -214,7 +213,7 @@
 "OK" = "OK";
 "Off: macOS decides when you close the lid" = "オフ: ふたを閉じたときはmacOSが判断します";
 "On battery" = "バッテリー使用時";
-"On battery, at this level or below, your Mac stops using the battery completely when you close the lid." = "バッテリー使用時にこの残量以下でふたを閉じると、Macはバッテリーをまったく使わなくなります。";
+"On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake." = "バッテリー使用時にこの残量以下になると、ふたを閉じたMacは、スリープ防止中でもバッテリーをまったく使わなくなります。";
 "On battery, when I close the lid" = "バッテリー使用時にふたを閉じたら";
 "On battery, when you close the lid, macOS decides, as if ClamStop were not installed." = "バッテリー使用時にふたを閉じると、ClamStopがない場合と同じように、macOSが判断します。";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "バッテリー使用時にふたを閉じると、ディスプレイを接続していてもMacはスリープします。";
@@ -308,7 +307,6 @@
 "Staying awake while %@ work" = "%@の作業中はスリープしません";
 "Staying awake while %@ works" = "%@の作業中はスリープしません";
 "Staying awake with the lid closed" = "ふたを閉じた状態でスリープ防止中";
-"Step %lld of 3" = "ステップ%lld/3";
 "Stopped staying awake" = "スリープ防止を終了";
 "Stops using the battery after %lld hours asleep" = "スリープから%lld時間後にバッテリー消費を停止";
 "Stops using the battery after %lld minutes asleep" = "スリープから%lld分後にバッテリー消費を停止";
@@ -332,10 +330,8 @@
 "The diagnostics are attached." = "診断情報を添付しています。";
 "The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "診断情報には、設定（監視中のアプリ名とコマンド名を含む）、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴、直近1時間のClamStopのログが含まれます。ClamStopが自動で送信することはありません。レポートを確認してからご自身で送信します。";
 "The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "診断情報には、設定、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴、直近1時間のClamStopのログが含まれます。ClamStopが自動で送信することはありません。レポートを確認してからご自身で送信します。";
-"The guards of the Safety tab still apply: low battery, heat, power adapter unplugged, longest time." = "“安全”タブの保護機能は引き続き適用されます: バッテリー残量低下、高温、電源アダプタの取り外し、最長時間。";
 "The power adapter was disconnected while the lid was closed." = "ふたを閉じた状態で電源アダプタが外されました。";
 "Then" = "実行する操作";
-"These guards are on by default." = "これらの保護機能はデフォルトでオンです。";
 "These stop your Mac from sleeping on its own. Closing the lid still follows your ClamStop settings." = "これらがMacの自動スリープを妨げています。ふたを閉じたときの動作は、引き続きClamStopの設定に従います。";
 "Time" = "時刻";
 "Time Machine backup" = "Time Machineバックアップ";
@@ -376,7 +372,6 @@
 "Welcome to ClamStop" = "ClamStopへようこそ";
 "Went to sleep" = "スリープした";
 "What Keeps My Mac Awake?" = "Macのスリープを妨げているもの";
-"What Keeps My Mac Awake…" = "Macのスリープを妨げているもの…";
 "What could stop ClamStop from working on this Mac." = "このMacでClamStopの動作を妨げる可能性があるもの。";
 "What did you expect?" = "どうなると思いましたか？";
 "What happened?" = "何が起きましたか？";
@@ -392,19 +387,21 @@
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "ふたを閉じると、ディスプレイを接続していてもMacはスリープします。";
 "When you close the lid, your Mac stays awake." = "ふたを閉じてもMacはスリープしません。";
 "When your Mac has been asleep for a while, should it stop using the battery completely?" = "Macがしばらくスリープしたら、バッテリーの消費を完全に止めますか？";
+"While AI agents or your chosen apps work, it stays awake with the lid open." = "AIエージェントや選んだアプリの作業中は、ふたが開いていればスリープしません。";
 "While AI agents or your chosen apps work, it stays awake." = "AIエージェントや選んだアプリの作業中は、スリープしません。";
+"While AI agents work, it stays awake with the lid open." = "AIエージェントの作業中は、ふたが開いていればスリープしません。";
 "While AI agents work, it stays awake." = "AIエージェントの作業中は、スリープしません。";
 "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "ClamStopがふたを閉じたMacのスリープを防いでいる間。外部ディスプレイがあるときは除きます（作業中の可能性があるためです）。";
 "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "どれかが作業している間は、ふたを閉じてもMacはスリープしません。すべて終わってから約%lld秒後に通常どおりスリープします（再開に備えるためです）。";
 "While your Mac slept" = "Macのスリープ中";
+"While your chosen apps work, it stays awake with the lid open." = "選んだアプリの作業中は、ふたが開いていればスリープしません。";
 "While your chosen apps work, it stays awake." = "選んだアプリの作業中は、スリープしません。";
 "Why ClamStop?" = "ClamStopを使う理由";
 "Widgets and app extensions" = "ウィジェットとアプリの機能拡張";
 "With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it." = "ClamStopを使うと、何も接続していないときと同じように、ふたを閉じれば必ずMacがスリープします。復帰するには、ふたを開けるかキーを押します。";
 "With an external screen" = "外部ディスプレイあり";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "ふたを閉じた状態でMacが非常に熱くなると、冷ますためにスリープします。";
-"With the lid closed, your Mac can get hot, especially in a bag. Keep it out in the open while agents work. If it gets too hot, ClamStop puts it to sleep." = "ふたを閉じた状態では、特にバッグの中ではMacが熱くなることがあります。エージェントの作業中は風通しのよい場所に置いてください。熱くなりすぎた場合は、ClamStopがスリープさせます。";
-"With the lid closed, your Mac can get hot. Keep it out in the open while agents work: the Safety tab puts it to sleep if it gets too hot." = "ふたを閉じた状態ではMacが熱くなることがあります。エージェントの作業中は風通しのよい場所に置いてください。熱くなりすぎると、“安全”タブの設定によりスリープします。";
+"With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "ふたを閉じている場合は、“安全”タブの保護機能が適用されます: バッテリー残量低下、高温、電源アダプタの取り外し、最長時間。";
 "With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "ふたを閉じた状態でMacのスリープを防止できるのは、電源アダプタと外部ディスプレイを接続している場合のみです。";
 "With the lid closed, your Mac stays awake only with the power adapter and an external screen plugged in. Otherwise it goes to sleep." = "ふたを閉じた状態でMacがスリープしないのは、電源アダプタと外部ディスプレイを接続している場合のみです。それ以外の場合はスリープします。";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "これをオフにすると、熱くなりすぎても、ふたを閉じたMacはスリープしません。";
@@ -415,7 +412,6 @@
 "Woke up" = "復帰した";
 "Woke up with the lid closed" = "ふたを閉じた状態で復帰した";
 "Working now" = "作業中";
-"Working now: %@" = "作業中: %@";
 "Xcode Builds" = "Xcodeのビルド";
 "Yesterday" = "昨日";
 "You can change this at any time in Settings." = "これは“設定”でいつでも変更できます。";
@@ -462,5 +458,21 @@
 "Reset…" = "リセット…";
 "Reset all settings?" = "すべての設定をリセットしますか？";
 "Reset" = "リセット";
-"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、監視するApp、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。ClamStopはAIエージェントのフックを削除し、「ログイン時に開く」をオフにして、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、監視するApp、安全のための制限、メニューバーのオプション、「ログイン時に開く」など、すべての設定がデフォルトに戻ります。ClamStopはAIエージェントのフックを削除し、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
 "Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。ClamStopは「ログイン時に開く」をオフにして、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
+
+/* First-run assistant and agent warnings (rc.2 feedback) */
+"Step %lld of %lld" = "ステップ%lld/%lld";
+"With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "ふたを閉じた状態では、特にバッグの中ではMacが熱くなることがあります。熱くなりすぎた場合は、ClamStopがスリープさせます。";
+"With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "ふたを閉じた状態ではMacが熱くなることがあります。熱くなりすぎると、“安全”タブの設定によりスリープします。";
+"Stay awake with a screen and the power adapter" = "ディスプレイと電源アダプタの接続時はスリープしない";
+"With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "ディスプレイと電源アダプタを接続していれば、ふたを閉じてもMacは動作を続けます。それ以外の場合はスリープします。";
+"This is what macOS does by default." = "macOSのデフォルトの動作です。";
+"While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "AIエージェントや選んだアプリの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";
+"While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "AIエージェントの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";
+"While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "選んだアプリの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";
+
+/* Menu header */
+"Sleep prevented for %lld min" = "スリープ防止中（%lld分）";
+"Sleep prevented for %lld h" = "スリープ防止中（%lld時間）";
+"Sleep prevented for %lld h %lld min" = "スリープ防止中（%lld時間%lld分）";

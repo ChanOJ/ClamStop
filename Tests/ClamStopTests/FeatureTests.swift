@@ -22,6 +22,33 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 // MARK: Agent keep-awake in the controller
 
 @Suite struct AgentKeepAwakeTests {
+    @Test func lidOpenOnBatteryAgentsPreventIdleSleepOnly() {
+        // The Safety guards are for a closed lid: with the lid open, agents keep the Mac awake.
+        let (c, e, _) = controller(context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
+        c.agentsChanged(working: true)
+        #expect(e.idleSleepPrevented)
+        #expect(c.idleSleepPrevented)
+        #expect(!e.sleepDisabled)  // "Sleep when the power adapter is unplugged"
+        closeLid(c, e)
+        #expect(e.sleepRequests == 1)
+        #expect(!e.idleSleepPrevented)
+        c.lidChanged(closed: false)
+        e.lidClosed = false
+        c.reevaluate(trigger: "test")
+        #expect(e.idleSleepPrevented)
+        c.agentsChanged(working: false)
+        #expect(!e.idleSleepPrevented)
+    }
+
+    @Test func agentKeepAwakeOffHoldsNothing() {
+        var settings = ClamStopSettings(hibernateDelayMinutes: 10)
+        settings.keepAwakeForAgents = false
+        let (c, e, _) = controller(settings)
+        c.agentsChanged(working: true)
+        #expect(!e.idleSleepPrevented)
+        #expect(!e.sleepDisabled)
+    }
+
     @Test func agentsWorkingPreventsSleepBeforeTheLidCloses() {
         let (c, e, _) = controller()
         c.agentsChanged(working: true)

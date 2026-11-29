@@ -38,13 +38,15 @@ extension AppModel {
     /// Menu bar icon state (spec H1).
     var iconState: MenuBarIconState {
         guard statusIsOK, let status else { return .inactive }
-        let agentsHolding = !(status.agents ?? []).isEmpty
-            && (status.keepingAwake == true || status.sleepDisabledByClamStop == true)
+        // ClamStop holds sleep off because of the work: lid closed (keepingAwake, disablesleep) or
+        // lid open (idle-sleep assertion, outside a session).
+        let holding = status.keepingAwake == true || status.sleepDisabledByClamStop == true
+            || (status.idleSleepPrevented == true && status.session == nil)
+        let agentsHolding = !(status.agents ?? []).isEmpty && status.settings.keepAwakeForAgents && holding
         // Same precedence as the menu lines: a Stay Awake session first, then AI agents, then apps.
         if status.session != nil { return .awake(.session) }
         if agentsHolding { return .awake(.agents) }
-        if !workingApps.isEmpty,
-           status.keepingAwake == true || status.sleepDisabledByClamStop == true {
+        if !workingApps.isEmpty, holding {
             return .awake(.app)
         }
         return .active
@@ -58,6 +60,29 @@ extension AppModel {
             // The Store edition only holds a closed lid with the adapter and a screen.
             && (Edition.current.hasBackgroundService
                 || (status?.onPowerAdapter == true && DaemonClient.externalDisplayConnected))
+    }
+
+    /// Keeps `awakeSince` while the icon says the Mac is kept awake: the session's or the first
+    /// agent's start when known, else the first status that showed it.
+    func updateAwakeSince() {
+        guard case .awake = iconState else {
+            if awakeSince != nil { awakeSince = nil }
+            return
+        }
+        guard awakeSince == nil else { return }
+        let known = [status?.session?.started] + (status?.agents ?? []).map { Optional($0.since) }
+        awakeSince = known.compactMap { $0 }.min() ?? Date()
+    }
+
+    /// Menu header while ClamStop holds sleep off: "Sleep prevented for 1 h 5 min".
+    var sleepPreventedTitle: String? {
+        guard case .awake = iconState, let since = awakeSince else { return nil }
+        let minutes = max(1, Int(Date().timeIntervalSince(since) / 60))
+        switch minutes {
+        case ..<60: return String(localized: "Sleep prevented for \(minutes) min")
+        case let m where m % 60 == 0: return String(localized: "Sleep prevented for \(m / 60) h")
+        case let m: return String(localized: "Sleep prevented for \(m / 60) h \(m % 60) min")
+        }
     }
 
     /// Watched apps that hold the Mac awake.
@@ -164,10 +189,26 @@ extension AppModel {
                 : String(localized: "When you close the lid, macOS decides, as if ClamStop were not installed."))
         }
         if action == .sleep {
+            // "Sleep when the power adapter is unplugged" (Safety) limits all of these to the adapter.
+            let adapterOnly = s.onlyWhileCharging
             switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
-            case (true, true): parts.append(String(localized: "While AI agents or your chosen apps work, it stays awake."))
-            case (true, false): parts.append(String(localized: "While AI agents work, it stays awake."))
-            case (false, true): parts.append(String(localized: "While your chosen apps work, it stays awake."))
+            case (true, true): parts.append(adapterOnly
+                ? String(localized: "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter.")
+                : String(localized: "While AI agents or your chosen apps work, it stays awake."))
+            case (true, false): parts.append(adapterOnly
+                ? String(localized: "While AI agents work, it stays awake; with the lid closed, only on the power adapter.")
+                : String(localized: "While AI agents work, it stays awake."))
+            case (false, true): parts.append(adapterOnly
+                ? String(localized: "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter.")
+                : String(localized: "While your chosen apps work, it stays awake."))
+            case (false, false): break
+            }
+        } else if action == .macOS {
+            // The lid closed is left to macOS, but agents and apps still hold the lid open.
+            switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
+            case (true, true): parts.append(String(localized: "While AI agents or your chosen apps work, it stays awake with the lid open."))
+            case (true, false): parts.append(String(localized: "While AI agents work, it stays awake with the lid open."))
+            case (false, true): parts.append(String(localized: "While your chosen apps work, it stays awake with the lid open."))
             case (false, false): break
             }
         }

@@ -46,7 +46,7 @@
 "Allow ClamStop in System Settings" = "Autorisez ClamStop dans Réglages Système";
 "Allow ClamStop in System Settings > General > Login Items & Extensions: turn the ClamStop switch on." = "Autorisez ClamStop dans Réglages Système > Général > Ouverture et extensions : activez le bouton ClamStop.";
 "Already turned on? After an update, use Reinstall Background Service, then turn ClamStop on again if asked." = "Déjà activé ? Après une mise à jour, utilisez « Réinstaller le service », puis réactivez ClamStop si on vous le demande.";
-"An app works when it keeps your Mac awake on its own or uses the processor. The guards of the Safety tab apply." = "Une app travaille quand elle maintient d’elle-même votre Mac en éveil ou utilise le processeur. Les protections de l’onglet Sécurité s’appliquent.";
+"An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "Une app travaille quand elle maintient d’elle-même votre Mac en éveil ou utilise le processeur. Capot fermé, les protections de l’onglet Sécurité s’appliquent.";
 "Animate the icon while staying awake" = "Animer l’icône pendant le maintien en éveil";
 "Another tool or setting turned sleep off on this Mac: closing the lid cannot put it to sleep." = "Un autre outil ou réglage a désactivé la veille sur ce Mac : fermer le capot ne peut pas le mettre en veille.";
 "Applies now" = "En cours d’application";
@@ -127,17 +127,18 @@
 "Edit Rule" = "Modifier la règle";
 "Edit rule: %@" = "Modifier la règle : %@";
 "Edit…" = "Modifier…";
-"Ends staying awake to keep enough battery." = "Met fin au maintien en éveil pour garder assez de batterie.";
 "Ends staying awake with the lid closed after this time." = "Met fin au maintien en éveil capot fermé après cette durée.";
+"Ends staying awake with the lid closed, and Stay Awake from the menu, to keep enough battery." = "Met fin au maintien en éveil capot fermé, et à Maintenir en éveil du menu, pour garder assez de batterie.";
 "Ends the next day. The days are those it starts on." = "Se termine le lendemain. Les jours sont ceux où la plage commence.";
 "Every day" = "Tous les jours";
+"Except for the longest time, these guards are on by default." = "Sauf la durée maximale d’éveil, ces protections sont activées par défaut.";
 "External screen" = "Écran externe";
 "Finishing" = "Fin en cours";
 "For %lld Hours" = "Pendant %lld heures";
 "For %lld Minutes" = "Pendant %lld minutes";
 "For 1 Hour" = "Pendant 1 heure";
 "For Aider, add it under “Stay awake while these apps work”." = "Pour Aider, ajoutez-le sous « Rester en éveil pendant que ces apps travaillent ».";
-"For Claude Code, Codex, Cursor and others: your Mac keeps working even with the lid closed and sleeps when they are done." = "Pour Claude Code, Codex, Cursor et d’autres : votre Mac continue de travailler même capot fermé, et se met en veille quand ils ont terminé.";
+"For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed on the power adapter, and sleeps when they are done." = "Pour Claude Code, Codex, Cursor et d’autres : votre Mac continue de travailler, même capot fermé sur secteur, et se met en veille quand ils ont terminé.";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "Pour « Maintenir en éveil » depuis le menu. Capot fermé, l’écran intégré s’éteint toujours.";
 "From" = "De";
 "General" = "Général";
@@ -145,6 +146,7 @@
 "Handoff and sharing" = "Handoff et partage";
 "Health check" = "Bilan de santé";
 "Help" = "Aide";
+"Hibernate on power adapter" = "Hibernation sur secteur";
 "Hibernate" = "Hibernation";
 "Hibernate Now" = "Mettre en hibernation";
 "Hibernate on battery" = "Hibernation sur batterie";
@@ -152,7 +154,6 @@
 "Hibernated" = "Hibernation";
 "Hibernation mode as expected" = "Mode d’hibernation conforme";
 "Hibernation mode is not the macOS default" = "Le mode d’hibernation n’est pas celui par défaut de macOS";
-"Hook installed" = "Hook installé";
 "Idle" = "Inactive";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "Si ClamStop se ferme lorsque vous l’activez, rouvrez-le depuis le dossier Applications.";
 "If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "Si vous n’avez pas choisi ce « hibernatemode », rétablissez-le dans Terminal : %@";
@@ -174,7 +175,6 @@
 "Laptop" = "Ordinateur portable";
 "Let them sleep" = "Les laisser s’éteindre";
 "Lid closed" = "Capot fermé";
-"Lid closed, staying awake for %@" = "Capot fermé, en éveil pour %@";
 "Lid opened" = "Capot ouvert";
 "Like a MacBook with nothing connected: close the lid and it sleeps." = "Comme un MacBook sans rien de branché : fermez le capot et il se met en veille.";
 "Lock the screen when the lid closes" = "Verrouiller l’écran à la fermeture du capot";
@@ -196,7 +196,6 @@
 "Never" = "Jamais";
 "New Rule" = "Nouvelle règle";
 "No AI agent is missing its hook" = "Aucun agent IA sans son hook";
-"No hook" = "Aucun hook";
 "No leftover setting blocks sleep" = "Aucun réglage résiduel ne bloque la veille";
 "No leftover wake-up" = "Aucun réveil résiduel";
 "No limit" = "Sans limite";
@@ -214,7 +213,7 @@
 "OK" = "OK";
 "Off: macOS decides when you close the lid" = "Désactivé : macOS décide quand vous fermez le capot";
 "On battery" = "Sur batterie";
-"On battery, at this level or below, your Mac stops using the battery completely when you close the lid." = "Sur batterie, à ce niveau ou en dessous, votre Mac n’utilise plus du tout la batterie quand vous fermez le capot.";
+"On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake." = "Sur batterie, à ce niveau ou en dessous, votre Mac n’utilise plus du tout la batterie une fois le capot fermé, même s’il restait en éveil.";
 "On battery, when I close the lid" = "Sur batterie, à la fermeture du capot";
 "On battery, when you close the lid, macOS decides, as if ClamStop were not installed." = "Sur batterie, quand vous fermez le capot, macOS décide, comme si ClamStop n’était pas installé.";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "Sur batterie, quand vous fermez le capot, votre Mac se met en veille, même avec un écran branché.";
@@ -308,7 +307,6 @@
 "Staying awake while %@ work" = "En éveil pendant que %@ travaillent";
 "Staying awake while %@ works" = "En éveil pendant que %@ travaille";
 "Staying awake with the lid closed" = "Maintien en éveil capot fermé";
-"Step %lld of 3" = "Étape %lld sur 3";
 "Stopped staying awake" = "Fin du maintien en éveil";
 "Stops using the battery after %lld hours asleep" = "Plus aucune consommation après %lld heures de veille";
 "Stops using the battery after %lld minutes asleep" = "Plus aucune consommation après %lld minutes de veille";
@@ -332,10 +330,8 @@
 "The diagnostics are attached." = "Le diagnostic est en pièce jointe.";
 "The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "Le diagnostic contient vos réglages (avec les noms des apps et commandes surveillées), les vérifications ci-dessus, les apps qui maintiennent votre Mac en éveil, le journal de veille et le journal système de ClamStop pour la dernière heure. ClamStop n’envoie rien de lui-même : vous lisez le rapport et vous l’envoyez.";
 "The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "Le diagnostic contient vos réglages, les vérifications ci-dessus, les apps qui maintiennent votre Mac en éveil, le journal de veille et le journal système de ClamStop pour la dernière heure. ClamStop n’envoie rien de lui-même : vous lisez le rapport et vous l’envoyez.";
-"The guards of the Safety tab still apply: low battery, heat, power adapter unplugged, longest time." = "Les protections de l’onglet Sécurité s’appliquent toujours : batterie faible, chaleur, adaptateur débranché, durée maximale.";
 "The power adapter was disconnected while the lid was closed." = "L’adaptateur secteur a été débranché capot fermé.";
 "Then" = "Alors";
-"These guards are on by default." = "Ces protections sont activées par défaut.";
 "These stop your Mac from sleeping on its own. Closing the lid still follows your ClamStop settings." = "Ces éléments empêchent votre Mac de se mettre en veille de lui-même. La fermeture du capot suit toujours vos réglages ClamStop.";
 "Time" = "Heure";
 "Time Machine backup" = "Sauvegarde Time Machine";
@@ -376,7 +372,6 @@
 "Welcome to ClamStop" = "Bienvenue dans ClamStop";
 "Went to sleep" = "Mise en veille";
 "What Keeps My Mac Awake?" = "Qu’est-ce qui maintient mon Mac en éveil ?";
-"What Keeps My Mac Awake…" = "Ce qui maintient mon Mac en éveil…";
 "What could stop ClamStop from working on this Mac." = "Ce qui pourrait empêcher ClamStop de fonctionner sur ce Mac.";
 "What did you expect?" = "Qu’attendiez-vous ?";
 "What happened?" = "Que s’est-il passé ?";
@@ -392,19 +387,21 @@
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "Quand vous fermez le capot, votre Mac se met en veille, même avec un écran branché.";
 "When you close the lid, your Mac stays awake." = "Quand vous fermez le capot, votre Mac reste en éveil.";
 "When your Mac has been asleep for a while, should it stop using the battery completely?" = "Quand votre Mac est en veille depuis un moment, doit-il cesser complètement d’utiliser la batterie ?";
+"While AI agents or your chosen apps work, it stays awake with the lid open." = "Pendant que les agents IA ou les apps choisies travaillent, il reste en éveil capot ouvert.";
 "While AI agents or your chosen apps work, it stays awake." = "Pendant que les agents IA ou les apps choisies travaillent, il reste en éveil.";
+"While AI agents work, it stays awake with the lid open." = "Pendant que les agents IA travaillent, il reste en éveil capot ouvert.";
 "While AI agents work, it stays awake." = "Pendant que les agents IA travaillent, il reste en éveil.";
 "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "Pendant que ClamStop maintient votre Mac en éveil capot fermé. Pas avec un écran externe : vous l’utilisez peut-être.";
 "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Tant que l’une d’elles est occupée, votre Mac reste en éveil, même capot fermé. Il se met en veille comme d’habitude environ %lld secondes après qu’elles ont toutes terminé, au cas où l’une d’elles reprendrait.";
 "While your Mac slept" = "Pendant la veille de votre Mac";
+"While your chosen apps work, it stays awake with the lid open." = "Pendant que les apps choisies travaillent, il reste en éveil capot ouvert.";
 "While your chosen apps work, it stays awake." = "Pendant que les apps choisies travaillent, il reste en éveil.";
 "Why ClamStop?" = "Pourquoi ClamStop ?";
 "Widgets and app extensions" = "Widgets et extensions d’apps";
 "With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it." = "Avec ClamStop, fermer le capot met toujours le Mac en veille, comme lorsque rien n’est branché. Ouvrez le capot ou appuyez sur une touche pour le réveiller.";
 "With an external screen" = "Avec un écran externe";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "Capot fermé, un Mac très chaud se met en veille pour refroidir.";
-"With the lid closed, your Mac can get hot, especially in a bag. Keep it out in the open while agents work. If it gets too hot, ClamStop puts it to sleep." = "Capot fermé, votre Mac peut chauffer, surtout dans un sac. Laissez-le à l’air libre pendant que les agents travaillent. S’il chauffe trop, ClamStop le met en veille.";
-"With the lid closed, your Mac can get hot. Keep it out in the open while agents work: the Safety tab puts it to sleep if it gets too hot." = "Capot fermé, votre Mac peut chauffer. Laissez-le à l’air libre pendant que les agents travaillent : l’onglet Sécurité le met en veille s’il chauffe trop.";
+"With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "Capot fermé, les protections de l’onglet Sécurité s’appliquent : batterie faible, chaleur, adaptateur débranché, durée maximale.";
 "With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "Capot fermé, votre Mac ne peut rester en éveil qu’avec l’adaptateur secteur et un écran externe branchés.";
 "With the lid closed, your Mac stays awake only with the power adapter and an external screen plugged in. Otherwise it goes to sleep." = "Capot fermé, votre Mac ne reste en éveil qu’avec l’adaptateur secteur et un écran externe branchés. Sinon, il se met en veille.";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "Si cette option est désactivée, votre Mac reste en éveil capot fermé même quand il chauffe trop.";
@@ -415,7 +412,6 @@
 "Woke up" = "Réveil";
 "Woke up with the lid closed" = "Réveil capot fermé";
 "Working now" = "Au travail";
-"Working now: %@" = "Au travail : %@";
 "Xcode Builds" = "Compilations Xcode";
 "Yesterday" = "Hier";
 "You can change this at any time in Settings." = "Vous pouvez changer ce choix à tout moment dans les réglages.";
@@ -462,5 +458,21 @@
 "Reset…" = "Réinitialiser…";
 "Reset all settings?" = "Réinitialiser tous les réglages ?";
 "Reset" = "Réinitialiser";
-"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les apps surveillées, les limites de sécurité, les options de la barre des menus et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop retire ses hooks d’agents IA, désactive « Ouvrir avec la session » et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les apps surveillées, les limites de sécurité, les options de la barre des menus, « Ouvrir avec la session » et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop retire ses hooks d’agents IA et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
 "Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les limites de sécurité, les options de la barre des menus et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop désactive « Ouvrir avec la session » et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
+
+/* First-run assistant and agent warnings (rc.2 feedback) */
+"Step %lld of %lld" = "Étape %lld sur %lld";
+"With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "Capot fermé, votre Mac peut chauffer, surtout dans un sac. S’il chauffe trop, ClamStop le met en veille.";
+"With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "Capot fermé, votre Mac peut chauffer : l’onglet Sécurité le met en veille s’il chauffe trop.";
+"Stay awake with a screen and the power adapter" = "Rester éveillé avec un écran et l’adaptateur secteur";
+"With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "Avec un écran et l’adaptateur secteur branchés, votre Mac continue de travailler capot fermé. Sinon, il se met en veille.";
+"This is what macOS does by default." = "C’est le comportement par défaut de macOS.";
+"While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les agents IA ou les apps choisies travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
+"While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les agents IA travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
+"While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les apps choisies travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
+
+/* Menu header */
+"Sleep prevented for %lld min" = "Veille empêchée depuis %lld min";
+"Sleep prevented for %lld h" = "Veille empêchée depuis %lld h";
+"Sleep prevented for %lld h %lld min" = "Veille empêchée depuis %lld h %lld min";

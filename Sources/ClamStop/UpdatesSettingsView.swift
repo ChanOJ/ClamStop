@@ -120,7 +120,7 @@ struct UpdatesSettingsView: View {
     var body: some View {
         if updater.isAvailable {
             Section {
-                Toggle("Automatically check for updates", isOn: Binding(
+                ToggleRow(title: "Automatically check for updates", recommended: true, isOn: Binding(
                     get: { updater.automaticallyChecksForUpdates },
                     set: { updater.automaticallyChecksForUpdates = $0 }
                 ))
