@@ -84,8 +84,8 @@
 "ClamStop does not open at login" = "ClamStopはログイン時に開きません";
 "ClamStop does nothing until it does. Quit ClamStop, then open it again." = "それまでClamStopは何もしません。ClamStopを終了して、もう一度開いてください。";
 "ClamStop does nothing when you close the lid." = "ふたを閉じても、ClamStopは何もしません。";
-"ClamStop is free and open source. You can help pay for the developer account, and the time spent building it." = "ClamStopは無料のオープンソースソフトウェアです。デベロッパアカウントの費用と開発にかけた時間を支援できます。";
-"ClamStop is free. You can help pay for the developer account, and the time spent building it." = "ClamStopは無料です。デベロッパアカウントの費用と開発にかけた時間を支援できます。";
+"ClamStop is free and open source. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStopは無料のオープンソースソフトウェアです。デベロッパアカウントの費用を支援し、開発にかけた時間への感謝を伝えることができます。";
+"ClamStop is free. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStopは無料です。デベロッパアカウントの費用を支援し、開発にかけた時間への感謝を伝えることができます。";
 "ClamStop is in the Applications folder" = "ClamStopは“アプリケーション”フォルダにあります";
 "ClamStop is not in the Applications folder" = "ClamStopが“アプリケーション”フォルダにありません";
 "ClamStop needs your approval" = "ClamStopに許可が必要です";

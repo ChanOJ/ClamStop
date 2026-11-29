@@ -233,7 +233,7 @@ struct AboutTab: View {
             }
             .padding(.top, 4)
             if Edition.current == .full {
-                DonationLink(text: "ClamStop is free and open source. You can help pay for the developer account, and the time spent building it.")
+                DonationLink(text: "ClamStop is free and open source. You can help pay for the developer account, and thank me for the time spent building it.")
                     .padding(.top, 4)
                 Text("AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license).")
                     .font(.footnote)

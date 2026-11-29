@@ -84,8 +84,8 @@
 "ClamStop does not open at login" = "ClamStop 未设为登录时打开";
 "ClamStop does nothing until it does. Quit ClamStop, then open it again." = "在此之前，ClamStop 不会执行任何操作。请退出 ClamStop 后重新打开。";
 "ClamStop does nothing when you close the lid." = "合盖时，ClamStop 不执行任何操作。";
-"ClamStop is free and open source. You can help pay for the developer account, and the time spent building it." = "ClamStop 免费且开源。你可以帮助支付开发者账户费用和开发投入的时间。";
-"ClamStop is free. You can help pay for the developer account, and the time spent building it." = "ClamStop 免费。你可以帮助支付开发者账户费用和开发投入的时间。";
+"ClamStop is free and open source. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop 免费且开源。你可以帮助支付开发者账户费用，并感谢我为开发投入的时间。";
+"ClamStop is free. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop 免费。你可以帮助支付开发者账户费用，并感谢我为开发投入的时间。";
 "ClamStop is in the Applications folder" = "ClamStop 位于“应用程序”文件夹中";
 "ClamStop is not in the Applications folder" = "ClamStop 不在“应用程序”文件夹中";
 "ClamStop needs your approval" = "ClamStop 需要你的批准";

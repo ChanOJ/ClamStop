@@ -84,8 +84,8 @@
 "ClamStop does not open at login" = "ClamStop wird bei der Anmeldung nicht geöffnet";
 "ClamStop does nothing until it does. Quit ClamStop, then open it again." = "Solange das so ist, tut ClamStop nichts. Beende ClamStop und öffne es erneut.";
 "ClamStop does nothing when you close the lid." = "ClamStop tut nichts, wenn du den Deckel schließt.";
-"ClamStop is free and open source. You can help pay for the developer account, and the time spent building it." = "ClamStop ist kostenlos und Open Source. Du kannst helfen, den Developer-Account und die Entwicklungszeit zu bezahlen.";
-"ClamStop is free. You can help pay for the developer account, and the time spent building it." = "ClamStop ist kostenlos. Du kannst helfen, den Developer-Account und die Entwicklungszeit zu bezahlen.";
+"ClamStop is free and open source. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop ist kostenlos und Open Source. Du kannst helfen, den Developer-Account zu bezahlen, und mir für die Zeit danken, die in die Entwicklung geflossen ist.";
+"ClamStop is free. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop ist kostenlos. Du kannst helfen, den Developer-Account zu bezahlen, und mir für die Zeit danken, die in die Entwicklung geflossen ist.";
 "ClamStop is in the Applications folder" = "ClamStop liegt im Ordner „Programme“";
 "ClamStop is not in the Applications folder" = "ClamStop liegt nicht im Ordner „Programme“";
 "ClamStop needs your approval" = "ClamStop braucht deine Zustimmung";

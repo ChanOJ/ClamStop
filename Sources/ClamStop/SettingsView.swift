@@ -355,7 +355,7 @@ private struct ServiceSection: View {
             }
         } footer: {
             if Edition.current == .full {
-                DonationLink(text: "ClamStop is free. You can help pay for the developer account, and the time spent building it.")
+                DonationLink(text: "ClamStop is free. You can help pay for the developer account, and thank me for the time spent building it.")
                     .padding(.top, 4)
             }
         }
