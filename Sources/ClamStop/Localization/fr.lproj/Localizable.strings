@@ -475,3 +475,8 @@
 "Sleep prevented for %lld h %lld min" = "Veille empêchée depuis %lld h %lld min";
 "Stay awake when a screen is plugged in" = "Rester éveillé si un écran est branché";
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "Avec un écran branché, votre Mac continue de travailler capot fermé, même sur batterie. Il se met quand même en veille après le délai d’inactivité réglé dans macOS, sauf si une app ou ClamStop le maintient éveillé.";
+
+/* Global keyboard shortcuts */
+"Keyboard shortcuts" = "Raccourcis clavier";
+"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S : Suspendre l’activité. ⇧⌃⌘S : Mettre en hibernation. Dans toutes les apps.";
+"⌃⌘S: Sleep Now. In every app." = "⌃⌘S : Suspendre l’activité. Dans toutes les apps.";

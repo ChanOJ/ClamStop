@@ -475,3 +475,8 @@
 "Sleep prevented for %lld h %lld min" = "Ruhezustand verhindert seit %lld h %lld min";
 "Stay awake when a screen is plugged in" = "Wach bleiben, wenn ein Bildschirm angeschlossen ist";
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "Mit angeschlossenem Bildschirm arbeitet dein Mac bei geschlossenem Deckel weiter, auch mit Batterie. Er geht trotzdem nach der in macOS eingestellten Inaktivitätszeit in den Ruhezustand, außer eine App oder ClamStop hält ihn wach.";
+
+/* Global keyboard shortcuts */
+"Keyboard shortcuts" = "Tastaturkurzbefehle";
+"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S: Jetzt in den Ruhezustand. ⇧⌃⌘S: Jetzt in den Tiefschlaf. In jeder App.";
+"⌃⌘S: Sleep Now. In every app." = "⌃⌘S: Jetzt in den Ruhezustand. In jeder App.";

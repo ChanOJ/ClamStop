@@ -37,6 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var badgeObserver: AnyCancellable?
     private var menuBarIconObserver: AnyCancellable?
     private var menuHeaderObserver: AnyCancellable?
+    private var shortcutsObserver: AnyCancellable?
     private var settingsWindow: FittedWindow?
     private var welcomeWindow: FittedWindow?
     private var untilWindow: FittedWindow?
@@ -49,7 +50,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillFinishLaunching(_ notification: Notification) {
         // Tooltips (such as "Why ClamStop?") after 1 s instead of the system's ~2 s.
         UserDefaults.standard.register(defaults: ["NSInitialToolTipDelay": 1000,
-                                                  DefaultsKey.animateBadge: true])
+                                                  DefaultsKey.animateBadge: true,
+                                                  DefaultsKey.keyboardShortcuts: true])
         model.onShowJournal = { [weak self] in self?.showJournal() }
         model.onShowAwake = { [weak self] in self?.showAwake() }
         model.onShowWelcome = { [weak self] in
@@ -65,6 +67,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if runDevelopmentCommands() { return }
         model.start()
         UpdaterModel.shared.start()
+        GlobalHotKeys.shared.onSleep = { [weak self] in self?.model.sleepNow() }
+        GlobalHotKeys.shared.onHibernate = { [weak self] in self?.model.hibernateNow() }
+        shortcutsObserver = NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
+            .map { _ in UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts) }
+            .prepend(UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts))
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { GlobalHotKeys.shared.update(enabled: $0) }
         // SwiftUI menus ignore font modifiers: make the header item semibold in AppKit when the
         // menu opens, like the headers of other menu bar apps.
         menuHeaderObserver = NotificationCenter.default.publisher(for: NSMenu.didBeginTrackingNotification)

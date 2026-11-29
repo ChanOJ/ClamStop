@@ -42,14 +42,17 @@ enum DefaultsKey {
     static let sleepReportMinimumMinutes = "sleepReportMinimumMinutes"
     /// "Lock the screen when the lid closes" is on (off by default).
     static let lockOnLidClose = "lockOnLidClose"
+    /// ⌃⌘S and ⇧⌃⌘S from any app (on by default).
+    static let keyboardShortcuts = "sleepKeyboardShortcuts"
 
     /// Every key, removed on uninstall.
     static let all = [showMenuBarIcon, hasLaunchedBefore, pauseAudio, menuBarIconStyle, lastNoticeDate,
                       skipQuitConfirmation, showTimeLeft, animateBadge, savedScreenBrightness, sleepReport,
-                      lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose]
+                      lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose, keyboardShortcuts]
     /// The user's choices, removed by "Reset Settings" (the other keys are state, not settings).
     static let preferences = [showMenuBarIcon, menuBarIconStyle, skipQuitConfirmation, showTimeLeft,
-                              animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose]
+                              animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose,
+                              keyboardShortcuts]
 }
 
 @MainActor

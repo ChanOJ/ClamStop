@@ -475,3 +475,8 @@
 "Sleep prevented for %lld h %lld min" = "已阻止睡眠 %lld 小时 %lld 分钟";
 "Stay awake when a screen is plugged in" = "接有显示器时保持唤醒";
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "接有显示器时，合盖后 Mac 继续工作，使用电池时也一样。但如果没有 App 或 ClamStop 让它保持唤醒，它仍会在 macOS 设定的闲置时间后睡眠。";
+
+/* Global keyboard shortcuts */
+"Keyboard shortcuts" = "键盘快捷键";
+"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S：立即睡眠。⇧⌃⌘S：立即休眠。在任何 App 中均可使用。";
+"⌃⌘S: Sleep Now. In every app." = "⌃⌘S：立即睡眠。在任何 App 中均可使用。";

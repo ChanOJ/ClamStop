@@ -475,3 +475,8 @@
 "Sleep prevented for %lld h %lld min" = "スリープ防止中（%lld時間%lld分）";
 "Stay awake when a screen is plugged in" = "ディスプレイ接続時はスリープしない";
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "ディスプレイを接続していれば、バッテリー駆動でも、ふたを閉じてもMacは動作を続けます。ただし、Appまたは ClamStop がスリープを防いでいない限り、macOSで設定した時間操作がなければスリープします。";
+
+/* Global keyboard shortcuts */
+"Keyboard shortcuts" = "キーボードショートカット";
+"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S：今すぐスリープ。⇧⌃⌘S：今すぐハイバネーション。どのAppでも使えます。";
+"⌃⌘S: Sleep Now. In every app." = "⌃⌘S：今すぐスリープ。どのAppでも使えます。";

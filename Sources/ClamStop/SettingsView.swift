@@ -174,6 +174,7 @@ struct GeneralTab: View {
     @AppStorage(DefaultsKey.menuBarIconStyle) private var menuBarIconStyle = MenuBarIconStyle.laptop
     @AppStorage(DefaultsKey.showTimeLeft) private var showTimeLeft = false
     @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
+    @AppStorage(DefaultsKey.keyboardShortcuts) private var keyboardShortcuts = true
 
     private var settings: ClamStopSettings { model.settings }
 
@@ -262,6 +263,11 @@ struct GeneralTab: View {
                     RecommendedTitle(title: "Open at login")
                 }
                 .toggleStyle(.switch)
+                ToggleRow(title: "Keyboard shortcuts",
+                          note: Edition.current.hasBackgroundService
+                              ? "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app."
+                              : "⌃⌘S: Sleep Now. In every app.",
+                          isOn: $keyboardShortcuts)
             } footer: {
                 if !showMenuBarIcon {
                     Footnote("To change these settings later, open ClamStop again from the Applications folder.")

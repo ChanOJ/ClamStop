@@ -98,7 +98,8 @@ Turn on **Open at login** so that it starts with your Mac.
 ClamStop sends a notification when a Stay Awake session ends on its own, when a Safety guard
 puts the Mac to sleep (shown when it wakes), and when the background service needs your
 approval; turn them off in System Settings > Notifications. The menu
-also has **Sleep Now** and **Hibernate Now**. While the Mac sleeps with
+also has **Sleep Now** and **Hibernate Now**, also from any app with ⌃⌘S and ⇧⌃⌘S (General:
+Keyboard shortcuts, on by default). While the Mac sleeps with
 hibernation planned, ClamStop pauses audio and video and resumes them on wake, so the short
 wake before hibernation stays silent.
 
