@@ -100,22 +100,24 @@ def page_path(lang):
     return "" if lang == DEFAULT_LANG else f"{lang}/"
 
 
-def language_links(languages):
+def language_links(languages, page=""):
+    """`page`: the folder of the page below each language ("" or "help/")."""
     links = [
-        f'<link rel="alternate" hreflang="{code}" href="{BASE_URL}{page_path(code)}">'
+        f'<link rel="alternate" hreflang="{code}" href="{BASE_URL}{page_path(code)}{page}">'
         for code in languages
     ]
-    links.append(f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}">')
+    links.append(f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}{page}">')
     return "\n  ".join(links)
 
 
-def language_switcher(languages, current, prefix):
+def language_switcher(languages, current, prefix, page=""):
+    """`prefix`: the relative path from the current page to the root of the site."""
     if len(languages) < 2:
         return ""
     items = []
     for code, strings in languages.items():
         active = ' aria-current="page"' if code == current else ""
-        href = f"{prefix}{page_path(code)}" or "./"
+        href = f"{prefix}{page_path(code)}{page}" or "./"
         items.append(
             f'<li><a href="{href}" lang="{code}" hreflang="{code}"{active}>'
             f'{html.escape(strings["lang.name"])}</a></li>'
@@ -156,14 +158,16 @@ def check_local_files(page, folder):
 
 def sitemap(languages):
     urls = []
-    for code in languages:
-        alternates = "".join(
-            f'\n    <xhtml:link rel="alternate" hreflang="{other}" '
-            f'href="{BASE_URL}{page_path(other)}"/>'
-            for other in languages
-        )
-        urls.append(f"  <url>\n    <loc>{BASE_URL}{page_path(code)}</loc>{alternates}\n  </url>")
-    urls += [f"  <url>\n    <loc>{BASE_URL}{page_path(code)}help/</loc>\n  </url>" for code in languages]
+    for page in ("", "help/"):
+        for code in languages:
+            alternates = "".join(
+                f'\n    <xhtml:link rel="alternate" hreflang="{other}" '
+                f'href="{BASE_URL}{page_path(other)}{page}"/>'
+                for other in languages
+            )
+            urls.append(
+                f"  <url>\n    <loc>{BASE_URL}{page_path(code)}{page}</loc>{alternates}\n  </url>"
+            )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
@@ -228,7 +232,11 @@ def main():
         if lang == DEFAULT_LANG:
             pages["404.html"] = error_page
 
-        help_page = render(help_template, strings, variables, used)
+        help_variables = variables | {
+            "@hreflang": language_links(languages, "help/"),
+            "@switcher": language_switcher(languages, lang, f"{prefix}../", "help/"),
+        }
+        help_page = render(help_template, strings, help_variables, used)
 
         unused = set(strings) - used
         if unused:

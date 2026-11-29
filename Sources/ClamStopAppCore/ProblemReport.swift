@@ -57,12 +57,15 @@ public struct ProblemReport: Sendable {
 
     public func mailBody(_ diagnostics: MailDiagnostics) -> String {
         let end = switch diagnostics {
-        case .attached: "The diagnostics are attached."
+        case .attached: String(localized: "The diagnostics are attached.")
         case .inBody(let text): "--- Diagnostics ---\n\(text)"
-        case .toPaste: "Paste the diagnostics below this line (⌘V):\n"
+        case .toPaste: String(localized: "Paste the diagnostics below this line (⌘V):") + "\n"
         }
-        return (["What happened?", "", "", "What did you expect?", "", ""] + summary + ["", end, ""])
-            .joined(separator: "\n")
+        // The questions are for the person writing; the summary stays in English for the reader
+        // of the report.
+        let questions = [String(localized: "What happened?"), "", "",
+                         String(localized: "What did you expect?"), "", ""]
+        return (questions + summary + ["", end, ""]).joined(separator: "\n")
     }
 
     /// For mail apps that cannot take an attachment from another app.

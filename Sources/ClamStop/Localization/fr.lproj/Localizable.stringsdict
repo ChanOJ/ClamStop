@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>After %lld minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Après %lld minute</string>
+			<key>other</key>
+			<string>Après %lld minutes</string>
+		</dict>
+	</dict>
+	<key>After %lld minutes asleep, it stops using the battery completely (hibernation).</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Après %lld minute de veille, il n’utilise plus du tout la batterie (hibernation).</string>
+			<key>other</key>
+			<string>Après %lld minutes de veille, il n’utilise plus du tout la batterie (hibernation).</string>
+		</dict>
+	</dict>
+	<key>For %lld Minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Pendant %lld minute</string>
+			<key>other</key>
+			<string>Pendant %lld minutes</string>
+		</dict>
+	</dict>
+	<key>On battery: stops using the battery after %lld minutes asleep</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Sur batterie : plus aucune consommation après %lld minute de veille</string>
+			<key>other</key>
+			<string>Sur batterie : plus aucune consommation après %lld minutes de veille</string>
+		</dict>
+	</dict>
+	<key>Sleep, hibernate after %lld minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Veille, hibernation après %lld minute</string>
+			<key>other</key>
+			<string>Veille, hibernation après %lld minutes</string>
+		</dict>
+	</dict>
+	<key>Stops using the battery after %lld minutes asleep</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Plus aucune consommation après %lld minute de veille</string>
+			<key>other</key>
+			<string>Plus aucune consommation après %lld minutes de veille</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -92,6 +92,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
 nav a { display: inline-block; padding-block: 0.25rem; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
+.languages { font-size: 0.9rem; }
+.languages ul { column-gap: 0.9rem; }
 .languages a[aria-current="page"] { color: var(--text); font-weight: 600; }
 
 main > section { padding-block: 3rem; scroll-margin-top: 1rem; }

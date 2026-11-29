@@ -3,7 +3,8 @@
 Open source (MIT) macOS menu bar app: on lid close, force sleep even in clamshell mode, then
 hibernate after a configurable delay. GitHub: `ChanOJ/ClamStop` (public). Minimum macOS 14 Sonoma.
 Public text (README, code comments, UI strings) uses neutral, inclusive wording.
-UI is English only for now (other languages later, as `.lproj` folders).
+UI and website: English, German, Spanish, French, Japanese, Simplified Chinese (see
+"Localization"). README stays in English.
 The ⓘ help popover (`LidHelpView` in `Sources/ClamStop/SettingsView.swift`) and the opening
 paragraphs of `README.md` carry the same text: change both together.
 
@@ -138,7 +139,25 @@ branch from `origin/main`.
 - Signed feed required (`SURequireSignedFeed`, `SUVerifyUpdateBeforeExtraction`):
   `make-appcast.sh` signs `appcast.xml` after writing it; never edit a published or generated feed.
 
+## Localization
+
+- Keys are the English strings of the code, one table per language in
+  `Sources/ClamStop/Localization/<lang>.lproj` (`.strings`; `.stringsdict` for counts that can be
+  1; `InfoPlist.strings`). No String Catalog: the Command Line Tools cannot compile one.
+- `scripts/localization.py` builds, reads the keys the compiler writes and reports missing,
+  unused or broken translations. CI fails on any of them: every string change carries its
+  translations in the same pull request. A plain `String` shown in the UI is invisible to it: use
+  `String(localized:)`. Never build a sentence from translated pieces (lowercasing, appending).
+  Strings in code compiled only for the Store edition (`#if APPSTORE`) are not seen either.
+- Terms follow macOS in each language (System Settings names from its `.loctable` files). German,
+  Spanish and Chinese use the informal "you", French "vous". Inclusive wording everywhere.
+- `DiagnosticsReport` and the GitHub issue stay English (read by the maintainer).
+- Check the fit with `scripts/screenshots.sh --all <folder>` (every window and language).
+
 ## Appearance and images
+
+- Release time: `scripts/build-app.sh`, `scripts/screenshots.sh` (site screenshots and Open Graph
+  images in every language, README illustration), `python3 site/src/build.py`.
 
 - Menu bar icon: template images only (`MenuBarIconStyle` in `Sources/ClamStop/MenuBarIcon.swift`),
   so macOS tints them for light, dark, tinted and opaque ("Reduce transparency") menu bars. The

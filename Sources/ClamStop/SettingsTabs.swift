@@ -62,6 +62,7 @@ struct StayAwakeTab: View {
                                     .disabled(model.agentsFound.isEmpty)
                             }
                         }
+                        .fixedSize()  // the note wraps rather than the buttons truncating
                     }
                     ForEach(model.agentsFound, id: \.self) { agent in
                         LabeledContent {
@@ -176,7 +177,7 @@ private struct BatteryLevelSection: View {
                       recommended: true) {
                 Picker("Sleep when the battery falls below", selection: setting(model, \.batteryFloorPercent)) {
                     Text("Disabled").tag(ClamStopSettings.noBatteryFloor)
-                    ForEach(ClamStopSettings.batteryFloorChoices, id: \.self) { Text(verbatim: "\($0) %").tag($0) }
+                    ForEach(ClamStopSettings.batteryFloorChoices, id: \.self) { Text(verbatim: $0.formatted(.percent)).tag($0) }
                 }
                 .labelsHidden()
                 .fixedSize()
@@ -187,7 +188,7 @@ private struct BatteryLevelSection: View {
                           note: "On battery, at this level or below, your Mac stops using the battery completely when you close the lid.") {
                     HStack {
                         Picker("Battery level for hibernation", selection: setting(model, \.lowBatteryPercent)) {
-                            ForEach([5, 10, 15, 20, 25, 30], id: \.self) { Text(verbatim: "\($0) %").tag($0) }
+                            ForEach([5, 10, 15, 20, 25, 30], id: \.self) { Text(verbatim: $0.formatted(.percent)).tag($0) }
                         }
                         .labelsHidden()
                         .fixedSize()
@@ -217,7 +218,9 @@ struct AgentHelpView: View {
             Text("Based on ideas from clamshut by Ishaan Chamoli (MIT license).")
                 .foregroundStyle(.secondary)
             #if !APPSTORE
-            Link("github.com/IshaanChamoli/clamshut", destination: URL(string: "https://github.com/IshaanChamoli/clamshut")!)
+            Link(destination: URL(string: "https://github.com/IshaanChamoli/clamshut")!) {
+                Text(verbatim: "github.com/IshaanChamoli/clamshut")
+            }
             #endif
         }
         .fixedSize(horizontal: false, vertical: true)

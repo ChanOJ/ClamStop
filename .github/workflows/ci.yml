@@ -36,6 +36,10 @@ jobs:
       - name: Test
         run: scripts/test.sh
 
+      # Every string change carries its translations.
+      - name: Check the translations
+        run: scripts/localization.py
+
       # Sandboxed, ad-hoc signed; checks that nothing App Review refuses is in the bundle.
       - name: Build and check the Mac App Store edition
         run: scripts/build-appstore.sh
