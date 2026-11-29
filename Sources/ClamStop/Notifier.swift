@@ -146,7 +146,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         switch notice.kind {
         case .sessionEnded: String(localized: "Stay Awake ended")
         case .safetyStop: String(localized: "Your Mac went to sleep")
-        case .batteryWarning: String(localized: "Your Mac will sleep soon")
+        case .batteryWarning: String(localized: "Your Mac will sleep soon (at \(notice.value ?? 0) % battery)")
         }
     }
 

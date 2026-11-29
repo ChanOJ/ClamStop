@@ -484,4 +484,4 @@
 /* Battery warning */
 "Don't Sleep" = "Ne pas suspendre";
 "The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "La batterie approche de %lld %% : ClamStop laissera alors votre Mac se mettre en veille. Choisissez « Ne pas suspendre » pour le garder éveillé jusqu’à ce que vous branchiez l’adaptateur secteur.";
-"Your Mac will sleep soon" = "Votre Mac va bientôt se mettre en veille";
+"Your Mac will sleep soon (at %lld %% battery)" = "Votre Mac va bientôt se mettre en veille (à %lld %% de batterie)";

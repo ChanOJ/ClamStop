@@ -484,4 +484,4 @@
 /* Battery warning */
 "Don't Sleep" = "スリープしない";
 "The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "バッテリー残量が%lld%%に近づいています。その時点でClamStopはMacをスリープさせます。電源アダプタを接続するまでスリープさせないには、“スリープしない”を選んでください。";
-"Your Mac will sleep soon" = "まもなくMacがスリープします";
+"Your Mac will sleep soon (at %lld %% battery)" = "まもなくMacがスリープします（バッテリー残量%lld%%）";
