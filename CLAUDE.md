@@ -107,7 +107,7 @@ branch from `origin/main`.
 - Six secrets in the GitHub environment `release` (none at repository level), copies in Proton
   Pass (`docs/signing.md`, `docs/updates.md`): never print or commit them; the user enters them.
   A release run (tag or dry run, from `main` or a `v*` tag) waits for the user's approval:
-  never approve it for them.
+  never approve it for them. A tag whose commit is not on `main` is refused.
 - GitHub (2026-11-28): Actions limited to GitHub's own, pinned by SHA; Dependabot alerts (version
   updates for actions only, not Swift), CodeQL default setup, private vulnerability reporting. The certificate expires on 2027-12-28.
 - First release: `v0.1.0` (2026-11-28). Versions stay `0.x`, without release candidates, while
