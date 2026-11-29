@@ -43,19 +43,19 @@ struct MenuContent: View {
         if model.sessionLine != nil, model.status?.session?.until != nil {
             Button { model.extendSession() } label: { Label("Add 30 Minutes", systemImage: "plus.circle") }
         }
-        Divider()
         Button { model.sleepNow() } label: { Label("Sleep Now", systemImage: "moon") }
             .disabled(!model.serviceRunning)
         if Edition.current.hasBackgroundService {
             Button { model.hibernateNow() } label: { Label("Hibernate Now", systemImage: "snowflake") }
                 .disabled(!model.serviceRunning)
         }
+        if Edition.current == .full {
+            Divider()
+            Button { NSWorkspace.shared.open(Links.donation) } label: { Label("Donate…", systemImage: "heart") }
+        }
         Divider()
         Button { openSettings() } label: { Label("Settings…", systemImage: "gearshape") }
             .keyboardShortcut(",")
-        if Edition.current == .full {
-            Button { NSWorkspace.shared.open(Links.donation) } label: { Label("Donate…", systemImage: "heart") }
-        }
         CheckForUpdatesMenuItem(updater: .shared)
         Button { model.quit() } label: { Label("Quit ClamStop", systemImage: "door.left.hand.open") }
             .keyboardShortcut("q")
