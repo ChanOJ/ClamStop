@@ -36,6 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var notifierObservers: [AnyCancellable] = []
     private var badgeObserver: AnyCancellable?
     private var menuBarIconObserver: AnyCancellable?
+    private var menuHeaderObserver: AnyCancellable?
     private var settingsWindow: FittedWindow?
     private var welcomeWindow: FittedWindow?
     private var untilWindow: FittedWindow?
@@ -64,6 +65,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if runDevelopmentCommands() { return }
         model.start()
         UpdaterModel.shared.start()
+        // SwiftUI menus ignore font modifiers: make the header item semibold in AppKit when the
+        // menu opens, like the headers of other menu bar apps.
+        menuHeaderObserver = NotificationCenter.default.publisher(for: NSMenu.didBeginTrackingNotification)
+            .compactMap { $0.object as? NSMenu }
+            .sink { [weak self] menu in self?.styleMenuHeader(menu) }
         // Development aid: `--check-for-updates` (testing an appcast).
         if CommandLine.arguments.contains("--check-for-updates") { UpdaterModel.shared.checkForUpdates() }
         #if !APPSTORE
@@ -190,6 +196,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// First-run assistant (first launch only).
+    private func styleMenuHeader(_ menu: NSMenu) {
+        let header = model.sleepPreventedTitle ?? model.statusLine
+        guard let item = menu.items.first, item.title == header || item.attributedTitle?.string == header else { return }
+        let size = NSFont.menuFont(ofSize: 0).pointSize
+        item.attributedTitle = NSAttributedString(string: header,
+                                                  attributes: [.font: NSFont.systemFont(ofSize: size, weight: .semibold)])
+    }
+
     func showWelcome() {
         if welcomeWindow == nil {
             welcomeWindow = FittedWindow(title: String(localized: "Welcome to ClamStop"), model: model,
