@@ -131,7 +131,6 @@
 "Ends staying awake with the lid closed, and Stay Awake from the menu, to keep enough battery." = "Deja de mantenerlo activo con la tapa cerrada, y termina Mantener activo del menú, para conservar batería suficiente.";
 "Ends the next day. The days are those it starts on." = "Termina al día siguiente. Los días son aquellos en los que empieza.";
 "Every day" = "Todos los días";
-"Except for the longest time, these guards are on by default." = "Salvo el tiempo máximo activo, estas protecciones están activadas por omisión.";
 "External screen" = "Pantalla externa";
 "Finishing" = "Terminando";
 "For %lld Hours" = "Durante %lld horas";
@@ -480,3 +479,4 @@
 "Keyboard shortcuts" = "Funciones rápidas de teclado";
 "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S: Reposo ahora. ⇧⌃⌘S: Hibernar ahora. En cualquier app.";
 "⌃⌘S: Sleep Now. In every app." = "⌃⌘S: Reposo ahora. En cualquier app.";
+"These settings apply when the lid is closed" = "Estos ajustes se aplican con la tapa cerrada";

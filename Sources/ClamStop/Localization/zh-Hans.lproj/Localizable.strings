@@ -131,7 +131,6 @@
 "Ends staying awake with the lid closed, and Stay Awake from the menu, to keep enough battery." = "结束合盖时的保持唤醒以及菜单中的“保持唤醒”，以保留足够电量。";
 "Ends the next day. The days are those it starts on." = "次日结束。所选日期为开始日期。";
 "Every day" = "每天";
-"Except for the longest time, these guards are on by default." = "除最长时间外，这些保护措施默认开启。";
 "External screen" = "外接显示器";
 "Finishing" = "即将结束";
 "For %lld Hours" = "持续 %lld 小时";
@@ -480,3 +479,4 @@
 "Keyboard shortcuts" = "键盘快捷键";
 "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S：立即睡眠。⇧⌃⌘S：立即休眠。在任何 App 中均可使用。";
 "⌃⌘S: Sleep Now. In every app." = "⌃⌘S：立即睡眠。在任何 App 中均可使用。";
+"These settings apply when the lid is closed" = "这些设置在合盖时生效";
