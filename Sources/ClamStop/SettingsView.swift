@@ -235,6 +235,16 @@ struct GeneralTab: View {
             BatterySection(model: model)
 
             Section {
+                Toggle(isOn: Binding(
+                    get: { model.launchAtLogin },
+                    set: { model.setLaunchAtLogin($0) }
+                )) {
+                    RecommendedTitle(title: "Open at login")
+                }
+                .toggleStyle(.switch)
+            }
+
+            Section {
                 Toggle(isOn: $showMenuBarIcon) {
                     RecommendedTitle(title: "Show in the menu bar")
                 }
@@ -256,18 +266,13 @@ struct GeneralTab: View {
                 Toggle("Animate the icon while staying awake", isOn: $animateBadge)
                     .toggleStyle(.switch)
                     .disabled(!showMenuBarIcon)
-                Toggle(isOn: Binding(
-                    get: { model.launchAtLogin },
-                    set: { model.setLaunchAtLogin($0) }
-                )) {
-                    RecommendedTitle(title: "Open at login")
-                }
-                .toggleStyle(.switch)
                 ToggleRow(title: "Keyboard shortcuts",
                           note: Edition.current.hasBackgroundService
                               ? "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app."
                               : "⌃⌘S: Sleep Now. In every app.",
                           isOn: $keyboardShortcuts)
+            } header: {
+                Text("Menu bar")
             } footer: {
                 if !showMenuBarIcon {
                     Footnote("To change these settings later, open ClamStop again from the Applications folder.")
