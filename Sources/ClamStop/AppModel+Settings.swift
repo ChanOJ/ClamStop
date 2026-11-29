@@ -196,7 +196,6 @@ extension AppModel {
                 // Like most clamshell apps: awake with a screen, on battery too (within the battery
                 // floor and heat guards); the idle delay of macOS still applies.
                 $0.rules.append(Rule(display: .connected, action: .stayAwake))
-                $0.onlyWhileCharging = false
             }
         }
     }

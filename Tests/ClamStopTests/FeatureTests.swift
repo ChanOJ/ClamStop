@@ -71,7 +71,8 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 @Suite struct AgentKeepAwakeTests {
     @Test func lidOpenOnBatteryAgentsPreventIdleSleepOnly() {
         // The Safety guards are for a closed lid: with the lid open, agents keep the Mac awake.
-        let (c, e, _) = controller(context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
+        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true),
+                                   context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
         c.agentsChanged(working: true)
         #expect(e.idleSleepPrevented)
         #expect(c.idleSleepPrevented)
@@ -203,7 +204,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func unpluggingEndsKeepAwake() {
-        let (c, e, _) = controller()
+        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true))
         c.agentsChanged(working: true)
         closeLid(c, e)
         #expect(c.keepingAwake)
@@ -366,8 +367,8 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func batteryGuardsOnlyOnBattery() {
-        // Default: staying awake with the lid closed needs the power adapter.
-        #expect(decide(ClamStopSettings(), PowerContext(onPowerAdapter: false, batteryPercent: 90), agents: true)
+        // With the guard on, staying awake with the lid closed needs the power adapter.
+        #expect(decide(ClamStopSettings(onlyWhileCharging: true), PowerContext(onPowerAdapter: false, batteryPercent: 90), agents: true)
             == .sleep(hibernateAfter: 3600, reason: "on battery"))
         let onBattery = ClamStopSettings(onlyWhileCharging: false)
         #expect(decide(onBattery, PowerContext(onPowerAdapter: false, batteryPercent: 19), agents: true)
@@ -400,7 +401,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
         #expect(!s.separateBatterySettings)
         #expect(s.batteryFloorPercent == 20)
         #expect(s.heatGuard)
-        #expect(s.onlyWhileCharging)
+        #expect(!s.onlyWhileCharging)  // off by default since 2026-11-29
     }
 
     @Test func roundTrip() throws {
@@ -693,8 +694,9 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
         #expect(!e.idleSleepPrevented)
     }
 
-    @Test func onBatteryTheLidClosedHoldNeedsTheAdapterByDefault() {
-        let (c, e, _) = controller(context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
+    @Test func onBatteryTheLidClosedHoldNeedsTheAdapterWithTheGuard() {
+        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true),
+                                   context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
         c.startSession(until: nil)
         #expect(e.idleSleepPrevented)  // lid open: idle sleep only
         #expect(!e.sleepDisabled)

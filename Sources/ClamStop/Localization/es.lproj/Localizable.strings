@@ -137,7 +137,7 @@
 "For %lld Minutes" = "Durante %lld minutos";
 "For 1 Hour" = "Durante 1 hora";
 "For Aider, add it under “Stay awake while these apps work”." = "Para Aider, añádelo en “Mantener activo mientras trabajan estas apps”.";
-"For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed on the power adapter, and sleeps when they are done." = "Para Claude Code, Codex, Cursor y otros: tu Mac sigue trabajando, incluso con la tapa cerrada si está conectado el adaptador de corriente, y entra en reposo cuando terminan.";
+"For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "Para Claude Code, Codex, Cursor y otros: tu Mac sigue trabajando, incluso con la tapa cerrada, y entra en reposo cuando terminan.";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "Para “Mantener activo” desde el menú. Con la tapa cerrada, la pantalla integrada se apaga siempre.";
 "From" = "Desde";
 "General" = "General";

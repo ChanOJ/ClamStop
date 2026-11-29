@@ -113,7 +113,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
     @Test func safetyGuardsWinOverStayAwake() {
         let stay = Rule(display: .connected, action: .stayAwake)
         let battery = PowerContext(onPowerAdapter: false, batteryPercent: 80, externalDisplay: true)
-        #expect(decide(ClamStopSettings(rules: [stay]), battery) == .sleep(hibernateAfter: 3600, reason: "on battery"))
+        #expect(decide(ClamStopSettings(onlyWhileCharging: true, rules: [stay]), battery) == .sleep(hibernateAfter: 3600, reason: "on battery"))
         #expect(decide(ClamStopSettings(onlyWhileCharging: false, rules: [stay]), battery) == .keepAwake)
         var hot = desk
         hot.thermalPressure = true
@@ -147,7 +147,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 @Suite struct RuleKeepAwakeTests {
     @Test func theCurrentPlanSaysWhatTheGuardsLeave() {
         let stay = Rule(display: .connected, action: .stayAwake)
-        let (c, e) = controller(ClamStopSettings(hibernateDelayMinutes: 5, rules: [stay]), context: desk)
+        let (c, e) = controller(ClamStopSettings(hibernateDelayMinutes: 5, onlyWhileCharging: true, rules: [stay]), context: desk)
         #expect(c.currentPlan?.action == .stayAwake)
         e.context = PowerContext(onPowerAdapter: false, batteryPercent: 80, externalDisplay: true)
         #expect(c.currentPlan?.action == .sleep)

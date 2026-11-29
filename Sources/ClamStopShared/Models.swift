@@ -91,7 +91,7 @@ public struct ClamStopSettings: Codable, Equatable, Sendable {
                 separateBatterySettings: Bool = false, onPowerAdapterEnabled: Bool = true,
                 battery: PowerSourceProfile = PowerSourceProfile(),
                 lowBatteryHibernation: Bool = false, lowBatteryPercent: Int = 10,
-                batteryFloorPercent: Int = 20, heatGuard: Bool = true, onlyWhileCharging: Bool = true,
+                batteryFloorPercent: Int = 20, heatGuard: Bool = true, onlyWhileCharging: Bool = false,
                 maxAwakeHours: Int = 0, rules: [Rule] = [],
                 watchedApps: [WatchedApp] = [], keepScreensOn: Bool = false) {
         self.enabled = enabled

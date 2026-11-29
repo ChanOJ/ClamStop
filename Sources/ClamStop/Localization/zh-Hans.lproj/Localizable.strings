@@ -137,7 +137,7 @@
 "For %lld Minutes" = "持续 %lld 分钟";
 "For 1 Hour" = "持续 1 小时";
 "For Aider, add it under “Stay awake while these apps work”." = "如需使用 Aider，请在“这些 App 工作时保持唤醒”中添加。";
-"For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed on the power adapter, and sleeps when they are done." = "适用于 Claude Code、Codex、Cursor 等：你的 Mac 会继续工作，接上电源适配器时即使合盖也是如此，任务完成后进入睡眠。";
+"For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "适用于 Claude Code、Codex、Cursor 等：你的 Mac 会继续工作，即使合盖也是如此，任务完成后进入睡眠。";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "用于菜单中的“保持唤醒”。合盖时，内建显示器始终关闭。";
 "From" = "从";
 "General" = "通用";

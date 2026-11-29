@@ -137,7 +137,7 @@
 "For %lld Minutes" = "%lld分間";
 "For 1 Hour" = "1時間";
 "For Aider, add it under “Stay awake while these apps work”." = "Aiderは“これらのアプリの作業中はスリープしない”に追加してください。";
-"For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed on the power adapter, and sleeps when they are done." = "Claude Code、Codex、Cursorなど向け。Macは作業を続け、電源アダプタ接続時はふたを閉じても続けます。終わるとスリープします。";
+"For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "Claude Code、Codex、Cursorなど向け。ふたを閉じてもMacは作業を続け、終わるとスリープします。";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "メニューの“スリープ防止”に適用されます。ふたを閉じると、内蔵ディスプレイは常にオフになります。";
 "From" = "開始";
 "General" = "一般";

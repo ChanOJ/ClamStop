@@ -194,7 +194,7 @@ screen offers both directions instead of assuming one.
    explanation:
    - *Sleep, even when a screen is plugged in*;
    - *Stay awake when a screen is plugged in*, on battery too (a "stay awake" rule on the external
-     screen; turns off the adapter-only guard; macOS's idle delay still applies, so ClamStop
+     screen; macOS's idle delay still applies, so ClamStop
      sleeps the Mac itself after it while it holds `disablesleep`; full edition only). Most
      clamshell apps do this by default;
    - *Stay awake while AI agents work, then sleep* (Claude Code, Codex...).
