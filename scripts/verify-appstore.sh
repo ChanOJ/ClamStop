@@ -1,11 +1,11 @@
 #!/bin/bash
 # Checks that an assembled Mac App Store bundle holds nothing App Review refuses.
-# Usage: scripts/verify-appstore.sh [path/to/ClamStop.app]
+# Usage: scripts/verify-appstore.sh ["path/to/ClamStop Lite.app"]
 
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 
-APP=${1:-$DIST/appstore/$APP_NAME.app}
+APP=${1:-$DIST/appstore/$STORE_NAME.app}
 CONTENTS="$APP/Contents"
 [ -d "$APP" ] || die "$APP not found (run scripts/build-appstore.sh first)"
 info="$CONTENTS/Info.plist"
@@ -22,6 +22,8 @@ expect() {
 log "Property lists"
 plutil -lint "$info"
 expect CFBundleExecutable "$APP_NAME"
+expect CFBundleName "$STORE_NAME"
+expect CFBundleDisplayName "$STORE_NAME"
 expect LSUIElement true
 expect LSMinimumSystemVersion "$MIN_MACOS"
 expect LSApplicationCategoryType public.app-category.utilities
@@ -31,6 +33,8 @@ expect ITSAppUsesNonExemptEncryption false
 if grep -q '<key>SU' "$info"; then die "$info: Sparkle keys"; fi
 [ -f "$CONTENTS/Resources/AppIcon.icns" ] || die "missing AppIcon.icns"
 plutil -lint -s "$CONTENTS/Resources/PrivacyInfo.xcprivacy" || die "missing or invalid PrivacyInfo.xcprivacy"
+
+python3 "$ROOT/scripts/store-strings.py" --check "$CONTENTS/Resources"
 
 log "Contents: one executable, no daemon, no framework"
 [ "$(ls "$CONTENTS/MacOS")" = "$APP_NAME" ] || die "unexpected files in Contents/MacOS: $(ls "$CONTENTS/MacOS")"

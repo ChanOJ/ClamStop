@@ -178,7 +178,7 @@ enum ClamGlyph {
             return true
         }
         image.isTemplate = true
-        image.accessibilityDescription = "ClamStop"
+        image.accessibilityDescription = Edition.current.appName
         return image
     }
 

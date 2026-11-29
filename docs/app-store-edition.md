@@ -1,6 +1,6 @@
 # Mac App Store edition
 
-A reduced, sandboxed edition built from the same sources. Nothing has been uploaded or submitted
+**ClamStop Lite**: a reduced, sandboxed edition built from the same sources as ClamStop. Nothing has been uploaded or submitted
 to Apple yet. Both editions are free (decided 2026-11-26): the Store edition brings discovery and
 trust (Store search, no download warning), not more features.
 
@@ -20,10 +20,10 @@ sandbox-safe effects (`Sources/ClamStop/Store/`).
 | Help and privacy policy links | Updates (the Store does them), uninstall button, donation and source code links |
 
 - With the lid closed, "stay awake" works only where macOS does it by itself (power adapter and
-  external screen): ClamStop then does not force sleep. The interface says so.
+  external screen): ClamStop Lite then does not force sleep. The interface says so.
 - The first-run window is one screen. Nothing is forced until the user chooses "Sleep" there or
   in the settings (`ClamStopSettings.storeEditionFirstLaunch`).
-- ClamStop acts only while it runs. macOS releases its assertions if it quits or crashes.
+- ClamStop Lite acts only while it runs. macOS releases its assertions if it quits or crashes.
 - Settings, state and journal are JSON files in the app's container.
 
 ## Build
@@ -32,7 +32,7 @@ sandbox-safe effects (`Sources/ClamStop/Store/`).
 scripts/build-appstore.sh
 ```
 
-It writes `dist/appstore/ClamStop.app` (universal) and a `.pkg`, ad-hoc signed and sandboxed
+It writes `dist/appstore/ClamStop Lite.app` (universal) and a `.pkg`, ad-hoc signed and sandboxed
 without certificates, then runs `scripts/verify-appstore.sh`: one executable, no daemon, no
 framework, no Sparkle keys, no private framework or command in the binary, sandbox entitlement
 only. `dist/ClamStop.app` (full edition) is left alone, and nothing needs installing: open the
@@ -88,13 +88,21 @@ tried). `notarytool` is not used: the Store does not notarize.
   behavior after App Nap (hours idle); open at login; a TestFlight install.
 
 Lid test (external screen and power adapter plugged in; set the full edition to "Do what macOS
-does" first, or quit it): open `dist/appstore/ClamStop.app`, choose "Sleep, even with a screen
+does" first, or quit it): open `dist/appstore/ClamStop Lite.app`, choose "Sleep, even with a screen
 plugged in", close the lid, open it after 30 s, then check that the reason is "Software Sleep"
 with the app's process ID:
 
 ```bash
 pmset -g log | grep -E "Entering Sleep" | tail -3
 ```
+
+## Name
+
+The Store edition is **ClamStop Lite**; the full edition stays **ClamStop** (decided 2026-11-29).
+Bundle, Finder and menu names come from `STORE_NAME` (`scripts/lib.sh`) and `Edition.appName`. The
+strings of the code and the translations keep saying "ClamStop": `scripts/store-strings.py`
+renames them in the assembled bundle, English included, and `verify-appstore.sh` checks it. The
+executable, the preferences and the web addresses keep "ClamStop".
 
 ## Bundle identifier
 
@@ -103,8 +111,8 @@ pmset -g log | grep -E "Entering Sleep" | tail -3
 signature; both can be installed and tested; Sparkle can never touch the Store copy. It cannot be
 changed after the first upload.
 
-Both apps are named `ClamStop.app`. Installing from the Store or TestFlight may replace
-`/Applications/ClamStop.app` (not tried): keep the Developer ID DMG at hand.
+With its own file name, a copy installed from the Store or TestFlight sits next to
+`/Applications/ClamStop.app` (not tried).
 
 ## Publication plan
 
@@ -140,7 +148,7 @@ in Proton Pass; commit none.
 2. **Business > Compliance** (Digital Services Act): the account is a company selling under its
    name, so declare **trader**. Apple then shows an address, phone number and e-mail on the EU
    product page (confirm the phone number to use; ask the accountant or a lawyer if in doubt).
-3. **Apps > + > New App**: platform **macOS**; name `ClamStop` (if taken: `ClamStop Lid Sleep`);
+3. **Apps > + > New App**: platform **macOS**; name `ClamStop Lite` (if taken: `ClamStop Lite: Lid Sleep`);
    primary language **English (U.S.)**; the bundle ID above; SKU `clamstop-mac`; **Full Access**.
 4. **App Information**: category **Utilities**; content rights: no third-party content; **Age
    Rating**: answer "None" / "No" to every question (result: 4+).
@@ -203,7 +211,7 @@ Without CI: build with the three `APPSTORE_*` variables, then drop the `.pkg` in
 ### 5. TestFlight
 
 1. **TestFlight > Internal Testing > +**: a group with yourself; add the build.
-2. Install it with the TestFlight app (mind `/Applications/ClamStop.app`, above).
+2. Install it with the TestFlight app. Quit ClamStop first: both would act on the lid.
 3. Run the "not verified yet" tests: lid close with screen and adapter, on battery, Stay Awake,
    a rule, open at login, a night idle, then Diagnostics.
 4. External testers need a short Beta App Review; not required for submission.
@@ -221,7 +229,7 @@ Without CI: build with the three `APPSTORE_*` variables, then drop the `.pkg` in
    ```
 
    ```bash
-   scripts/screenshots.sh --app dist/appstore/ClamStop.app --all tmp/store-windows --appearance light --shots "general rules safety awake journal welcome-1"
+   scripts/screenshots.sh --app "dist/appstore/ClamStop Lite.app" --all tmp/store-windows --appearance light --shots "general rules safety awake journal welcome-1"
    ```
 
    ```bash
@@ -243,17 +251,17 @@ Without CI: build with the three `APPSTORE_*` variables, then drop the `.pkg` in
 Paste into "Notes" (under 4000 bytes):
 
 ```text
-ClamStop is a menu bar app (no Dock icon). Its icon appears at the top right of the screen.
+ClamStop Lite is a menu bar app (no Dock icon). Its icon appears at the top right of the screen.
 
 Purpose: a MacBook connected to an external display stays awake after its lid is closed
 ("clamshell mode"). People who close the lid expecting sleep find it awake, warm, with a drained
-battery. ClamStop puts the Mac to sleep when the lid closes.
+battery. ClamStop Lite puts the Mac to sleep when the lid closes.
 
 User consent: at first launch the user chooses "Sleep, even when a screen is plugged in" or "Do
 what macOS does". Nothing is done before that choice, and it can be changed at any time in
 Settings. Quitting the app ends its effect.
 
-How to test (a Mac laptop with an external display and power adapter): open ClamStop, choose
+How to test (a Mac laptop with an external display and power adapter): open ClamStop Lite, choose
 "Sleep", close the lid. The Mac goes to sleep within a few seconds. Open the lid or press a key to
 wake it. "Stay Awake" in the menu keeps the Mac from sleeping on its own, for a chosen time.
 
@@ -278,6 +286,7 @@ change power management settings. "Open at login" is off until the user turns it
 | 2.4.5(v) root | None | No daemon, no `sudo` instructions anywhere in this edition |
 | 2.5.1 public APIs | **Moderate** | Private frameworks removed and checked. Public functions only, but some `IOPMrootDomain` registry keys read (lid state, wake reason, capabilities) are undocumented, as is process path lookup (`libproc`). If refused, remove the wake reason first |
 | 2.5.1, forcing sleep | Low to moderate | A reviewer may question it: the notes explain consent and use |
+| 2.2 trial versions | Low to moderate | A reviewer may read "Lite" as a demo. The app is complete on its own and names no other version: never describe it as limited |
 | 2.3.10, 3.1.1 | None | No donation, download, source code or other-edition mention in app or metadata. Keep it so in the web pages |
 | 4.2 minimum functionality | Low | Settings, rules, sessions, journal, diagnostics |
 | 5.1.1 privacy | Blocker until step 0 | Policy link in About and in App Store Connect; "Data Not Collected" |

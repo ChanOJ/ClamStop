@@ -200,7 +200,7 @@ struct AboutTab: View {
                 .resizable()
                 .frame(width: 96, height: 96)
                 .accessibilityHidden(true)
-            Text(verbatim: "ClamStop")
+            Text(verbatim: Edition.current.appName)
                 .font(.title.bold())
             Text("Version \(version)")
                 .foregroundStyle(.secondary)

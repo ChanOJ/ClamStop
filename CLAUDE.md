@@ -159,6 +159,9 @@ branch from `origin/main`.
   `.pkg`, `verify-appstore.sh`) writes `dist/appstore/`; bundle id
   `io.github.chanoj.clamstop.appstore`. Upload: `appstore.yml` or Transporter (`altool` is not
   in the Command Line Tools). Plan, risks and tests: `docs/app-store-edition.md`.
+- Its name is "ClamStop Lite" (the full edition is "ClamStop"). Code and translations keep
+  writing "ClamStop": `scripts/store-strings.py` renames the string tables of the Store bundle.
+  A name shown from a plain `String` or `Text(verbatim:)` must use `Edition.current.appName`.
 - `Sources/ClamStop/Store/`: `PowerController` runs in the app behind a `DaemonClient` with the
   same interface as the XPC one; changing a call there means changing both clients.
   `ClamStopSettings.limitedToStoreEdition` (AppCore) removes hibernation, battery lid hold,

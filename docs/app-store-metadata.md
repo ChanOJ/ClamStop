@@ -2,7 +2,7 @@
 
 Texts for App Store Connect ([app-store-edition.md](app-store-edition.md), step 6). Limits: name
 and subtitle 30 characters, promotional text 170, keywords 100 bytes, description 4000. The name
-is `ClamStop` in every language. Say nothing about the full edition, donations, source code or
+is `ClamStop Lite` in every language. Say nothing about the full edition, donations, source code or
 other platforms, and put no Apple trademark in the keywords. To be read by someone who speaks each
 language before submission.
 
@@ -15,7 +15,7 @@ Promotional text: `A screen plugged in? Close the lid and your MacBook still goe
 Keywords: `lid,sleep,clamshell,display,monitor,screen,awake,battery,menu bar,dock,rules`
 
 ```text
-With an external display plugged in, a MacBook stays awake when you close its lid. ClamStop puts it to sleep, as when nothing is connected.
+With an external display plugged in, a MacBook stays awake when you close its lid. ClamStop Lite puts it to sleep, as when nothing is connected.
 
 SLEEP WHEN YOU CLOSE THE LID
 • Even with a screen, keyboard and power adapter plugged in
@@ -39,7 +39,7 @@ UNDERSTAND WHAT HAPPENS
 PRIVATE
 No account, no tracking, no data collected, no network connection.
 
-ClamStop works while it runs: turn on "Open at login" to keep it ready. Requires macOS 14 or later.
+ClamStop Lite works while it runs: turn on "Open at login" to keep it ready. Requires macOS 14 or later.
 ```
 
 ## French
@@ -51,7 +51,7 @@ Promotional text: `Un écran branché ? Fermez le capot : votre MacBook se met q
 Keywords: `capot,veille,clamshell,écran,moniteur,éveil,batterie,barre des menus,dock,règles`
 
 ```text
-Avec un écran externe branché, un MacBook reste en éveil quand vous fermez le capot. ClamStop le met en veille, comme lorsque rien n’est connecté.
+Avec un écran externe branché, un MacBook reste en éveil quand vous fermez le capot. ClamStop Lite le met en veille, comme lorsque rien n’est connecté.
 
 MISE EN VEILLE À LA FERMETURE DU CAPOT
 • Même avec un écran, un clavier et l’adaptateur secteur branchés
@@ -75,7 +75,7 @@ POUR COMPRENDRE CE QUI SE PASSE
 CONFIDENTIEL
 Aucun compte, aucun pistage, aucune donnée collectée, aucune connexion au réseau.
 
-ClamStop agit tant qu’il est ouvert : activez l’ouverture à la connexion pour l’avoir toujours prêt. Nécessite macOS 14 ou ultérieur.
+ClamStop Lite agit tant qu’il est ouvert : activez l’ouverture à la connexion pour l’avoir toujours prêt. Nécessite macOS 14 ou ultérieur.
 ```
 
 ## German
@@ -87,7 +87,7 @@ Promotional text: `Bildschirm angeschlossen? Deckel zu, und dein MacBook geht tr
 Keywords: `deckel,ruhezustand,clamshell,display,monitor,bildschirm,wach,batterie,menüleiste,dock,regeln`
 
 ```text
-Mit angeschlossenem externem Display bleibt ein MacBook wach, wenn du den Deckel schließt. ClamStop versetzt es in den Ruhezustand, wie ohne angeschlossene Geräte.
+Mit angeschlossenem externem Display bleibt ein MacBook wach, wenn du den Deckel schließt. ClamStop Lite versetzt es in den Ruhezustand, wie ohne angeschlossene Geräte.
 
 DECKEL ZU, RUHEZUSTAND
 • Auch mit Bildschirm, Tastatur und Netzteil
@@ -111,7 +111,7 @@ VERSTEHEN, WAS PASSIERT
 PRIVAT
 Kein Konto, kein Tracking, keine Datenerfassung, keine Netzwerkverbindung.
 
-ClamStop wirkt, solange es läuft: Aktiviere das Öffnen bei der Anmeldung, damit es immer bereit ist. Erfordert macOS 14 oder neuer.
+ClamStop Lite wirkt, solange es läuft: Aktiviere das Öffnen bei der Anmeldung, damit es immer bereit ist. Erfordert macOS 14 oder neuer.
 ```
 
 ## Spanish (Spain)
@@ -123,7 +123,7 @@ Promotional text: `¿Una pantalla conectada? Cierra la tapa y tu MacBook entra e
 Keywords: `tapa,reposo,clamshell,pantalla,monitor,activo,batería,barra de menús,dock,reglas`
 
 ```text
-Con una pantalla externa conectada, un MacBook sigue activo al cerrar la tapa. ClamStop lo pone en reposo, como cuando no hay nada conectado.
+Con una pantalla externa conectada, un MacBook sigue activo al cerrar la tapa. ClamStop Lite lo pone en reposo, como cuando no hay nada conectado.
 
 REPOSO AL CERRAR LA TAPA
 • Incluso con pantalla, teclado y adaptador de corriente conectados
@@ -147,7 +147,7 @@ ENTIENDE LO QUE PASA
 PRIVADO
 Sin cuenta, sin rastreo, sin recopilación de datos, sin conexión a la red.
 
-ClamStop actúa mientras está abierto: activa la apertura al iniciar sesión para tenerlo siempre a punto. Requiere macOS 14 o posterior.
+ClamStop Lite actúa mientras está abierto: activa la apertura al iniciar sesión para tenerlo siempre a punto. Requiere macOS 14 o posterior.
 ```
 
 ## Japanese
@@ -159,7 +159,7 @@ Promotional text: `ディスプレイを接続していても、ふたを閉じ�
 Keywords: `ふた,スリープ,クラムシェル,ディスプレイ,バッテリー,ルール`
 
 ```text
-外部ディスプレイを接続したMacBookは、ふたを閉じてもスリープしません。ClamStopは、何も接続していないときと同じようにスリープさせます。
+外部ディスプレイを接続したMacBookは、ふたを閉じてもスリープしません。ClamStop Liteは、何も接続していないときと同じようにスリープさせます。
 
 ふたを閉じてスリープ
 • ディスプレイ、キーボード、電源アダプタを接続していても
@@ -183,7 +183,7 @@ Keywords: `ふた,スリープ,クラムシェル,ディスプレイ,バッテ�
 プライバシー
 アカウント不要。トラッキングなし、データ収集なし、ネットワーク接続なし。
 
-ClamStopは起動中に動作します。「ログイン時に開く」をオンにすると、いつでも使えます。macOS 14以降が必要です。
+ClamStop Liteは起動中に動作します。「ログイン時に開く」をオンにすると、いつでも使えます。macOS 14以降が必要です。
 ```
 
 ## Chinese (Simplified)
@@ -195,7 +195,7 @@ Promotional text: `连接了显示器？合上盖子，MacBook 照样进入睡�
 Keywords: `合盖,睡眠,合盖模式,显示器,唤醒,电池,菜单栏,规则`
 
 ```text
-连接外接显示器后，合上盖子的 MacBook 仍会保持唤醒。ClamStop 让它进入睡眠，如同未连接任何设备。
+连接外接显示器后，合上盖子的 MacBook 仍会保持唤醒。ClamStop Lite 让它进入睡眠，如同未连接任何设备。
 
 合盖即睡眠
 • 即使连接了显示器、键盘和电源适配器
@@ -219,5 +219,5 @@ Keywords: `合盖,睡眠,合盖模式,显示器,唤醒,电池,菜单栏,规则`
 保护隐私
 无需账户，不跟踪，不收集数据，不连接网络。
 
-ClamStop 仅在运行时生效：开启“登录时打开”即可随时就绪。需要 macOS 14 或更高版本。
+ClamStop Lite 仅在运行时生效：开启“登录时打开”即可随时就绪。需要 macOS 14 或更高版本。
 ```

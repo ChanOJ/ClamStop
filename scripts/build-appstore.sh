@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the sandboxed Mac App Store edition into dist/appstore/ClamStop.app (universal), signs
+# Builds the sandboxed Mac App Store edition into dist/appstore/"ClamStop Lite.app" (universal), signs
 # it and packages it as a .pkg. Never uploads anything (see scripts/upload-appstore.sh).
 # Works with the Command Line Tools alone; docs/app-store-edition.md says what needs more.
 #
@@ -34,7 +34,7 @@ fi
 CLAMSTOP_EDITION=appstore "$ROOT/scripts/build-app.sh"
 
 OUT="$DIST/appstore"
-APP="$OUT/$APP_NAME.app"
+APP="$OUT/$STORE_NAME.app"
 plist="$APP/Contents/Info.plist"
 plutil -replace CFBundleIdentifier -string "$APPSTORE_BUNDLE_ID" "$plist"
 # Export compliance: no encryption of its own.
@@ -93,12 +93,12 @@ fi
 version=$(plutil -extract CFBundleShortVersionString raw "$plist")
 build=$(plutil -extract CFBundleVersion raw "$plist")
 if [ -n "$installer" ]; then
-    pkg="$OUT/$APP_NAME-appstore-$version-$build.pkg"
+    pkg="$OUT/${STORE_NAME// /}-appstore-$version-$build.pkg"
     retry_transient 5 "timestamp|$NETWORK_ERRORS" \
         productbuild --component "$APP" /Applications --sign "$installer" --timestamp "$pkg"
     pkgutil --check-signature "$pkg"
 else
-    pkg="$OUT/$APP_NAME-appstore-$version-$build-unsigned.pkg"
+    pkg="$OUT/${STORE_NAME// /}-appstore-$version-$build-unsigned.pkg"
     productbuild --component "$APP" /Applications "$pkg"
 fi
 

@@ -11,7 +11,8 @@
 #                           without a key the app builds with updates turned off)
 #
 # With CLAMSTOP_EDITION=appstore (use scripts/build-appstore.sh, which also signs and packages),
-# assembles the Mac App Store edition unsigned into dist/appstore/: no daemon, no Sparkle.
+# assembles the Mac App Store edition unsigned into dist/appstore/ as "ClamStop Lite.app":
+# no daemon, no Sparkle.
 
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
@@ -32,10 +33,17 @@ DAEMON_PLIST=$(identifier daemonPlistName)
 
 build_flags=(-c release --arch arm64 --arch x86_64)
 appstore=
+bundle_name=$APP_NAME
 if [ "${CLAMSTOP_EDITION:-}" = appstore ]; then
     appstore=1
     DIST="$DIST/appstore"
-    build_flags+=(--scratch-path .build/appstore)
+    bundle_name=$STORE_NAME
+    scratch=.build/appstore
+    build_flags+=(--scratch-path "$scratch")
+    # The keys of the strings, for scripts/store-strings.py.
+    mkdir -p "$scratch/stringsdata"
+    build_flags+=(-Xswiftc -emit-localized-strings
+        -Xswiftc -emit-localized-strings-path -Xswiftc "$ROOT/$scratch/stringsdata")
     # Screenshot build only (build-appstore.sh never signs it for distribution): lets snapshots
     # draw switches and window buttons in color.
     if [ "${APPSTORE_SANDBOX:-1}" = 0 ]; then
@@ -46,11 +54,11 @@ if [ "${CLAMSTOP_EDITION:-}" = appstore ]; then
     cp Package.resolved "$resolved"
     trap 'cp "$resolved" "$ROOT/Package.resolved"' EXIT
 fi
-log "Building $APP_NAME $VERSION ($BUILD_NUMBER), arm64 + x86_64${appstore:+, Mac App Store edition}"
+log "Building $bundle_name $VERSION ($BUILD_NUMBER), arm64 + x86_64${appstore:+, Mac App Store edition}"
 swift build "${build_flags[@]}"
 BIN=$(swift build "${build_flags[@]}" --show-bin-path)
 
-APP="$DIST/$APP_NAME.app"
+APP="$DIST/$bundle_name.app"
 CONTENTS="$APP/Contents"
 log "Assembling $APP"
 rm -rf "$APP"
@@ -103,8 +111,15 @@ for bundle in "$BIN"/*.bundle; do
     cp -R "$bundle" "$CONTENTS/Resources/"
 done
 shopt -u nullglob
+if [ -n "$appstore" ]; then
+    python3 "$ROOT/scripts/store-strings.py" "$CONTENTS/Resources" "$ROOT/$scratch"
+fi
 
 plist="$CONTENTS/Info.plist"
+if [ -n "$appstore" ]; then
+    plutil -replace CFBundleName -string "$bundle_name" "$plist"
+    plutil -replace CFBundleDisplayName -string "$bundle_name" "$plist"
+fi
 # CFBundleShortVersionString only accepts numbers: drop any pre-release suffix.
 plutil -replace CFBundleShortVersionString -string "${VERSION%%-*}" "$plist"
 plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$plist"

@@ -118,8 +118,10 @@ extension AppModel {
     }
 
     private var problemReport: ProblemReport {
-        ProblemReport(appVersion: appVersionAndBuild, macOSVersion: SystemProbe.macOSVersion,
-                      model: SystemProbe.hardwareModel, checks: healthChecks)
+        var report = ProblemReport(appVersion: appVersionAndBuild, macOSVersion: SystemProbe.macOSVersion,
+                                   model: SystemProbe.hardwareModel, checks: healthChecks)
+        report.appName = Edition.current.appName
+        return report
     }
 
     func diagnosticsText() async -> String {
@@ -140,6 +142,7 @@ extension AppModel {
                                  facts: healthFacts, events: events, log: log,
                                  thermalLevel: .current)
         report.awake = awakeList
+        report.appName = Edition.current.appName
         return report
     }
 

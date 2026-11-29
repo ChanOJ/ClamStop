@@ -67,17 +67,17 @@ final class StoreEffects: PowerEffects {
     /// power adapter and an external screen are plugged in.
     @discardableResult func setSleepDisabled(_ disabled: Bool) -> Bool {
         Self.hold(&keepAwakeAssertion, disabled, type: kIOPMAssertPreventUserIdleSystemSleep,
-                  name: "ClamStop: Stay awake")
+                  name: "ClamStop Lite: Stay awake")
     }
 
     func setIdleSleepPrevented(_ prevented: Bool) {
         Self.hold(&idleAssertion, prevented, type: kIOPMAssertPreventUserIdleSystemSleep,
-                  name: "ClamStop: Stay awake session")
+                  name: "ClamStop Lite: Stay awake session")
     }
 
     func setDisplaySleepPrevented(_ prevented: Bool) {
         Self.hold(&displayAssertion, prevented, type: kIOPMAssertPreventUserIdleDisplaySleep,
-                  name: "ClamStop: Stay awake session")
+                  name: "ClamStop Lite: Stay awake session")
     }
 
     @discardableResult
