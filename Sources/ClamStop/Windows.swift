@@ -7,6 +7,11 @@ extension NSWindow {
     /// can turn down, for instance the first time after the app was opened in the background: the
     /// window then opened behind the app in use (seen 2026-11-28).
     func showInFront() {
+        // Development runs render out of sight and leave the focus alone.
+        if let window = self as? OffScreenWindow {
+            window.orderInOutOfSight()
+            return
+        }
         NSApp.activate()
         makeKeyAndOrderFront(nil)
         orderFrontRegardless()
@@ -22,9 +27,12 @@ final class FittedWindow {
     private var observer: AnyCancellable?
 
     init<Content: View>(title: String, model: AppModel, rootView: Content) {
-        let controller = NSHostingController(rootView: rootView)
+        // Controls drawn as in the window in use, which a development run never is.
+        let controller = NSHostingController(rootView: rootView.transformEnvironment(\.controlActiveState) {
+            if Main.isDevelopmentRun { $0 = .key }
+        })
         controller.sizingOptions = []
-        window = SettingsWindow(contentViewController: controller)
+        window = .make(contentViewController: controller)
         // Not `view.fittingSize`: it stays zero for these windows (seen on macOS 27.2).
         measure = { [unowned controller] in controller.sizeThatFits(in: $0) }
         window.title = title
@@ -72,8 +80,14 @@ final class FittedWindow {
 
 /// The settings window of an agent app has no menu bar, hence no File > Close item:
 /// handle ⌘W here (HIG: every window closes with ⌘W).
-final class SettingsWindow: NSWindow {
+class SettingsWindow: NSWindow {
     var onCommandDigit: ((Int) -> Bool)?
+
+    /// An `OffScreenWindow` in a development run.
+    static func make(contentViewController: NSViewController) -> SettingsWindow {
+        Main.isDevelopmentRun ? OffScreenWindow(contentViewController: contentViewController)
+            : SettingsWindow(contentViewController: contentViewController)
+    }
 
     /// Key codes of 1 to 9 on the digit row. The position, not the character: on a French
     /// keyboard, among others, these keys type something else without Shift, and ⌘⇧ with a

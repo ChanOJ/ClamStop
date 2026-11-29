@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 import ClamStopShared
 
 // Command-line development aids, for docs and reviews. Their flags are listed in
@@ -69,10 +70,15 @@ extension AppDelegate {
     }
 
     /// Development aid: `ClamStop --snapshot /path/to/file.png [--tab name]
-    /// [--show-help [agent]] [--welcome step] [--until] [--journal] [--awake]` renders the visible windows to
-    /// PNG files (no Screen Recording permission needed), for docs and reviews.
+    /// [--show-help [agent]] [--welcome step] [--until] [--journal] [--awake] [--edit-rule]` renders
+    /// a window to a PNG file and quits (no Screen Recording permission needed), for docs and
+    /// reviews. Nothing shows on screen (`OffScreenWindow`). A development run
+    /// without `--snapshot` has nothing to do and quits too.
     func snapshotIfRequested() {
-        guard let path = Self.argument(after: "--snapshot") else { return }
+        guard let path = Self.argument(after: "--snapshot") else {
+            if Main.isDevelopmentRun { NSApp.terminate(nil) }
+            return
+        }
         let args = CommandLine.arguments
         let url = URL(fileURLWithPath: path)
         // SwiftUI only builds its accessibility tree for an assistive technology.
@@ -82,7 +88,18 @@ extension AppDelegate {
                           with: NSNumber(value: true), with: "AXEnhancedUserInterface")
         }
         #endif
-        if let step = Self.argument(after: "--welcome").flatMap(Int.init) {
+        // A popover or a sheet would be placed on screen: its content gets a window of its own.
+        var contentWindow: FittedWindow?
+        if args.contains("--show-help") {
+            contentWindow = FittedWindow(title: "ClamStop", model: model, rootView: args.contains("agent")
+                                         ? AnyView(AgentHelpView()) : AnyView(LidHelpView()))
+        } else if args.contains("--edit-rule") {
+            contentWindow = FittedWindow(title: "ClamStop", model: model,
+                                         rootView: RuleEditor(model: model))
+        }
+        if let contentWindow {
+            contentWindow.show()
+        } else if let step = Self.argument(after: "--welcome").flatMap(Int.init) {
             model.firstRunStep = step
             if args.contains("agents") { model.firstRunChoice = .agents }
             showWelcome()
@@ -95,17 +112,12 @@ extension AppDelegate {
         } else {
             showSettings()
         }
-        if args.contains("--show-help") {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                if args.contains("agent") {
-                    self.model.showAgentHelp = true
-                } else {
-                    self.model.showLidHelp = true
-                }
+        // Each window (normally one) to file.png, file.1.png, …
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [contentWindow] in
+            defer {
+                withExtendedLifetime(contentWindow) {}
+                NSApp.terminate(nil)
             }
-        }
-        // Each visible window (settings, popover) to file.png, file.1.png, …
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
             let windows = NSApp.windows.filter { $0.isVisible && $0.contentView != nil && $0.frame.width > 50 }
             for (index, window) in windows.enumerated() {
                 guard let view = window.contentView?.superview,

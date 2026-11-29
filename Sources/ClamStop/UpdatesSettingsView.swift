@@ -35,9 +35,14 @@ final class UpdaterModel: NSObject, ObservableObject {
         #if canImport(Sparkle)
         let key = Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") as? String ?? ""
         guard controller == nil, !key.isEmpty else { return }
-        let controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil,
-                                                      userDriverDelegate: self)
+        // Not started in a development run: no check, and no Sparkle window on screen.
+        let controller = SPUStandardUpdaterController(startingUpdater: !Main.isDevelopmentRun,
+                                                      updaterDelegate: nil, userDriverDelegate: self)
         self.controller = controller
+        guard !Main.isDevelopmentRun else {
+            canCheckForUpdates = true  // drawn as in the running app
+            return
+        }
         canCheckObserver = controller.updater.observe(\.canCheckForUpdates, options: [.initial, .new]) { [weak self] updater, _ in
             let value = updater.canCheckForUpdates
             Task { @MainActor in self?.canCheckForUpdates = value }
@@ -63,6 +68,7 @@ final class UpdaterModel: NSObject, ObservableObject {
 
     func checkForUpdates() {
         #if canImport(Sparkle)
+        guard !Main.isDevelopmentRun else { return }
         NSApp.activate()
         controller?.checkForUpdates(nil)
         #endif

@@ -15,7 +15,7 @@ enum Main {
             exit(0)  // never fail or block the agent
         }
         #endif
-        guard args.contains(where: developmentRunFlags.contains) else {
+        guard isDevelopmentRun else {
             ClamStopApp.main()
             return
         }
@@ -24,12 +24,17 @@ enum Main {
         // (seen 2026-11-27).
         MainActor.assumeIsolated {
             let delegate = AppDelegate()
+            NSApplication.shared.setActivationPolicy(.accessory)
             NSApplication.shared.delegate = delegate
             withExtendedLifetime(delegate) { NSApplication.shared.run() }
         }
     }
 
-    /// Development aids that show windows or write images (see `AppDelegate`).
+    /// A run for previews or images: no menu bar item, and nothing ever shows on screen or
+    /// takes the focus (the user works on this Mac meanwhile).
+    static let isDevelopmentRun = CommandLine.arguments.contains(where: developmentRunFlags.contains)
+
+    /// Development aids that render windows or write images (see `AppDelegate`).
     private static let developmentRunFlags: Set<String> = [
         "--preview-settings", "--preview-approval", "--snapshot", "--export-icons",
         "--export-illustration", "--export-diagnostics",
