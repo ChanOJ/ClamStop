@@ -38,6 +38,17 @@ framework, no Sparkle keys, no private framework or command in the binary, sandb
 only. `dist/ClamStop.app` (full edition) is left alone, and nothing needs installing: open the
 app from `dist/appstore/`.
 
+Without `VERSION`, the version comes from the latest `v*` tag. For a release candidate:
+
+```bash
+VERSION=1.0.0-rc.1 scripts/build-appstore.sh
+```
+
+The app and the package then carry `1.0.0`: `CFBundleShortVersionString` takes numbers only, so
+candidates differ by their build number (the number of commits). The App Store workflow has no
+version field: tag the commit before running it. Pushing a `v*` tag also starts the full
+edition's release workflow, which waits for approval.
+
 | Variable | Use |
 |---|---|
 | `APPSTORE_IDENTITY` | "Apple Distribution" certificate |
@@ -87,14 +98,41 @@ tried). `notarytool` is not used: the Store does not notarize.
   build had no notification permission); lid close on battery; Stay Awake and rules on a real Mac;
   behavior after App Nap (hours idle); open at login; a TestFlight install.
 
-Lid test (external screen and power adapter plugged in; set the full edition to "Do what macOS
-does" first, or quit it): open `dist/appstore/ClamStop Lite.app`, choose "Sleep, even with a screen
-plugged in", close the lid, open it after 30 s, then check that the reason is "Software Sleep"
-with the app's process ID:
+### Testing a release candidate (local build)
+
+Version 1.0.0 is tested on the local sandboxed build, without TestFlight (decided 2026-11-29).
+Run these on the candidate, including what already passed on an earlier build.
+
+1. Quit ClamStop (full edition) and any running ClamStop Lite: both editions would act on the lid.
+2. Build with the candidate's `VERSION` (see [Build](#build)), then:
+
+   ```bash
+   open "dist/appstore/ClamStop Lite.app"
+   ```
+
+3. Choose "Sleep, even with a screen plugged in" and allow notifications.
+
+| Test | Expected |
+|---|---|
+| External screen and power adapter plugged in, close the lid for 30 s | "Software Sleep" with the app's process ID; wakes on lid open, no second sleep |
+| Same on battery, without the screen | The Mac sleeps and wakes normally |
+| After those cycles | Sleep journal lists lid, sleep and wake; notices arrive |
+| Sleep report turned on (Diagnostics tab, off by default), then a sleep of 4 h or more | Sleep report on wake |
+| Stay Awake, lid open, then lid closed with screen and adapter | No sleep while the session runs |
+| Stay Awake, lid closed on battery | The Mac sleeps: this edition cannot prevent it |
+| A rule (external screen or time window) | Applied when its condition changes |
+| A night idle, then close the lid | Still sleeps the Mac (App Nap) |
+| Open at login, then log out and in | The app starts; turn the setting off afterwards |
+| Diagnostics | Report says ClamStop Lite; the e-mail opens prefilled |
+
+After a lid test:
 
 ```bash
 pmset -g log | grep -E "Entering Sleep" | tail -3
 ```
+
+When done, quit ClamStop Lite and reopen ClamStop. A local build does not check the distribution
+signature, the provisioning profile, installation from the Store or Apple's upload checks.
 
 ## Name
 
@@ -208,12 +246,14 @@ in Proton Pass; commit none.
 
 Without CI: build with the three `APPSTORE_*` variables, then drop the `.pkg` into Transporter.
 
-### 5. TestFlight
+### 5. TestFlight (optional)
+
+Not planned for 1.0.0, which is tested on the local build ([above](#testing-a-release-candidate-local-build)).
+To check the uploaded build as installed by Apple's tools:
 
 1. **TestFlight > Internal Testing > +**: a group with yourself; add the build.
 2. Install it with the TestFlight app. Quit ClamStop first: both would act on the lid.
-3. Run the "not verified yet" tests: lid close with screen and adapter, on battery, Stay Awake,
-   a rule, open at login, a night idle, then Diagnostics.
+3. Run the [release candidate tests](#testing-a-release-candidate-local-build) on it.
 4. External testers need a short Beta App Review; not required for submission.
 
 ### 6. Product page and submission
@@ -241,7 +281,7 @@ Without CI: build with the three `APPSTORE_*` variables, then drop the `.pkg` in
    `APPSTORE_SANDBOX=0`.)
 3. **Support URL**: the Store help page. **Marketing URL**: leave empty (the home page offers the
    full edition and donations). **Copyright**: `2026 MACH 73` (confirm the owner to name).
-4. **Build**: select the TestFlight build.
+4. **Build**: select the uploaded build.
 5. **App Review Information**: your contact; **Sign-in required** off; notes below.
 6. **Version Release**: **Manually release this version**.
 7. **Add for Review**, then **Submit for Review**.
