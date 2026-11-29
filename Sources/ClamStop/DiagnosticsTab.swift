@@ -45,7 +45,9 @@ private struct JournalSection: View {
                     .accessibilityLabel("Show what keeps my Mac awake")
             }
             OptionRow(title: "Sleep journal",
-                      note: "When the lid closed and opened, when your Mac slept, woke and hibernated, and the battery used. Kept for 30 days, on this Mac only.") {
+                      note: Edition.current.hasBackgroundService
+                          ? "When the lid closed and opened, when your Mac slept, woke and hibernated, and the battery used. Kept for 30 days, on this Mac only."
+                          : "When the lid closed and opened, when your Mac slept and woke, and the battery used. Kept for 30 days, on this Mac only.") {
                 Button("Show…") { model.onShowJournal() }
                     .accessibilityLabel("Show the sleep journal")
                     .disabled(!model.serviceRunning)
@@ -81,7 +83,9 @@ private struct ReportSection: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Report a problem")
                     .accessibilityAddTraits(.isHeader)
-                Footnote("The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it.")
+                Footnote(Edition.current.hasBackgroundService
+                         ? "The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it."
+                         : "The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it.")
                 if Edition.current == .full {
                     Footnote("GitHub needs an account, and its issues are public.")
                 }
@@ -231,6 +235,10 @@ private struct HealthRow: View {
         case .appSeen:
             return String(localized: "ClamStop does nothing until it does. Quit ClamStop, then open it again.")
         case .sleepDisabled:
+            // The Store edition asks nobody to run commands as administrator.
+            guard Edition.current.hasBackgroundService else {
+                return String(localized: "Another tool or setting turned sleep off on this Mac: closing the lid cannot put it to sleep.")
+            }
             return String(localized: "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: \(Self.enableSleepCommand)")
         case .hibernateMode:
             return String(localized: "If you did not choose this “hibernatemode”, restore it in Terminal: \(Self.hibernateCommand)")
@@ -259,7 +267,7 @@ private struct HealthRow: View {
             Button("Reinstall Background Service") { model.reinstallService() }
         case .scheduledWake:
             Button("Reinstall Background Service") { model.reinstallService() }
-        case .sleepDisabled:
+        case .sleepDisabled where Edition.current.hasBackgroundService:
             copyButton(Self.enableSleepCommand)
         case .hibernateMode:
             copyButton(Self.hibernateCommand)

@@ -19,7 +19,13 @@ extension AppModel {
             agentsMissingHooks: agentsMissingHooks.map(\.displayName))
     }
 
-    var healthChecks: [HealthCheck] { HealthCheck.evaluate(healthFacts) }
+    var healthChecks: [HealthCheck] {
+        let checks = HealthCheck.evaluate(healthFacts)
+        guard !Edition.current.hasBackgroundService else { return checks }
+        // Nothing to check about a service, hibernation, agents or where the Store installs apps.
+        let shown: Set<HealthCheck.Kind> = [.sleepDisabled, .notifications, .openAtLogin, .menuBarIcon]
+        return checks.filter { shown.contains($0.kind) }
+    }
 
     private var serviceHealth: ServiceHealth {
         switch serviceState {
@@ -35,7 +41,7 @@ extension AppModel {
     /// Read again what the app does not already follow: macOS sleep settings and notifications.
     func readHealthFacts() async {
         if Self.previewSettings {
-            systemState = SystemSleepState(sleepDisabled: true, hibernateMode: HibernateMode.default)
+            systemState = SystemSleepState(sleepDisabled: Edition.current.hasBackgroundService, hibernateMode: HibernateMode.default)
             notificationAccess = .allowed
             launchAtLogin = true
             return
@@ -112,8 +118,10 @@ extension AppModel {
     }
 
     private var problemReport: ProblemReport {
-        ProblemReport(appVersion: appVersionAndBuild, macOSVersion: SystemProbe.macOSVersion,
-                      model: SystemProbe.hardwareModel, checks: healthChecks)
+        var report = ProblemReport(appVersion: appVersionAndBuild, macOSVersion: SystemProbe.macOSVersion,
+                                   model: SystemProbe.hardwareModel, checks: healthChecks)
+        report.appName = Edition.current.appName
+        return report
     }
 
     func diagnosticsText() async -> String {
@@ -134,6 +142,7 @@ extension AppModel {
                                  facts: healthFacts, events: events, log: log,
                                  thermalLevel: .current)
         report.awake = awakeList
+        report.appName = Edition.current.appName
         return report
     }
 

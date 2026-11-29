@@ -55,6 +55,9 @@ extension AppModel {
     var lidLineOverridden: Bool {
         statusIsOK && status?.lidPlan?.action != .stayAwake
             && (status?.sleepDisabledByClamStop == true || status?.keepingAwake == true)
+            // The Store edition only holds a closed lid with the adapter and a screen.
+            && (Edition.current.hasBackgroundService
+                || (status?.onPowerAdapter == true && DaemonClient.externalDisplayConnected))
     }
 
     /// Watched apps that hold the Mac awake.

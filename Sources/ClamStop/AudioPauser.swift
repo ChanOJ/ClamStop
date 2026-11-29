@@ -1,3 +1,5 @@
+#if !APPSTORE
+// Full edition only.
 import CoreAudio
 import Foundation
 import IOKit
@@ -92,3 +94,4 @@ final class AudioPauser {
         return running != 0
     }
 }
+#endif

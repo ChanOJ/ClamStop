@@ -9,13 +9,17 @@ struct WelcomeView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("Step \(model.firstRunStep) of 3")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            switch model.firstRunStep {
-            case 2: approvalStep
-            case 3: hibernationStep
-            default: lidStep
+            if Edition.current.hasBackgroundService {
+                Text("Step \(model.firstRunStep) of 3")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                switch model.firstRunStep {
+                case 2: approvalStep
+                case 3: hibernationStep
+                default: lidStep
+                }
+            } else {
+                storeStep
             }
         }
         .padding(28)
@@ -51,6 +55,45 @@ struct WelcomeView: View {
                     .keyboardShortcut(.defaultAction)
             }
         }
+    }
+
+    // MARK: Store edition: one screen
+
+    private var storeStep: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            heading("What should happen when you close the lid?",
+                    detail: "You can change this at any time in Settings.")
+            VStack(spacing: 10) {
+                ChoiceCard(
+                    symbol: "moon.zzz",
+                    title: "Sleep, even when a screen is plugged in",
+                    detail: "Like a MacBook with nothing connected: close the lid and it sleeps.",
+                    recommended: true,
+                    isSelected: model.firstRunChoice == .sleep
+                ) { model.firstRunChoice = .sleep }
+                ChoiceCard(
+                    symbol: "laptopcomputer",
+                    title: "Do what macOS does",
+                    detail: "ClamStop does nothing when you close the lid.",
+                    isSelected: model.firstRunChoice == .macOS
+                ) { model.firstRunChoice = .macOS }
+            }
+            Text("ClamStop works while it runs: look for its icon in the menu bar.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            HStack {
+                Spacer()
+                Button("Done") { finish() }
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+    }
+
+    private func finish() {
+        model.pendingFirstRun = FirstRunResult(choice: model.firstRunChoice,
+                                               hibernateDelayMinutes: model.firstRunDelay)
+        model.applyPendingFirstRun()
+        close()
     }
 
     // MARK: Screen 2
@@ -123,13 +166,8 @@ struct WelcomeView: View {
             HStack {
                 Button("Back") { model.firstRunStep = model.serviceRunning ? 1 : 2 }
                 Spacer()
-                Button("Done") {
-                    model.pendingFirstRun = FirstRunResult(choice: model.firstRunChoice,
-                                                           hibernateDelayMinutes: model.firstRunDelay)
-                    model.applyPendingFirstRun()
-                    close()
-                }
-                .keyboardShortcut(.defaultAction)
+                Button("Done") { finish() }
+                    .keyboardShortcut(.defaultAction)
             }
         }
     }
@@ -162,7 +200,7 @@ struct AboutTab: View {
                 .resizable()
                 .frame(width: 96, height: 96)
                 .accessibilityHidden(true)
-            Text(verbatim: "ClamStop")
+            Text(verbatim: Edition.current.appName)
                 .font(.title.bold())
             Text("Version \(version)")
                 .foregroundStyle(.secondary)
@@ -177,6 +215,7 @@ struct AboutTab: View {
                     Link("Vote for features", destination: Links.featureVote)
                 } else {
                     Link("Help", destination: Links.help)
+                    Link("Privacy Policy", destination: Links.privacy)
                 }
             }
             .padding(.top, 4)

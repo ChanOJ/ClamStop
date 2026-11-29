@@ -4,6 +4,8 @@
 import Foundation
 
 public struct ProblemReport: Sendable {
+    /// Name of the edition that wrote the report.
+    public var appName = "ClamStop"
     public var appVersion: String
     public var macOSVersion: String
     public var model: String
@@ -16,11 +18,11 @@ public struct ProblemReport: Sendable {
         self.checks = checks
     }
 
-    public var subject: String { "ClamStop \(appVersion): problem report" }
+    public var subject: String { "\(appName) \(appVersion): problem report" }
 
     private var summary: [String] {
         let failed = checks.filter(\.failed).map { "\($0.kind.rawValue) (\($0.level.rawValue))" }
-        return ["ClamStop \(appVersion), macOS \(macOSVersion), \(model)",
+        return ["\(appName) \(appVersion), macOS \(macOSVersion), \(model)",
                 "Failed checks: \(failed.isEmpty ? "none" : failed.joined(separator: ", "))"]
     }
 

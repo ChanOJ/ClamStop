@@ -5,6 +5,8 @@ import ClamStopShared
 import Foundation
 
 public struct DiagnosticsReport: Sendable {
+    /// Name of the edition that wrote the report.
+    public var appName = "ClamStop"
     public var date: Date
     public var appVersion: String
     public var macOSVersion: String
@@ -43,9 +45,9 @@ public struct DiagnosticsReport: Sendable {
     /// The whole report, with the home folder written `~`. Beyond the limits, the oldest log lines
     /// go first.
     public func text(home: String, characterLimit: Int = Self.characterLimit) -> String {
-        var head = ["ClamStop diagnostics",
+        var head = ["\(appName) diagnostics",
                     "Date: \(Self.format(date))",
-                    "ClamStop: \(appVersion)",
+                    "\(appName): \(appVersion)",
                     "macOS: \(macOSVersion)",
                     "Mac: \(model)"]
         let status = facts.status
@@ -67,14 +69,14 @@ public struct DiagnosticsReport: Sendable {
         if let system = facts.system {
             head.append("SleepDisabled: \(system.sleepDisabled.map(String.init) ?? "unknown")")
             head.append("hibernatemode: \(system.hibernateMode.map(String.init) ?? "unknown")")
-            head.append("ClamStop wakes: \(system.scheduledWakes.map(Self.format).joined(separator: ", ").orNone)")
+            head.append("\(appName) wakes: \(system.scheduledWakes.map(Self.format).joined(separator: ", ").orNone)")
         } else {
             head.append("not read")
         }
 
         if let awake {
             head += ["", "## Holding sleep off"]
-            head += Self.lines(awake, now: date)
+            head += Self.lines(awake, now: date, appName: appName)
         }
 
         // The status holds the settings; its notices are in the journal and the log already.
@@ -137,7 +139,7 @@ public struct DiagnosticsReport: Sendable {
         return String(decoding: data, as: UTF8.self)
     }
 
-    private static func lines(_ awake: AwakeList, now: Date) -> [String] {
+    private static func lines(_ awake: AwakeList, now: Date, appName: String) -> [String] {
         func age(_ since: Date) -> String { "for \(max(0, Int(now.timeIntervalSince(since) / 60))) min" }
         func line(_ holder: AwakeList.Holder) -> String {
             let kinds = [holder.keepsMac ? "mac" : nil, holder.keepsScreen ? "screen" : nil]
@@ -145,10 +147,10 @@ public struct DiagnosticsReport: Sendable {
         }
         var lines = awake.clamStop.map { reason in
             switch reason {
-            case .session(let since, _): "ClamStop session \(age(since))"
-            case .agents(let names, let since): "ClamStop agents \(names.joined(separator: ", ")) \(age(since))"
-            case .apps(let names): "ClamStop watched apps \(names.joined(separator: ", "))"
-            case .rule: "ClamStop rule"
+            case .session(let since, _): "\(appName) session \(age(since))"
+            case .agents(let names, let since): "\(appName) agents \(names.joined(separator: ", ")) \(age(since))"
+            case .apps(let names): "\(appName) watched apps \(names.joined(separator: ", "))"
+            case .rule: "\(appName) rule"
             }
         }
         if awake.sleepDisabledElsewhere { lines.append("disablesleep on") }

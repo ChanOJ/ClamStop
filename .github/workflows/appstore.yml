@@ -1,0 +1,91 @@
+name: App Store
+
+# "Run workflow" builds the sandboxed Mac App Store edition and its .pkg. It uploads to App Store
+# Connect only when "upload" is ticked; nothing is ever submitted for review from here.
+#
+# The secrets (docs/app-store-edition.md) live in the "appstore" environment: allow main and v*
+# tags only, and require a reviewer, so that every run waits for an approval. Without them (a
+# fork, or before the certificates exist) the build is signed ad-hoc and the upload is skipped.
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload the build to App Store Connect
+        type: boolean
+        default: false
+      build_number:
+        description: Build number (empty = number of commits; each upload needs a higher one)
+        type: string
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: appstore
+  cancel-in-progress: false
+
+jobs:
+  appstore:
+    name: Build and package
+    runs-on: macos-26
+    timeout-minutes: 60
+    environment: appstore # holds the App Store secrets
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # tags and commit count give the version
+          persist-credentials: false
+
+      # Only what went through main is uploaded.
+      - name: Check that the commit is on main
+        if: inputs.upload
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
+            echo "::error::$GITHUB_REF_NAME is not a commit of main: not uploaded."
+            exit 1
+          }
+
+      # Fails instead of silently resolving something else than Package.resolved.
+      - name: Resolve the pinned dependencies
+        run: swift package --force-resolved-versions resolve
+
+      - name: Test
+        run: scripts/test.sh
+
+      - name: Import the certificates and profile
+        env:
+          APPSTORE_CERTIFICATES_P12_BASE64: ${{ secrets.APPSTORE_CERTIFICATES_P12_BASE64 }}
+          APPSTORE_CERTIFICATES_PASSWORD: ${{ secrets.APPSTORE_CERTIFICATES_PASSWORD }}
+          APPSTORE_PROFILE_BASE64: ${{ secrets.APPSTORE_PROFILE_BASE64 }}
+        run: scripts/import-appstore-certificates.sh
+
+      - name: Build, sign, package and check
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: scripts/build-appstore.sh
+
+      - name: Keep the package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ClamStopLite-appstore
+          path: dist/appstore/*.pkg
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload to App Store Connect
+        if: inputs.upload
+        env:
+          APPSTORE_API_KEY_P8_BASE64: ${{ secrets.APPSTORE_API_KEY_P8_BASE64 }}
+          APPSTORE_API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          APPSTORE_API_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+        run: scripts/upload-appstore.sh dist/appstore/*.pkg
+
+      - name: Delete the signing keychain and profile
+        if: always()
+        run: |
+          if [ -n "${APPSTORE_KEYCHAIN:-}" ] && [ -f "$APPSTORE_KEYCHAIN" ]; then
+            security delete-keychain "$APPSTORE_KEYCHAIN"
+          fi
+          rm -f "${RUNNER_TEMP:?}/clamstop.provisionprofile"

@@ -1,10 +1,33 @@
 import Foundation
 import IOKit.pwr_mgt
+#if APPSTORE
+import OSLog
+#endif
 import ClamStopAppCore
 import ClamStopShared
 
 /// What the health check and the diagnostics read from macOS, without root (spec H4).
 enum SystemProbe {
+    #if APPSTORE
+    static func sleepState() async -> SystemSleepState {
+        SystemSleepState(sleepDisabled: StoreEffects.rootDomainProperty("SleepDisabled") as? Bool ?? false)
+    }
+
+    /// ClamStop's lines of the unified log since it started: the sandbox only reads its own
+    /// process.
+    static func recentLog() async -> Result<String, DiagnosticsReport.LogUnavailable> {
+        do {
+            let store = try OSLogStore(scope: .currentProcessIdentifier)
+            let predicate = NSPredicate(format: "subsystem == %@", ClamStopID.appBundleID)
+            let lines = try store.getEntries(at: store.position(date: Date() - 3600), matching: predicate)
+                .compactMap { $0 as? OSLogEntryLog }
+                .map { "\($0.date.ISO8601Format()) \($0.category): \($0.composedMessage)" }
+            return .success(lines.joined(separator: "\n"))
+        } catch {
+            return .failure(.init(error.localizedDescription))
+        }
+    }
+    #else
     static func sleepState() async -> SystemSleepState {
         let output = await run("/usr/bin/pmset", ["-g"], timeout: 10)
         let events = IOPMCopyScheduledPowerEvents()?.takeRetainedValue() as? [[String: Any]] ?? []
@@ -18,6 +41,7 @@ enum SystemProbe {
         await run("/usr/bin/log", ["show", "--last", "1h", "--style", "compact",
                                    "--predicate", "subsystem == \"\(ClamStopID.appBundleID)\""], timeout: 30)
     }
+    #endif
 
     /// "Mac17,1".
     static var hardwareModel: String {
@@ -33,6 +57,7 @@ enum SystemProbe {
         ProcessInfo.processInfo.operatingSystemVersionString.replacingOccurrences(of: "Version ", with: "")
     }
 
+    #if !APPSTORE
     /// Standard output of a command, stopped after `timeout`.
     private static func run(_ path: String, _ arguments: [String],
                             timeout: TimeInterval) async -> Result<String, DiagnosticsReport.LogUnavailable> {
@@ -69,4 +94,5 @@ enum SystemProbe {
             }
         }
     }
+    #endif
 }
