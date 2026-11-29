@@ -233,6 +233,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         notifier.onOpenJournal = { [weak self] in self?.showJournalFromNotification() }
         notifier.onClick = { [weak self] in self?.notificationClicked = Date() }
         notifier.onExtendSession = { [model] in model.extendSession() }
+        notifier.onWaiveBatteryFloor = { [model] in model.waiveBatteryFloor() }
         model.onSleepReport = { [notifier] in notifier.sleepEnded($0) }
         notifier.start()
         model.onApprovalReminder = { [notifier] in notifier.serviceStillNeedsApproval() }

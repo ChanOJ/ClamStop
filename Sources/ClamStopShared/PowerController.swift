@@ -91,6 +91,12 @@ public final class PowerController {
     private var idleSleepPending = false
     private var idleCheckScheduled = false
     public static let idleCheckInterval: TimeInterval = 60
+    /// Warn this many points above the battery floor.
+    public static let batteryWarningMargin = 5
+    /// "Don't Sleep" in the battery warning: the floor is ignored until the power adapter is
+    /// connected or ClamStop stops keeping the Mac awake.
+    public private(set) var batteryFloorWaived = false
+    private var batteryWarned = false
     public private(set) var lastLidDecision: String?
     /// "Stay awake" session from the menu (spec C1, C2), nil when none runs.
     public private(set) var session: StayAwakeSession?
@@ -189,9 +195,17 @@ public final class PowerController {
     }
 
     /// What to do with the lid closed, now.
+    /// The settings the guards use: without the battery floor while the user waived it.
+    private var guardSettings: ClamStopSettings {
+        guard batteryFloorWaived else { return settings }
+        var waived = settings
+        waived.batteryFloorPercent = ClamStopSettings.noBatteryFloor
+        return waived
+    }
+
     public func decide(agentsWorking working: Bool? = nil, mayStayAwake: Bool = true) -> LidDecision {
         guard appRunning else { return .leaveAlone(reason: "app not running") }
-        return SleepPolicy.decide(settings: settings, context: context(),
+        return SleepPolicy.decide(settings: guardSettings, context: context(),
                            agentsWorking: working ?? agentsWorking, sessionActive: session != nil,
                            agentTimeUp: agentTimeUp, mayStayAwake: mayStayAwake, appsWorking: appsWorking)
     }
@@ -365,14 +379,9 @@ public final class PowerController {
     /// Check the decision again: agents, battery, heat or settings changed, or the time limit
     /// passed. Called on agent events and on each agent probe tick.
     public func reevaluate(trigger: String) {
-        // Battery floor (spec E1): ends a session even with the lid open.
-        if session != nil, !effects.isLidClosed() {
-            let context = effects.powerContext()
-            if !context.onPowerAdapter, let percent = context.batteryPercent, percent < settings.batteryFloorPercent {
-                endSession(reason: "battery below \(settings.batteryFloorPercent) %")
-                notify(.sessionEnded, .batteryFloor, value: settings.batteryFloorPercent)
-            }
-        }
+        checkBatteryWarning()
+        // The battery floor (spec E1) is a closed-lid guard, like the others (user's call,
+        // 2026-11-29): with the lid open, a session runs until its end or a sleep.
         updateSleepPrevention()
         guard keepingAwake else { return }
         guard effects.isLidClosed() else {
@@ -833,6 +842,34 @@ public final class PowerController {
             startKeepingAwake()
         }
         reevaluate(trigger: "session started")
+    }
+
+    /// Notify once when the battery comes within `batteryWarningMargin` points of the floor while
+    /// ClamStop keeps the Mac awake with the lid closed and an external screen shows it.
+    /// The warning and the waiver end with the power adapter or with staying awake.
+    private func checkBatteryWarning() {
+        let context = effects.powerContext()
+        let holding = session != nil || keepingAwake || state.sleepDisabledByClamStop == true
+        guard holding, !context.onPowerAdapter else {
+            if batteryFloorWaived { log("battery floor applies again") }
+            batteryFloorWaived = false
+            batteryWarned = false
+            return
+        }
+        let floor = settings.batteryFloorPercent
+        guard !batteryWarned, !batteryFloorWaived, floor > ClamStopSettings.noBatteryFloor,
+              let percent = context.batteryPercent, percent <= floor + Self.batteryWarningMargin, percent >= floor,
+              effects.isLidClosed(), context.externalDisplay else { return }
+        batteryWarned = true
+        notify(.batteryWarning, .batteryFloor, value: floor)
+    }
+
+    /// "Don't Sleep" in the battery warning.
+    public func waiveBatteryFloor() {
+        guard !batteryFloorWaived else { return }
+        batteryFloorWaived = true
+        log("battery floor waived until the power adapter is connected")
+        reevaluate(trigger: "battery floor waived")
     }
 
     /// "Turn Off" from the menu.

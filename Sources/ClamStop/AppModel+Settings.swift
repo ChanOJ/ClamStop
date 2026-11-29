@@ -88,6 +88,11 @@ extension AppModel {
         update { try await $0.stopSession() }
     }
 
+    /// "Don't Sleep" in the battery warning.
+    func waiveBatteryFloor() {
+        update { try await $0.waiveBatteryFloor() }
+    }
+
     /// Durations offered in the "Stay Awake" menu, in minutes.
     static let sessionDurations = [5, 10, 15, 30, 60, 120, 300, 480]
 

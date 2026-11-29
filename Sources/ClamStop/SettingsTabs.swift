@@ -179,7 +179,7 @@ private struct BatteryLevelSection: View {
     var body: some View {
         Section {
             OptionRow(title: "Sleep when the battery falls below",
-                      note: "Ends staying awake with the lid closed, and Stay Awake from the menu, to keep enough battery.",
+                      note: "Ends staying awake with the lid closed, to keep enough battery.",
                       recommended: true) {
                 Picker("Sleep when the battery falls below", selection: setting(model, \.batteryFloorPercent)) {
                     Text("Disabled").tag(ClamStopSettings.noBatteryFloor)

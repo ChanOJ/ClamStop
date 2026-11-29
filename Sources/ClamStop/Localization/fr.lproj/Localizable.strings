@@ -128,7 +128,7 @@
 "Edit rule: %@" = "Modifier la règle : %@";
 "Edit…" = "Modifier…";
 "Ends staying awake with the lid closed after this time." = "Met fin au maintien en éveil capot fermé après cette durée.";
-"Ends staying awake with the lid closed, and Stay Awake from the menu, to keep enough battery." = "Met fin au maintien en éveil capot fermé, et à Maintenir en éveil du menu, pour garder assez de batterie.";
+"Ends staying awake with the lid closed, to keep enough battery." = "Met fin au maintien en éveil capot fermé, pour garder assez de batterie.";
 "Ends the next day. The days are those it starts on." = "Se termine le lendemain. Les jours sont ceux où la plage commence.";
 "Every day" = "Tous les jours";
 "External screen" = "Écran externe";
@@ -480,3 +480,8 @@
 "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S : Suspendre l’activité. ⇧⌃⌘S : Mettre en hibernation. Dans toutes les apps.";
 "⌃⌘S: Sleep Now. In every app." = "⌃⌘S : Suspendre l’activité. Dans toutes les apps.";
 "These settings apply when the lid is closed" = "Ces réglages s’appliquent capot fermé";
+
+/* Battery warning */
+"Don't Sleep" = "Ne pas suspendre";
+"The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "La batterie approche de %lld %% : ClamStop laissera alors votre Mac se mettre en veille. Choisissez « Ne pas suspendre » pour le garder éveillé jusqu’à ce que vous branchiez l’adaptateur secteur.";
+"Your Mac will sleep soon" = "Votre Mac va bientôt se mettre en veille";

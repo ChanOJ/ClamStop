@@ -128,7 +128,7 @@
 "Edit rule: %@" = "ルールを編集: %@";
 "Edit…" = "編集…";
 "Ends staying awake with the lid closed after this time." = "この時間が過ぎると、ふたを閉じた状態のスリープ防止を終了します。";
-"Ends staying awake with the lid closed, and Stay Awake from the menu, to keep enough battery." = "バッテリーを残すため、ふたを閉じた状態でのスリープ防止と、メニューの“スリープ防止”を終了します。";
+"Ends staying awake with the lid closed, to keep enough battery." = "ふたを閉じたままスリープしない状態を終了し、バッテリー残量を確保します。";
 "Ends the next day. The days are those it starts on." = "翌日に終了します。曜日は開始する日を指します。";
 "Every day" = "毎日";
 "External screen" = "外部ディスプレイ";
@@ -480,3 +480,8 @@
 "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S：今すぐスリープ。⇧⌃⌘S：今すぐハイバネーション。どのAppでも使えます。";
 "⌃⌘S: Sleep Now. In every app." = "⌃⌘S：今すぐスリープ。どのAppでも使えます。";
 "These settings apply when the lid is closed" = "これらの設定は、ふたを閉じているときに適用されます";
+
+/* Battery warning */
+"Don't Sleep" = "スリープしない";
+"The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "バッテリー残量が%lld%%に近づいています。その時点でClamStopはMacをスリープさせます。電源アダプタを接続するまでスリープさせないには、“スリープしない”を選んでください。";
+"Your Mac will sleep soon" = "まもなくMacがスリープします";

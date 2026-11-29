@@ -111,6 +111,10 @@ final class DaemonClient {
         try await call { $0.stopSession(reply: $1) }
     }
 
+    func waiveBatteryFloor() async throws -> DaemonStatus {
+        try await call { $0.waiveBatteryFloor(reply: $1) }
+    }
+
     func sleepLog() async throws -> [SleepEvent] {
         try await withCheckedThrowingContinuation { continuation in
             let once = Once()

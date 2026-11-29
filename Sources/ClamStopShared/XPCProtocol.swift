@@ -24,6 +24,8 @@ import Foundation
     /// "Stay awake" from the menu: `seconds` > 0 for a duration, 0 until turned off.
     func startSession(seconds: Double, reply: @escaping (Data) -> Void)
     func stopSession(reply: @escaping (Data) -> Void)
+    /// "Don't Sleep" in the battery warning notification.
+    func waiveBatteryFloor(reply: @escaping (Data) -> Void)
     /// The app's status poll: also says the app runs. The daemon watches the caller's process and
     /// stays inactive while no app process is alive (not called by `--agent-hook`).
     /// `externalDisplay`: a screen other than the built-in one is connected (rules, spec D1).
