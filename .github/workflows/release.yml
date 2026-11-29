@@ -39,15 +39,17 @@ jobs:
     with:
       swift-scope: full
 
+  # Builds, signs and notarizes with the release secrets, but cannot write to the repository:
+  # the `publish` job, which has no secret, creates the GitHub Release from its artifact.
   release:
-    name: Build and publish
+    name: Build and sign
     needs: codeql
     if: ${{ !cancelled() && (needs.codeql.result == 'success' || needs.codeql.result == 'skipped') }}
     runs-on: macos-26
     timeout-minutes: 90
     environment: release # holds the signing secrets
     permissions:
-      contents: write # create the GitHub Release
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -145,12 +147,16 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Publish the GitHub Release
+      - name: Hand the build to the publish job
         if: github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        run: scripts/publish-release.sh
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ClamStop-release
+          path: |
+            dist/*.dmg
+            dist/appcast.xml
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Delete the signing keychain
         if: always()
@@ -158,3 +164,28 @@ jobs:
           if [ -n "${SIGN_KEYCHAIN:-}" ] && [ -f "$SIGN_KEYCHAIN" ]; then
             security delete-keychain "$SIGN_KEYCHAIN"
           fi
+
+  # The only job allowed to write: no environment, so no signing or notarization secret.
+  publish:
+    name: Publish the GitHub Release
+    needs: release
+    if: github.event_name == 'push'
+    runs-on: macos-26 # publish-release.sh checks the stapled ticket with xcrun
+    timeout-minutes: 15
+    permissions:
+      contents: write # create the GitHub Release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ClamStop-release
+          path: dist
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: scripts/publish-release.sh
