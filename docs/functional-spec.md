@@ -51,12 +51,15 @@ What sets ClamStop apart:
 - **Hibernation**: after the Mac has been asleep for a delay, its memory is saved to disk and
   power is cut, so the battery does not drain. Delay: never, immediately, 5 min to 4 h, custom.
 - **Session**: a temporary "stay awake" period (now, for a duration, until a time, while
-  something runs). Sessions override the lid action until they end.
+  something runs). Sessions override the lid action until they end, except *Do what macOS does*
+  (built: the lid is then left to macOS).
 - **Rule**: "When *conditions*, use *these settings*". Conditions: power source, battery level,
   external display, Wi-Fi network, app running, time of day, device connected... Rules are how
   every trigger found in other apps is expressed, without a separate feature for each.
-- **Safety guard**: a limit that ends any session and lets the Mac sleep (battery floor, heat,
-  power unplugged, maximum duration, crash recovery).
+- **Safety guard**: a limit that ends staying awake with the lid closed and lets the Mac sleep
+  (battery floor, heat, power unplugged, maximum duration, crash recovery). The battery floor
+  also ends a menu session with the lid open; AI agents and watched apps with the lid open are
+  not limited.
 
 ## 4. Features
 
