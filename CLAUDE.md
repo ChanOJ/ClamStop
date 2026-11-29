@@ -109,7 +109,7 @@ branch from `origin/main`.
   A release run (tag or dry run, from `main` or a `v*` tag) waits for the user's approval:
   never approve it for them. A tag whose commit is not on `main` is refused.
 - GitHub (2026-11-28): Actions limited to GitHub's own, pinned by SHA; Dependabot alerts (version
-  updates for actions only, not Swift), CodeQL default setup, private vulnerability reporting. The certificate expires on 2027-12-28.
+  updates for actions only, not Swift), CodeQL advanced setup (`.github/workflows/codeql.yml`: Swift on pull requests only when Swift code changes, always on `main` and weekly; not a required check), private vulnerability reporting. The certificate expires on 2027-12-28.
 - First release: `v0.1.0` (2026-11-28). Versions stay `0.x`, without release candidates, while
   basic features are still being added (user's choice).
 - Verified on 2026-11-28: `spctl` and `stapler` accept the downloaded DMG and app, hardened
