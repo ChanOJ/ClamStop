@@ -48,6 +48,7 @@
 "Already turned on? After an update, use Reinstall Background Service, then turn ClamStop on again if asked." = "すでにオンですか？ アップデート後は“バックグラウンドサービスを再インストール”を使い、求められたらClamStopをもう一度オンにしてください。";
 "An app works when it keeps your Mac awake on its own or uses the processor. The guards of the Safety tab apply." = "アプリが自分でMacのスリープを防いでいるか、プロセッサを使っている間は、作業中とみなします。“安全”タブの保護機能が適用されます。";
 "Animate the icon while staying awake" = "スリープ防止中はアイコンをアニメーション表示";
+"Another tool or setting turned sleep off on this Mac: closing the lid cannot put it to sleep." = "ほかのツールまたは設定によりこのMacのスリープがオフになっているため、ふたを閉じてもスリープできません。";
 "Applies now" = "適用中";
 "Apps" = "アプリ";
 "Automatically check for updates" = "アップデートを自動的に確認";
@@ -71,6 +72,7 @@
 "Checks with a problem: %lld" = "問題のある項目: %lld";
 "Choose an app. Your Mac stays awake while it works." = "アプリを選択してください。そのアプリが作業している間、Macはスリープしません。";
 "Choose another lid action and hibernation delay when unplugged." = "バッテリー使用時に、ふたを閉じたときの動作とハイバネーションまでの時間を別に設定します。";
+"Choose another lid action when unplugged." = "バッテリー使用時に、ふたを閉じたときの動作を別に設定します。";
 "Choose at least one condition." = "条件を1つ以上選んでください。";
 "Choose at least one day." = "曜日を1つ以上選んでください。";
 "Clam" = "二枚貝";
@@ -93,6 +95,7 @@
 "ClamStop quit" = "ClamStopが終了";
 "ClamStop restores the default sleep settings, removes its background service and login item, then quits. To finish, move ClamStop from the Applications folder to the Trash." = "ClamStopはスリープ設定をデフォルトに戻し、バックグラウンドサービスとログイン項目を削除してから終了します。最後に、“アプリケーション”フォルダのClamStopをゴミ箱に入れてください。";
 "ClamStop stopped responding" = "ClamStopが応答停止";
+"ClamStop works while it runs: look for its icon in the menu bar." = "ClamStopは起動中にのみ機能します。アイコンはメニューバーにあります。";
 "ClamStop’s background service is not responding." = "ClamStopのバックグラウンドサービスが応答しません。";
 "ClamStop’s notifications are turned off." = "ClamStopの通知はオフです。";
 "Claude Code, Codex, Cursor and others. Your Mac sleeps about %lld seconds after they are all done, in case one starts again." = "Claude Code、Codex、Cursorなど。すべての作業が終わってから約%lld秒後にMacはスリープします（再開に備えるためです）。";
@@ -235,6 +238,7 @@
 "Power" = "電源";
 "Power adapter" = "電源アダプタ";
 "Power management" = "電源管理";
+"Privacy Policy" = "プライバシーポリシー";
 "Problem" = "問題";
 "Puts your MacBook to sleep when you close the lid, even with a screen plugged in, or keeps it awake when you choose." = "ディスプレイを接続していても、ふたを閉じるとMacBookをスリープさせます。必要なときはスリープを防ぐこともできます。";
 "Quick wake-ups during the day, a full battery the next morning." = "日中はすばやく復帰し、翌朝もバッテリーは満タンのままです。";
@@ -250,6 +254,7 @@
 "Report a problem" = "問題を報告";
 "Report by Email…" = "メールで報告…";
 "Report on GitHub…" = "GitHubで報告…";
+"Restart your Mac to finish the update." = "Macを再起動してアップデートを完了してください。";
 "Right away, it stops using the battery completely (hibernation)." = "すぐにバッテリーをまったく使わなくなります（ハイバネーション）。";
 "Rule off: %@" = "ルールをオフ: %@";
 "Rule on: %@" = "ルールをオン: %@";
@@ -267,6 +272,7 @@
 "Show the time left of Stay Awake" = "スリープ防止の残り時間を表示";
 "Show what keeps my Mac awake" = "Macのスリープを妨げているものを表示";
 "Show…" = "表示…";
+"Sleep" = "スリープ";
 "Sleep Journal" = "スリープの履歴";
 "Sleep Now" = "今すぐスリープ";
 "Sleep and hibernate immediately" = "スリープしてすぐにハイバネーション";
@@ -318,12 +324,14 @@
 "The apps and services that stop your Mac from sleeping on its own, and since when." = "Macの自動スリープを妨げているアプリとサービス、およびその開始時期です。";
 "The background service could not be installed: %@" = "バックグラウンドサービスをインストールできませんでした: %@";
 "The background service does not see the app" = "バックグラウンドサービスがアプリを認識していません";
+"The background service is from another version of ClamStop" = "バックグラウンドサービスはClamStopの別のバージョンのものです";
 "The background service removes it when it starts." = "バックグラウンドサービスが起動時に削除します。";
 "The background service sees the app" = "バックグラウンドサービスはアプリを認識しています";
 "The battery fell below %lld %%." = "バッテリー残量が%lld%%を下回りました。";
 "The battery fell to %lld %%, so your Mac hibernated." = "バッテリー残量が%lld%%まで下がったため、Macはハイバネーションに入りました。";
 "The diagnostics are attached." = "診断情報を添付しています。";
 "The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "診断情報には、設定（監視中のアプリ名とコマンド名を含む）、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴、直近1時間のClamStopのログが含まれます。ClamStopが自動で送信することはありません。レポートを確認してからご自身で送信します。";
+"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "診断情報には、設定、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴、直近1時間のClamStopのログが含まれます。ClamStopが自動で送信することはありません。レポートを確認してからご自身で送信します。";
 "The guards of the Safety tab still apply: low battery, heat, power adapter unplugged, longest time." = "“安全”タブの保護機能は引き続き適用されます: バッテリー残量低下、高温、電源アダプタの取り外し、最長時間。";
 "The power adapter was disconnected while the lid was closed." = "ふたを閉じた状態で電源アダプタが外されました。";
 "Then" = "実行する操作";
@@ -347,6 +355,7 @@
 "Uninstall ClamStop…" = "ClamStopをアンインストール…";
 "Until %@" = "%@まで";
 "Until I Turn It Off" = "オフにするまで";
+"Until you open ClamStop again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in." = "ClamStopをもう一度開くまで、ディスプレイ接続中にふたを閉じた場合も含め、MacのスリープはmacOSに従います。";
 "Until you open ClamStop again, your Mac sleeps as macOS decides: no sleep with the lid closed when a screen is plugged in, no hibernation, no staying awake for AI agents or apps." = "ClamStopをもう一度開くまで、MacのスリープはmacOSに従います。ディスプレイ接続中はふたを閉じてもスリープせず、ハイバネーションも、AIエージェントやアプリのためのスリープ防止も行われません。";
 "Until you turn it off" = "オフにするまで";
 "Until…" = "時刻を指定…";
@@ -377,6 +386,7 @@
 "When a MacBook is connected to an external display, macOS keeps it awake after the lid closes (clamshell mode). Since macOS 26 Tahoe, there is no longer a setting to turn this off." = "MacBookに外部ディスプレイを接続していると、macOSはふたを閉じてもスリープしません（クラムシェルモード）。macOS 26 Tahoe以降、これをオフにする設定はなくなりました。";
 "When all of these are true" = "次のすべてを満たす場合";
 "When no rule matches, the settings of the General tab apply." = "一致するルールがないときは、“一般”タブの設定が適用されます。";
+"When the lid closed and opened, when your Mac slept and woke, and the battery used. Kept for 30 days, on this Mac only." = "ふたの開閉、Macのスリープと復帰の時刻と、使ったバッテリー。30日間、このMacにのみ保存されます。";
 "When the lid closed and opened, when your Mac slept, woke and hibernated, and the battery used. Kept for 30 days, on this Mac only." = "ふたの開閉、Macのスリープ・復帰・ハイバネーションの時刻と、使ったバッテリー。30日間、このMacにのみ保存されます。";
 "When you close the lid, macOS decides, as if ClamStop were not installed." = "ふたを閉じると、ClamStopがない場合と同じように、macOSが判断します。";
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "ふたを閉じると、ディスプレイを接続していてもMacはスリープします。";
@@ -395,6 +405,8 @@
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "ふたを閉じた状態でMacが非常に熱くなると、冷ますためにスリープします。";
 "With the lid closed, your Mac can get hot, especially in a bag. Keep it out in the open while agents work. If it gets too hot, ClamStop puts it to sleep." = "ふたを閉じた状態では、特にバッグの中ではMacが熱くなることがあります。エージェントの作業中は風通しのよい場所に置いてください。熱くなりすぎた場合は、ClamStopがスリープさせます。";
 "With the lid closed, your Mac can get hot. Keep it out in the open while agents work: the Safety tab puts it to sleep if it gets too hot." = "ふたを閉じた状態ではMacが熱くなることがあります。エージェントの作業中は風通しのよい場所に置いてください。熱くなりすぎると、“安全”タブの設定によりスリープします。";
+"With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "ふたを閉じた状態でMacのスリープを防止できるのは、電源アダプタと外部ディスプレイを接続している場合のみです。";
+"With the lid closed, your Mac stays awake only with the power adapter and an external screen plugged in. Otherwise it goes to sleep." = "ふたを閉じた状態でMacがスリープしないのは、電源アダプタと外部ディスプレイを接続している場合のみです。それ以外の場合はスリープします。";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "これをオフにすると、熱くなりすぎても、ふたを閉じたMacはスリープしません。";
 "With your agreement, ClamStop adds a small hook to each agent’s settings: the agent tells ClamStop when a task starts and ends. ClamStop also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "同意を得たうえで、ClamStopは各エージェントの設定に小さなフックを追加します。エージェントはタスクの開始と終了をClamStopに知らせます。ClamStopはエージェントがまだ作業中かも確認するため、クラッシュしたエージェントがMacのスリープを妨げ続けることはありません。";
 "Without an external screen" = "外部ディスプレイなし";

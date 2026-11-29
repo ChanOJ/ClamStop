@@ -36,10 +36,9 @@ jobs:
       - name: Test
         run: scripts/test.sh
 
-      # Until the translation pass before v1, a new string without translations only warns:
-      # then drop the option.
+      # Every string change carries its translations.
       - name: Check the translations
-        run: scripts/localization.py --warn-incomplete
+        run: scripts/localization.py
 
       # Sandboxed, ad-hoc signed; checks that nothing App Review refuses is in the bundle.
       - name: Build and check the Mac App Store edition

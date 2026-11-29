@@ -145,10 +145,10 @@ branch from `origin/main`.
   `Sources/ClamStop/Localization/<lang>.lproj` (`.strings`; `.stringsdict` for counts that can be
   1; `InfoPlist.strings`). No String Catalog: the Command Line Tools cannot compile one.
 - `scripts/localization.py` builds, reads the keys the compiler writes and reports missing,
-  unused or broken translations. CI runs it with `--warn-incomplete` until the translation pass
-  before v1 (feature work adds English strings meanwhile); after it, drop the option, and every
-  string change then carries its translations in the same pull request. A plain `String` shown in the UI is invisible to it: use
+  unused or broken translations. CI fails on any of them: every string change carries its
+  translations in the same pull request. A plain `String` shown in the UI is invisible to it: use
   `String(localized:)`. Never build a sentence from translated pieces (lowercasing, appending).
+  Strings in code compiled only for the Store edition (`#if APPSTORE`) are not seen either.
 - Terms follow macOS in each language (System Settings names from its `.loctable` files). German,
   Spanish and Chinese use the informal "you", French "vous". Inclusive wording everywhere.
 - `DiagnosticsReport` and the GitHub issue stay English (read by the maintainer).
