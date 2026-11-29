@@ -471,3 +471,8 @@
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "AIエージェントや選んだアプリの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "AIエージェントの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "選んだアプリの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";
+
+/* Menu header */
+"Sleep prevented for %lld min" = "スリープ防止中（%lld分）";
+"Sleep prevented for %lld h" = "スリープ防止中（%lld時間）";
+"Sleep prevented for %lld h %lld min" = "スリープ防止中（%lld時間%lld分）";

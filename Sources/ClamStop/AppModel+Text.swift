@@ -62,6 +62,29 @@ extension AppModel {
                 || (status?.onPowerAdapter == true && DaemonClient.externalDisplayConnected))
     }
 
+    /// Keeps `awakeSince` while the icon says the Mac is kept awake: the session's or the first
+    /// agent's start when known, else the first status that showed it.
+    func updateAwakeSince() {
+        guard case .awake = iconState else {
+            if awakeSince != nil { awakeSince = nil }
+            return
+        }
+        guard awakeSince == nil else { return }
+        let known = [status?.session?.started] + (status?.agents ?? []).map { Optional($0.since) }
+        awakeSince = known.compactMap { $0 }.min() ?? Date()
+    }
+
+    /// Menu header while ClamStop holds sleep off: "Sleep prevented for 1 h 5 min".
+    var sleepPreventedTitle: String? {
+        guard case .awake = iconState, let since = awakeSince else { return nil }
+        let minutes = max(1, Int(Date().timeIntervalSince(since) / 60))
+        switch minutes {
+        case ..<60: return String(localized: "Sleep prevented for \(minutes) min")
+        case let m where m % 60 == 0: return String(localized: "Sleep prevented for \(m / 60) h")
+        case let m: return String(localized: "Sleep prevented for \(m / 60) h \(m % 60) min")
+        }
+    }
+
     /// Watched apps that hold the Mac awake.
     private var workingApps: [WatchedAppActivity] {
         (status?.apps ?? []).filter(\.holdsTheMac)

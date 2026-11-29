@@ -471,3 +471,8 @@
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Solange KI-Agenten oder deine ausgewählten Apps arbeiten, bleibt er wach, bei geschlossenem Deckel nur am Netzteil.";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "Solange KI-Agenten arbeiten, bleibt er wach, bei geschlossenem Deckel nur am Netzteil.";
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Solange deine ausgewählten Apps arbeiten, bleibt er wach, bei geschlossenem Deckel nur am Netzteil.";
+
+/* Menu header */
+"Sleep prevented for %lld min" = "Ruhezustand verhindert seit %lld min";
+"Sleep prevented for %lld h" = "Ruhezustand verhindert seit %lld h";
+"Sleep prevented for %lld h %lld min" = "Ruhezustand verhindert seit %lld h %lld min";

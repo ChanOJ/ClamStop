@@ -61,7 +61,11 @@ final class AppModel: ObservableObject {
             logger.notice("service \(String(describing: self.serviceState), privacy: .public) (registration \(self.daemonService.status.rawValue), refused \(self.registrationDenied))")
         }
     }
-    @Published private(set) var status: DaemonStatus?
+    @Published private(set) var status: DaemonStatus? {
+        didSet { updateAwakeSince() }
+    }
+    /// Since when ClamStop holds sleep off (menu header), nil while it does not.
+    @Published var awakeSince: Date?
     @Published var launchAtLogin = false
     @Published var errorMessage: String?
     // Kept here rather than in a view's @State: with the Command Line Tools alone, the SwiftUI

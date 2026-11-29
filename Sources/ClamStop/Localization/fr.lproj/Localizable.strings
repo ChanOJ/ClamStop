@@ -471,3 +471,8 @@
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les agents IA ou les apps choisies travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les agents IA travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les apps choisies travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
+
+/* Menu header */
+"Sleep prevented for %lld min" = "Veille empêchée depuis %lld min";
+"Sleep prevented for %lld h" = "Veille empêchée depuis %lld h";
+"Sleep prevented for %lld h %lld min" = "Veille empêchée depuis %lld h %lld min";

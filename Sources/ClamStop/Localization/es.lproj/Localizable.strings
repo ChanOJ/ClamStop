@@ -471,3 +471,8 @@
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Mientras trabajan los agentes de IA o las apps elegidas, se mantiene activo; con la tapa cerrada, solo con el adaptador de corriente.";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "Mientras trabajan los agentes de IA, se mantiene activo; con la tapa cerrada, solo con el adaptador de corriente.";
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Mientras trabajan las apps elegidas, se mantiene activo; con la tapa cerrada, solo con el adaptador de corriente.";
+
+/* Menu header */
+"Sleep prevented for %lld min" = "Reposo impedido desde hace %lld min";
+"Sleep prevented for %lld h" = "Reposo impedido desde hace %lld h";
+"Sleep prevented for %lld h %lld min" = "Reposo impedido desde hace %lld h %lld min";

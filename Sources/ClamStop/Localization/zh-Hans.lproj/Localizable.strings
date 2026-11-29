@@ -471,3 +471,8 @@
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "AI 代理或所选 App 工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "AI 代理工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "所选 App 工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";
+
+/* Menu header */
+"Sleep prevented for %lld min" = "已阻止睡眠 %lld 分钟";
+"Sleep prevented for %lld h" = "已阻止睡眠 %lld 小时";
+"Sleep prevented for %lld h %lld min" = "已阻止睡眠 %lld 小时 %lld 分钟";
