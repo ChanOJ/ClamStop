@@ -1,8 +1,13 @@
 # CodeQL code scanning (advanced setup, replaces GitHub's default setup).
 # Actions workflows and the site's Python run on every pull request: they take under a minute.
-# Swift needs a full build on a macOS runner (10 to 16 minutes with the default setup), so pull
-# requests analyze it only when Swift code or the package changes; every push to main and the
-# weekly run analyze it anyway. CodeQL is not a required check: merges never wait for it.
+# Swift needs a traced build on a macOS runner (about 20 minutes for the whole package), so:
+# - scope "core" (pull requests that change Swift code or the package, pushes to main): the root
+#   daemon, the shared code and the app's non-UI logic (ClamStopDaemon, ClamStopShared,
+#   ClamStopAppCore), without the SwiftUI app;
+# - scope "full" (weekly run, "Run workflow", and final releases >= 1.0 through release.yml):
+#   the whole package.
+# The two scopes upload under different categories, so a core run never closes an alert that
+# only the full run can see. CodeQL is not a required check: merges never wait for it.
 name: CodeQL
 
 on:
@@ -11,6 +16,18 @@ on:
     branches: [main]
   schedule:
     - cron: "27 4 * * 1" # Mondays 04:27 UTC
+  workflow_dispatch:
+    inputs:
+      swift-scope:
+        description: Swift scope (core or full)
+        type: choice
+        options: [full, core]
+        default: full
+  workflow_call:
+    inputs:
+      swift-scope:
+        type: string
+        default: full
 
 permissions:
   contents: read
@@ -80,6 +97,8 @@ jobs:
     permissions:
       contents: read
       security-events: write
+    env:
+      SCOPE: ${{ inputs.swift-scope || (github.event_name == 'schedule' && 'full') || 'core' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -88,11 +107,32 @@ jobs:
         with:
           languages: swift
           build-mode: manual
-      # One debug build of the full edition (app, daemon, shared code); no tests, no release build.
-      - name: Build
+      # Debug builds of the full edition; no tests, no release build.
+      - name: Build (${{ env.SCOPE }})
         run: |
           swift package --force-resolved-versions resolve
-          swift build
-      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+          case "$SCOPE" in
+            full) swift build ;;
+            core)
+              swift build --target ClamStopDaemon
+              swift build --target ClamStopAppCore
+              ;;
+            *) echo "::error::Unknown Swift scope: $SCOPE"; exit 1 ;;
+          esac
+      - id: analyze
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
-          category: /language:swift
+          category: /language:swift-${{ env.SCOPE }}
+          output: sarif-results
+      # Listed for whoever approves a release (the release job waits for that approval); the
+      # Security tab only shows the default branch. Not a failure: dismissed false positives
+      # would otherwise block releases.
+      - name: Findings summary
+        if: always() && steps.analyze.outcome == 'success'
+        run: |
+          {
+            echo "### CodeQL Swift ($SCOPE)"
+            n=$(jq -s '[.[].runs[].results[]] | length' sarif-results/*.sarif)
+            echo "$n finding(s)."
+            jq -r '.runs[].results[] | "- `\(.ruleId)` \(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)"' sarif-results/*.sarif
+          } >> "$GITHUB_STEP_SUMMARY"
