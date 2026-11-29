@@ -8,11 +8,13 @@ import ClamStopShared
 enum Main {
     static func main() {
         let args = CommandLine.arguments
+        #if !APPSTORE
         if let i = args.firstIndex(of: "--agent-hook") {
             let agent = i + 1 < args.count ? AgentKind(rawValue: args[i + 1]) : nil
             AgentHook.run(agent: agent ?? .claude, event: i + 2 < args.count ? args[i + 2] : nil)
             exit(0)  // never fail or block the agent
         }
+        #endif
         guard isDevelopmentRun else {
             ClamStopApp.main()
             return

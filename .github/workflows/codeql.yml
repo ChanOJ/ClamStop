@@ -1,0 +1,109 @@
+# CodeQL code scanning (advanced setup, replaces GitHub's default setup).
+# Actions workflows and the site's Python run on every pull request: they take under a minute.
+# Swift needs a traced build on a macOS runner (about 15 minutes even for a few targets), so it
+# never runs on pull requests, where it would only make people wait:
+# - scope "core" (pushes to main, after the merge): the root daemon, the shared code and the
+#   app's non-UI logic (ClamStopDaemon, ClamStopShared, ClamStopAppCore), without the SwiftUI app;
+# - scope "full" (weekly run, "Run workflow", and final releases >= 1.0 through release.yml):
+#   the whole package.
+# The two scopes upload under different categories, so a core run never closes an alert that
+# only the full run can see. CodeQL is not a required check: merges never wait for it.
+name: CodeQL
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "27 4 * * 1" # Mondays 04:27 UTC
+  workflow_dispatch:
+    inputs:
+      swift-scope:
+        description: Swift scope (core or full)
+        type: choice
+        options: [full, core]
+        default: full
+  workflow_call:
+    inputs:
+      swift-scope:
+        type: string
+        default: full
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  analyze-light:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, python]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}
+
+  analyze-swift:
+    name: Analyze (swift)
+    if: github.event_name != 'pull_request'
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      security-events: write
+    env:
+      SCOPE: ${{ inputs.swift-scope || (github.event_name == 'schedule' && 'full') || 'core' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: swift
+          build-mode: manual
+      # Debug builds of the full edition; no tests, no release build.
+      - name: Build (${{ env.SCOPE }})
+        run: |
+          swift package --force-resolved-versions resolve
+          case "$SCOPE" in
+            full) swift build ;;
+            core)
+              swift build --target ClamStopDaemon
+              swift build --target ClamStopAppCore
+              ;;
+            *) echo "::error::Unknown Swift scope: $SCOPE"; exit 1 ;;
+          esac
+      - id: analyze
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:swift-${{ env.SCOPE }}
+          output: sarif-results
+      # Listed for whoever approves a release (the release job waits for that approval); the
+      # Security tab only shows the default branch. Not a failure: dismissed false positives
+      # would otherwise block releases.
+      - name: Findings summary
+        if: always() && steps.analyze.outcome == 'success'
+        run: |
+          {
+            echo "### CodeQL Swift ($SCOPE)"
+            n=$(jq -s '[.[].runs[].results[]] | length' sarif-results/*.sarif)
+            echo "$n finding(s)."
+            jq -r '.runs[].results[] | "- `\(.ruleId)` \(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)"' sarif-results/*.sarif
+          } >> "$GITHUB_STEP_SUMMARY"

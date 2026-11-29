@@ -5,6 +5,8 @@
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 DIST="$ROOT/dist"
 APP_NAME=ClamStop
+# Bundle and display name of the Mac App Store edition (the executable keeps APP_NAME).
+STORE_NAME="ClamStop Lite"
 DAEMON_NAME=ClamStopDaemon
 MIN_MACOS=14.0
 

@@ -109,6 +109,8 @@ extension AppModel {
     // MARK: Agent hooks
 
     func refreshAgentHooks() {
+        // The sandbox does not reach the agents' settings.
+        guard Edition.current.hasBackgroundService else { return }
         var states: [AgentKind: AgentHookSettings.State] = [:]
         for target in AgentHookTarget.all {
             states[target.agent] = AgentHookInstaller.state(target)
@@ -187,7 +189,7 @@ extension AppModel {
         pendingFirstRun = nil
         if result.choice == .agents { setAgentHooks(installed: true) }
         changeSettings {
-            $0.enabled = true
+            $0.enabled = result.choice != .macOS
             $0.keepAwakeForAgents = result.choice == .agents
             $0.hibernateDelayMinutes = result.hibernateDelayMinutes
         }
@@ -198,6 +200,8 @@ extension AppModel {
 enum FirstRunChoice {
     case sleep
     case agents
+    /// Store edition only.
+    case macOS
 }
 
 struct FirstRunResult {

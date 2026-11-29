@@ -10,6 +10,9 @@
 *.pfx
 *.cer
 *.mobileprovision
+*.provisionprofile
+*.p8
+*.certSigningRequest
 id_rsa*
 id_ed25519*
 *private-key*

@@ -27,7 +27,9 @@ struct ClamStopApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let model = AppModel()
     let badgeAnimator = BadgeAnimator()
+    #if !APPSTORE
     private let audioPauser = AudioPauser()
+    #endif
     private let lidMonitor = LidMonitor()
     private var screenObserver: AnyCancellable?
     private let notifier = Notifier()
@@ -58,12 +60,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         UpdaterModel.shared.start()
         // Development aid: `--check-for-updates` (testing an appcast).
         if CommandLine.arguments.contains("--check-for-updates") { UpdaterModel.shared.checkForUpdates() }
+        #if !APPSTORE
         // Automatic and hidden (spec F1): only to avoid the half second of sound during the
         // wake that leads to hibernation.
         audioPauser.shouldPause = { [model] in
             model.serviceState == .running && model.enabled && model.delayMinutes != ClamStopSettings.never
         }
         audioPauser.start()
+        #endif
         startScreenDimming()
         startNotifications()
         // Status refresh, or a setting changed (animation, time left, icon style). After a short

@@ -1,3 +1,5 @@
+#if !APPSTORE
+// Full edition only.
 import Foundation
 import ClamStopShared
 
@@ -32,3 +34,4 @@ enum AgentHook {
         connection.invalidate()
     }
 }
+#endif

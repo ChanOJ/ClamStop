@@ -72,7 +72,7 @@ extension AppDelegate {
     /// Development aid: `ClamStop --snapshot /path/to/file.png [--tab name]
     /// [--show-help [agent]] [--welcome step] [--until] [--journal] [--awake] [--edit-rule]` renders
     /// a window to a PNG file and quits (no Screen Recording permission needed), for docs and
-    /// reviews. Nothing shows on screen (`SettingsWindow.showOffScreen`). A development run
+    /// reviews. Nothing shows on screen (`OffScreenWindow`). A development run
     /// without `--snapshot` has nothing to do and quits too.
     func snapshotIfRequested() {
         guard let path = Self.argument(after: "--snapshot") else {
@@ -82,10 +82,12 @@ extension AppDelegate {
         let args = CommandLine.arguments
         let url = URL(fileURLWithPath: path)
         // SwiftUI only builds its accessibility tree for an assistive technology.
+        #if !APPSTORE
         if args.contains("--dump-accessibility") {
             NSApp.perform(NSSelectorFromString("accessibilitySetValue:forAttribute:"),
                           with: NSNumber(value: true), with: "AXEnhancedUserInterface")
         }
+        #endif
         // A popover or a sheet would be placed on screen: its content gets a window of its own.
         var contentWindow: FittedWindow?
         if args.contains("--show-help") {
@@ -127,13 +129,16 @@ extension AppDelegate {
             }
             // Development aid (`--dump-accessibility`, with `--snapshot`): what VoiceOver is
             // given, printed as a tree.
+            #if !APPSTORE
             if args.contains("--dump-accessibility") {
                 windows.forEach { Self.dumpAccessibility($0, depth: 0) }
                 fflush(stdout)
             }
+            #endif
         }
     }
 
+    #if !APPSTORE
     private static func dumpAccessibility(_ element: NSObject, depth: Int) {
         func read(_ name: String, of element: NSObject) -> Any? {
             let selector = NSSelectorFromString(name)
@@ -153,4 +158,5 @@ extension AppDelegate {
             dumpAccessibility(child, depth: depth + 1)
         }
     }
+    #endif
 }
