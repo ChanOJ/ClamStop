@@ -94,9 +94,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { iconLogger.info("menu bar icon \($0 ? "shown" : "hidden", privacy: .public)") }
         let iconHidden = defaults.object(forKey: DefaultsKey.showMenuBarIcon) as? Bool == false
         // Without an icon the settings window is the only way in, except at login (stay quiet).
-        if firstLaunch, !CommandLine.arguments.contains("--snapshot") {
+        // A development run only renders the window it is asked for.
+        if firstLaunch, !Main.isDevelopmentRun {
             showWelcome()
-        } else if iconHidden && !launchedAsLoginItem(notification) {
+        } else if iconHidden, !Main.isDevelopmentRun, !launchedAsLoginItem(notification) {
             showSettings()
         }
         snapshotIfRequested()
@@ -275,7 +276,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func resizableWindow<Content: View>(title: String, rootView: Content) -> NSWindow {
         let controller = NSHostingController(rootView: rootView)
         controller.sizingOptions = []
-        let window = SettingsWindow(contentViewController: controller)
+        let window = SettingsWindow.make(contentViewController: controller)
         window.title = title
         window.styleMask = [.titled, .closable, .resizable]
         window.isReleasedWhenClosed = false
