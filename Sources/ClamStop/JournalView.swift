@@ -103,7 +103,7 @@ private struct JournalRow: View {
             }
             Spacer(minLength: 8)
             if let percent = entry.event.batteryPercent {
-                Text(verbatim: "\(percent) %")
+                Text(verbatim: percent.formatted(.percent))
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                     .accessibilityLabel(Text("Battery \(percent) %"))

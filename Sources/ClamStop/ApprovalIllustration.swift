@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Drawing of the row to turn on in System Settings > General > Login Items & Extensions >
 /// Background App Activity. Drawn rather than a screenshot so that it follows the light or dark
-/// appearance, the app icon and, later, the app's language. `README.md` uses PNG exports of it
+/// appearance, the app icon and the app's language. `README.md` uses PNG exports of it
 /// (`ClamStop --export-illustration <png> [--appearance light|dark]`).
 struct ApprovalIllustration: View {
     var body: some View {

@@ -248,21 +248,14 @@ private struct DayPicker: View {
 /// Rules in plain words.
 @MainActor
 enum RuleText {
-    /// English day names, like the rest of the interface.
-    private static let english: Calendar = {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.locale = Locale(identifier: "en_US")
-        return calendar
-    }()
-
     /// 1...7 (1 = Sunday), starting on the user's first day of the week.
     static var weekdays: [Int] {
         let first = Calendar.current.firstWeekday
         return (0..<7).map { (first - 1 + $0) % 7 + 1 }
     }
 
-    static func shortDay(_ day: Int) -> String { english.shortWeekdaySymbols[day - 1] }
-    static func fullDay(_ day: Int) -> String { english.weekdaySymbols[day - 1] }
+    static func shortDay(_ day: Int) -> String { Calendar.current.shortStandaloneWeekdaySymbols[day - 1] }
+    static func fullDay(_ day: Int) -> String { Calendar.current.standaloneWeekdaySymbols[day - 1] }
 
     static func date(minute: Int) -> Date {
         Calendar.current.date(bySettingHour: minute / 60, minute: minute % 60, second: 0, of: Date()) ?? Date()
@@ -277,7 +270,7 @@ enum RuleText {
         case TimeWindow.everyDay: String(localized: "Every day")
         case [2, 3, 4, 5, 6]: String(localized: "Monday to Friday")
         case [1, 7]: String(localized: "Weekends")
-        default: weekdays.filter(days.contains).map(shortDay).joined(separator: ", ")
+        default: weekdays.filter(days.contains).map(shortDay).formatted(.list(type: .and, width: .narrow))
         }
     }
 
@@ -312,9 +305,10 @@ enum RuleText {
             switch rule.hibernateDelayMinutes {
             case ..<0: return String(localized: "Sleep, never hibernate")
             case 0: return String(localized: "Sleep and hibernate immediately")
-            case let minutes:
-                let delay = AppModel.delayTitle(minutes).lowercased()
-                return String(localized: "Sleep, hibernate \(delay)")
+            // Whole sentences: other languages do not lowercase and append the delay's title.
+            case 60: return String(localized: "Sleep, hibernate after 1 hour")
+            case let m where m % 60 == 0: return String(localized: "Sleep, hibernate after \(m / 60) hours")
+            case let m: return String(localized: "Sleep, hibernate after \(m) minutes")
             }
         }
     }

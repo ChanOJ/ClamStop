@@ -10,11 +10,13 @@
   <meta name="description" content="{{help.meta.description}}">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="{{@url}}help/">
+  {{@hreflang}}
   <link rel="icon" type="image/png" sizes="64x64" href="{{@prefix}}../img/icon-64.png">
   <link rel="stylesheet" href="{{@prefix}}../style.css">
 </head>
 <body>
   <main class="wrap narrow help">
+    {{@switcher}}
     <h1><img src="{{@prefix}}../img/icon-64.png" width="48" height="48" alt=""> {{help.title}}</h1>
 
     <h2>{{help.lid.title}}</h2>

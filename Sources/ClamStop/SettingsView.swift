@@ -146,7 +146,10 @@ private struct SettingsTabBar: View {
                         Text(tab.title)
                             .font(.caption)
                     }
-                    .frame(width: 74, height: 50)
+                    // Wider for a long title in another language.
+                    .fixedSize()
+                    .padding(.horizontal, 4)
+                    .frame(minWidth: 74, minHeight: 50, maxHeight: 50)
                     .foregroundStyle(selected ? Color.accentColor : Color.secondary)
                     .background(RoundedRectangle(cornerRadius: 6)
                         .fill(selected ? Color.primary.opacity(0.1) : Color.clear))

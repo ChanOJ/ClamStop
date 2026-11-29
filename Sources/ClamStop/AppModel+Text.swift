@@ -151,7 +151,10 @@ extension AppModel {
             switch plan?.hibernateDelayMinutes ?? s.hibernateDelayMinutes {
             case ..<0: break
             case 0: parts.append(String(localized: "Right away, it stops using the battery completely (hibernation)."))
-            case let m: parts.append(String(localized: "\(Self.delayTitle(m)) asleep, it stops using the battery completely (hibernation)."))
+            case 60: parts.append(String(localized: "After 1 hour asleep, it stops using the battery completely (hibernation)."))
+            case let m where m % 60 == 0:
+                parts.append(String(localized: "After \(m / 60) hours asleep, it stops using the battery completely (hibernation)."))
+            case let m: parts.append(String(localized: "After \(m) minutes asleep, it stops using the battery completely (hibernation)."))
             }
         case .stayAwake:
             parts.append(String(localized: "When you close the lid, your Mac stays awake."))
@@ -168,7 +171,11 @@ extension AppModel {
             case (false, false): break
             }
         }
-        return parts.joined(separator: " ")
+        // No space after a Chinese or Japanese full stop.
+        return parts.reduce(into: "") { text, sentence in
+            if !text.isEmpty, !text.hasSuffix("。") { text += " " }
+            text += sentence
+        }
     }
 
     /// Second line of the menu status, nil when there is nothing to add.

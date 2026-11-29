@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>After %lld minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Nach %lld Minute</string>
+			<key>other</key>
+			<string>Nach %lld Minuten</string>
+		</dict>
+	</dict>
+	<key>After %lld minutes asleep, it stops using the battery completely (hibernation).</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Nach %lld Minute im Ruhezustand verbraucht er gar keine Batterie mehr (Tiefschlaf).</string>
+			<key>other</key>
+			<string>Nach %lld Minuten im Ruhezustand verbraucht er gar keine Batterie mehr (Tiefschlaf).</string>
+		</dict>
+	</dict>
+	<key>For %lld Minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Für %lld Minute</string>
+			<key>other</key>
+			<string>Für %lld Minuten</string>
+		</dict>
+	</dict>
+	<key>On battery: stops using the battery after %lld minutes asleep</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Batteriebetrieb: kein Verbrauch mehr nach %lld Minute Ruhezustand</string>
+			<key>other</key>
+			<string>Batteriebetrieb: kein Verbrauch mehr nach %lld Minuten Ruhezustand</string>
+		</dict>
+	</dict>
+	<key>Sleep, hibernate after %lld minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Ruhezustand, Tiefschlaf nach %lld Minute</string>
+			<key>other</key>
+			<string>Ruhezustand, Tiefschlaf nach %lld Minuten</string>
+		</dict>
+	</dict>
+	<key>Stops using the battery after %lld minutes asleep</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Kein Batterieverbrauch mehr nach %lld Minute Ruhezustand</string>
+			<key>other</key>
+			<string>Kein Batterieverbrauch mehr nach %lld Minuten Ruhezustand</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -102,7 +102,7 @@ enum KnownApps {
         // An AI agent without a hook for the start of a task: followed like any command.
         Candidate(name: "Aider", executables: ["aider"], commandFiles: commands("aider")),
         Candidate(name: "ffmpeg", executables: ["ffmpeg"], commandFiles: commands("ffmpeg")),
-        Candidate(name: "Xcode Builds", executables: ["xcodebuild", "SWBBuildService", "XCBBuildService", "swift-build"],
+        Candidate(name: String(localized: "Xcode Builds"), executables: ["xcodebuild", "SWBBuildService", "XCBBuildService", "swift-build"],
                   commandFiles: ["/Applications/Xcode.app", "/Library/Developer/CommandLineTools/usr/bin/swift-build"]),
         Candidate(name: "Ollama", appName: "Ollama", executables: ["ollama"], commandFiles: commands("ollama")),
         Candidate(name: "LM Studio", appName: "LM Studio"),
