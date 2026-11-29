@@ -455,3 +455,12 @@
 "user activity" = "activité sur le Mac";
 "work finished" = "travail terminé";
 "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: %@" = "« disablesleep » est activé : fermer le capot ne peut pas mettre votre Mac en veille. Si aucun autre outil n’en a besoin, désactivez-le dans Terminal : %@";
+
+/* Diagnostics: reset settings */
+"Reset settings" = "Réinitialiser les réglages";
+"Go back to the settings of a new installation." = "Revenir aux réglages d’une nouvelle installation.";
+"Reset…" = "Réinitialiser…";
+"Reset all settings?" = "Réinitialiser tous les réglages ?";
+"Reset" = "Réinitialiser";
+"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les apps surveillées, les limites de sécurité, les options de la barre des menus et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop retire ses hooks d’agents IA, désactive « Ouvrir avec la session » et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
+"Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les limites de sécurité, les options de la barre des menus et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop désactive « Ouvrir avec la session » et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";

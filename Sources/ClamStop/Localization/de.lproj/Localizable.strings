@@ -455,3 +455,12 @@
 "user activity" = "Aktivität am Mac";
 "work finished" = "Arbeit beendet";
 "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: %@" = "„disablesleep“ ist aktiviert: Dein Mac kann beim Schließen des Deckels nicht in den Ruhezustand wechseln. Wenn kein anderes Programm das braucht, schalte es im Terminal aus: %@";
+
+/* Diagnostics: reset settings */
+"Reset settings" = "Einstellungen zurücksetzen";
+"Go back to the settings of a new installation." = "Zurück zu den Einstellungen einer neuen Installation.";
+"Reset…" = "Zurücksetzen …";
+"Reset all settings?" = "Alle Einstellungen zurücksetzen?";
+"Reset" = "Zurücksetzen";
+"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Regeln, überwachte Apps, Sicherheitsgrenzen, Menüleistenoptionen und alle anderen Einstellungen werden auf ihre Standardwerte zurückgesetzt. ClamStop entfernt seine Hooks für KI-Agenten, deaktiviert „Bei Anmeldung öffnen“ und beendet jede „Wach bleiben“-Sitzung. Das Ruheprotokoll bleibt erhalten. Danach öffnet sich der Willkommensassistent.";
+"Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Regeln, Sicherheitsgrenzen, Menüleistenoptionen und alle anderen Einstellungen werden auf ihre Standardwerte zurückgesetzt. ClamStop deaktiviert „Bei Anmeldung öffnen“ und beendet jede „Wach bleiben“-Sitzung. Das Ruheprotokoll bleibt erhalten. Danach öffnet sich der Willkommensassistent.";

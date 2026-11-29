@@ -455,3 +455,12 @@
 "user activity" = "用户操作";
 "work finished" = "任务完成";
 "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: %@" = "“disablesleep”已打开：合盖无法让你的 Mac 睡眠。如果没有其他工具需要它，请在终端中关闭：%@";
+
+/* Diagnostics: reset settings */
+"Reset settings" = "重置设置";
+"Go back to the settings of a new installation." = "恢复为全新安装时的设置。";
+"Reset…" = "重置…";
+"Reset all settings?" = "要重置所有设置吗？";
+"Reset" = "重置";
+"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、监视的 App、安全限制、菜单栏选项及其他所有设置都将恢复为默认值。ClamStop 会移除其 AI 智能体钩子，关闭“登录时打开”，并结束正在进行的“保持唤醒”。睡眠日志会保留。随后将打开欢迎助理。";
+"Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、安全限制、菜单栏选项及其他所有设置都将恢复为默认值。ClamStop 会关闭“登录时打开”，并结束正在进行的“保持唤醒”。睡眠日志会保留。随后将打开欢迎助理。";

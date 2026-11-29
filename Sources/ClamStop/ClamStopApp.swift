@@ -50,6 +50,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         UserDefaults.standard.register(defaults: ["NSInitialToolTipDelay": 1000])
         model.onShowJournal = { [weak self] in self?.showJournal() }
         model.onShowAwake = { [weak self] in self?.showAwake() }
+        model.onShowWelcome = { [weak self] in
+            self?.welcomeWindow?.close()
+            self?.welcomeWindow = nil  // a new assistant, from its first screen
+            self?.showWelcome()
+        }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
