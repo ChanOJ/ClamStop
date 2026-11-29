@@ -26,17 +26,19 @@ Everything is free. The settings window has six tabs (⌘ with the keys 1 to 6 o
   hibernation delay (immediately, after 5 minutes to 4 hours, or never), different settings on
   battery (sleep or not, and another delay), the menu bar icon,
   opening at login, and the background service.
-- **Stay Awake**: whether the screens sleep during Stay Awake; stay awake with the lid closed
-  while AI agents work (install or remove the AI agent hooks, see [AI agents](#ai-agents)), or
+- **Stay Awake**: whether the screens sleep during Stay Awake; stay awake, even with the lid
+  closed, while AI agents work (install or remove the AI agent hooks, see [AI agents](#ai-agents)), or
   while chosen apps and commands work, see [Apps that work](#apps-that-work).
 - **Rules**: "when these conditions are true, do this when the lid closes". Conditions: power
   adapter or battery, external screen plugged in or not, time of day and days of the week. Action:
   sleep (with its own hibernation delay), stay awake, or do what macOS does. The first matching
-  rule applies; the Safety guards and the low battery hibernation come first. Without a matching
-  rule, the General tab applies. See [Rules](#rules).
+  rule applies; the Safety guards and the low battery hibernation come first, except under a rule
+  that does what macOS does. Without a matching rule, the General tab applies. See [Rules](#rules).
 - **Safety**: guards that end staying awake with the lid closed: heat, power adapter unplugged
-  (on by default), longest time (no limit by default), battery below a level (20 % by default, can be disabled).
-  An option hibernates at once when the lid closes on battery below a level.
+  (on by default), longest time (no limit by default), battery below a level (20 % by default, can
+  be disabled; it also ends Stay Awake from the menu with the lid open). With the lid open, AI
+  agents and watched apps keep the Mac awake whatever these guards say. Also: lock the screen when the lid closes (off by default). An option hibernates at once on battery below a level, when the lid closes or while
+  the Mac stays awake with the lid closed.
 - **Diagnostics**: the [health check](#health-check-and-problem-reports),
   [what keeps the Mac awake](#what-keeps-my-mac-awake), the [sleep journal](#sleep-journal) and
   problem reports.
@@ -82,7 +84,7 @@ awake within the Safety guards (on power adapter only by default); any sleep end
 minutes before a session longer than 10 minutes ends, a notification offers **+30 min** (also
 **Add 30 Minutes** in the menu). With the lid closed, the Mac goes to sleep at the end.
 
-**Lock the screen when the lid closes**, in the Stay Awake tab (off by default): while ClamStop
+**Lock the screen when the lid closes**, in the Safety tab (off by default): while ClamStop
 keeps the Mac awake with the lid closed, the screen locks, unless an external screen is plugged
 in.
 
@@ -173,8 +175,9 @@ build). A task counts as finished 90 seconds after the agent's turn ends, or aft
 without any sign of work. The Cursor and Antigravity apps are always busy: for them, only the
 hooks and the transcript count.
 
-The guards of the Safety tab apply: by default the Mac only stays awake for agents on power
-adapter, and sleeps when it gets hot. On battery (guard turned off), it sleeps below 20 %.
+With the lid closed, the guards of the Safety tab apply: by default the Mac only stays awake for
+agents on power adapter, and sleeps when it gets hot. On battery (guard turned off), it sleeps
+below 20 %. With the lid open, agents keep it from sleeping when idle, on battery too.
 
 Only Claude Code has been tested for real. The other agents follow the hook formats they
 document (read on 2026-11-28). Whether the Cursor command line tool (`cursor-agent`) runs the

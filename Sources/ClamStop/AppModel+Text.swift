@@ -180,6 +180,14 @@ extension AppModel {
                 : String(localized: "While your chosen apps work, it stays awake."))
             case (false, false): break
             }
+        } else if action == .macOS {
+            // The lid closed is left to macOS, but agents and apps still hold the lid open.
+            switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
+            case (true, true): parts.append(String(localized: "While AI agents or your chosen apps work, it stays awake with the lid open."))
+            case (true, false): parts.append(String(localized: "While AI agents work, it stays awake with the lid open."))
+            case (false, true): parts.append(String(localized: "While your chosen apps work, it stays awake with the lid open."))
+            case (false, false): break
+            }
         }
         // No space after a Chinese or Japanese full stop.
         return parts.reduce(into: "") { text, sentence in
