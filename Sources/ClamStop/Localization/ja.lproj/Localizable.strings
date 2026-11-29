@@ -152,7 +152,6 @@
 "Hibernated" = "ハイバネーション";
 "Hibernation mode as expected" = "ハイバネーションモードは正常です";
 "Hibernation mode is not the macOS default" = "ハイバネーションモードがmacOSのデフォルトと異なります";
-"Hook installed" = "フックあり";
 "Idle" = "待機中";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "オンにしたときにClamStopが終了した場合は、“アプリケーション”フォルダからもう一度開いてください。";
 "If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "この“hibernatemode”を自分で設定していない場合は、ターミナルで元に戻してください: %@";
@@ -174,7 +173,6 @@
 "Laptop" = "ノートパソコン";
 "Let them sleep" = "スリープを許可";
 "Lid closed" = "ふたを閉じた";
-"Lid closed, staying awake for %@" = "ふたを閉じた状態で%@のためにスリープ防止中";
 "Lid opened" = "ふたを開けた";
 "Like a MacBook with nothing connected: close the lid and it sleeps." = "何も接続していないMacBookと同じように、ふたを閉じるとスリープします。";
 "Lock the screen when the lid closes" = "ふたを閉じたら画面をロック";
@@ -411,7 +409,6 @@
 "Woke up" = "復帰した";
 "Woke up with the lid closed" = "ふたを閉じた状態で復帰した";
 "Working now" = "作業中";
-"Working now: %@" = "作業中: %@";
 "Xcode Builds" = "Xcodeのビルド";
 "Yesterday" = "昨日";
 "You can change this at any time in Settings." = "これは“設定”でいつでも変更できます。";

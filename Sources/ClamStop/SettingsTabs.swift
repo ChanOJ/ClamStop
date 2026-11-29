@@ -14,7 +14,6 @@ func setting<Value>(_ model: AppModel, _ keyPath: WritableKeyPath<ClamStopSettin
 /// Stay Awake: the screens (spec C3), AI agents and their hooks (C7, I5), the watched apps (C5).
 struct StayAwakeTab: View {
     @ObservedObject var model: AppModel
-    @AppStorage(DefaultsKey.lockOnLidClose) private var lockOnLidClose = false
 
     var body: some View {
         Form {
@@ -29,11 +28,6 @@ struct StayAwakeTab: View {
                     .fixedSize()
                 }
                 .disabled(!model.serviceRunning)
-                if Edition.current == .full {
-                    ToggleRow(title: "Lock the screen when the lid closes",
-                              note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
-                              isOn: $lockOnLidClose)
-                }
             } footer: {
                 if !Edition.current.hasBackgroundService {
                     Footnote("With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in.")
@@ -64,16 +58,17 @@ struct StayAwakeTab: View {
                         }
                         .fixedSize()  // the note wraps rather than the buttons truncating
                     }
+                    // Same rows as the watched apps: name, then what the agent does now.
                     ForEach(model.agentsFound, id: \.self) { agent in
-                        LabeledContent {
-                            Text(model.agentHookStates[agent] == .installed ? "Hook installed" : "No hook")
-                        } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "terminal")
+                                .foregroundStyle(.secondary)
+                                .frame(width: 22, height: 22)
+                                .accessibilityHidden(true)
                             Text(verbatim: agent.displayName)
+                            Spacer(minLength: 8)
+                            agentState(agent)
                         }
-                    }
-                    if model.settings.keepAwakeForAgents, model.agentHooksInstalled, let line = agentActivityLine {
-                        Label(line, systemImage: "sparkles")
-                            .foregroundStyle(.secondary)
                     }
                 } footer: {
                     Footnote("With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot.")
@@ -89,13 +84,18 @@ struct StayAwakeTab: View {
         return "The agents need them to tell ClamStop when they work. You see the change first."
     }
 
-    private var agentActivityLine: String? {
-        guard let sessions = model.status?.agents, !sessions.isEmpty else { return nil }
-        let names = Set(sessions.map(\.agent.displayName)).sorted().formatted(.list(type: .and))
-        if model.status?.keepingAwake == true {
-            return String(localized: "Lid closed, staying awake for \(names)")
+    /// "No hook", "Idle", "Working now" or "Finishing", as for the watched apps.
+    @ViewBuilder private func agentState(_ agent: AgentKind) -> some View {
+        let sessions = (model.status?.agents ?? []).filter { $0.agent == agent }
+        if model.agentHookStates[agent] != .installed {
+            Text("No hook").foregroundStyle(.secondary)
+        } else if sessions.isEmpty || !model.settings.keepAwakeForAgents {
+            Text("Idle").foregroundStyle(.secondary)
+        } else if sessions.allSatisfy(\.finishing) {
+            Text("Finishing").foregroundStyle(Color.accentColor)
+        } else {
+            Text("Working now").foregroundStyle(Color.accentColor)
         }
-        return String(localized: "Working now: \(names)")
     }
 }
 
@@ -103,6 +103,7 @@ struct StayAwakeTab: View {
 /// hibernation on a low battery.
 struct SafetyTab: View {
     @ObservedObject var model: AppModel
+    @AppStorage(DefaultsKey.lockOnLidClose) private var lockOnLidClose = false
 
     var body: some View {
         Form {
@@ -136,6 +137,13 @@ struct SafetyTab: View {
                 Footnote("These guards are on by default.")
             }
             .disabled(!model.serviceRunning)
+            if Edition.current == .full {
+                Section {
+                    ToggleRow(title: "Lock the screen when the lid closes",
+                              note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
+                              isOn: $lockOnLidClose)
+                }
+            }
             BatteryLevelSection(model: model)
         }
     }

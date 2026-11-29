@@ -152,7 +152,6 @@
 "Hibernated" = "Im Tiefschlaf";
 "Hibernation mode as expected" = "Tiefschlafmodus wie erwartet";
 "Hibernation mode is not the macOS default" = "Tiefschlafmodus entspricht nicht dem macOS-Standard";
-"Hook installed" = "Hook installiert";
 "Idle" = "Inaktiv";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "Falls ClamStop beim Aktivieren beendet wird, öffne es erneut aus dem Ordner „Programme“.";
 "If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "Wenn du diesen „hibernatemode“ nicht selbst gewählt hast, stelle ihn im Terminal wieder her: %@";
@@ -174,7 +173,6 @@
 "Laptop" = "Laptop";
 "Let them sleep" = "Ruhezustand erlauben";
 "Lid closed" = "Deckel geschlossen";
-"Lid closed, staying awake for %@" = "Deckel zu, wach für %@";
 "Lid opened" = "Deckel geöffnet";
 "Like a MacBook with nothing connected: close the lid and it sleeps." = "Wie ein MacBook ohne angeschlossene Geräte: Deckel zu, und es geht in den Ruhezustand.";
 "Lock the screen when the lid closes" = "Bildschirm beim Schließen des Deckels sperren";
@@ -411,7 +409,6 @@
 "Woke up" = "Aufgewacht";
 "Woke up with the lid closed" = "Bei geschlossenem Deckel aufgewacht";
 "Working now" = "Arbeitet gerade";
-"Working now: %@" = "Arbeiten gerade: %@";
 "Xcode Builds" = "Xcode-Builds";
 "Yesterday" = "Gestern";
 "You can change this at any time in Settings." = "Du kannst das jederzeit in den Einstellungen ändern.";
