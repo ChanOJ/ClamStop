@@ -62,8 +62,7 @@ struct StayAwakeTab: View {
                     // Only agents with the hook: the others cannot report anything.
                     ForEach(model.agentsFound.filter { model.agentHookStates[$0] == .installed }, id: \.self) { agent in
                         HStack(spacing: 10) {
-                            Image(systemName: "terminal")
-                                .foregroundStyle(.secondary)
+                            AgentIcon(agent: agent)
                                 .frame(width: 22, height: 22)
                                 .accessibilityHidden(true)
                             Text(verbatim: agent.displayName)
@@ -273,5 +272,31 @@ struct SessionUntilView: View {
         }
         .padding(20)
         .frame(width: 300)
+    }
+}
+
+/// The icon of the agent's app when it is installed (Claude, Cursor, Codex, Antigravity), read
+/// from the app itself; a terminal for command-line agents.
+private struct AgentIcon: View {
+    let agent: AgentKind
+
+    private static let appNames: [AgentKind: String] = [
+        .claude: "Claude", .cursor: "Cursor", .codex: "Codex", .antigravity: "Antigravity",
+    ]
+
+    var body: some View {
+        if let path = Self.appPath(agent) {
+            Image(nsImage: NSWorkspace.shared.icon(forFile: path))
+                .resizable()
+        } else {
+            Image(systemName: "terminal")
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private static func appPath(_ agent: AgentKind) -> String? {
+        guard let name = appNames[agent] else { return nil }
+        let roots = ["/Applications", NSHomeDirectory() + "/Applications"]
+        return roots.map { "\($0)/\(name).app" }.first { FileManager.default.fileExists(atPath: $0) }
     }
 }
