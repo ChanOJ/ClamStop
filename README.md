@@ -117,7 +117,7 @@ opens the journal.
 
 ### What keeps my Mac awake?
 
-**What Keeps My Mac Awake…** in the menu, or **Show…** in the Diagnostics tab, lists what stops
+**Show…** next to "What keeps my Mac awake?" in the Diagnostics tab lists what stops
 the Mac, or its screen, from sleeping on its own, and since when: ClamStop's reasons (Stay Awake,
 AI agents, watched apps, rule), one line per app with its helpers, and macOS's own services folded
 away. Closing the lid still follows the ClamStop settings.

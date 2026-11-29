@@ -308,7 +308,6 @@
 "Staying awake while %@ work" = "Bleibt wach, solange %@ arbeiten";
 "Staying awake while %@ works" = "Bleibt wach, solange %@ arbeitet";
 "Staying awake with the lid closed" = "Bleibt bei geschlossenem Deckel wach";
-"Step %lld of 3" = "Schritt %lld von 3";
 "Stopped staying awake" = "Nicht mehr wach gehalten";
 "Stops using the battery after %lld hours asleep" = "Kein Batterieverbrauch mehr nach %lld Stunden Ruhezustand";
 "Stops using the battery after %lld minutes asleep" = "Kein Batterieverbrauch mehr nach %lld Minuten Ruhezustand";
@@ -376,7 +375,6 @@
 "Welcome to ClamStop" = "Willkommen bei ClamStop";
 "Went to sleep" = "In den Ruhezustand gewechselt";
 "What Keeps My Mac Awake?" = "Was hält meinen Mac wach?";
-"What Keeps My Mac Awake…" = "Was hält meinen Mac wach …";
 "What could stop ClamStop from working on this Mac." = "Was ClamStop auf diesem Mac am Funktionieren hindern könnte.";
 "What did you expect?" = "Was hast du erwartet?";
 "What happened?" = "Was ist passiert?";
@@ -403,8 +401,6 @@
 "With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it." = "Mit ClamStop versetzt das Schließen des Deckels den Mac immer in den Ruhezustand, so wie ohne angeschlossene Geräte. Zum Aufwecken den Deckel öffnen oder eine Taste drücken.";
 "With an external screen" = "Mit externem Bildschirm";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "Bei geschlossenem Deckel wechselt ein sehr heißer Mac zum Abkühlen in den Ruhezustand.";
-"With the lid closed, your Mac can get hot, especially in a bag. Keep it out in the open while agents work. If it gets too hot, ClamStop puts it to sleep." = "Bei geschlossenem Deckel kann dein Mac heiß werden, besonders in einer Tasche. Lass ihn offen liegen, während Agenten arbeiten. Wird er zu heiß, versetzt ClamStop ihn in den Ruhezustand.";
-"With the lid closed, your Mac can get hot. Keep it out in the open while agents work: the Safety tab puts it to sleep if it gets too hot." = "Bei geschlossenem Deckel kann dein Mac heiß werden. Lass ihn offen liegen, während Agenten arbeiten: Der Tab „Sicherheit“ versetzt ihn in den Ruhezustand, wenn er zu heiß wird.";
 "With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "Bei geschlossenem Deckel kann dein Mac nur wach bleiben, wenn Netzteil und externer Bildschirm angeschlossen sind.";
 "With the lid closed, your Mac stays awake only with the power adapter and an external screen plugged in. Otherwise it goes to sleep." = "Bei geschlossenem Deckel bleibt dein Mac nur wach, wenn Netzteil und externer Bildschirm angeschlossen sind. Andernfalls wechselt er in den Ruhezustand.";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "Wenn dies ausgeschaltet ist, bleibt dein Mac bei geschlossenem Deckel auch dann wach, wenn er zu heiß wird.";
@@ -464,3 +460,10 @@
 "Reset" = "Zurücksetzen";
 "Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Regeln, überwachte Apps, Sicherheitsgrenzen, Menüleistenoptionen und alle anderen Einstellungen werden auf ihre Standardwerte zurückgesetzt. ClamStop entfernt seine Hooks für KI-Agenten, deaktiviert „Bei Anmeldung öffnen“ und beendet jede „Wach bleiben“-Sitzung. Das Ruheprotokoll bleibt erhalten. Danach öffnet sich der Willkommensassistent.";
 "Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Regeln, Sicherheitsgrenzen, Menüleistenoptionen und alle anderen Einstellungen werden auf ihre Standardwerte zurückgesetzt. ClamStop deaktiviert „Bei Anmeldung öffnen“ und beendet jede „Wach bleiben“-Sitzung. Das Ruheprotokoll bleibt erhalten. Danach öffnet sich der Willkommensassistent.";
+
+/* First-run assistant and agent warnings (rc.2 feedback) */
+"Step %lld of %lld" = "Schritt %lld von %lld";
+"Stay awake if a screen is plugged in" = "Wach bleiben, wenn ein Bildschirm angeschlossen ist";
+"With a screen plugged in, your Mac keeps working with the lid closed. Without one, it sleeps." = "Mit angeschlossenem Bildschirm arbeitet dein Mac bei geschlossenem Deckel weiter. Ohne Bildschirm geht er in den Ruhezustand.";
+"With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "Bei geschlossenem Deckel kann dein Mac heiß werden, besonders in einer Tasche. Wird er zu heiß, versetzt ClamStop ihn in den Ruhezustand.";
+"With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "Bei geschlossenem Deckel kann dein Mac heiß werden: Der Tab „Sicherheit“ versetzt ihn in den Ruhezustand, wenn er zu heiß wird.";

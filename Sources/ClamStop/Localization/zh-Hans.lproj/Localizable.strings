@@ -308,7 +308,6 @@
 "Staying awake while %@ work" = "%@ 工作时保持唤醒";
 "Staying awake while %@ works" = "%@ 工作时保持唤醒";
 "Staying awake with the lid closed" = "正在合盖保持唤醒";
-"Step %lld of 3" = "第 %lld 步，共 3 步";
 "Stopped staying awake" = "已停止保持唤醒";
 "Stops using the battery after %lld hours asleep" = "睡眠 %lld 小时后停止耗电";
 "Stops using the battery after %lld minutes asleep" = "睡眠 %lld 分钟后停止耗电";
@@ -376,7 +375,6 @@
 "Welcome to ClamStop" = "欢迎使用 ClamStop";
 "Went to sleep" = "进入睡眠";
 "What Keeps My Mac Awake?" = "什么在阻止我的 Mac 睡眠？";
-"What Keeps My Mac Awake…" = "什么在阻止我的 Mac 睡眠…";
 "What could stop ClamStop from working on this Mac." = "可能导致 ClamStop 在这台 Mac 上无法工作的问题。";
 "What did you expect?" = "你期望发生什么？";
 "What happened?" = "发生了什么？";
@@ -403,8 +401,6 @@
 "With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it." = "使用 ClamStop 后，合盖总会让 Mac 进入睡眠，就像未连接任何设备时一样。开盖或按任意键即可唤醒。";
 "With an external screen" = "连接了外接显示器";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "合盖时，温度很高的 Mac 会进入睡眠以降温。";
-"With the lid closed, your Mac can get hot, especially in a bag. Keep it out in the open while agents work. If it gets too hot, ClamStop puts it to sleep." = "合盖时，你的 Mac 可能会发热，尤其是在包里。代理工作时请将它放在通风处。如果温度过高，ClamStop 会让它睡眠。";
-"With the lid closed, your Mac can get hot. Keep it out in the open while agents work: the Safety tab puts it to sleep if it gets too hot." = "合盖时，你的 Mac 可能会发热。代理工作时请将它放在通风处：温度过高时，“安全”标签页的设置会让它睡眠。";
 "With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "合盖时，只有连接电源适配器和外接显示器，你的 Mac 才能保持唤醒。";
 "With the lid closed, your Mac stays awake only with the power adapter and an external screen plugged in. Otherwise it goes to sleep." = "合盖时，只有连接电源适配器和外接显示器，你的 Mac 才会保持唤醒，否则会进入睡眠。";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "关闭此项后，即使过热，你的 Mac 合盖时仍保持唤醒。";
@@ -462,5 +458,12 @@
 "Reset…" = "重置…";
 "Reset all settings?" = "要重置所有设置吗？";
 "Reset" = "重置";
-"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、监视的 App、安全限制、菜单栏选项及其他所有设置都将恢复为默认值。ClamStop 会移除其 AI 智能体钩子，关闭“登录时打开”，并结束正在进行的“保持唤醒”。睡眠日志会保留。随后将打开欢迎助理。";
+"Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、监视的 App、安全限制、菜单栏选项及其他所有设置都将恢复为默认值。ClamStop 会移除其 AI 代理钩子，关闭“登录时打开”，并结束正在进行的“保持唤醒”。睡眠日志会保留。随后将打开欢迎助理。";
 "Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、安全限制、菜单栏选项及其他所有设置都将恢复为默认值。ClamStop 会关闭“登录时打开”，并结束正在进行的“保持唤醒”。睡眠日志会保留。随后将打开欢迎助理。";
+
+/* First-run assistant and agent warnings (rc.2 feedback) */
+"Step %lld of %lld" = "第 %lld 步，共 %lld 步";
+"Stay awake if a screen is plugged in" = "接有显示器时保持唤醒";
+"With a screen plugged in, your Mac keeps working with the lid closed. Without one, it sleeps." = "接有显示器时，合盖后 Mac 继续工作；未接显示器时，它会睡眠。";
+"With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "合盖时，你的 Mac 可能会发热，尤其是在包里。如果温度过高，ClamStop 会让它睡眠。";
+"With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "合盖时，你的 Mac 可能会发热：温度过高时，“安全”标签页的设置会让它睡眠。";

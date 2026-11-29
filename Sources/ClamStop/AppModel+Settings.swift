@@ -192,6 +192,9 @@ extension AppModel {
             $0.enabled = result.choice != .macOS
             $0.keepAwakeForAgents = result.choice == .agents
             $0.hibernateDelayMinutes = result.hibernateDelayMinutes
+            if result.choice == .screen {
+                $0.rules.append(Rule(display: .connected, action: .stayAwake))
+            }
         }
     }
 }
@@ -199,6 +202,8 @@ extension AppModel {
 /// First-run screen 1 choice (spec section 5).
 enum FirstRunChoice {
     case sleep
+    /// A rule: stay awake with an external screen (within the Safety guards).
+    case screen
     case agents
     /// Store edition only.
     case macOS

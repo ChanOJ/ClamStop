@@ -10,7 +10,7 @@ struct WelcomeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             if Edition.current.hasBackgroundService {
-                Text("Step \(model.firstRunStep) of 3")
+                Text("Step \(stepNumber) of \(stepCount)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 switch model.firstRunStep {
@@ -26,6 +26,13 @@ struct WelcomeView: View {
         .frame(width: 560, alignment: .leading)
     }
 
+    /// Without the approval screen (service already allowed) the hibernation screen is step 2 of 2.
+    private var skipsApproval: Bool {
+        model.firstRunStep == 1 ? model.serviceRunning : model.firstRunSkipsApproval
+    }
+    private var stepCount: Int { skipsApproval ? 2 : 3 }
+    private var stepNumber: Int { skipsApproval && model.firstRunStep == 3 ? 2 : model.firstRunStep }
+
     // MARK: Screen 1
 
     private var lidStep: some View {
@@ -37,21 +44,29 @@ struct WelcomeView: View {
                     symbol: "moon.zzz",
                     title: "Sleep, even when a screen is plugged in",
                     detail: "Like a MacBook with nothing connected: close the lid and it sleeps.",
-                    recommended: true,
                     isSelected: model.firstRunChoice == .sleep
                 ) { model.firstRunChoice = .sleep }
+                ChoiceCard(
+                    symbol: "display",
+                    title: "Stay awake if a screen is plugged in",
+                    detail: "With a screen plugged in, your Mac keeps working with the lid closed. Without one, it sleeps.",
+                    isSelected: model.firstRunChoice == .screen
+                ) { model.firstRunChoice = .screen }
                 ChoiceCard(
                     symbol: "sparkles",
                     title: "Stay awake while AI agents work, then sleep",
                     detail: "For Claude Code, Codex, Cursor and others: your Mac keeps working even with the lid closed and sleeps when they are done.",
                     info: "ClamStop adds a small hook to the agents’ settings so they can tell it when they work.",
-                    warning: "With the lid closed, your Mac can get hot, especially in a bag. Keep it out in the open while agents work. If it gets too hot, ClamStop puts it to sleep.",
+                    warning: "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep.",
                     isSelected: model.firstRunChoice == .agents
                 ) { model.firstRunChoice = .agents }
             }
             HStack {
                 Spacer()
-                Button("Continue") { model.firstRunStep = model.serviceRunning ? 3 : 2 }
+                Button("Continue") {
+                    model.firstRunSkipsApproval = model.serviceRunning
+                    model.firstRunStep = model.firstRunSkipsApproval ? 3 : 2
+                }
                     .keyboardShortcut(.defaultAction)
             }
         }
@@ -68,7 +83,6 @@ struct WelcomeView: View {
                     symbol: "moon.zzz",
                     title: "Sleep, even when a screen is plugged in",
                     detail: "Like a MacBook with nothing connected: close the lid and it sleeps.",
-                    recommended: true,
                     isSelected: model.firstRunChoice == .sleep
                 ) { model.firstRunChoice = .sleep }
                 ChoiceCard(
@@ -150,7 +164,6 @@ struct WelcomeView: View {
                     symbol: "battery.100",
                     title: "After 1 hour",
                     detail: "Quick wake-ups during the day, a full battery the next morning.",
-                    recommended: true,
                     isSelected: model.firstRunDelay == ClamStopSettings.defaultDelayMinutes
                 ) { model.firstRunDelay = ClamStopSettings.defaultDelayMinutes }
                 ChoiceCard(
@@ -164,7 +177,7 @@ struct WelcomeView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             HStack {
-                Button("Back") { model.firstRunStep = model.serviceRunning ? 1 : 2 }
+                Button("Back") { model.firstRunStep = model.firstRunSkipsApproval ? 1 : 2 }
                 Spacer()
                 Button("Done") { finish() }
                     .keyboardShortcut(.defaultAction)

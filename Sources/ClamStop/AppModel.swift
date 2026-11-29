@@ -96,6 +96,8 @@ final class AppModel: ObservableObject {
     @Published var firstRunStep = 1
     @Published var firstRunChoice = FirstRunChoice.sleep
     @Published var firstRunDelay = ClamStopSettings.defaultDelayMinutes
+    /// The service was already allowed when screen 1 was left: no approval screen.
+    @Published var firstRunSkipsApproval = false
     /// Choices made in the first-run assistant, sent once the background service answers.
     var pendingFirstRun: FirstRunResult?
 
@@ -459,6 +461,9 @@ final class AppModel: ObservableObject {
         if launchAtLogin { setLaunchAtLogin(false) }
         let fresh = Edition.current.hasBackgroundService ? ClamStopSettings() : .storeEditionFirstLaunch
         let hadSession = status?.session != nil
+        firstRunStep = 1
+        firstRunChoice = .sleep
+        firstRunDelay = ClamStopSettings.defaultDelayMinutes
         update { client in
             if hadSession { _ = try await client.stopSession() }
             return try await client.setSettings(fresh)

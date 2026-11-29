@@ -308,7 +308,6 @@
 "Staying awake while %@ work" = "%@の作業中はスリープしません";
 "Staying awake while %@ works" = "%@の作業中はスリープしません";
 "Staying awake with the lid closed" = "ふたを閉じた状態でスリープ防止中";
-"Step %lld of 3" = "ステップ%lld/3";
 "Stopped staying awake" = "スリープ防止を終了";
 "Stops using the battery after %lld hours asleep" = "スリープから%lld時間後にバッテリー消費を停止";
 "Stops using the battery after %lld minutes asleep" = "スリープから%lld分後にバッテリー消費を停止";
@@ -376,7 +375,6 @@
 "Welcome to ClamStop" = "ClamStopへようこそ";
 "Went to sleep" = "スリープした";
 "What Keeps My Mac Awake?" = "Macのスリープを妨げているもの";
-"What Keeps My Mac Awake…" = "Macのスリープを妨げているもの…";
 "What could stop ClamStop from working on this Mac." = "このMacでClamStopの動作を妨げる可能性があるもの。";
 "What did you expect?" = "どうなると思いましたか？";
 "What happened?" = "何が起きましたか？";
@@ -403,8 +401,6 @@
 "With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it." = "ClamStopを使うと、何も接続していないときと同じように、ふたを閉じれば必ずMacがスリープします。復帰するには、ふたを開けるかキーを押します。";
 "With an external screen" = "外部ディスプレイあり";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "ふたを閉じた状態でMacが非常に熱くなると、冷ますためにスリープします。";
-"With the lid closed, your Mac can get hot, especially in a bag. Keep it out in the open while agents work. If it gets too hot, ClamStop puts it to sleep." = "ふたを閉じた状態では、特にバッグの中ではMacが熱くなることがあります。エージェントの作業中は風通しのよい場所に置いてください。熱くなりすぎた場合は、ClamStopがスリープさせます。";
-"With the lid closed, your Mac can get hot. Keep it out in the open while agents work: the Safety tab puts it to sleep if it gets too hot." = "ふたを閉じた状態ではMacが熱くなることがあります。エージェントの作業中は風通しのよい場所に置いてください。熱くなりすぎると、“安全”タブの設定によりスリープします。";
 "With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "ふたを閉じた状態でMacのスリープを防止できるのは、電源アダプタと外部ディスプレイを接続している場合のみです。";
 "With the lid closed, your Mac stays awake only with the power adapter and an external screen plugged in. Otherwise it goes to sleep." = "ふたを閉じた状態でMacがスリープしないのは、電源アダプタと外部ディスプレイを接続している場合のみです。それ以外の場合はスリープします。";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "これをオフにすると、熱くなりすぎても、ふたを閉じたMacはスリープしません。";
@@ -464,3 +460,10 @@
 "Reset" = "リセット";
 "Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、監視するApp、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。ClamStopはAIエージェントのフックを削除し、「ログイン時に開く」をオフにして、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
 "Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。ClamStopは「ログイン時に開く」をオフにして、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
+
+/* First-run assistant and agent warnings (rc.2 feedback) */
+"Step %lld of %lld" = "ステップ%lld/%lld";
+"Stay awake if a screen is plugged in" = "ディスプレイ接続時はスリープしない";
+"With a screen plugged in, your Mac keeps working with the lid closed. Without one, it sleeps." = "ディスプレイを接続していれば、ふたを閉じてもMacは動作を続けます。接続していなければスリープします。";
+"With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "ふたを閉じた状態では、特にバッグの中ではMacが熱くなることがあります。熱くなりすぎた場合は、ClamStopがスリープさせます。";
+"With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "ふたを閉じた状態ではMacが熱くなることがあります。熱くなりすぎると、“安全”タブの設定によりスリープします。";

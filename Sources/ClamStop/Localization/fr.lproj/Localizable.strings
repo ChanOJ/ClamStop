@@ -308,7 +308,6 @@
 "Staying awake while %@ work" = "En éveil pendant que %@ travaillent";
 "Staying awake while %@ works" = "En éveil pendant que %@ travaille";
 "Staying awake with the lid closed" = "Maintien en éveil capot fermé";
-"Step %lld of 3" = "Étape %lld sur 3";
 "Stopped staying awake" = "Fin du maintien en éveil";
 "Stops using the battery after %lld hours asleep" = "Plus aucune consommation après %lld heures de veille";
 "Stops using the battery after %lld minutes asleep" = "Plus aucune consommation après %lld minutes de veille";
@@ -376,7 +375,6 @@
 "Welcome to ClamStop" = "Bienvenue dans ClamStop";
 "Went to sleep" = "Mise en veille";
 "What Keeps My Mac Awake?" = "Qu’est-ce qui maintient mon Mac en éveil ?";
-"What Keeps My Mac Awake…" = "Ce qui maintient mon Mac en éveil…";
 "What could stop ClamStop from working on this Mac." = "Ce qui pourrait empêcher ClamStop de fonctionner sur ce Mac.";
 "What did you expect?" = "Qu’attendiez-vous ?";
 "What happened?" = "Que s’est-il passé ?";
@@ -403,8 +401,6 @@
 "With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it." = "Avec ClamStop, fermer le capot met toujours le Mac en veille, comme lorsque rien n’est branché. Ouvrez le capot ou appuyez sur une touche pour le réveiller.";
 "With an external screen" = "Avec un écran externe";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "Capot fermé, un Mac très chaud se met en veille pour refroidir.";
-"With the lid closed, your Mac can get hot, especially in a bag. Keep it out in the open while agents work. If it gets too hot, ClamStop puts it to sleep." = "Capot fermé, votre Mac peut chauffer, surtout dans un sac. Laissez-le à l’air libre pendant que les agents travaillent. S’il chauffe trop, ClamStop le met en veille.";
-"With the lid closed, your Mac can get hot. Keep it out in the open while agents work: the Safety tab puts it to sleep if it gets too hot." = "Capot fermé, votre Mac peut chauffer. Laissez-le à l’air libre pendant que les agents travaillent : l’onglet Sécurité le met en veille s’il chauffe trop.";
 "With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "Capot fermé, votre Mac ne peut rester en éveil qu’avec l’adaptateur secteur et un écran externe branchés.";
 "With the lid closed, your Mac stays awake only with the power adapter and an external screen plugged in. Otherwise it goes to sleep." = "Capot fermé, votre Mac ne reste en éveil qu’avec l’adaptateur secteur et un écran externe branchés. Sinon, il se met en veille.";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "Si cette option est désactivée, votre Mac reste en éveil capot fermé même quand il chauffe trop.";
@@ -464,3 +460,10 @@
 "Reset" = "Réinitialiser";
 "Rules, watched apps, safety limits, menu bar options and every other setting go back to their defaults. ClamStop removes its AI agent hooks, turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les apps surveillées, les limites de sécurité, les options de la barre des menus et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop retire ses hooks d’agents IA, désactive « Ouvrir avec la session » et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
 "Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les limites de sécurité, les options de la barre des menus et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop désactive « Ouvrir avec la session » et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
+
+/* First-run assistant and agent warnings (rc.2 feedback) */
+"Step %lld of %lld" = "Étape %lld sur %lld";
+"Stay awake if a screen is plugged in" = "Rester éveillé si un écran est branché";
+"With a screen plugged in, your Mac keeps working with the lid closed. Without one, it sleeps." = "Avec un écran branché, votre Mac continue de travailler capot fermé. Sans écran, il se met en veille.";
+"With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "Capot fermé, votre Mac peut chauffer, surtout dans un sac. S’il chauffe trop, ClamStop le met en veille.";
+"With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "Capot fermé, votre Mac peut chauffer : l’onglet Sécurité le met en veille s’il chauffe trop.";

@@ -189,9 +189,9 @@ screen offers both directions instead of assuming one.
 
 1. "What should happen when you close the lid?" Large choices, each with one line of
    explanation:
-   - *Sleep, even when a screen is plugged in* (recommended);
-   - *Keep working when a screen is plugged in, even on battery* (macOS alone requires the
-     power adapter; full edition only, it needs the background service);
+   - *Sleep, even when a screen is plugged in*;
+   - *Stay awake if a screen is plugged in* (a "stay awake" rule on the external screen, within
+     the Safety guards; full edition only);
    - *Stay awake while AI agents work, then sleep* (Claude Code, Codex...).
    The choice becomes the lid action (A2) or a preset (D5).
    One-off needs ("stay awake for 2 hours while this runs") are not asked here: they live in the
@@ -200,7 +200,7 @@ screen offers both directions instead of assuming one.
    pane, automatic detection when it is done. **Full edition only** (the Store edition has no
    background service).
 3. "When the Mac has been asleep for a while, should it save everything to disk to keep the
-   battery full?" Choices: *After 1 hour (recommended)*, *Never*. **Full edition only**
+   battery full?" Choices: *After 1 hour*, *Never*. **Full edition only**
    (hibernation needs the background service). Done.
 
 ### Main window

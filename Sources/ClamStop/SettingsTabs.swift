@@ -76,7 +76,7 @@ struct StayAwakeTab: View {
                             .foregroundStyle(.secondary)
                     }
                 } footer: {
-                    Footnote("With the lid closed, your Mac can get hot. Keep it out in the open while agents work: the Safety tab puts it to sleep if it gets too hot.")
+                    Footnote("With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot.")
                 }
                 WatchedAppsSection(model: model)
             }
@@ -154,13 +154,14 @@ private struct HeatGuardWarning: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.orange)
                 .accessibilityLabel("Warning")
             Text("With this off, your Mac stays awake with the lid closed even when it gets too hot.")
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .font(.footnote)
+        // Same as the warnings of the first-run choices.
+        .font(.callout)
+        .foregroundStyle(.orange)
         .accessibilityElement(children: .combine)
         .onAppear { VoiceOver.say(String(localized: "Warning: the heat guard is off")) }
     }
