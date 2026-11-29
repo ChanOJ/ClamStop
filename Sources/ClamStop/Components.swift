@@ -27,6 +27,7 @@ struct ChoiceCard: View {
     let title: LocalizedStringKey
     let detail: LocalizedStringKey
     var recommended = false
+    /// Always shown, under the detail.
     var info: LocalizedStringKey?
     /// Shown once selected, for a choice with a real risk (orange, with a warning sign).
     var warning: LocalizedStringKey?
@@ -50,7 +51,7 @@ struct ChoiceCard: View {
                     Text(detail)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    if isSelected, let info {
+                    if let info {
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
                             Image(systemName: "info.circle")
                                 .foregroundStyle(Color.accentColor)

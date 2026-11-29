@@ -191,7 +191,7 @@ screen offers both directions instead of assuming one.
    explanation:
    - *Sleep, even when a screen is plugged in*;
    - *Stay awake with a screen and the power adapter* (a "stay awake" rule on the external screen
-     and the power adapter, what macOS does by default since Tahoe 26; full edition only);
+     and the power adapter, what macOS does by default; full edition only);
    - *Stay awake while AI agents work, then sleep* (Claude Code, Codex...).
    The choice becomes the lid action (A2) or a preset (D5).
    One-off needs ("stay awake for 2 hours while this runs") are not asked here: they live in the
