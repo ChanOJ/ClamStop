@@ -9,6 +9,9 @@
 #   SPARKLE_FEED_URL        appcast URL (default: the one in Resources/Info.plist)
 #   SPARKLE_PUBLIC_ED_KEY   EdDSA public key for updates (default: Resources/sparkle-public-ed-key.txt;
 #                           without a key the app builds with updates turned off)
+#
+# With CLAMSTOP_EDITION=appstore (use scripts/build-appstore.sh, which also signs and packages),
+# assembles the Mac App Store edition unsigned into dist/appstore/: no daemon, no Sparkle.
 
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
@@ -28,7 +31,17 @@ DAEMON_ID=$(identifier daemonLabel)
 DAEMON_PLIST=$(identifier daemonPlistName)
 
 build_flags=(-c release --arch arm64 --arch x86_64)
-log "Building $APP_NAME $VERSION ($BUILD_NUMBER), arm64 + x86_64"
+appstore=
+if [ "${CLAMSTOP_EDITION:-}" = appstore ]; then
+    appstore=1
+    DIST="$DIST/appstore"
+    build_flags+=(--scratch-path .build/appstore)
+    # Without Sparkle, SwiftPM rewrites Package.resolved: put it back.
+    resolved=$(mktemp)
+    cp Package.resolved "$resolved"
+    trap 'cp "$resolved" "$ROOT/Package.resolved"' EXIT
+fi
+log "Building $APP_NAME $VERSION ($BUILD_NUMBER), arm64 + x86_64${appstore:+, Mac App Store edition}"
 swift build "${build_flags[@]}"
 BIN=$(swift build "${build_flags[@]}" --show-bin-path)
 
@@ -36,10 +49,15 @@ APP="$DIST/$APP_NAME.app"
 CONTENTS="$APP/Contents"
 log "Assembling $APP"
 rm -rf "$APP"
-mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources" "$CONTENTS/Library/LaunchDaemons" "$CONTENTS/Frameworks"
+mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources"
+executables=("$APP_NAME")
+if [ -z "$appstore" ]; then
+    mkdir -p "$CONTENTS/Library/LaunchDaemons" "$CONTENTS/Frameworks"
+    executables+=("$DAEMON_NAME")
+fi
 
 SDK_VERSION=$(xcrun --sdk macosx --show-sdk-version)
-for name in "$APP_NAME" "$DAEMON_NAME"; do
+for name in "${executables[@]}"; do
     binary="$CONTENTS/MacOS/$name"
     cp "$BIN/$name" "$binary"
     # Some Command Line Tools releases record the deployment target as the SDK version, which
@@ -54,13 +72,15 @@ for name in "$APP_NAME" "$DAEMON_NAME"; do
     fi
 done
 
-# Sparkle (updates): the framework with its helpers (Autoupdate, Updater.app, XPC services).
-# SwiftPM links it as @rpath/Sparkle.framework but only adds @loader_path: add Frameworks/.
-ditto "$BIN/Sparkle.framework" "$CONTENTS/Frameworks/Sparkle.framework"
-install_name_tool -add_rpath @executable_path/../Frameworks "$CONTENTS/MacOS/$APP_NAME"
+if [ -z "$appstore" ]; then
+    # Sparkle (updates): the framework with its helpers (Autoupdate, Updater.app, XPC services).
+    # SwiftPM links it as @rpath/Sparkle.framework but only adds @loader_path: add Frameworks/.
+    ditto "$BIN/Sparkle.framework" "$CONTENTS/Frameworks/Sparkle.framework"
+    install_name_tool -add_rpath @executable_path/../Frameworks "$CONTENTS/MacOS/$APP_NAME"
+    cp "$ROOT/Resources/$DAEMON_PLIST" "$CONTENTS/Library/LaunchDaemons/$DAEMON_PLIST"
+fi
 
 cp "$ROOT/Resources/Info.plist" "$CONTENTS/Info.plist"
-cp "$ROOT/Resources/$DAEMON_PLIST" "$CONTENTS/Library/LaunchDaemons/$DAEMON_PLIST"
 cp "$ROOT/Resources/AppIcon.icns" "$CONTENTS/Resources/AppIcon.icns"
 cp "$ROOT/Resources/PrivacyInfo.xcprivacy" "$CONTENTS/Resources/PrivacyInfo.xcprivacy"
 cp "$ROOT/THIRD_PARTY_NOTICES.md" "$CONTENTS/Resources/THIRD_PARTY_NOTICES.md"
@@ -105,6 +125,15 @@ fi
 
 # Extended attributes (quarantine, Finder info) break code signatures.
 xattr -cr "$APP"
+
+if [ -n "$appstore" ]; then
+    # No updater; scripts/build-appstore.sh signs.
+    for key in SUFeedURL SURequireSignedFeed SUVerifyUpdateBeforeExtraction SUPublicEDKey; do
+        plutil -remove "$key" "$plist" 2>/dev/null || true
+    done
+    log "Assembled $APP (not signed)"
+    exit 0
+fi
 
 if has_signing_identity; then
     log "Signing with Developer ID"

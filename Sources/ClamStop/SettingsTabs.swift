@@ -34,45 +34,51 @@ struct StayAwakeTab: View {
                               note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
                               isOn: $lockOnLidClose)
                 }
-            }
-            Section {
-                OptionRow(title: "Stay awake while AI agents work",
-                          note: "Claude Code, Codex, Cursor and others. Your Mac sleeps about \(Int(AgentTracker.gracePeriod)) seconds after they are all done, in case one starts again.") {
-                    HStack(spacing: 6) {
-                        HelpButton("About AI agents", isPresented: $model.showAgentHelp) { AgentHelpView() }
-                        Toggle("Stay awake while AI agents work", isOn: setting(model, \.keepAwakeForAgents))
-                            .labelsHidden()
-                            .toggleStyle(.switch)
-                    }
-                }
-                .disabled(!model.serviceRunning)
-                // Always there, so the hooks can be removed with the switch off too (spec I5).
-                OptionRow(title: "AI agent hooks", note: hooksNote) {
-                    HStack {
-                        if model.agentHooksInstalled {
-                            Button("Remove Hooks") { model.setAgentHooks(installed: false) }
-                        }
-                        if !model.agentHooksInstalled || !model.agentsMissingHooks.isEmpty {
-                            Button("Install Hooks…") { model.confirmAgentHooks = true }
-                                .disabled(model.agentsFound.isEmpty)
-                        }
-                    }
-                }
-                ForEach(model.agentsFound, id: \.self) { agent in
-                    LabeledContent {
-                        Text(model.agentHookStates[agent] == .installed ? "Hook installed" : "No hook")
-                    } label: {
-                        Text(verbatim: agent.displayName)
-                    }
-                }
-                if model.settings.keepAwakeForAgents, model.agentHooksInstalled, let line = agentActivityLine {
-                    Label(line, systemImage: "sparkles")
-                        .foregroundStyle(.secondary)
-                }
             } footer: {
-                Footnote("With the lid closed, your Mac can get hot. Keep it out in the open while agents work: the Safety tab puts it to sleep if it gets too hot.")
+                if !Edition.current.hasBackgroundService {
+                    Footnote("With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in.")
+                }
             }
-            WatchedAppsSection(model: model)
+            if Edition.current.hasBackgroundService {
+                Section {
+                    OptionRow(title: "Stay awake while AI agents work",
+                              note: "Claude Code, Codex, Cursor and others. Your Mac sleeps about \(Int(AgentTracker.gracePeriod)) seconds after they are all done, in case one starts again.") {
+                        HStack(spacing: 6) {
+                            HelpButton("About AI agents", isPresented: $model.showAgentHelp) { AgentHelpView() }
+                            Toggle("Stay awake while AI agents work", isOn: setting(model, \.keepAwakeForAgents))
+                                .labelsHidden()
+                                .toggleStyle(.switch)
+                        }
+                    }
+                    .disabled(!model.serviceRunning)
+                    // Always there, so the hooks can be removed with the switch off too (spec I5).
+                    OptionRow(title: "AI agent hooks", note: hooksNote) {
+                        HStack {
+                            if model.agentHooksInstalled {
+                                Button("Remove Hooks") { model.setAgentHooks(installed: false) }
+                            }
+                            if !model.agentHooksInstalled || !model.agentsMissingHooks.isEmpty {
+                                Button("Install Hooks…") { model.confirmAgentHooks = true }
+                                    .disabled(model.agentsFound.isEmpty)
+                            }
+                        }
+                    }
+                    ForEach(model.agentsFound, id: \.self) { agent in
+                        LabeledContent {
+                            Text(model.agentHookStates[agent] == .installed ? "Hook installed" : "No hook")
+                        } label: {
+                            Text(verbatim: agent.displayName)
+                        }
+                    }
+                    if model.settings.keepAwakeForAgents, model.agentHooksInstalled, let line = agentActivityLine {
+                        Label(line, systemImage: "sparkles")
+                            .foregroundStyle(.secondary)
+                    }
+                } footer: {
+                    Footnote("With the lid closed, your Mac can get hot. Keep it out in the open while agents work: the Safety tab puts it to sleep if it gets too hot.")
+                }
+                WatchedAppsSection(model: model)
+            }
         }
     }
 
@@ -109,9 +115,12 @@ struct SafetyTab: View {
                         HeatGuardWarning()
                     }
                 }
-                ToggleRow(title: "Sleep when the power adapter is unplugged",
-                          note: "Only while staying awake with the lid closed.",
-                          isOn: setting(model, \.onlyWhileCharging))
+                // Always so in the Store edition: a closed lid cannot be held on battery.
+                if Edition.current.hasBackgroundService {
+                    ToggleRow(title: "Sleep when the power adapter is unplugged",
+                              note: "Only while staying awake with the lid closed.",
+                              isOn: setting(model, \.onlyWhileCharging))
+                }
                 OptionRow(title: "Longest time to stay awake",
                           note: "Ends staying awake with the lid closed after this time.") {
                     Picker("Longest time to stay awake", selection: setting(model, \.maxAwakeHours)) {
@@ -173,21 +182,23 @@ private struct BatteryLevelSection: View {
                 .fixedSize()
             }
             .disabled(!model.serviceRunning)
-            OptionRow(title: "Hibernate when the battery is low",
-                      note: "On battery, at this level or below, your Mac stops using the battery completely when you close the lid.") {
-                HStack {
-                    Picker("Battery level for hibernation", selection: setting(model, \.lowBatteryPercent)) {
-                        ForEach([5, 10, 15, 20, 25, 30], id: \.self) { Text(verbatim: "\($0) %").tag($0) }
-                    }
-                    .labelsHidden()
-                    .fixedSize()
-                    .disabled(!model.settings.lowBatteryHibernation)
-                    Toggle("Hibernate when the battery is low", isOn: setting(model, \.lowBatteryHibernation))
+            if Edition.current.hasBackgroundService {
+                OptionRow(title: "Hibernate when the battery is low",
+                          note: "On battery, at this level or below, your Mac stops using the battery completely when you close the lid.") {
+                    HStack {
+                        Picker("Battery level for hibernation", selection: setting(model, \.lowBatteryPercent)) {
+                            ForEach([5, 10, 15, 20, 25, 30], id: \.self) { Text(verbatim: "\($0) %").tag($0) }
+                        }
                         .labelsHidden()
-                        .toggleStyle(.switch)
+                        .fixedSize()
+                        .disabled(!model.settings.lowBatteryHibernation)
+                        Toggle("Hibernate when the battery is low", isOn: setting(model, \.lowBatteryHibernation))
+                            .labelsHidden()
+                            .toggleStyle(.switch)
+                    }
                 }
+                .disabled(!model.serviceRunning || !model.settings.enabled)
             }
-            .disabled(!model.serviceRunning || !model.settings.enabled)
         }
     }
 }
@@ -205,7 +216,9 @@ struct AgentHelpView: View {
             Text("The guards of the Safety tab still apply: low battery, heat, power adapter unplugged, longest time.")
             Text("Based on ideas from clamshut by Ishaan Chamoli (MIT license).")
                 .foregroundStyle(.secondary)
+            #if !APPSTORE
             Link("github.com/IshaanChamoli/clamshut", destination: URL(string: "https://github.com/IshaanChamoli/clamshut")!)
+            #endif
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(width: 320, alignment: .leading)

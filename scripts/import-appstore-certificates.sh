@@ -1,0 +1,68 @@
+#!/bin/bash
+# CI only: imports the Mac App Store certificates and provisioning profile into a temporary
+# keychain and exports APPSTORE_IDENTITY, APPSTORE_INSTALLER_IDENTITY, APPSTORE_PROFILE and
+# APPSTORE_KEYCHAIN to the following GitHub Actions steps (scripts/build-appstore.sh).
+#
+# Environment (docs/app-store-edition.md):
+#   APPSTORE_CERTIFICATES_P12_BASE64  one .p12 with both identities ("Apple Distribution" and
+#                                     "Mac Installer Distribution"), base64 encoded
+#   APPSTORE_CERTIFICATES_PASSWORD    password of that .p12
+#   APPSTORE_PROFILE_BASE64           Mac App Store provisioning profile, base64 encoded
+# With none of the three set, the script does nothing and succeeds (ad-hoc build).
+
+set -euo pipefail
+source "$(dirname "$0")/lib.sh"
+
+certificates=${APPSTORE_CERTIFICATES_P12_BASE64:-}
+password=${APPSTORE_CERTIFICATES_PASSWORD:-}
+profile=${APPSTORE_PROFILE_BASE64:-}
+if [ -z "$certificates$password$profile" ]; then
+    log "No App Store certificates: the build will be signed ad-hoc"
+    exit 0
+fi
+[ -n "$certificates" ] && [ -n "$password" ] && [ -n "$profile" ] ||
+    die "set all of APPSTORE_CERTIFICATES_P12_BASE64, APPSTORE_CERTIFICATES_PASSWORD and APPSTORE_PROFILE_BASE64, or none"
+# This changes the keychain search list: never run it on a personal Mac.
+[ -n "${GITHUB_ENV:-}" ] && [ -n "${RUNNER_TEMP:-}" ] || die "meant for GitHub Actions only"
+
+keychain="$RUNNER_TEMP/clamstop-appstore.keychain-db"
+keychain_password=$(openssl rand -hex 24)
+p12="$RUNNER_TEMP/clamstop-appstore.p12"
+profile_file="$RUNNER_TEMP/clamstop.provisionprofile"
+trap 'rm -f "$RUNNER_TEMP/clamstop-appstore.p12"' EXIT
+(umask 077 && printf '%s' "$certificates" | base64 --decode >"$p12")
+(umask 077 && printf '%s' "$profile" | base64 --decode >"$profile_file")
+
+echo "APPSTORE_KEYCHAIN=$keychain" >>"$GITHUB_ENV"
+security create-keychain -p "$keychain_password" "$keychain"
+security set-keychain-settings -lut 21600 "$keychain"
+security unlock-keychain -p "$keychain_password" "$keychain"
+security import "$p12" -k "$keychain" -P "$password" -f pkcs12 \
+    -T /usr/bin/codesign -T /usr/bin/productbuild
+security set-key-partition-list -S apple-tool:,apple:,codesign: -s \
+    -k "$keychain_password" "$keychain" >/dev/null
+# Prepend to the search list, keeping the existing keychains.
+existing=()
+while IFS= read -r line; do
+    line=${line#*\"}
+    existing+=("${line%\"*}")
+done < <(security list-keychains -d user)
+security list-keychains -d user -s "$keychain" ${existing[@]+"${existing[@]}"}
+
+# identity <name pattern> [find-identity options...]: SHA-1 of the first matching identity.
+find_identity() {
+    local pattern=$1
+    shift
+    security find-identity -v "$@" "$keychain" | awk -v p="\"($pattern): " '$0 ~ p { print $2; exit }'
+}
+application=$(find_identity 'Apple Distribution|3rd Party Mac Developer Application' -p codesigning)
+# Installer certificates are not code signing ones: no policy filter.
+installer=$(find_identity '3rd Party Mac Developer Installer|Mac Installer Distribution')
+[ -n "$application" ] || die "no valid 'Apple Distribution' identity in the .p12"
+[ -n "$installer" ] || die "no valid 'Mac Installer Distribution' identity in the .p12"
+{
+    echo "APPSTORE_IDENTITY=$application"
+    echo "APPSTORE_INSTALLER_IDENTITY=$installer"
+    echo "APPSTORE_PROFILE=$profile_file"
+} >>"$GITHUB_ENV"
+log "App Store certificates and profile imported"

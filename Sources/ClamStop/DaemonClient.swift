@@ -1,3 +1,5 @@
+#if !APPSTORE
+// Full edition only (see `Store/` for the Mac App Store edition).
 import CoreGraphics
 import Foundation
 import ClamStopShared
@@ -154,3 +156,4 @@ private final class Once: @unchecked Sendable {
         block()
     }
 }
+#endif

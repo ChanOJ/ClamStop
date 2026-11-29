@@ -26,7 +26,6 @@ enum ScreenLocker {
             logger.notice("lid closed: screen lock asked, result \(result)")
             if result == 0 { return }
         }
-#endif
         logger.notice("lid closed: putting the screens to sleep to lock")
         let pmset = Process()
         pmset.executableURL = URL(fileURLWithPath: "/usr/bin/pmset")
@@ -36,5 +35,6 @@ enum ScreenLocker {
         } catch {
             logger.error("pmset displaysleepnow: \(error.localizedDescription, privacy: .public)")
         }
+#endif
     }
 }

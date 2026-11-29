@@ -27,14 +27,27 @@ extension AppModel {
             apps: zip(settings.watchedApps, [WatchedAppActivity.State.working, .notRunning]).map {
                 WatchedAppActivity(id: $0.id, name: $0.name, state: $1)
             })
+        #if APPSTORE
+        var shown = status
+        shown.settings = settings.limitedToStoreEdition
+        shown.agents = []
+        shown.apps = []
+        shown.sleepDisabled = false
+        shown.lidPlan = shown.settings.lidPlan(for: PowerContext(onPowerAdapter: !onBattery,
+                                                                 externalDisplay: !onBattery))
+        setPreviewStatus(shown)
+        #else
         setPreviewStatus(status)
+        #endif
         // Development aid: `--edit-rule` shows the rule editor.
         if CommandLine.arguments.contains("--edit-rule") {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
                 self?.ruleDraft = Rule(power: .battery, time: TimeWindow(start: 22 * 60, end: 7 * 60), action: .stayAwake)
             }
         }
-        agentHookStates = [.claude: .installed, .cursor: .notInstalled]
+        if Edition.current.hasBackgroundService {
+            agentHookStates = [.claude: .installed, .cursor: .notInstalled]
+        }
         let now = Date()
         func event(_ ago: TimeInterval, _ kind: SleepEvent.Kind, _ battery: Int, _ detail: String? = nil,
                    _ wake: WakeReason? = nil, _ thermal: ThermalLevel? = nil) -> SleepEvent {
@@ -57,5 +70,9 @@ extension AppModel {
             event(1_800, .sleep, 75),
             event(600, .wake, 75, SleepLog.wakeLidOpen, .keyboard),
         ]
+        // No hibernation nor AI agents in the Store edition.
+        if !Edition.current.hasBackgroundService {
+            sleepLog.removeAll { $0.kind == .hibernate || $0.detail == KeepAwakeReason.agents.rawValue }
+        }
     }
 }

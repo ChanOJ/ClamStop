@@ -153,22 +153,20 @@ branch from `origin/main`.
   (controls may be named by `titled by`). Seen 2026-11-28: a `List` blocked VoiceOver and section
   headers were read last; keyboard shortcuts on digits must use key codes (French layout).
 
-## Blockers for a sandboxed Mac App Store edition (not built; spike results in point 5 above)
+## Mac App Store edition (built 2026-11-29, nothing uploaded)
 
-- No privileged helper: a sandboxed App Store app cannot install a root LaunchDaemon
-  (`SMAppService.daemon`). Without root: no `pmset -a hibernatemode`, no
-  `IOPMSchedulePowerEvent`, so no delayed hibernation; sleep-on-lid-close only.
-- Sleep on lid close works sandboxed (`IOPMSleepSystem`, lid notifications on `IOPMrootDomain`):
-  the app would do it itself.
-- Private APIs, which App Review rejects: `AudioPauser` (MediaRemote), `ScreenLocker`
-  (`SACLockScreenImmediate`) and `BuiltInScreen` (DisplayServices). The last two are already
-  left out with `-D APPSTORE`; `AudioPauser` is not.
-- Uninstall flow (restore power settings through the daemon) and the approval UI disappear.
-- Agent keep-awake needs `disablesleep` (root) to hold a display-less lid close, and its hook
-  talks to the root daemon: in a Store build it could only work with an external display
-  (sleep assertions) and would need another hook-to-app channel.
-- Ready: no network, `PrivacyInfo.xcprivacy` (UserDefaults CA92.1), `SMAppService.mainApp`
-  login item, template menu bar icon, settings window. Sparkle must stay out of that edition.
+- `scripts/build-appstore.sh` (`build-app.sh` with `CLAMSTOP_EDITION=appstore`, then signing,
+  `.pkg`, `verify-appstore.sh`) writes `dist/appstore/`; bundle id
+  `io.github.chanoj.clamstop.appstore`. Upload: `appstore.yml` or Transporter (`altool` is not
+  in the Command Line Tools). Plan, risks and tests: `docs/app-store-edition.md`.
+- `Sources/ClamStop/Store/`: `PowerController` runs in the app behind a `DaemonClient` with the
+  same interface as the XPC one; changing a call there means changing both clients.
+  `ClamStopSettings.limitedToStoreEdition` (AppCore) removes hibernation, battery lid hold,
+  agents and watched apps.
+- UI: gate with `Edition.current.hasBackgroundService`; use `#if APPSTORE` for private API,
+  commands and links, which must not be in the Store binary (`verify-appstore.sh` greps it).
+- Sandbox: no CPU time of other processes (so no watched apps); no private API (`AudioPauser`,
+  `ScreenLocker`, `BuiltInScreen`).
 
 ## Features and settings (2026-11-26)
 

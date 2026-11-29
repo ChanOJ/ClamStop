@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Mac App Store edition: the App Sandbox and nothing else (no temporary exception, no network,
+  no file access). Lid notifications and IOPMSleepSystem work with it alone
+  (docs/app-store-edition.md). scripts/build-appstore.sh adds the two identifiers that the
+  provisioning profile asks for.
+-->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+</dict>
+</plist>

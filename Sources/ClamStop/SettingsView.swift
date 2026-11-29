@@ -207,18 +207,20 @@ struct GeneralTab: View {
                              : "ClamStop does nothing when you close the lid.")
                 }
                 .disabled(!model.serviceRunning)
-                VStack(alignment: .leading, spacing: 4) {
-                    Picker("Hibernate", selection: Binding(
-                        get: { model.delayMinutes },
-                        set: { model.setDelay(minutes: $0) }
-                    )) {
-                        ForEach(delayChoices(current: model.delayMinutes), id: \.self) { minutes in
-                            Text(AppModel.delayTitle(minutes)).tag(minutes)
+                if Edition.current.hasBackgroundService {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Picker("Hibernate", selection: Binding(
+                            get: { model.delayMinutes },
+                            set: { model.setDelay(minutes: $0) }
+                        )) {
+                            ForEach(delayChoices(current: model.delayMinutes), id: \.self) { minutes in
+                                Text(AppModel.delayTitle(minutes)).tag(minutes)
+                            }
                         }
+                        Footnote("After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation).")
                     }
-                    Footnote("After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation).")
+                    .disabled(!model.serviceRunning || !settings.enabled)
                 }
-                .disabled(!model.serviceRunning || !settings.enabled)
             }
 
             BatterySection(model: model)
@@ -260,7 +262,9 @@ struct GeneralTab: View {
 
             UpdatesSettingsView(updater: .shared)
 
-            ServiceSection(model: model)
+            if Edition.current.hasBackgroundService {
+                ServiceSection(model: model)
+            }
         }
     }
 }
@@ -274,19 +278,23 @@ private struct BatterySection: View {
     var body: some View {
         Section {
             ToggleRow(title: "Different settings on battery",
-                      note: "Choose another lid action and hibernation delay when unplugged.",
+                      note: Edition.current.hasBackgroundService
+                          ? "Choose another lid action and hibernation delay when unplugged."
+                          : "Choose another lid action when unplugged.",
                       isOn: setting(model, \.separateBatterySettings))
             if settings.separateBatterySettings {
                 Picker("On battery, when I close the lid", selection: setting(model, \.battery.enabled)) {
                     Text("Sleep, even with a screen plugged in").tag(true)
                     Text("Do what macOS does").tag(false)
                 }
-                Picker("Hibernate on battery", selection: setting(model, \.battery.hibernateDelayMinutes)) {
-                    ForEach(delayChoices(current: settings.battery.hibernateDelayMinutes), id: \.self) { minutes in
-                        Text(AppModel.delayTitle(minutes)).tag(minutes)
+                if Edition.current.hasBackgroundService {
+                    Picker("Hibernate on battery", selection: setting(model, \.battery.hibernateDelayMinutes)) {
+                        ForEach(delayChoices(current: settings.battery.hibernateDelayMinutes), id: \.self) { minutes in
+                            Text(AppModel.delayTitle(minutes)).tag(minutes)
+                        }
                     }
+                    .disabled(!settings.battery.enabled)
                 }
-                .disabled(!settings.battery.enabled)
             }
         }
         .disabled(!model.serviceRunning || !settings.enabled)
@@ -344,6 +352,7 @@ struct DonationLink: View {
     let text: LocalizedStringKey
 
     var body: some View {
+        #if !APPSTORE
         VStack(spacing: 4) {
             Text(text)
                 .foregroundStyle(.secondary)
@@ -359,6 +368,7 @@ struct DonationLink: View {
         }
         .font(.footnote)
         .frame(maxWidth: .infinity)
+        #endif
     }
 }
 
@@ -439,7 +449,9 @@ struct LidHelpView: View {
                 .font(.headline)
             Text("When a MacBook is connected to an external display, macOS keeps it awake after the lid closes (clamshell mode). Since macOS 26 Tahoe, there is no longer a setting to turn this off.")
             Text("With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it.")
-            Text("After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer.")
+            if Edition.current.hasBackgroundService {
+                Text("After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer.")
+            }
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(width: 320, alignment: .leading)

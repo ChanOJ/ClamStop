@@ -147,7 +147,7 @@ struct RuleEditor: View {
                         Text("Stay awake").tag(Rule.Action.stayAwake)
                         Text("Do what macOS does").tag(Rule.Action.macOS)
                     }
-                    if draft.action == .sleep {
+                    if draft.action == .sleep, Edition.current.hasBackgroundService {
                         Picker("Hibernate", selection: field(\.hibernateDelayMinutes)) {
                             ForEach(delayChoices(current: draft.hibernateDelayMinutes), id: \.self) { minutes in
                                 Text(AppModel.delayTitle(minutes)).tag(minutes)
@@ -181,6 +181,14 @@ struct RuleEditor: View {
     }
 
     @ViewBuilder private var stayAwakeNotes: some View {
+        if !Edition.current.hasBackgroundService {
+            warning("With the lid closed, your Mac stays awake only with the power adapter and an external screen plugged in. Otherwise it goes to sleep.")
+        } else {
+            fullStayAwakeNotes
+        }
+    }
+
+    @ViewBuilder private var fullStayAwakeNotes: some View {
         Footnote("Your Mac stays awake with the lid closed. Do not put it in a bag. The guards of the Safety tab still apply.")
         let neverOnBattery = model.settings.onlyWhileCharging
         if neverOnBattery, draft.power != .adapter {
@@ -300,6 +308,7 @@ enum RuleText {
         case .stayAwake: return String(localized: "Stay awake")
         case .macOS: return String(localized: "Do what macOS does")
         case .sleep:
+            guard Edition.current.hasBackgroundService else { return String(localized: "Sleep") }
             switch rule.hibernateDelayMinutes {
             case ..<0: return String(localized: "Sleep, never hibernate")
             case 0: return String(localized: "Sleep and hibernate immediately")

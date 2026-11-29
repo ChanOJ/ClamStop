@@ -76,10 +76,12 @@ extension AppDelegate {
         let args = CommandLine.arguments
         let url = URL(fileURLWithPath: path)
         // SwiftUI only builds its accessibility tree for an assistive technology.
+        #if !APPSTORE
         if args.contains("--dump-accessibility") {
             NSApp.perform(NSSelectorFromString("accessibilitySetValue:forAttribute:"),
                           with: NSNumber(value: true), with: "AXEnhancedUserInterface")
         }
+        #endif
         if let step = Self.argument(after: "--welcome").flatMap(Int.init) {
             model.firstRunStep = step
             if args.contains("agents") { model.firstRunChoice = .agents }
@@ -115,13 +117,16 @@ extension AppDelegate {
             }
             // Development aid (`--dump-accessibility`, with `--snapshot`): what VoiceOver is
             // given, printed as a tree.
+            #if !APPSTORE
             if args.contains("--dump-accessibility") {
                 windows.forEach { Self.dumpAccessibility($0, depth: 0) }
                 fflush(stdout)
             }
+            #endif
         }
     }
 
+    #if !APPSTORE
     private static func dumpAccessibility(_ element: NSObject, depth: Int) {
         func read(_ name: String, of element: NSObject) -> Any? {
             let selector = NSSelectorFromString(name)
@@ -141,4 +146,5 @@ extension AppDelegate {
             dumpAccessibility(child, depth: depth + 1)
         }
     }
+    #endif
 }

@@ -100,7 +100,11 @@ final class AppModel: ObservableObject {
     let screenDimmer = ScreenDimmer(screen: BuiltInScreen(), store: DefaultsLevelStore()) { message in
         logger.info("\(message, privacy: .public)")
     }
+    #if APPSTORE
+    private let daemonService = BuiltInService()
+    #else
     private let daemonService = SMAppService.daemon(plistName: ClamStopID.daemonPlistName)
+    #endif
     private var timer: Timer?
     private var heartbeatTimer: Timer?
     private var awakeActivity: NSObjectProtocol?
@@ -340,10 +344,14 @@ final class AppModel: ObservableObject {
 
     /// The LaunchDaemon plist ships inside the app bundle (false when run outside ClamStop.app).
     static var daemonPlistInBundle: Bool {
+        #if APPSTORE
+        false  // no daemon in the Store bundle
+        #else
         let url = Bundle.main.bundleURL
             .appendingPathComponent("Contents/Library/LaunchDaemons")
             .appendingPathComponent(ClamStopID.daemonPlistName)
         return FileManager.default.fileExists(atPath: url.path)
+        #endif
     }
 
     func installService() {
@@ -400,7 +408,9 @@ final class AppModel: ObservableObject {
         }
         let alert = NSAlert()
         alert.messageText = String(localized: "Quit ClamStop and turn off Stay Awake?")
-        alert.informativeText = String(localized: "Until you open ClamStop again, your Mac sleeps as macOS decides: no sleep with the lid closed when a screen is plugged in, no hibernation, no staying awake for AI agents or apps.")
+        alert.informativeText = Edition.current.hasBackgroundService
+            ? String(localized: "Until you open ClamStop again, your Mac sleeps as macOS decides: no sleep with the lid closed when a screen is plugged in, no hibernation, no staying awake for AI agents or apps.")
+            : String(localized: "Until you open ClamStop again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in.")
         alert.addButton(withTitle: String(localized: "Quit"))
         alert.addButton(withTitle: String(localized: "Cancel"))
         alert.showsSuppressionButton = true

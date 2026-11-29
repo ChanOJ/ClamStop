@@ -1,69 +1,278 @@
-# Mac App Store edition: feasibility
+# Mac App Store edition
 
-Status (2026-11-28): not built. `CLAMSTOP_EDITION=appstore swift build` (checked by CI) only leaves
-out Sparkle and the private screen lock and brightness calls; `Edition.current` is still `.full`,
-and there is no sandboxed bundle, power backend or Store packaging yet.
+A reduced, sandboxed edition built from the same sources. Nothing has been uploaded or submitted
+to Apple yet. Both editions are free (decided 2026-11-26): the Store edition brings discovery and
+trust (Store search, no download warning), not more features.
 
-Tested 2026-11-26 on a MacBook Pro M5 Pro, macOS 27.2.1, with the spike in
-`spike/store-sandbox/` (`build.sh`, then `StoreSpike --probe` or `StoreSpike --lid iokit|pmset`).
-The test app was ad-hoc signed with **only** `com.apple.security.app-sandbox` and ran sandboxed
-(`APP_SANDBOX_CONTAINER_ID` set, home = its container), as a normal user, no root helper.
-The real ClamStop daemon was switched off (`enabled: false`) during the lid tests.
+## What it does
 
-## Why a reduced edition
+App Review Guideline 2.4.5 requires the App Sandbox (i) and forbids root helpers (v), so the root
+daemon cannot ship. The daemon's state machine (`PowerController`) runs in the app instead, with
+sandbox-safe effects (`Sources/ClamStop/Store/`).
 
-App Review Guideline 2.4.5 requires the App Sandbox (2.4.5(i)) and forbids requesting
-escalation to root privileges or using setuid attributes (2.4.5(v)). ClamStop's root
-LaunchDaemon (SMAppService) therefore cannot ship in a Store build.
+| In the Store edition | Left out |
+|---|---|
+| Sleep on lid close, even with a screen plugged in (`IOPMSleepSystem`) | Hibernation (needs a root-scheduled wake and `hibernatemode`) |
+| Stay Awake sessions, screens kept on or not | Staying awake with the lid closed on battery, or without an external screen (`pmset disablesleep`, root) |
+| Rules, separate battery settings, safety guards | AI agent hooks (the sandbox cannot write their settings or reach a root service) |
+| What keeps my Mac awake, sleep journal and report, diagnostics by e-mail | Watched apps (see below) |
+| Menu bar icons, open at login, notifications | Audio pause, screen lock, screen dimming (private API) |
+| Help and privacy policy links | Updates (the Store does them), uninstall button, donation and source code links |
 
-## Results
+- With the lid closed, "stay awake" works only where macOS does it by itself (power adapter and
+  external screen): ClamStop then does not force sleep. The interface says so.
+- The first-run window is one screen. Nothing is forced until the user chooses "Sleep" there or
+  in the settings (`ClamStopSettings.storeEditionFirstLaunch`).
+- ClamStop acts only while it runs. macOS releases its assertions if it quits or crashes.
+- Settings, state and journal are JSON files in the app's container.
 
-| Capability | Sandboxed, no root | Notes |
+## Build
+
+```bash
+scripts/build-appstore.sh
+```
+
+It writes `dist/appstore/ClamStop.app` (universal) and a `.pkg`, ad-hoc signed and sandboxed
+without certificates, then runs `scripts/verify-appstore.sh`: one executable, no daemon, no
+framework, no Sparkle keys, no private framework or command in the binary, sandbox entitlement
+only. `dist/ClamStop.app` (full edition) is left alone, and nothing needs installing: open the
+app from `dist/appstore/`.
+
+| Variable | Use |
+|---|---|
+| `APPSTORE_IDENTITY` | "Apple Distribution" certificate |
+| `APPSTORE_INSTALLER_IDENTITY` | "Mac Installer Distribution" certificate (named "3rd Party Mac Developer Installer" in the keychain) |
+| `APPSTORE_PROFILE` | Mac App Store provisioning profile |
+| `BUILD_NUMBER` | Higher than the last upload (default: number of commits) |
+| `APPSTORE_SANDBOX=0` | Screenshot build, without the sandbox (a sandboxed app cannot write images to a folder) |
+
+### Is Xcode needed?
+
+| Step | Command Line Tools alone? |
+|---|---|
+| Build, sign, package (`swift`, `codesign`, `productbuild`) | Yes (checked 2026-11-29, ad-hoc; not yet with the distribution certificates) |
+| Upload from a Mac | `altool` is **not** in the Command Line Tools (checked). Apple's Transporter app (free, Mac App Store) uploads a `.pkg` without Xcode |
+| Upload from CI | `altool`, with the Xcode of the GitHub runner |
+
+**Upload the CI build.** `build-appstore.sh` fills the `DT*` keys of `Info.plist` (Xcode and SDK
+versions) only where Xcode is installed; App Store Connect may refuse a package without them (not
+tried). `notarytool` is not used: the Store does not notarize.
+
+## CI
+
+- `ci.yml` builds and checks the Store edition (ad-hoc) on every pull request.
+- `appstore.yml` (**Actions > App Store > Run workflow**) builds, signs and packages; it uploads
+  only when **upload** is ticked. Secrets live in the `appstore` environment, which must require
+  a reviewer: each run then waits for an approval. Without secrets the build is ad-hoc and the
+  upload is skipped. It never submits for review.
+
+## Tests on a real Mac
+
+- 2026-11-26, spike (`spike/store-sandbox/`), sandbox entitlement only, MacBook Pro M5 Pro,
+  macOS 27.2.1: lid notification works; `IOPMSleepSystem` forced sleep in clamshell mode within
+  5 s despite other apps' assertions; assertions work; `kPMSetClamshellSleepState` does not hold
+  a closed lid on battery; `IOPMSchedulePowerEvent` and `hibernatemode` need root.
+- 2026-11-29, the app from `dist/appstore/` (ad-hoc, sandboxed): starts watching the lid, reads
+  power source, battery, external screens and thermal level; the list of apps holding sleep off
+  and its own log are readable. No sandbox violation in the log at launch.
+- 2026-11-29, other processes from the sandbox: `proc_pidpath` works, `proc_listallpids` returns
+  nothing, `sysctl KERN_PROC_ALL` lists them, `proc_pid_rusage` is refused. Watched apps need
+  processor time, so they are left out.
+- **Not verified yet**: lid close with this app; sleep, wake, journal and notices over a real
+  cycle; behavior after App Nap (hours idle); open at login; a TestFlight install.
+
+Lid test (external screen and power adapter plugged in; set the full edition to "Do what macOS
+does" first, or quit it): open `dist/appstore/ClamStop.app`, choose "Sleep", close the lid, open it
+after 30 s, then check that the reason is "Software Sleep":
+
+```bash
+pmset -g log | grep -E "Entering Sleep" | tail -3
+```
+
+## Bundle identifier
+
+**`io.github.chanoj.clamstop.appstore`**, distinct from the full edition's
+`io.github.chanoj.clamstop` (the default of the build script). Separate preferences, login item and
+signature; both can be installed and tested; Sparkle can never touch the Store copy. It cannot be
+changed after the first upload.
+
+Both apps are named `ClamStop.app`. Installing from the Store or TestFlight may replace
+`/Applications/ClamStop.app` (not tried): keep the Developer ID DMG at hand.
+
+## Publication plan
+
+Menu names are those of 2026-11; Apple moves them from time to time. Keep every file and password
+in Proton Pass; commit none.
+
+### 0. Before App Store Connect
+
+1. Publish two web pages (not there yet): `https://chanoj.github.io/ClamStop/privacy/` (the app
+   links to it: no data collected, no network use, e-mail reports sent by the user only) and a
+   Store help page with a contact address (support URL). Neither may link to a download or
+   donation page; the current help page also describes the full edition.
+2. Have the Store strings translated (they ship in the same `.lproj` folders).
+
+### 1. Identifier, certificates, profile (developer.apple.com/account)
+
+1. **Certificates, IDs & Profiles > Identifiers > +** > App IDs > App. Description
+   `ClamStop App Store`, Explicit bundle ID `io.github.chanoj.clamstop.appstore`, no capability.
+   **Register**.
+2. Keychain Access: **Certificate Assistant > Request a Certificate From a Certificate
+   Authority…**, **Saved to disk** (as in [signing.md](signing.md)).
+3. **Certificates > +** > **Apple Distribution** > upload the request > **Download**, then
+   double-click the file (login keychain).
+4. Same with **Mac Installer Distribution**.
+5. **Profiles > +** > Distribution: **Mac App Store Connect** > profile type **Mac** > the App ID
+   of step 1 > the Apple Distribution certificate > name `ClamStop Mac App Store` > **Download**.
+6. Keychain Access > **My Certificates**: select both new certificates, **File > Export Items…**,
+   `.p12`, name `AppStore.p12`, new password. Save file, password and profile in Proton Pass.
+
+### 2. App record (appstoreconnect.apple.com)
+
+1. **Business**: accept any pending agreement. A free app needs no bank or tax form.
+2. **Business > Compliance** (Digital Services Act): the account is a company selling under its
+   name, so declare **trader**. Apple then shows an address, phone number and e-mail on the EU
+   product page (confirm the phone number to use; ask the accountant or a lawyer if in doubt).
+3. **Apps > + > New App**: platform **macOS**; name `ClamStop` (if taken: `ClamStop Lid Sleep`);
+   primary language **English (U.S.)**; the bundle ID above; SKU `clamstop-mac`; **Full Access**.
+4. **App Information**: category **Utilities**; content rights: no third-party content; **Age
+   Rating**: answer "None" / "No" to every question (result: 4+).
+5. **Pricing and Availability**: price **Free**. Countries: all, except **China mainland** unless
+   an ICP filing number is obtained (check what App Store Connect asks).
+6. **App Privacy**: privacy policy URL (step 0), **Get Started** > **No, we do not collect data
+   from this app** > **Publish**.
+7. Export compliance: nothing to answer, `Info.plist` has `ITSAppUsesNonExemptEncryption` =
+   false (no encryption of its own, no network).
+
+### 3. Upload key and GitHub secrets
+
+1. **Users and Access > Integrations > App Store Connect API > Team Keys > +**: name
+   `ClamStop App Store upload`, access **Developer** > **Generate**. Note the Issuer ID and Key ID,
+   download the `.p8` (only once).
+2. GitHub, `ChanOJ/ClamStop` > **Settings > Environments > New environment** `appstore`:
+   **Required reviewers** (yourself); **Deployment branches and tags** > Selected: `main`, `v*`.
+   Do this before adding any secret.
+3. In the Terminal app (files in `Downloads`; commands without `<` or a pipe prompt for the
+   value):
+
+   ```bash
+   base64 -i ~/Downloads/AppStore.p12 | gh secret set APPSTORE_CERTIFICATES_P12_BASE64 --repo ChanOJ/ClamStop --env appstore
+   ```
+
+   ```bash
+   gh secret set APPSTORE_CERTIFICATES_PASSWORD --repo ChanOJ/ClamStop --env appstore
+   ```
+
+   ```bash
+   base64 -i ~/Downloads/ClamStop_Mac_App_Store.provisionprofile | gh secret set APPSTORE_PROFILE_BASE64 --repo ChanOJ/ClamStop --env appstore
+   ```
+
+   ```bash
+   base64 -i ~/Downloads/AuthKey_*.p8 | gh secret set APPSTORE_API_KEY_P8_BASE64 --repo ChanOJ/ClamStop --env appstore
+   ```
+
+   ```bash
+   gh secret set APPSTORE_API_KEY_ID --repo ChanOJ/ClamStop --env appstore
+   ```
+
+   ```bash
+   gh secret set APPSTORE_API_ISSUER_ID --repo ChanOJ/ClamStop --env appstore
+   ```
+
+   With several `AuthKey_*.p8` in `Downloads` (the notarization key), name the new file instead
+   of using `*`. Delete the files from `Downloads` once they are in Proton Pass.
+
+### 4. First builds
+
+1. **Actions > App Store > Run workflow** on `main`, **upload** unticked; approve the run. This
+   checks the certificates and profile.
+2. Run it again with **upload** ticked. Each later upload needs a higher build number (a new
+   commit, or the `build_number` field).
+3. Wait for App Store Connect to finish processing (**TestFlight** tab; an e-mail reports
+   refusals).
+
+Without CI: build with the three `APPSTORE_*` variables, then drop the `.pkg` into Transporter.
+
+### 5. TestFlight
+
+1. **TestFlight > Internal Testing > +**: a group with yourself; add the build.
+2. Install it with the TestFlight app (mind `/Applications/ClamStop.app`, above).
+3. Run the "not verified yet" tests: lid close with screen and adapter, on battery, Stay Awake,
+   a rule, open at login, a night idle, then Diagnostics.
+4. External testers need a short Beta App Review; not required for submission.
+
+### 6. Product page and submission
+
+1. Version page: add the localizations **Chinese (Simplified)**, **Japanese**, **German**,
+   **French**, **Spanish (Spain)**; paste the texts of
+   [app-store-metadata.md](app-store-metadata.md).
+2. Screenshots (1 to 10 per language, 2880 × 1800, no transparency), from the localization
+   scripts, then framed:
+
+   ```bash
+   APPSTORE_SANDBOX=0 scripts/build-appstore.sh
+   ```
+
+   ```bash
+   scripts/screenshots.sh --app dist/appstore/ClamStop.app --all tmp/store-windows --appearance light --shots "general rules safety awake journal welcome-1"
+   ```
+
+   ```bash
+   for l in en de es fr ja zh-Hans; do swift scripts/appstore-frames.swift tmp/store-screenshots/$l tmp/store-windows/$l/*.png; done
+   ```
+
+   (`scripts/screenshots.sh` arrives with the localization work; look at every image before
+   uploading, and rebuild without `APPSTORE_SANDBOX=0` afterwards.)
+3. **Support URL**: the Store help page. **Marketing URL**: leave empty (the home page offers the
+   full edition and donations). **Copyright**: `2026 MACH 73` (confirm the owner to name).
+4. **Build**: select the TestFlight build.
+5. **App Review Information**: your contact; **Sign-in required** off; notes below.
+6. **Version Release**: **Manually release this version**.
+7. **Add for Review**, then **Submit for Review**.
+
+## Review notes
+
+Paste into "Notes" (under 4000 bytes):
+
+```text
+ClamStop is a menu bar app (no Dock icon). Its icon appears at the top right of the screen.
+
+Purpose: a MacBook connected to an external display stays awake after its lid is closed
+("clamshell mode"). People who close the lid expecting sleep find it awake, warm, with a drained
+battery. ClamStop puts the Mac to sleep when the lid closes.
+
+User consent: at first launch the user chooses "Sleep, even when a screen is plugged in" or "Do
+what macOS does". Nothing is done before that choice, and it can be changed at any time in
+Settings. Quitting the app ends its effect.
+
+How to test (a Mac laptop with an external display and power adapter): open ClamStop, choose
+"Sleep", close the lid. The Mac goes to sleep within a few seconds. Open the lid or press a key to
+wake it. "Stay Awake" in the menu keeps the Mac from sleeping on its own, for a chosen time.
+
+APIs: public IOKit only. Lid state: IOServiceAddInterestNotification on IOPMrootDomain
+(kIOPMMessageClamshellStateChange). Sleep: IOPMSleepSystem. Staying awake: IOPMAssertion. "What
+Keeps My Mac Awake" reads IOPMCopyAssertionsByProcess.
+
+The app is sandboxed with no other entitlement, runs as the logged-in user, installs no helper,
+daemon or extension, and never asks for administrator rights. It does not hibernate the Mac or
+change power management settings. "Open at login" is off until the user turns it on
+(SMAppService). It has no network access, collects no data and needs no account.
+```
+
+## App Review risks
+
+| Guideline | Risk | How the build answers it |
 |---|---|---|
-| Lid close notification (`IOServiceAddInterestNotification` on `IOPMrootDomain`, `0xE0034100`) | **Works** | Fires at once on close. |
-| Read `AppleClamshellState` | Works | |
-| Sleep/wake notifications (`IORegisterForSystemPower`) | Works | |
-| Open `RootDomainUserClient` (`IOPMFindPowerManagement`) | Works | No `iokit-user-client-class` exception needed. |
-| **Force sleep in clamshell mode with `IOPMSleepSystem`** | **Works** | Lid test with external display + AC + keyboard: "Software Sleep" in `pmset -g log` within 5 s, despite sleep assertions held by other apps (Claude, coreaudiod). |
-| Force sleep by spawning `/usr/bin/pmset sleepnow` | Works | The child inherits the sandbox; same result. Not needed since the IOKit call works. |
-| Sleep assertions (`IOPMAssertionCreateWithName`, for a keep-awake feature) | Works | |
-| Stay awake with the lid closed on battery with an external display (`kPMSetClamshellSleepState` = 1 on `RootDomainUserClient`, public selector 12 in `IOPMLibDefs.h`) | **Fails** | The call returns success sandboxed (and unsandboxed as a normal user), but the lid test on battery with an HDMI display still ended in "Clamshell Sleep" (2026-11-26, `StoreSpike --awake clamshell`). Power assertions are ignored on lid close on battery. The known working method, `pmset disablesleep 1`, needs root. |
-| Scheduled wake (`IOPMSchedulePowerEvent`) | **Fails** | `kIOReturnNotPrivileged` (0xe00002c1). Same result unsandboxed: it needs root, not just outside the sandbox. |
-| Change `hibernatemode` (`pmset -a hibernatemode`) | **Fails** | "must be run as root". |
+| 2.4.5(i) sandbox | None expected | App Sandbox is the only entitlement; no temporary exception |
+| 2.4.5(ii) packaging | Low | `productbuild` package, one self-contained bundle, uploaded with Apple's tools |
+| 2.4.5(iii) background, login | Low | Login item off by default, user's switch; no process left after quit |
+| 2.4.5(iv), (vii) downloads, updates | None | Sparkle not linked, no network |
+| 2.4.5(v) root | None | No daemon, no `sudo` instructions anywhere in this edition |
+| 2.5.1 public APIs | **Moderate** | Private frameworks removed and checked. Public functions only, but some `IOPMrootDomain` registry keys read (lid state, wake reason, capabilities) are undocumented, as is process path lookup (`libproc`). If refused, remove the wake reason first |
+| 2.5.1, forcing sleep | Low to moderate | A reviewer may question it: the notes explain consent and use |
+| 2.3.10, 3.1.1 | None | No donation, download, source code or other-edition mention in app or metadata. Keep it so in the web pages |
+| 4.2 minimum functionality | Low | Settings, rules, sessions, journal, diagnostics |
+| 5.1.1 privacy | Blocker until step 0 | Policy link in About and in App Store Connect; "Data Not Collected" |
+| 5.2.5 Apple trademarks | Low | "Mac" only in descriptive text, not in name or keywords |
 
-So **delayed hibernation is impossible** in a Store build (it needs both a root-scheduled wake and
-`hibernatemode 25`), and so is immediate hibernation. Asking users to run `sudo pmset` themselves
-would work technically but would likely be read as working around 2.4.5(v); do not do it.
-
-## Entitlements and review risk
-
-- Only `com.apple.security.app-sandbox` is needed. No `temporary-exception` entitlement (those are
-  often rejected and need a justification). Open at login via `SMAppService.mainApp` (user consent).
-- All APIs used are public IOKit (`IOKit/pwr_mgt`), so 2.5.1 (public APIs only) is met.
-- Remaining review risks, low to moderate: 2.4.5 reviewers may question an app that forces system
-  sleep, so the review notes should explain the clamshell use case and that sleep only follows a
-  user-enabled setting; 4.2 (minimum functionality) is met by the settings UI and menu bar item.
-- Not tested: detecting AI agent CLIs (e.g. `claude`, `codex` processes) from the sandbox for the
-  keep-awake feature. `NSWorkspace.runningApplications` only lists GUI apps; listing other
-  processes may be restricted. Spike that before promising it in a Store build.
-
-## Recommendation: go, later and small
-
-Go for a reduced Store edition, **after** the Developer ID release, built from the same repository:
-
-- One codebase, two builds selected by the build script (compile flag such as `-D APPSTORE`):
-  - full edition: Developer ID, root daemon (SMAppService), Sparkle updates, "Buy me a coffee" link;
-  - Store edition: App Sandbox entitlement only, no daemon in the bundle, lid handling and
-    `IOPMSleepSystem` in the app itself, no donation link.
-  Behind one small protocol (power backend), everything else (settings, UI, features) is shared. CI builds both variants so neither breaks unnoticed. Use a separate bundle id
-  (for example `io.github.chanoj.clamstop.appstore`) so both can be installed and tested side by side.
-- Both editions are free, with every feature (decided 2026-11-26; an earlier plan had a Pro tier).
-  The Store edition has what needs no root: no hibernation, no stay-awake on battery with the lid
-  closed, no schedules.
-- The Store build must not mention the full edition, an external purchase or donations
-  (guideline 3.1.1: tips only through In-App Purchase).
-- Extra work: a Mac App Distribution certificate and provisioning profile, and upload with
-  Transporter (Xcode is probably needed for upload).
-
-Its value is discoverability and trust (Store search, no Gatekeeper warning), not features: the
-Developer ID build stays the full product.
+A refusal is answered in **App Review** (Resolution Center), with the test steps above.

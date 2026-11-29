@@ -36,8 +36,9 @@ jobs:
       - name: Test
         run: scripts/test.sh
 
-      - name: Build the Mac App Store edition (no Sparkle)
-        run: CLAMSTOP_EDITION=appstore swift build --scratch-path .build/appstore
+      # Sandboxed, ad-hoc signed; checks that nothing App Review refuses is in the bundle.
+      - name: Build and check the Mac App Store edition
+        run: scripts/build-appstore.sh
 
       - name: Assemble the app (ad-hoc signature)
         run: scripts/build-app.sh
