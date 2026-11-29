@@ -25,7 +25,7 @@ concurrency:
 jobs:
   # Final releases (v1.0.0 and later, no "-rc" or other suffix) get a full CodeQL Swift analysis
   # first; the findings are in that job's summary before the release job asks for approval.
-  # 0.x versions and release candidates rely on the "core" scope already run on main.
+  # 0.x versions and release candidates rely on the "core" scope run on every push to main.
   codeql:
     name: CodeQL (full)
     if: >-
@@ -34,7 +34,6 @@ jobs:
       !contains(github.ref_name, '-')
     permissions:
       contents: read
-      pull-requests: read
       security-events: write
     uses: ./.github/workflows/codeql.yml
     with:
