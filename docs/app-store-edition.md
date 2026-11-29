@@ -78,12 +78,19 @@ tried). `notarytool` is not used: the Store does not notarize.
 - 2026-11-29, other processes from the sandbox: `proc_pidpath` works, `proc_listallpids` returns
   nothing, `sysctl KERN_PROC_ALL` lists them, `proc_pid_rusage` is refused. Watched apps need
   processor time, so they are left out.
-- **Not verified yet**: lid close with this app; sleep, wake, journal and notices over a real
-  cycle; behavior after App Nap (hours idle); open at login; a TestFlight install.
+- 2026-11-29, lid test with the same ad-hoc build, external screen and power adapter plugged in,
+  full edition quit, "Sleep, even with a screen plugged in": the app logged the lid closing and
+  requested sleep within milliseconds (`IOPMSleepSystem` returned success), the Mac entered
+  "Software Sleep" about 5 s later and woke when the lid was opened. No second sleep seen in the
+  seconds after the wake (log read about 7 s later).
+- **Not verified yet**: the sleep journal, sleep report and notices after a real cycle (the test
+  build had no notification permission); lid close on battery; Stay Awake and rules on a real Mac;
+  behavior after App Nap (hours idle); open at login; a TestFlight install.
 
 Lid test (external screen and power adapter plugged in; set the full edition to "Do what macOS
-does" first, or quit it): open `dist/appstore/ClamStop.app`, choose "Sleep", close the lid, open it
-after 30 s, then check that the reason is "Software Sleep":
+does" first, or quit it): open `dist/appstore/ClamStop.app`, choose "Sleep, even with a screen
+plugged in", close the lid, open it after 30 s, then check that the reason is "Software Sleep"
+with the app's process ID:
 
 ```bash
 pmset -g log | grep -E "Entering Sleep" | tail -3
