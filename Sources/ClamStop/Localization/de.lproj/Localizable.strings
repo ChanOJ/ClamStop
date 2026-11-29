@@ -485,3 +485,8 @@
 "The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "Der Akku nähert sich %lld %%: Dann lässt ClamStop deinen Mac in den Ruhezustand wechseln. Wähle „Nicht in den Ruhezustand“, um ihn wach zu halten, bis du das Netzteil anschließt.";
 "Your Mac will sleep soon (at %lld %% battery)" = "Dein Mac wechselt bald in den Ruhezustand (bei %lld %% Akku)";
 "Menu bar" = "Menüleiste";
+"Language" = "Sprache";
+"System Language" = "Systemsprache";
+"ClamStop uses this language after a restart." = "ClamStop verwendet diese Sprache nach einem Neustart.";
+"Restart ClamStop" = "ClamStop neu starten";
+"App" = "App";

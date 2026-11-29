@@ -48,11 +48,12 @@ enum DefaultsKey {
     /// Every key, removed on uninstall.
     static let all = [showMenuBarIcon, hasLaunchedBefore, pauseAudio, menuBarIconStyle, lastNoticeDate,
                       skipQuitConfirmation, showTimeLeft, animateBadge, savedScreenBrightness, sleepReport,
-                      lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose, keyboardShortcuts]
+                      lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose, keyboardShortcuts,
+                      AppLanguage.key]
     /// The user's choices, removed by "Reset Settings" (the other keys are state, not settings).
     static let preferences = [showMenuBarIcon, menuBarIconStyle, skipQuitConfirmation, showTimeLeft,
                               animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose,
-                              keyboardShortcuts]
+                              keyboardShortcuts, AppLanguage.key]
 }
 
 @MainActor
@@ -70,6 +71,9 @@ final class AppModel: ObservableObject {
     /// Since when ClamStop holds sleep off (menu header), nil while it does not.
     @Published var awakeSince: Date?
     @Published var launchAtLogin = false
+    /// The language chosen in General (nil: the system language), and the one this process uses.
+    @Published private(set) var appLanguage = AppLanguage.chosen
+    let launchLanguage = AppLanguage.chosen
     @Published var errorMessage: String?
     // Kept here rather than in a view's @State: with the Command Line Tools alone, the SwiftUI
     // macro plugin behind @State is missing on recent SDKs, and plain `swift build` must work.
@@ -464,6 +468,7 @@ final class AppModel: ObservableObject {
     func resetSettings() {
         guard !Self.previewSettings else { return }
         DefaultsKey.preferences.forEach(UserDefaults.standard.removeObject(forKey:))
+        appLanguage = nil
         if Edition.current.hasBackgroundService { setAgentHooks(installed: false) }
         // Defaults of a new installation: open at login (full edition only) and update checks.
         let loginDefault = Edition.current.hasBackgroundService
@@ -479,6 +484,11 @@ final class AppModel: ObservableObject {
             return try await client.setSettings(fresh)
         }
         onShowWelcome()
+    }
+
+    func setAppLanguage(_ code: String?) {
+        AppLanguage.choose(code)
+        appLanguage = code
     }
 
     // MARK: Uninstall

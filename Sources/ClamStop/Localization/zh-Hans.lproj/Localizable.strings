@@ -485,3 +485,8 @@
 "The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "电池电量接近 %lld%%：届时 ClamStop 会让你的 Mac 睡眠。选择“不要睡眠”可让它保持唤醒，直到你接上电源适配器。";
 "Your Mac will sleep soon (at %lld %% battery)" = "你的 Mac 即将睡眠（电量 %lld%% 时）";
 "Menu bar" = "菜单栏";
+"Language" = "语言";
+"System Language" = "系统语言";
+"ClamStop uses this language after a restart." = "ClamStop 重新启动后将使用此语言。";
+"Restart ClamStop" = "重新启动 ClamStop";
+"App" = "App";

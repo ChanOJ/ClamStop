@@ -235,16 +235,6 @@ struct GeneralTab: View {
             BatterySection(model: model)
 
             Section {
-                Toggle(isOn: Binding(
-                    get: { model.launchAtLogin },
-                    set: { model.setLaunchAtLogin($0) }
-                )) {
-                    RecommendedTitle(title: "Open at login")
-                }
-                .toggleStyle(.switch)
-            }
-
-            Section {
                 Toggle(isOn: $showMenuBarIcon) {
                     RecommendedTitle(title: "Show in the menu bar")
                 }
@@ -277,6 +267,39 @@ struct GeneralTab: View {
                 if !showMenuBarIcon {
                     Footnote("To change these settings later, open ClamStop again from the Applications folder.")
                 }
+            }
+
+            Section {
+                Toggle(isOn: Binding(
+                    get: { model.launchAtLogin },
+                    set: { model.setLaunchAtLogin($0) }
+                )) {
+                    RecommendedTitle(title: "Open at login")
+                }
+                .toggleStyle(.switch)
+                VStack(alignment: .leading, spacing: 4) {
+                    Picker("Language", selection: Binding(
+                        get: { model.appLanguage ?? "" },
+                        set: { model.setAppLanguage($0.isEmpty ? nil : $0) }
+                    )) {
+                        Text("System Language").tag("")
+                        Divider()
+                        ForEach(AppLanguage.choices, id: \.code) { language in
+                            Text(verbatim: language.name).tag(language.code)
+                        }
+                    }
+                    if model.appLanguage != model.launchLanguage {
+                        HStack {
+                            Footnote("ClamStop uses this language after a restart.")
+                            Spacer()
+                            if Edition.current.hasBackgroundService {
+                                Button("Restart ClamStop") { AppLanguage.restart() }
+                            }
+                        }
+                    }
+                }
+            } header: {
+                Text("App")
             }
 
             UpdatesSettingsView(updater: .shared)
@@ -315,6 +338,8 @@ private struct BatterySection: View {
                     .disabled(!settings.battery.enabled)
                 }
             }
+        } header: {
+            Text("On battery")
         }
         .disabled(!model.serviceRunning || !settings.enabled)
     }

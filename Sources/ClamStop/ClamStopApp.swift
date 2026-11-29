@@ -82,6 +82,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { [weak self] menu in self?.styleMenuHeader(menu) }
         // Development aid: `--check-for-updates` (testing an appcast).
         if CommandLine.arguments.contains("--check-for-updates") { UpdaterModel.shared.checkForUpdates() }
+        // After "Restart ClamStop" (language change): back on the Settings window.
+        if CommandLine.arguments.contains("--open-settings") { showSettings() }
         #if !APPSTORE
         // Automatic and hidden (spec F1): only to avoid the half second of sound during the
         // wake that leads to hibernation.
