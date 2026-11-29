@@ -123,6 +123,11 @@ branch from `origin/main`.
 
 ## Updates
 
+- Daemon takeover after an update (`DaemonTakeover`, `Sources/ClamStopDaemon/SelfUpdate.swift`):
+  on each new app process, a Developer ID daemon exits (state restored) when a valid build of its
+  team with another cdhash is on disk; launchd starts the new one. Ad-hoc daemons never do. The
+  health check warns when the daemon's version differs from the app's (v0.1.0 has no takeover:
+  restart needed). Not verified between two signed builds.
 - Sparkle 2 (exact pin in `Package.swift`, full edition only; `CLAMSTOP_EDITION=appstore swift build`
   drops it and defines `APPSTORE`). `build-app.sh` embeds `Sparkle.framework` in
   `Contents/Frameworks` (adds the rpath) and signs its helpers inside out. Feed: `appcast.xml` asset
