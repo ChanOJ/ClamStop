@@ -164,10 +164,18 @@ extension AppModel {
                 : String(localized: "When you close the lid, macOS decides, as if ClamStop were not installed."))
         }
         if action == .sleep {
+            // "Sleep when the power adapter is unplugged" (Safety) limits all of these to the adapter.
+            let adapterOnly = s.onlyWhileCharging
             switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
-            case (true, true): parts.append(String(localized: "While AI agents or your chosen apps work, it stays awake."))
-            case (true, false): parts.append(String(localized: "While AI agents work, it stays awake."))
-            case (false, true): parts.append(String(localized: "While your chosen apps work, it stays awake."))
+            case (true, true): parts.append(adapterOnly
+                ? String(localized: "While AI agents or your chosen apps work, it stays awake on the power adapter.")
+                : String(localized: "While AI agents or your chosen apps work, it stays awake."))
+            case (true, false): parts.append(adapterOnly
+                ? String(localized: "While AI agents work, it stays awake on the power adapter.")
+                : String(localized: "While AI agents work, it stays awake."))
+            case (false, true): parts.append(adapterOnly
+                ? String(localized: "While your chosen apps work, it stays awake on the power adapter.")
+                : String(localized: "While your chosen apps work, it stays awake."))
             case (false, false): break
             }
         }

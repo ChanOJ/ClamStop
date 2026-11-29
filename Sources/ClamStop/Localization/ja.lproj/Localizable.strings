@@ -468,3 +468,6 @@
 "Stay awake with a screen and the power adapter" = "ディスプレイと電源アダプタの接続時はスリープしない";
 "With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "ディスプレイと電源アダプタを接続していれば、ふたを閉じてもMacは動作を続けます。それ以外の場合はスリープします。";
 "This is what macOS does by default." = "macOSのデフォルトの動作です。";
+"While AI agents or your chosen apps work, it stays awake on the power adapter." = "AIエージェントや選んだアプリの作業中は、電源アダプタ接続時にスリープしません。";
+"While AI agents work, it stays awake on the power adapter." = "AIエージェントの作業中は、電源アダプタ接続時にスリープしません。";
+"While your chosen apps work, it stays awake on the power adapter." = "選んだアプリの作業中は、電源アダプタ接続時にスリープしません。";

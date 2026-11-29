@@ -468,3 +468,6 @@
 "Stay awake with a screen and the power adapter" = "Mantener activo con pantalla y adaptador de corriente";
 "With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "Con una pantalla y el adaptador de corriente conectados, tu Mac sigue trabajando con la tapa cerrada. Si no, entra en reposo.";
 "This is what macOS does by default." = "Es lo que hace macOS por omisión.";
+"While AI agents or your chosen apps work, it stays awake on the power adapter." = "Mientras trabajan los agentes de IA o las apps elegidas, se mantiene activo con el adaptador de corriente.";
+"While AI agents work, it stays awake on the power adapter." = "Mientras trabajan los agentes de IA, se mantiene activo con el adaptador de corriente.";
+"While your chosen apps work, it stays awake on the power adapter." = "Mientras trabajan las apps elegidas, se mantiene activo con el adaptador de corriente.";
