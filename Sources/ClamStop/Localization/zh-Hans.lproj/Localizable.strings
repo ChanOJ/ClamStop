@@ -16,13 +16,12 @@
 "1 hour" = "1 小时";
 "1. Click Open System Settings." = "1. 点按“打开系统设置”。";
 "2. Under Background App Activity, turn on ClamStop:" = "2. 在“后台App活动”下打开 ClamStop：";
-"A gift, with nothing in return: no feature, no priority support, no tax receipt." = "这是无偿赠与：不解锁任何功能，不提供优先支持，也不开具抵税收据。";
 "A rule applies now." = "当前有一条规则生效。";
 "A rule says to stay awake" = "有规则要求保持唤醒";
 "A setting stops your Mac from sleeping" = "某项设置阻止你的 Mac 睡眠";
 "A wake-up planned by ClamStop is left over" = "ClamStop 安排的唤醒仍未清除";
 "AI agent hooks" = "AI 代理钩子";
-"AI agent support is based on ideas from clamshut by Ishaan Chamoli (MIT license)." = "AI 代理支持基于 Ishaan Chamoli 的 clamshut（MIT 许可证）中的思路。";
+"AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "AI 代理支持基于 Ishaan Chamoli 的 [clamshut](https://github.com/IshaanChamoli/clamshut)（MIT 许可证）中的思路。";
 "AI agents without ClamStop’s hook" = "未安装 ClamStop 钩子的 AI 代理";
 "AI agents working" = "AI 代理正在工作";
 "About" = "关于";

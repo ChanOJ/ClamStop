@@ -16,13 +16,12 @@
 "1 hour" = "1時間";
 "1. Click Open System Settings." = "1. “システム設定を開く”をクリックします。";
 "2. Under Background App Activity, turn on ClamStop:" = "2. “アプリのバックグラウンドでのアクティビティ”でClamStopをオンにします:";
-"A gift, with nothing in return: no feature, no priority support, no tax receipt." = "見返りのない寄付です。追加機能も、優先サポートも、税控除用の領収書もありません。";
 "A rule applies now." = "現在、ルールが適用されています。";
 "A rule says to stay awake" = "ルールによりスリープしません";
 "A setting stops your Mac from sleeping" = "設定がMacのスリープを妨げています";
 "A wake-up planned by ClamStop is left over" = "ClamStopが予約した起動が残っています";
 "AI agent hooks" = "AIエージェントのフック";
-"AI agent support is based on ideas from clamshut by Ishaan Chamoli (MIT license)." = "AIエージェント対応は、Ishaan Chamoli氏のclamshut（MITライセンス）のアイデアに基づいています。";
+"AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "AIエージェント対応は、Ishaan Chamoli氏の[clamshut](https://github.com/IshaanChamoli/clamshut)（MITライセンス）のアイデアに基づいています。";
 "AI agents without ClamStop’s hook" = "ClamStopのフックがないAIエージェント";
 "AI agents working" = "AIエージェントが作業中";
 "About" = "情報";

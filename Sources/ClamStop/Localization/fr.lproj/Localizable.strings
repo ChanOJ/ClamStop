@@ -16,13 +16,12 @@
 "1 hour" = "1 heure";
 "1. Click Open System Settings." = "1. Cliquez sur « Ouvrir les Réglages Système ».";
 "2. Under Background App Activity, turn on ClamStop:" = "2. Sous « Activité des apps en arrière-plan », activez ClamStop :";
-"A gift, with nothing in return: no feature, no priority support, no tax receipt." = "Un don sans contrepartie : aucune fonction, aucune assistance prioritaire, aucun reçu fiscal.";
 "A rule applies now." = "Une règle s’applique.";
 "A rule says to stay awake" = "Une règle demande de rester en éveil";
 "A setting stops your Mac from sleeping" = "Un réglage empêche votre Mac de se mettre en veille";
 "A wake-up planned by ClamStop is left over" = "Un réveil programmé par ClamStop est resté en place";
 "AI agent hooks" = "Hooks des agents IA";
-"AI agent support is based on ideas from clamshut by Ishaan Chamoli (MIT license)." = "La prise en charge des agents IA s’inspire de clamshut, d’Ishaan Chamoli (licence MIT).";
+"AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "La prise en charge des agents IA s’inspire de [clamshut](https://github.com/IshaanChamoli/clamshut), d’Ishaan Chamoli (licence MIT).";
 "AI agents without ClamStop’s hook" = "Agents IA sans le hook de ClamStop";
 "AI agents working" = "Agents IA au travail";
 "About" = "À propos";

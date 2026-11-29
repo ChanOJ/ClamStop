@@ -373,13 +373,9 @@ struct DonationLink: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            // The "a gift, with nothing in return" line was removed at the user's request
+            // (2026-11-29); the terms stay in the README and on the website.
             Link("Buy me a coffee", destination: Links.donation)
-            // Wording approved by the user on their accountant's advice (2026-11-27); full terms
-            // in the README and on the website. Full edition only, like the link.
-            Text("A gift, with nothing in return: no feature, no priority support, no tax receipt.")
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
         }
         .font(.footnote)
         .frame(maxWidth: .infinity)
