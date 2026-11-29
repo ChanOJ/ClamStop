@@ -158,6 +158,10 @@ branch from `origin/main`.
 
 - Release time: `scripts/build-app.sh`, `scripts/screenshots.sh` (site screenshots and Open Graph
   images in every language, README illustration), `python3 site/src/build.py`.
+- DMG window (2026-11-29): `scripts/make-dmg.sh` runs pinned `dmgbuild` (`scripts/dmg-settings.py`,
+  background from `swift scripts/make-dmg-background.swift`, committed in `Resources/DMG/`).
+  Window 560 x 380 with the title bar: Finder may show the person's path and status bars over the
+  bottom 56 pt. Finder keeps dark icon labels on this light background in dark mode (seen).
 
 - Menu bar icon: template images only (`MenuBarIconStyle` in `Sources/ClamStop/MenuBarIcon.swift`),
   so macOS tints them for light, dark, tinted and opaque ("Reduce transparency") menu bars. The

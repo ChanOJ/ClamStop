@@ -371,6 +371,12 @@ scripts/test.sh
 The version comes from the latest `v*` tag; set `VERSION=1.2.3` to choose another one. The app
 icon is drawn by `swift scripts/make-icon.swift`, which writes `Resources/AppIcon.icns`.
 
+The DMG opens as an install window laid out by [dmgbuild](https://github.com/dmgbuild/dmgbuild)
+(exact versions and hashes in `scripts/dmg-requirements.txt`, installed by `make-dmg.sh` in a
+virtual environment under `tmp/`; needs Python 3.10 or later). Its layout is in
+`scripts/dmg-settings.py`; its background is drawn by `swift scripts/make-dmg-background.swift`,
+which writes `Resources/DMG/background.png` and `background@2x.png` (committed).
+
 ## Releases
 
 Pushing a `v*` tag builds the DMG and publishes a GitHub Release with its SHA-256 checksum.
