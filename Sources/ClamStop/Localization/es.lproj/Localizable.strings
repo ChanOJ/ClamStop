@@ -463,7 +463,8 @@
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
 "Step %lld of %lld" = "Paso %lld de %lld";
-"Stay awake if a screen is plugged in" = "Mantener activo si hay una pantalla conectada";
-"With a screen plugged in, your Mac keeps working with the lid closed. Without one, it sleeps." = "Con una pantalla conectada, tu Mac sigue trabajando con la tapa cerrada. Sin ella, entra en reposo.";
 "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "Con la tapa cerrada, tu Mac puede calentarse, sobre todo dentro de una bolsa. Si se calienta demasiado, ClamStop lo pone en reposo.";
 "With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "Con la tapa cerrada, tu Mac puede calentarse: la pestaña Seguridad lo pone en reposo si se calienta demasiado.";
+"Stay awake with a screen and the power adapter" = "Mantener activo con pantalla y adaptador de corriente";
+"With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "Con una pantalla y el adaptador de corriente conectados, tu Mac sigue trabajando con la tapa cerrada. Si no, entra en reposo.";
+"This is what macOS does by default since macOS Tahoe 26." = "Es lo que hace macOS por omisión desde macOS Tahoe 26.";

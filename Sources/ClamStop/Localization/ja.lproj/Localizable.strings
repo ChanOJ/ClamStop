@@ -463,7 +463,8 @@
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
 "Step %lld of %lld" = "ステップ%lld/%lld";
-"Stay awake if a screen is plugged in" = "ディスプレイ接続時はスリープしない";
-"With a screen plugged in, your Mac keeps working with the lid closed. Without one, it sleeps." = "ディスプレイを接続していれば、ふたを閉じてもMacは動作を続けます。接続していなければスリープします。";
 "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "ふたを閉じた状態では、特にバッグの中ではMacが熱くなることがあります。熱くなりすぎた場合は、ClamStopがスリープさせます。";
 "With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "ふたを閉じた状態ではMacが熱くなることがあります。熱くなりすぎると、“安全”タブの設定によりスリープします。";
+"Stay awake with a screen and the power adapter" = "ディスプレイと電源アダプタの接続時はスリープしない";
+"With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "ディスプレイと電源アダプタを接続していれば、ふたを閉じてもMacは動作を続けます。それ以外の場合はスリープします。";
+"This is what macOS does by default since macOS Tahoe 26." = "macOS Tahoe 26以降のmacOSのデフォルトの動作です。";

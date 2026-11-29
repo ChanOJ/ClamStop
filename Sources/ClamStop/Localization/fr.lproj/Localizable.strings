@@ -463,7 +463,8 @@
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
 "Step %lld of %lld" = "Étape %lld sur %lld";
-"Stay awake if a screen is plugged in" = "Rester éveillé si un écran est branché";
-"With a screen plugged in, your Mac keeps working with the lid closed. Without one, it sleeps." = "Avec un écran branché, votre Mac continue de travailler capot fermé. Sans écran, il se met en veille.";
 "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "Capot fermé, votre Mac peut chauffer, surtout dans un sac. S’il chauffe trop, ClamStop le met en veille.";
 "With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "Capot fermé, votre Mac peut chauffer : l’onglet Sécurité le met en veille s’il chauffe trop.";
+"Stay awake with a screen and the power adapter" = "Rester éveillé avec un écran et l’adaptateur secteur";
+"With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "Avec un écran et l’adaptateur secteur branchés, votre Mac continue de travailler capot fermé. Sinon, il se met en veille.";
+"This is what macOS does by default since macOS Tahoe 26." = "C’est le comportement par défaut de macOS depuis macOS Tahoe 26.";

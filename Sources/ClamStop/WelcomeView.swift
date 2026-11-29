@@ -48,8 +48,9 @@ struct WelcomeView: View {
                 ) { model.firstRunChoice = .sleep }
                 ChoiceCard(
                     symbol: "display",
-                    title: "Stay awake if a screen is plugged in",
-                    detail: "With a screen plugged in, your Mac keeps working with the lid closed. Without one, it sleeps.",
+                    title: "Stay awake with a screen and the power adapter",
+                    detail: "With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps.",
+                    info: "This is what macOS does by default since macOS Tahoe 26.",
                     isSelected: model.firstRunChoice == .screen
                 ) { model.firstRunChoice = .screen }
                 ChoiceCard(
