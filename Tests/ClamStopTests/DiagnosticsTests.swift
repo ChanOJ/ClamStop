@@ -31,6 +31,16 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         #expect(checks.count == 10)
     }
 
+    @Test func anOlderServiceAfterAnUpdateIsReported() {
+        var updated = facts()
+        updated.appVersion = "0.2.0"
+        #expect(level(.serviceVersion, updated) == .warning)
+        updated.appVersion = "0.1.0"
+        #expect(level(.serviceVersion, updated) == nil)
+        // Development builds and tests: no version to compare.
+        #expect(level(.serviceVersion, facts()) == nil)
+    }
+
     @Test(arguments: [ServiceHealth.requiresApproval, .notRegistered, .notFound, .notResponding])
     func silentService(_ service: ServiceHealth) {
         let silent = facts(service: service, status: nil)

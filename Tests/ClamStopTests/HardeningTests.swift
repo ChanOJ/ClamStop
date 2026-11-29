@@ -125,3 +125,30 @@ import Testing
         #expect(!effects.sleepDisabled)
     }
 }
+
+@Suite struct DaemonTakeoverTests {
+    private let old = DaemonTakeover.Identity(cdhash: "aa", teamID: "ABCDE12345")
+    private let new = DaemonTakeover.Identity(cdhash: "bb", teamID: "ABCDE12345")
+
+    @Test func aNewBuildOfTheSameTeamTakesOver() {
+        #expect(DaemonTakeover.shouldRestart(running: old, onDisk: new, onDiskValid: true))
+    }
+
+    @Test func theSameBuildKeepsRunning() {
+        #expect(!DaemonTakeover.shouldRestart(running: old, onDisk: old, onDiskValid: true))
+    }
+
+    @Test func anInvalidOrForeignBuildDoesNotTakeOver() {
+        #expect(!DaemonTakeover.shouldRestart(running: old, onDisk: new, onDiskValid: false))
+        let other = DaemonTakeover.Identity(cdhash: "bb", teamID: "ZZZZZ99999")
+        #expect(!DaemonTakeover.shouldRestart(running: old, onDisk: other, onDiskValid: true))
+        #expect(!DaemonTakeover.shouldRestart(running: old, onDisk: nil, onDiskValid: true))
+    }
+
+    @Test func adHocDaemonsKeepRunning() {
+        let adHoc = DaemonTakeover.Identity(cdhash: "aa", teamID: nil)
+        let rebuilt = DaemonTakeover.Identity(cdhash: "bb", teamID: nil)
+        #expect(!DaemonTakeover.shouldRestart(running: adHoc, onDisk: rebuilt, onDiskValid: true))
+        #expect(!DaemonTakeover.shouldRestart(running: nil, onDisk: new, onDiskValid: true))
+    }
+}

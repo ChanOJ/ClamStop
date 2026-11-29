@@ -54,10 +54,13 @@ public struct HealthFacts: Sendable {
     public var menuBarIconShown: Bool
     /// Names of the AI agents found on this Mac without ClamStop's hook.
     public var agentsMissingHooks: [String]
+    /// The app's marketing version ("0.0.0" outside a bundle).
+    public var appVersion: String
 
     public init(service: ServiceHealth, status: DaemonStatus?, system: SystemSleepState?,
                 inApplicationsFolder: Bool, notifications: NotificationAccess, openAtLogin: Bool,
-                menuBarIconShown: Bool, agentsMissingHooks: [String]) {
+                menuBarIconShown: Bool, agentsMissingHooks: [String],
+                appVersion: String = ClamStopVersion.current) {
         self.service = service
         self.status = status
         self.system = system
@@ -66,12 +69,13 @@ public struct HealthFacts: Sendable {
         self.openAtLogin = openAtLogin
         self.menuBarIconShown = menuBarIconShown
         self.agentsMissingHooks = agentsMissingHooks
+        self.appVersion = appVersion
     }
 }
 
 public struct HealthCheck: Equatable, Sendable, Identifiable {
     public enum Kind: String, Sendable {
-        case appLocation, service, appSeen, sleepDisabled, hibernateMode, scheduledWake, notifications,
+        case appLocation, service, serviceVersion, appSeen, sleepDisabled, hibernateMode, scheduledWake, notifications,
              agentHooks, openAtLogin, menuBarIcon
     }
 
@@ -101,6 +105,12 @@ public struct HealthCheck: Equatable, Sendable, Identifiable {
         case .running: checks.append(HealthCheck(.service, .ok))
         case .checking: checks.append(HealthCheck(.service, .info))
         default: checks.append(HealthCheck(.service, .problem))
+        }
+        // After an update, a daemon without the takeover (`DaemonTakeover`, v0.1.0) keeps running
+        // until the Mac restarts. Shown only when the versions differ.
+        if let version = status?.version, version != facts.appVersion,
+           version != "0.0.0", facts.appVersion != "0.0.0" {
+            checks.append(HealthCheck(.serviceVersion, .warning))
         }
         if let seen = status?.appRunning {
             checks.append(HealthCheck(.appSeen, seen ? .ok : .problem))
