@@ -38,7 +38,7 @@ struct WelcomeView: View {
     private var lidStep: some View {
         VStack(alignment: .leading, spacing: 18) {
             heading("What should happen when you close the lid?",
-                    detail: "You can change this at any time in Settings.")
+                    detail: "You can change and fine-tune this at any time in Settings.")
             VStack(spacing: 10) {
                 ChoiceCard(
                     symbol: "moon.zzz",
@@ -48,9 +48,8 @@ struct WelcomeView: View {
                 ) { model.firstRunChoice = .sleep }
                 ChoiceCard(
                     symbol: "display",
-                    title: "Stay awake with a screen and the power adapter",
-                    detail: "With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps.",
-                    info: "This is what macOS does by default.",
+                    title: "Stay awake when a screen is plugged in",
+                    detail: "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake.",
                     isSelected: model.firstRunChoice == .screen
                 ) { model.firstRunChoice = .screen }
                 ChoiceCard(
@@ -78,7 +77,7 @@ struct WelcomeView: View {
     private var storeStep: some View {
         VStack(alignment: .leading, spacing: 18) {
             heading("What should happen when you close the lid?",
-                    detail: "You can change this at any time in Settings.")
+                    detail: "You can change and fine-tune this at any time in Settings.")
             VStack(spacing: 10) {
                 ChoiceCard(
                     symbol: "moon.zzz",

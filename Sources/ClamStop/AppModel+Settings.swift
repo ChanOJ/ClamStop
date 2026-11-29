@@ -193,7 +193,10 @@ extension AppModel {
             $0.keepAwakeForAgents = result.choice == .agents
             $0.hibernateDelayMinutes = result.hibernateDelayMinutes
             if result.choice == .screen {
-                $0.rules.append(Rule(power: .adapter, display: .connected, action: .stayAwake))
+                // Like most clamshell apps: awake with a screen, on battery too (within the battery
+                // floor and heat guards); the idle delay of macOS still applies.
+                $0.rules.append(Rule(display: .connected, action: .stayAwake))
+                $0.onlyWhileCharging = false
             }
         }
     }
@@ -202,7 +205,7 @@ extension AppModel {
 /// First-run screen 1 choice (spec section 5).
 enum FirstRunChoice {
     case sleep
-    /// A rule: stay awake with an external screen and the power adapter (within the Safety guards).
+    /// A rule: stay awake with an external screen, on battery too (within the Safety guards).
     case screen
     case agents
     /// Store edition only.

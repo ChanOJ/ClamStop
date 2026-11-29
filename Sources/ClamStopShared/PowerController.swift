@@ -27,6 +27,19 @@ public protocol PowerEffects: AnyObject {
     func setIdleSleepPrevented(_ prevented: Bool)
     /// Hold or release a "prevent display sleep" assertion (session with the screens kept on).
     func setDisplaySleepPrevented(_ prevented: Bool)
+    /// Seconds since the last keyboard, mouse or trackpad event; nil when unknown.
+    func userIdleTime() -> TimeInterval?
+    /// The idle sleep delay macOS uses on the current power source, in seconds; nil for never
+    /// or unknown.
+    func systemIdleSleepDelay() -> TimeInterval?
+    /// Another process holds an assertion that stops macOS's idle sleep.
+    func othersPreventIdleSleep() -> Bool
+}
+
+public extension PowerEffects {
+    func userIdleTime() -> TimeInterval? { nil }
+    func systemIdleSleepDelay() -> TimeInterval? { nil }
+    func othersPreventIdleSleep() -> Bool { false }
 }
 
 public protocol StateStore: AnyObject {
@@ -71,6 +84,13 @@ public final class PowerController {
     /// An idle-sleep assertion is held: a Stay Awake session, or, with the lid open, agents or
     /// watched apps at work (the Safety guards apply to a closed lid only).
     public private(set) var idleSleepPrevented = false
+    /// `disablesleep` also stops macOS's idle sleep: while it is held for a stay-awake rule alone,
+    /// ClamStop applies macOS's idle delay itself (`idleCheck`).
+    private var idleCheckGeneration = 0
+    /// Sleep was asked after the idle delay: do not take `disablesleep` again before it happens.
+    private var idleSleepPending = false
+    private var idleCheckScheduled = false
+    public static let idleCheckInterval: TimeInterval = 60
     public private(set) var lastLidDecision: String?
     /// "Stay awake" session from the menu (spec C1, C2), nil when none runs.
     public private(set) var session: StayAwakeSession?
@@ -482,9 +502,61 @@ public final class PowerController {
             want = (settings.keepAwakeForAgents && agentsWorking) || appsWorking || session != nil
                 || !(context.externalDisplay && context.onPowerAdapter)
         }
+        if idleSleepPending { want = false }
         if want { preventSleep() } else { releaseSleepPrevention() }
+        updateIdleCheck()
         updateIdleSleepPrevention()
         effects.setDisplaySleepPrevented(session != nil && settings.keepScreensOn)
+    }
+
+    /// Held for a stay-awake rule alone (no session, agents or apps): nothing asked to stay
+    /// awake beyond what macOS would do with a screen and the power adapter.
+    private var holdingForRuleAlone: Bool {
+        state.sleepDisabledByClamStop == true && session == nil && !appsWorking
+            && !(settings.keepAwakeForAgents && agentsWorking)
+    }
+
+    /// Starts the checks once; later calls leave a scheduled check alone (frequent re-evaluations
+    /// must not keep pushing it back).
+    private func updateIdleCheck() {
+        guard holdingForRuleAlone, awake else {
+            if idleCheckScheduled { idleCheckGeneration += 1 }
+            idleCheckScheduled = false
+            return
+        }
+        if !idleCheckScheduled { scheduleIdleCheck() }
+    }
+
+    private func scheduleIdleCheck() {
+        idleCheckGeneration += 1
+        idleCheckScheduled = true
+        let generation = idleCheckGeneration
+        effects.run(at: effects.now().addingTimeInterval(Self.idleCheckInterval)) { [weak self] in
+            guard let self, self.idleCheckGeneration == generation else { return }
+            self.idleCheckScheduled = false
+            self.idleCheck()
+        }
+    }
+
+    /// Sleep like macOS would after its idle delay, unless another app holds idle sleep off.
+    private func idleCheck() {
+        guard holdingForRuleAlone, awake, state.phase == .idle else { return }
+        if let delay = effects.systemIdleSleepDelay(), let idle = effects.userIdleTime(), idle >= delay,
+           !effects.othersPreventIdleSleep() {
+            log("idle for \(Int(idle / 60)) min (macOS sleeps after \(Int(delay / 60)) min): sleeping")
+            idleSleepPending = true
+            releaseSleepPrevention()
+            effects.requestSleep(after: 0)
+            // If the sleep does not happen, hold again later.
+            let generation = idleCheckGeneration
+            effects.run(at: effects.now().addingTimeInterval(30)) { [weak self] in
+                guard let self, self.idleCheckGeneration == generation, self.idleSleepPending else { return }
+                self.idleSleepPending = false
+                self.updateSleepPrevention()
+            }
+            return
+        }
+        scheduleIdleCheck()
     }
 
     private func updateIdleSleepPrevention() {
@@ -534,6 +606,9 @@ public final class PowerController {
 
     public func systemWillSleep() {
         awake = false
+        idleSleepPending = false
+        idleCheckGeneration += 1
+        idleCheckScheduled = false
         sleepGeneration += 1
         record(.sleep, nil)
         let planned = plannedDelay
@@ -579,6 +654,7 @@ public final class PowerController {
     ///   on AC power can also be notified (verified: capabilities 9 = CPU + network).
     public func systemDidWake(fullWake: Bool = true) {
         defer { if fullWake { resumeAfterWake() } }
+        if fullWake { idleSleepPending = false }
         if fullWake { awake = true }
         let lidClosed = effects.isLidClosed()
         // The wake can be reported before the lid message, which then finds the lid known open.

@@ -414,7 +414,7 @@
 "Working now" = "Au travail";
 "Xcode Builds" = "Compilations Xcode";
 "Yesterday" = "Hier";
-"You can change this at any time in Settings." = "Vous pouvez changer ce choix à tout moment dans les réglages.";
+"You can change and fine-tune this at any time in Settings." = "Vous pourrez le modifier et l’affiner à tout moment dans les réglages.";
 "You can choose another delay in Settings, from immediately to 4 hours." = "Les réglages proposent d’autres délais, d’immédiatement à 4 heures.";
 "Your Mac can sleep again." = "Votre Mac peut de nouveau se mettre en veille.";
 "Your Mac only sleeps. It wakes up at once, but the battery slowly runs down." = "Votre Mac reste simplement en veille. Il se réveille aussitôt, mais la batterie se vide lentement.";
@@ -465,9 +465,6 @@
 "Step %lld of %lld" = "Étape %lld sur %lld";
 "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "Capot fermé, votre Mac peut chauffer, surtout dans un sac. S’il chauffe trop, ClamStop le met en veille.";
 "With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "Capot fermé, votre Mac peut chauffer : l’onglet Sécurité le met en veille s’il chauffe trop.";
-"Stay awake with a screen and the power adapter" = "Rester éveillé avec un écran et l’adaptateur secteur";
-"With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "Avec un écran et l’adaptateur secteur branchés, votre Mac continue de travailler capot fermé. Sinon, il se met en veille.";
-"This is what macOS does by default." = "C’est le comportement par défaut de macOS.";
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les agents IA ou les apps choisies travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les agents IA travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les apps choisies travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
@@ -476,3 +473,5 @@
 "Sleep prevented for %lld min" = "Veille empêchée depuis %lld min";
 "Sleep prevented for %lld h" = "Veille empêchée depuis %lld h";
 "Sleep prevented for %lld h %lld min" = "Veille empêchée depuis %lld h %lld min";
+"Stay awake when a screen is plugged in" = "Rester éveillé si un écran est branché";
+"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "Avec un écran branché, votre Mac continue de travailler capot fermé, même sur batterie. Il se met quand même en veille après le délai d’inactivité réglé dans macOS, sauf si une app ou ClamStop le maintient éveillé.";

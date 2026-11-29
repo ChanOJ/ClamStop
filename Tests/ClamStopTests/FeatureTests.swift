@@ -21,6 +21,53 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
 // MARK: Agent keep-awake in the controller
 
+@Suite struct RuleIdleSleepTests {
+    /// "Stay awake when a screen is plugged in" on battery: disablesleep is held, so ClamStop
+    /// applies macOS's idle delay itself.
+    private func screenRuleOnBattery() -> (PowerController, FakeEffects) {
+        var settings = ClamStopSettings(hibernateDelayMinutes: 10)
+        settings.rules = [Rule(display: .connected, action: .stayAwake)]
+        settings.onlyWhileCharging = false
+        let (c, e, _) = controller(settings, context: PowerContext(onPowerAdapter: false, batteryPercent: 80,
+                                                                  externalDisplay: true))
+        e.idleSleepDelay = 600
+        closeLid(c, e)
+        return (c, e)
+    }
+
+    @Test func sleepsAfterTheIdleDelayOfMacOS() {
+        let (c, e) = screenRuleOnBattery()
+        #expect(e.sleepDisabled)
+        #expect(e.sleepRequests == 0)
+        e.idleTime = 300
+        e.advance(PowerController.idleCheckInterval)
+        #expect(e.sleepRequests == 0)
+        e.idleTime = 601
+        e.advance(PowerController.idleCheckInterval)
+        #expect(e.sleepRequests == 1)
+        #expect(!e.sleepDisabled)
+        c.systemWillSleep()
+        #expect(c.state.phase == .awaitingHibernation)  // then hibernates as usual
+    }
+
+    @Test func anotherAppHoldingIdleSleepKeepsItAwake() {
+        let (_, e) = screenRuleOnBattery()
+        e.idleTime = 3600
+        e.othersPreventIdle = true
+        e.advance(PowerController.idleCheckInterval * 3)
+        #expect(e.sleepRequests == 0)
+        #expect(e.sleepDisabled)
+    }
+
+    @Test func agentsAtWorkAreNotSubjectToTheIdleDelay() {
+        let (c, e) = screenRuleOnBattery()
+        c.agentsChanged(working: true)
+        e.idleTime = 3600
+        e.advance(PowerController.idleCheckInterval * 3)
+        #expect(e.sleepRequests == 0)
+    }
+}
+
 @Suite struct AgentKeepAwakeTests {
     @Test func lidOpenOnBatteryAgentsPreventIdleSleepOnly() {
         // The Safety guards are for a closed lid: with the lid open, agents keep the Mac awake.

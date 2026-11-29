@@ -414,7 +414,7 @@
 "Working now" = "正在工作";
 "Xcode Builds" = "Xcode 构建";
 "Yesterday" = "昨天";
-"You can change this at any time in Settings." = "你可以随时在设置中更改。";
+"You can change and fine-tune this at any time in Settings." = "你可以随时在设置中更改和调整此项。";
 "You can choose another delay in Settings, from immediately to 4 hours." = "你可以在设置中选择其他延迟时间，从立即到 4 小时。";
 "Your Mac can sleep again." = "你的 Mac 可以再次进入睡眠。";
 "Your Mac only sleeps. It wakes up at once, but the battery slowly runs down." = "你的 Mac 仅睡眠。唤醒很快，但电池电量会缓慢下降。";
@@ -465,9 +465,6 @@
 "Step %lld of %lld" = "第 %lld 步，共 %lld 步";
 "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "合盖时，你的 Mac 可能会发热，尤其是在包里。如果温度过高，ClamStop 会让它睡眠。";
 "With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "合盖时，你的 Mac 可能会发热：温度过高时，“安全”标签页的设置会让它睡眠。";
-"Stay awake with a screen and the power adapter" = "接有显示器和电源适配器时保持唤醒";
-"With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "接有显示器和电源适配器时，合盖后 Mac 继续工作；否则它会睡眠。";
-"This is what macOS does by default." = "这是 macOS 的默认行为。";
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "AI 代理或所选 App 工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "AI 代理工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "所选 App 工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";
@@ -476,3 +473,5 @@
 "Sleep prevented for %lld min" = "已阻止睡眠 %lld 分钟";
 "Sleep prevented for %lld h" = "已阻止睡眠 %lld 小时";
 "Sleep prevented for %lld h %lld min" = "已阻止睡眠 %lld 小时 %lld 分钟";
+"Stay awake when a screen is plugged in" = "接有显示器时保持唤醒";
+"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "接有显示器时，合盖后 Mac 继续工作，使用电池时也一样。但如果没有 App 或 ClamStop 让它保持唤醒，它仍会在 macOS 设定的闲置时间后睡眠。";

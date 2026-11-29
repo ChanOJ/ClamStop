@@ -414,7 +414,7 @@
 "Working now" = "Trabajando";
 "Xcode Builds" = "Compilaciones de Xcode";
 "Yesterday" = "Ayer";
-"You can change this at any time in Settings." = "Puedes cambiarlo cuando quieras en los ajustes.";
+"You can change and fine-tune this at any time in Settings." = "Puedes cambiarlo y ajustarlo en cualquier momento en Ajustes.";
 "You can choose another delay in Settings, from immediately to 4 hours." = "En los ajustes puedes elegir otro tiempo, desde inmediatamente hasta 4 horas.";
 "Your Mac can sleep again." = "Tu Mac puede volver a entrar en reposo.";
 "Your Mac only sleeps. It wakes up at once, but the battery slowly runs down." = "Tu Mac solo está en reposo. Se reactiva al instante, pero la batería se gasta poco a poco.";
@@ -465,9 +465,6 @@
 "Step %lld of %lld" = "Paso %lld de %lld";
 "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "Con la tapa cerrada, tu Mac puede calentarse, sobre todo dentro de una bolsa. Si se calienta demasiado, ClamStop lo pone en reposo.";
 "With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "Con la tapa cerrada, tu Mac puede calentarse: la pestaña Seguridad lo pone en reposo si se calienta demasiado.";
-"Stay awake with a screen and the power adapter" = "Mantener activo con pantalla y adaptador de corriente";
-"With a screen plugged in and the power adapter connected, your Mac keeps working with the lid closed. Otherwise, it sleeps." = "Con una pantalla y el adaptador de corriente conectados, tu Mac sigue trabajando con la tapa cerrada. Si no, entra en reposo.";
-"This is what macOS does by default." = "Es lo que hace macOS por omisión.";
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Mientras trabajan los agentes de IA o las apps elegidas, se mantiene activo; con la tapa cerrada, solo con el adaptador de corriente.";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "Mientras trabajan los agentes de IA, se mantiene activo; con la tapa cerrada, solo con el adaptador de corriente.";
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Mientras trabajan las apps elegidas, se mantiene activo; con la tapa cerrada, solo con el adaptador de corriente.";
@@ -476,3 +473,5 @@
 "Sleep prevented for %lld min" = "Reposo impedido desde hace %lld min";
 "Sleep prevented for %lld h" = "Reposo impedido desde hace %lld h";
 "Sleep prevented for %lld h %lld min" = "Reposo impedido desde hace %lld h %lld min";
+"Stay awake when a screen is plugged in" = "Mantener activo si hay una pantalla conectada";
+"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "Con una pantalla conectada, tu Mac sigue trabajando con la tapa cerrada, incluso con batería. Aun así entra en reposo tras el tiempo de inactividad definido en macOS, salvo que una app o ClamStop lo mantenga activo.";

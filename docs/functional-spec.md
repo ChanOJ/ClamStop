@@ -193,8 +193,10 @@ screen offers both directions instead of assuming one.
 1. "What should happen when you close the lid?" Large choices, each with one line of
    explanation:
    - *Sleep, even when a screen is plugged in*;
-   - *Stay awake with a screen and the power adapter* (a "stay awake" rule on the external screen
-     and the power adapter, what macOS does by default; full edition only);
+   - *Stay awake when a screen is plugged in*, on battery too (a "stay awake" rule on the external
+     screen; turns off the adapter-only guard; macOS's idle delay still applies, so ClamStop
+     sleeps the Mac itself after it while it holds `disablesleep`; full edition only). Most
+     clamshell apps do this by default;
    - *Stay awake while AI agents work, then sleep* (Claude Code, Codex...).
    The choice becomes the lid action (A2) or a preset (D5).
    One-off needs ("stay awake for 2 hours while this runs") are not asked here: they live in the
