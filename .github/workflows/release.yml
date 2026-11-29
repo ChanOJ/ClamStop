@@ -169,7 +169,9 @@ jobs:
   publish:
     name: Publish the GitHub Release
     needs: release
-    if: github.event_name == 'push'
+    # A skipped job anywhere upstream (CodeQL, skipped for 0.x and candidates) skips this one
+    # unless the condition names a status function: v1.0.0-rc.1 was built but not published.
+    if: ${{ !cancelled() && needs.release.result == 'success' && github.event_name == 'push' }}
     runs-on: macos-26 # publish-release.sh checks the stapled ticket with xcrun
     timeout-minutes: 15
     permissions:
