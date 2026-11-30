@@ -43,10 +43,11 @@ fi
 
 log "Creating $DMG"
 rm -f "$DMG"
+# The volume, and so the title of its Finder window, is "ClamStop <version>".
 # "Resource busy" happens now and then on CI runners (hdiutil).
 retry_transient 5 'resource busy|resource temporarily unavailable' \
     "$VENV/bin/dmgbuild" -s "$ROOT/scripts/dmg-settings.py" \
-    -D app="$APP" -D background="$BACKGROUND" "$APP_NAME" "$DMG" >&2
+    -D app="$APP" -D background="$BACKGROUND" "$APP_NAME $VERSION" "$DMG" >&2
 
 if has_signing_identity; then
     log "Signing the DMG"
