@@ -17,7 +17,6 @@
   "nav.faq": "FAQ",
 
   "hero.title": "Close the lid. Your Mac goes to sleep.",
-  "hero.lead": "ClamStop is a menu bar app that puts a MacBook to sleep when its lid closes, even with an external display connected, then hibernates it after the delay you choose. It also keeps the Mac awake when you decide to.",
   "hero.download": "Download ClamStop",
   "hero.source": "View the source",
   "hero.requirements": "macOS 14 Sonoma or later · Apple silicon and Intel · Free and open source (MIT)",
@@ -131,7 +130,6 @@
   "help.meta.title": "ClamStop Lite help",
   "help.meta.description": "Help for ClamStop Lite: closing the lid, staying awake, troubleshooting and contact.",
   "help.title": "ClamStop Lite help",
-  "help.intro": "ClamStop Lite puts your MacBook to sleep when you close the lid, even with a screen plugged in, or keeps it awake when you choose.",
   "help.lid.title": "Closing the lid",
   "help.lid.text": "In the settings, General tab, “When I close the lid” chooses between “Sleep, even with a screen plugged in” and “Do what macOS does”. ClamStop Lite forces nothing until you choose to sleep, at first launch or in the settings. Battery power can have its own settings.",
   "help.awake.title": "Staying awake",

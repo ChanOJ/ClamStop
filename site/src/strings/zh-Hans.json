@@ -17,7 +17,6 @@
   "nav.faq": "常见问题",
 
   "hero.title": "合上盖子，你的 Mac 进入睡眠。",
-  "hero.lead": "ClamStop 是一款菜单栏 App：合盖时让 MacBook 进入睡眠（即使连接了外接显示器），并在你选择的时间后让它休眠。需要时，它也能让 Mac 保持唤醒。",
   "hero.download": "下载 ClamStop",
   "hero.source": "查看源代码",
   "hero.requirements": "macOS 14 Sonoma 或更高版本 · Apple 芯片与 Intel · 免费开源（MIT）",
@@ -131,7 +130,6 @@
   "help.meta.title": "ClamStop Lite 帮助",
   "help.meta.description": "ClamStop Lite 帮助：合盖、保持唤醒、故障排除和联系方式。",
   "help.title": "ClamStop Lite 帮助",
-  "help.intro": "ClamStop Lite 在合盖时让你的 MacBook 进入睡眠（即使连接了显示器），也能在你需要时让它保持唤醒。",
   "help.lid.title": "合上盖子",
   "help.lid.text": "在设置的“通用”标签页中，“合盖时”用于在“睡眠，即使连接了显示器”和“按 macOS 默认行为”之间选择。在首次启动或设置中选择睡眠之前，ClamStop Lite 不会强制任何操作。使用电池时可单独设置。",
   "help.awake.title": "保持唤醒",

@@ -17,7 +17,6 @@
   "nav.faq": "FAQ",
 
   "hero.title": "ふたを閉じる。Macがスリープする。",
-  "hero.lead": "ClamStopは、外部ディスプレイを接続していても、ふたを閉じるとMacBookをスリープさせ、選んだ時間の経過後にハイバネーションに移行させるメニューバーアプリです。必要なときはスリープを防止することもできます。",
   "hero.download": "ClamStopをダウンロード",
   "hero.source": "ソースコードを見る",
   "hero.requirements": "macOS 14 Sonoma以降 · AppleシリコンとIntel · 無料のオープンソース（MIT）",
@@ -131,7 +130,6 @@
   "help.meta.title": "ClamStop Liteヘルプ",
   "help.meta.description": "ClamStop Liteのヘルプ: ふたを閉じたときの動作、スリープ防止、トラブルシューティング、お問い合わせ。",
   "help.title": "ClamStop Liteヘルプ",
-  "help.intro": "ClamStop Liteは、ディスプレイを接続していてもふたを閉じるとMacBookをスリープさせ、必要なときはスリープを防止します。",
   "help.lid.title": "ふたを閉じる",
   "help.lid.text": "設定の“一般”タブにある“ふたを閉じたら”で、“ディスプレイを接続していてもスリープ”か“macOSの動作に従う”を選びます。初回起動時または設定でスリープを選ぶまで、ClamStop Liteは何も強制しません。バッテリー使用時は別の設定にできます。",
   "help.awake.title": "スリープ防止",

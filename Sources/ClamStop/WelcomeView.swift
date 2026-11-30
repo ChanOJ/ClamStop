@@ -218,6 +218,7 @@ struct AboutTab: View {
             Text("Version \(version)")
                 .foregroundStyle(.secondary)
             // The Store edition has no AI agents or watched apps: no long tasks.
+            // Also on the website: site/src/build.py reads this expression and its translations.
             Text(Edition.current.hasBackgroundService
                  ? "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running."
                  : "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen.")

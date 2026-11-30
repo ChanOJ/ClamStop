@@ -17,7 +17,6 @@
   "nav.faq": "Preguntas",
 
   "hero.title": "Cierra la tapa. Tu Mac entra en reposo.",
-  "hero.lead": "ClamStop es una app de la barra de menús que pone un MacBook en reposo al cerrar la tapa, incluso con una pantalla externa conectada, y lo hace hibernar pasado el tiempo que elijas. También mantiene activo el Mac cuando tú lo decidas.",
   "hero.download": "Descargar ClamStop",
   "hero.source": "Ver el código fuente",
   "hero.requirements": "macOS 14 Sonoma o posterior · Chip de Apple e Intel · Gratis y de código abierto (MIT)",
@@ -131,7 +130,6 @@
   "help.meta.title": "Ayuda de ClamStop Lite",
   "help.meta.description": "Ayuda de ClamStop Lite: cerrar la tapa, mantener activo el Mac, solución de problemas y contacto.",
   "help.title": "Ayuda de ClamStop Lite",
-  "help.intro": "ClamStop Lite pone tu MacBook en reposo al cerrar la tapa, incluso con una pantalla conectada, o lo mantiene activo cuando tú lo decidas.",
   "help.lid.title": "Cerrar la tapa",
   "help.lid.text": "En los ajustes, pestaña General, “Al cerrar la tapa” permite elegir entre “Reposo, incluso con una pantalla conectada” y “Como macOS”. ClamStop Lite no fuerza nada hasta que elijas el reposo, al abrirlo por primera vez o en los ajustes. La batería puede tener sus propios ajustes.",
   "help.awake.title": "Mantener activo",

@@ -10,6 +10,9 @@ on:
     paths:
       - site/**
       - Resources/AppIcon.icns
+      # The About taglines, read by the site's build.
+      - Sources/ClamStop/WelcomeView.swift
+      - Sources/ClamStop/Localization/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
