@@ -526,3 +526,8 @@
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "Réglez finement la mise en veille de votre MacBook quand vous fermez le capot, branchez un écran externe ou laissez tourner de longues tâches.";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Réglez finement la mise en veille de votre MacBook quand vous fermez le capot ou branchez un écran externe.";
 "Now" = "Maintenant";
+
+/* Mac App Store edition only. */
+"Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "« Maintenir en éveil » et les règles ne le gardent en éveil capot fermé qu’avec l’adaptateur secteur et un écran externe branchés.";
+"Could not stay awake with the lid closed" = "Impossible de rester en éveil capot fermé";
+"Needs an external screen and the power adapter" = "Il faut un écran externe et l’adaptateur secteur";

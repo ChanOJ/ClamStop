@@ -143,6 +143,13 @@ final class DaemonClient {
     }
 
     private func record(_ kind: SleepEvent.Kind, _ detail: String?) {
+        var detail = detail
+        // The controller decided to stay awake, but without a screen and the power adapter macOS
+        // sleeps anyway: the journal says so instead of "Staying awake".
+        if kind == .keptAwake {
+            let context = effects.powerContext()
+            if !(context.externalDisplay && context.onPowerAdapter) { detail = JournalDetail.cannotStayAwake }
+        }
         let battery = StoreEffects.battery()
         let wake = kind != .wake ? nil : WakeReason(
             reason: StoreEffects.rootDomainProperty("Wake Reason") as? String ?? "",

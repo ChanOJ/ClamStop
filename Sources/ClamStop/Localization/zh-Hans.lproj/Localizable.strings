@@ -516,3 +516,8 @@
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "精细调整 MacBook 在合盖、连接外部显示器或让耗时任务持续运行时的睡眠方式。";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "精细调整 MacBook 在合盖或连接外部显示器时的睡眠方式。";
 "Now" = "现在";
+
+/* Mac App Store edition only. */
+"Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "合盖时，只有连接电源适配器和外接显示器，“保持唤醒”和规则才能让它保持唤醒。";
+"Could not stay awake with the lid closed" = "合盖时无法保持唤醒";
+"Needs an external screen and the power adapter" = "需要连接外接显示器和电源适配器";
