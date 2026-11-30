@@ -17,6 +17,11 @@
   "nav.faq": "FAQ",
 
   "hero.title": "Fermez le capot. Votre Mac se met en veille.",
+  "hero.title.agents": "Fermez le capot. Votre agent IA continue de travailler.",
+  "hero.title.video": "Exportez une vidéo. Votre Mac se met en veille quand c’est fini.",
+  "hero.title.battery": "Rangez-le quelques jours. La batterie reste chargée.",
+  "hero.pause": "Mettre les titres en pause",
+  "hero.play": "Faire défiler les titres",
   "hero.download": "Télécharger ClamStop",
   "hero.source": "Voir le code source",
   "hero.requirements": "macOS 14 Sonoma ou ultérieur · Puce Apple et Intel · Gratuit et open source (MIT)",

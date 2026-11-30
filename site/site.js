@@ -5,6 +5,8 @@
 //   in the drop-down (kept in local storage, in the browser only), else to the first language of
 //   the browser that the site has. The other addresses are shown as asked.
 // - The language drop-down closes on a click elsewhere and on Escape.
+// - The titles of the home page show in turn, unless less motion is asked for; they stop under
+//   the pointer and with their button.
 // - Email addresses are not written in the HTML, to limit scraping: their parts are stored
 //   reversed in data attributes and assembled here.
 (function () {
@@ -82,7 +84,63 @@
     if (focused) open.querySelector('summary').focus();
   });
 
+  function rotateTitles() {
+    var rotator = document.querySelector('.rotator');
+    if (!rotator) return;
+    var area = rotator.querySelector('.titles');
+    var titles = area.querySelectorAll('.title');
+    var button = rotator.querySelector('button');
+    var less = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var shown = 0;
+    var paused = false;
+    var hovered = false;
+    var timer;
+
+    function show(index) {
+      titles[shown].classList.remove('current');
+      shown = index;
+      titles[shown].classList.add('current');
+    }
+
+    // Each title gets its whole time, also after a pause.
+    function schedule() {
+      window.clearTimeout(timer);
+      if (paused || hovered || less.matches) return;
+      timer = window.setTimeout(function () {
+        show((shown + 1) % titles.length);
+        schedule();
+      }, 4000);
+    }
+
+    function motionChanged() {
+      button.hidden = less.matches;
+      if (less.matches) show(0);
+      schedule();
+    }
+
+    button.addEventListener('click', function () {
+      paused = !paused;
+      var label = paused ? button.dataset.play : button.dataset.pause;
+      button.classList.toggle('paused', paused);
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      schedule();
+    });
+    // A finger has no hover: only a mouse or a pen stops the titles this way.
+    ['pointerenter', 'pointerleave'].forEach(function (type) {
+      area.addEventListener(type, function (event) {
+        if (event.pointerType === 'touch') return;
+        hovered = type === 'pointerenter';
+        schedule();
+      });
+    });
+    less.addEventListener('change', motionChanged);
+    motionChanged();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    rotateTitles();
+
     function reverse(text) {
       return text.split('').reverse().join('');
     }

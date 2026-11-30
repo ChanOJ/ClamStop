@@ -17,6 +17,11 @@
   "nav.faq": "FAQ",
 
   "hero.title": "Close the lid. Your Mac goes to sleep.",
+  "hero.title.agents": "Close the lid. Your AI agent keeps working.",
+  "hero.title.video": "Export a video. Your Mac sleeps when it's done.",
+  "hero.title.battery": "Put it away for days. The battery stays charged.",
+  "hero.pause": "Pause the headlines",
+  "hero.play": "Play the headlines",
   "hero.download": "Download ClamStop",
   "hero.source": "View the source",
   "hero.requirements": "macOS 14 Sonoma or later · Apple silicon and Intel · Free and open source (MIT)",

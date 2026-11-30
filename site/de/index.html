@@ -62,7 +62,19 @@
   <main id="main">
     <section class="hero wrap">
       <img class="app-icon" src="../img/icon-256.png" width="128" height="128" alt="">
-      <h1>Deckel zu. Dein Mac geht in den Ruhezustand.</h1>
+      <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
+      <div class="rotator">
+        <div class="titles">
+          <h1 class="title current">Deckel zu. Dein Mac geht in den Ruhezustand.</h1>
+          <p class="title" aria-hidden="true">Deckel zu. Dein KI-Agent arbeitet weiter.</p>
+          <p class="title" aria-hidden="true">Exportiere ein Video. Dein Mac geht danach in den Ruhezustand.</p>
+          <p class="title" aria-hidden="true">Leg ihn tagelang weg. Die Batterie bleibt geladen.</p>
+        </div>
+        <button type="button" hidden data-pause="Schlagzeilen anhalten" data-play="Schlagzeilen abspielen" aria-label="Schlagzeilen anhalten" title="Schlagzeilen anhalten">
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+          <svg class="play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
       <p class="lead">Lege genau fest, wie dein MacBook in den Ruhezustand wechselt, wenn du den Deckel schließt, einen externen Bildschirm anschließt oder lange Aufgaben laufen lässt.</p>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">ClamStop laden</a>

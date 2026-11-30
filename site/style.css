@@ -141,6 +141,44 @@ main > section { padding-block: 3rem; scroll-margin-top: 1rem; }
 .help h2 { margin: 2rem 0 0.5rem; font-size: 1.35rem; }
 
 .hero { text-align: center; padding-block: 3.5rem 2.5rem; }
+
+/* Titles shown in turn: all in the same cell, which takes the height of the tallest, so that
+   nothing below moves. */
+.rotator { margin: 1rem 0; }
+.titles { display: grid; align-items: center; }
+.titles .title {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity 0.35s, visibility 0s 0.35s;
+}
+/* The heading stays readable by screen readers while another title shows. */
+.titles p.title { visibility: hidden; }
+/* The next title waits for the previous one to be gone: never two on top of each other. */
+.titles .title.current { visibility: visible; opacity: 1; transition: opacity 0.35s 0.35s, visibility 0s 0.35s; }
+.rotator button {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.rotator button:hover { border-color: var(--link); color: var(--link); }
+.rotator svg { width: 0.9rem; height: 0.9rem; fill: currentColor; }
+.rotator .play, .rotator .paused .play { display: none; }
+.rotator button.paused .play { display: block; }
+.rotator button.paused .pause { display: none; }
 .app-icon { width: 128px; height: 128px; }
 .lead { max-width: 38rem; margin: 0 auto 1.75rem; font-size: 1.2rem; color: var(--muted); }
 .fine { font-size: 0.9rem; color: var(--muted); }

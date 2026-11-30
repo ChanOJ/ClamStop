@@ -30,6 +30,9 @@ Lite button leads to the App Store's home until it is on sale: then set `APP_STO
   in the menu (local storage), else to the browser's, among those of the site. Addresses of a
   language (`fr/`...) are shown as asked.
 - The language menu closes on a click elsewhere and on Escape.
+- The titles of the home page (`hero.title` and `hero.title.*`) show in turn, with a pause
+  button; not with reduced motion. `hero.title` is the page's heading: it comes first and stays the
+  one in the page title and the Open Graph image.
 - It assembles the contact address of the help and privacy pages: never write that address as such
   in a template or a string.
 

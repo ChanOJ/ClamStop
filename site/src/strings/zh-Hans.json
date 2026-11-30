@@ -17,6 +17,11 @@
   "nav.faq": "常见问题",
 
   "hero.title": "合上盖子，你的 Mac 进入睡眠。",
+  "hero.title.agents": "合上盖子，AI 代理继续工作。",
+  "hero.title.video": "导出视频，完成后 Mac 进入睡眠。",
+  "hero.title.battery": "收起几天，电量依然充足。",
+  "hero.pause": "暂停标题轮播",
+  "hero.play": "继续标题轮播",
   "hero.download": "下载 ClamStop",
   "hero.source": "查看源代码",
   "hero.requirements": "macOS 14 Sonoma 或更高版本 · Apple 芯片与 Intel · 免费开源（MIT）",

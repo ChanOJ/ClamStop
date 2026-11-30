@@ -17,6 +17,11 @@
   "nav.faq": "FAQ",
 
   "hero.title": "ふたを閉じる。Macがスリープする。",
+  "hero.title.agents": "ふたを閉じる。AIエージェントは作業を続ける。",
+  "hero.title.video": "動画を書き出す。終わればMacはスリープする。",
+  "hero.title.battery": "数日しまっておく。バッテリーは減らない。",
+  "hero.pause": "見出しの切り替えを一時停止",
+  "hero.play": "見出しの切り替えを再開",
   "hero.download": "ClamStopをダウンロード",
   "hero.source": "ソースコードを見る",
   "hero.requirements": "macOS 14 Sonoma以降 · AppleシリコンとIntel · 無料のオープンソース（MIT）",

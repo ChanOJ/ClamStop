@@ -17,6 +17,11 @@
   "nav.faq": "FAQ",
 
   "hero.title": "Deckel zu. Dein Mac geht in den Ruhezustand.",
+  "hero.title.agents": "Deckel zu. Dein KI-Agent arbeitet weiter.",
+  "hero.title.video": "Exportiere ein Video. Dein Mac geht danach in den Ruhezustand.",
+  "hero.title.battery": "Leg ihn tagelang weg. Die Batterie bleibt geladen.",
+  "hero.pause": "Schlagzeilen anhalten",
+  "hero.play": "Schlagzeilen abspielen",
   "hero.download": "ClamStop laden",
   "hero.source": "Quellcode ansehen",
   "hero.requirements": "macOS 14 Sonoma oder neuer · Apple Chips und Intel · Kostenlos und Open Source (MIT)",

@@ -62,7 +62,19 @@
   <main id="main">
     <section class="hero wrap">
       <img class="app-icon" src="../img/icon-256.png" width="128" height="128" alt="">
-      <h1>合上盖子，你的 Mac 进入睡眠。</h1>
+      <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
+      <div class="rotator">
+        <div class="titles">
+          <h1 class="title current">合上盖子，你的 Mac 进入睡眠。</h1>
+          <p class="title" aria-hidden="true">合上盖子，AI 代理继续工作。</p>
+          <p class="title" aria-hidden="true">导出视频，完成后 Mac 进入睡眠。</p>
+          <p class="title" aria-hidden="true">收起几天，电量依然充足。</p>
+        </div>
+        <button type="button" hidden data-pause="暂停标题轮播" data-play="继续标题轮播" aria-label="暂停标题轮播" title="暂停标题轮播">
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+          <svg class="play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
       <p class="lead">精细调整 MacBook 在合盖、连接外部显示器或让耗时任务持续运行时的睡眠方式。</p>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">下载 ClamStop</a>

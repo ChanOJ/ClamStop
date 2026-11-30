@@ -17,6 +17,11 @@
   "nav.faq": "Preguntas",
 
   "hero.title": "Cierra la tapa. Tu Mac entra en reposo.",
+  "hero.title.agents": "Cierra la tapa. Tu agente de IA sigue trabajando.",
+  "hero.title.video": "Exporta un vídeo. Tu Mac entra en reposo al terminar.",
+  "hero.title.battery": "Guárdalo unos días. La batería sigue cargada.",
+  "hero.pause": "Pausar los titulares",
+  "hero.play": "Reanudar los titulares",
   "hero.download": "Descargar ClamStop",
   "hero.source": "Ver el código fuente",
   "hero.requirements": "macOS 14 Sonoma o posterior · Chip de Apple e Intel · Gratis y de código abierto (MIT)",

@@ -62,7 +62,19 @@
   <main id="main">
     <section class="hero wrap">
       <img class="app-icon" src="../img/icon-256.png" width="128" height="128" alt="">
-      <h1>ふたを閉じる。Macがスリープする。</h1>
+      <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
+      <div class="rotator">
+        <div class="titles">
+          <h1 class="title current">ふたを閉じる。Macがスリープする。</h1>
+          <p class="title" aria-hidden="true">ふたを閉じる。AIエージェントは作業を続ける。</p>
+          <p class="title" aria-hidden="true">動画を書き出す。終わればMacはスリープする。</p>
+          <p class="title" aria-hidden="true">数日しまっておく。バッテリーは減らない。</p>
+        </div>
+        <button type="button" hidden data-pause="見出しの切り替えを一時停止" data-play="見出しの切り替えを再開" aria-label="見出しの切り替えを一時停止" title="見出しの切り替えを一時停止">
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+          <svg class="play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
       <p class="lead">ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。</p>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">ClamStopをダウンロード</a>
