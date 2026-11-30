@@ -114,8 +114,10 @@ branch from `origin/main`.
   never approve it for them. A tag whose commit is not on `main` is refused.
 - GitHub (2026-11-28): Actions limited to GitHub's own, pinned by SHA; Dependabot alerts (version
   updates for actions only, not Swift), CodeQL advanced setup (`.github/workflows/codeql.yml`, not a required check): Swift never on pull requests (about 15 min); "core" scope (daemon, shared code, app logic, no SwiftUI app) on pushes to `main`, "full" scope weekly and before final releases >= 1.0 (`release.yml`; 0.x and release candidates skip it), private vulnerability reporting. The certificate expires on 2027-12-28.
-- First release: `v0.1.0` (2026-11-28). Versions stay `0.x`, without release candidates, while
-  basic features are still being added (user's choice).
+- Releases: `v0.1.0` (2026-11-28), release candidates `v1.0.0-rc.1` to `rc.5`, then `v1.0.0`
+  (2026-11-30; CodeQL full: no alert). Verified 2026-11-30: a Sparkle update v0.1.0 -> v1.0.0 from
+  the menu (v0.1.0's daemon has no takeover: restart after it). Release candidates are tested with
+  `docs/test-plans/` before the final tag.
 - Verified on 2026-11-28: `spctl` and `stapler` accept the downloaded DMG and app, hardened
   runtime on every executable, the appcast's EdDSA signature matches the public key. Installed on
   this Mac over an ad-hoc build, from a browser download: no Gatekeeper warning; the old daemon,
@@ -196,12 +198,16 @@ branch from `origin/main`.
   (controls may be named by `titled by`). Seen 2026-11-28: a `List` blocked VoiceOver and section
   headers were read last; keyboard shortcuts on digits must use key codes (French layout).
 
-## Mac App Store edition (built 2026-11-29, nothing uploaded)
+## Mac App Store edition (1.0.0 build 81 submitted for review 2026-11-30)
 
 - `scripts/build-appstore.sh` (`build-app.sh` with `CLAMSTOP_EDITION=appstore`, then signing,
   `.pkg`, `verify-appstore.sh`) writes `dist/appstore/`; bundle id
   `io.github.chanoj.clamstop.appstore`. Upload: `appstore.yml` or Transporter (`altool` is not
-  in the Command Line Tools). Plan, risks and tests: `docs/app-store-edition.md`.
+  in the Command Line Tools). Product page: `appstore-metadata.yml` (`scripts/appstore-metadata.swift`,
+  texts in `docs/app-store-metadata.md`, screenshots taken on the runner); the person submits in
+  App Store Connect. One App Manager team key in the `appstore` environment does both. Plan,
+  risks and tests: `docs/app-store-edition.md`. Release manually once approved, then set
+  `APP_STORE_URL` in `site/src/build.py` and publish the site.
 - Its name is "ClamStop Lite" (the full edition is "ClamStop"). Code and translations keep
   writing "ClamStop": `scripts/store-strings.py` renames the string tables of the Store bundle.
   A name shown from a plain `String` or `Text(verbatim:)` must use `Edition.current.appName`.

@@ -1,7 +1,7 @@
 # Mac App Store edition
 
-**ClamStop Lite**: a reduced, sandboxed edition built from the same sources as ClamStop. Nothing has been uploaded or submitted
-to Apple yet. Both editions are free (decided 2026-11-26): the Store edition brings discovery and
+**ClamStop Lite**: a reduced, sandboxed edition built from the same sources as ClamStop. Version 1.0.0 (build 81) was
+submitted for review on 2026-11-30, with manual release. Both editions are free (decided 2026-11-26): the Store edition brings discovery and
 trust (Store search, no download warning), not more features.
 
 ## What it does
