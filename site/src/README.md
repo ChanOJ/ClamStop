@@ -70,6 +70,11 @@ a help and a privacy page in `site/<code>/` (English at the root), with the lang
 The 404 page stays in English. UI names quoted in the texts are those of the app's translations
 (`Sources/ClamStop/Localization`).
 
+The lead of the home page and the introduction of the help page are the taglines of the app's
+About tab (ClamStop and ClamStop Lite): the build reads them from `WelcomeView.swift` and the app's
+translations, so they have no entry in `strings/`. After changing them in the app, run the build
+and commit the pages.
+
 To add a language, copy `strings/en.json`, translate the values, set `lang.name` (in that
 language) and `meta.og_locale`, add it to `scripts/screenshots.sh`, run it, then build.
 

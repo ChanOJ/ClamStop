@@ -17,7 +17,6 @@
   "nav.faq": "FAQ",
 
   "hero.title": "Fermez le capot. Votre Mac se met en veille.",
-  "hero.lead": "ClamStop est une app de la barre des menus qui met un MacBook en veille quand son capot se ferme, même avec un écran externe branché, puis le met en hibernation après le délai choisi. Il garde aussi le Mac en éveil quand vous le décidez.",
   "hero.download": "Télécharger ClamStop",
   "hero.source": "Voir le code source",
   "hero.requirements": "macOS 14 Sonoma ou ultérieur · Puce Apple et Intel · Gratuit et open source (MIT)",
@@ -131,7 +130,6 @@
   "help.meta.title": "Aide ClamStop Lite",
   "help.meta.description": "Aide de ClamStop Lite : fermeture du capot, maintien en éveil, dépannage et contact.",
   "help.title": "Aide ClamStop Lite",
-  "help.intro": "ClamStop Lite met votre MacBook en veille quand vous fermez le capot, même avec un écran branché, ou le garde en éveil quand vous le décidez.",
   "help.lid.title": "Fermer le capot",
   "help.lid.text": "Dans les réglages, onglet Général, « À la fermeture du capot » permet de choisir entre « Mise en veille, même avec un écran branché » et « Comme macOS ». ClamStop Lite n’impose rien tant que vous n’avez pas choisi la mise en veille, au premier lancement ou dans les réglages. La batterie peut avoir ses propres réglages.",
   "help.awake.title": "Maintenir en éveil",

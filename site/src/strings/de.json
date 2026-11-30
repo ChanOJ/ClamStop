@@ -17,7 +17,6 @@
   "nav.faq": "FAQ",
 
   "hero.title": "Deckel zu. Dein Mac geht in den Ruhezustand.",
-  "hero.lead": "ClamStop ist eine Menüleisten-App, die ein MacBook beim Zuklappen in den Ruhezustand versetzt, auch mit angeschlossenem externem Bildschirm, und nach der gewählten Zeit in den Tiefschlaf. Sie hält den Mac auch wach, wenn du es willst.",
   "hero.download": "ClamStop laden",
   "hero.source": "Quellcode ansehen",
   "hero.requirements": "macOS 14 Sonoma oder neuer · Apple Chips und Intel · Kostenlos und Open Source (MIT)",
@@ -131,7 +130,6 @@
   "help.meta.title": "ClamStop-Lite-Hilfe",
   "help.meta.description": "Hilfe zu ClamStop Lite: Zuklappen, Wachbleiben, Fehlerbehebung und Kontakt.",
   "help.title": "ClamStop-Lite-Hilfe",
-  "help.intro": "ClamStop Lite versetzt dein MacBook beim Zuklappen in den Ruhezustand, auch mit angeschlossenem Bildschirm, oder hält es wach, wenn du es willst.",
   "help.lid.title": "Deckel schließen",
   "help.lid.text": "In den Einstellungen, Tab „Allgemein“, wählst du bei „Beim Schließen des Deckels“ zwischen „Ruhezustand, auch mit angeschlossenem Bildschirm“ und „Wie macOS“. ClamStop Lite erzwingt nichts, bis du beim ersten Start oder in den Einstellungen den Ruhezustand wählst. Für den Batteriebetrieb sind eigene Einstellungen möglich.",
   "help.awake.title": "Wach bleiben",

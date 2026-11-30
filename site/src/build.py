@@ -21,6 +21,11 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 SITE = SRC.parent
 ICNS = SITE.parent / "Resources" / "AppIcon.icns"
+APP_SOURCES = SITE.parent / "Sources" / "ClamStop"
+# The tagline of the app's About tab: one for ClamStop, one for ClamStop Lite.
+ABOUT_VIEW = APP_SOURCES / "WelcomeView.swift"
+ABOUT_TAGLINES = re.compile(
+    r'Text\(Edition\.current\.hasBackgroundService\s*\?\s*"([^"\\]+)"\s*:\s*"([^"\\]+)"\)')
 
 BASE_URL = "https://chanoj.github.io/ClamStop/"
 BASE_PATH = "/ClamStop/"
@@ -68,6 +73,24 @@ def extract_icons():
         if not png.startswith(PNG_SIGNATURE):
             fail(f"{ICNS} has no PNG entry {kind.decode()} ({size} px)")
         (SITE / "img" / f"icon-{size}.png").write_bytes(png)
+
+
+def about_taglines(lang):
+    """The page strings taken from the app, so that both always say the same: the lead of the home
+    page (ClamStop) and the introduction of the help page (ClamStop Lite)."""
+    found = ABOUT_TAGLINES.findall(ABOUT_VIEW.read_text(encoding="utf-8"))
+    if len(found) != 1:
+        fail(f"the About taglines were not found in {ABOUT_VIEW}: update ABOUT_TAGLINES")
+    taglines = found[0]
+    if lang != DEFAULT_LANG:
+        table = APP_SOURCES / "Localization" / f"{lang}.lproj" / "Localizable.strings"
+        translations = dict(re.findall(r'^"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)";',
+                                       table.read_text(encoding="utf-8"), re.MULTILINE))
+        missing = [text for text in taglines if text not in translations]
+        if missing:
+            fail(f"{table} has no translation of: {missing[0]}")
+        taglines = [translations[text] for text in taglines]
+    return dict(zip(("hero.lead", "help.intro"), taglines))
 
 
 def png_size(path):
@@ -245,6 +268,12 @@ def main():
         fail(f"strings/{DEFAULT_LANG}.json is missing")
     # English first in the switcher and the sitemap.
     languages = {DEFAULT_LANG: languages.pop(DEFAULT_LANG), **languages}
+
+    for lang, strings in languages.items():
+        taken = about_taglines(lang)
+        if duplicated := taken.keys() & strings.keys():
+            fail(f"{lang}: {', '.join(sorted(duplicated))} comes from the app, remove it")
+        strings.update(taken)
 
     extract_icons()
     template = (SRC / "template.html").read_text(encoding="utf-8")
