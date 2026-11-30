@@ -73,7 +73,9 @@ if [ -n "$identity" ]; then
         die "$profile is for $application, not $team.$APPSTORE_BUNDLE_ID"
     /usr/libexec/PlistBuddy -c "Add :com.apple.application-identifier string $application" \
         -c "Add :com.apple.developer.team-identifier string $team" "$entitlements"
-    cp "$profile" "$APP/Contents/embedded.provisionprofile"
+    # The profile may be private on disk (umask 077 in CI): App Store Connect refuses files that
+    # only root can read (error 90255).
+    install -m 0644 "$profile" "$APP/Contents/embedded.provisionprofile"
 fi
 # Also drops the quarantine of a downloaded profile, which App Store Connect refuses.
 xattr -cr "$APP"
