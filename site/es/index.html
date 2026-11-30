@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>ClamStop: cierra la tapa y tu MacBook entra en reposo</title>
-  <meta name="description" content="App gratuita y de código abierto para macOS: cierra la tapa y tu MacBook entra en reposo, incluso en modo clamshell con pantalla externa.">
+  <meta name="description" content="App gratuita y de código abierto para la barra de menús de macOS: cierra la tapa y tu MacBook entra en reposo, incluso en modo clamshell con pantalla externa, y luego hiberna.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1222">
@@ -24,7 +24,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://chanoj.github.io/ClamStop/es/">
   <meta property="og:title" content="ClamStop: cierra la tapa y tu MacBook entra en reposo">
-  <meta property="og:description" content="App gratuita y de código abierto para macOS: cierra la tapa y tu MacBook entra en reposo, incluso en modo clamshell con pantalla externa.">
+  <meta property="og:description" content="App gratuita y de código abierto para la barra de menús de macOS: cierra la tapa y tu MacBook entra en reposo, incluso en modo clamshell con pantalla externa, y luego hiberna.">
   <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-es.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
   <link rel="apple-touch-icon" href="../img/icon-256.png">
   <link rel="stylesheet" href="../style.css">
   <script src="../site.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "App gratuita y de código abierto para macOS: cierra la tapa y tu MacBook entra en reposo, incluso en modo clamshell con pantalla externa.", "url": "https://chanoj.github.io/ClamStop/es/", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-es-light.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "App gratuita y de código abierto para la barra de menús de macOS: cierra la tapa y tu MacBook entra en reposo, incluso en modo clamshell con pantalla externa, y luego hiberna.", "url": "https://chanoj.github.io/ClamStop/es/", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-es-light.png"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Ir al contenido</a>
@@ -67,7 +67,7 @@
           <h1 class="title current">Cierra la tapa. Tu Mac entra en reposo.</h1>
           <p class="title" aria-hidden="true">Cierra la tapa. Tu agente de IA sigue trabajando.</p>
           <p class="title" aria-hidden="true">Exporta un vídeo. Tu Mac entra en reposo al terminar.</p>
-          <p class="title" aria-hidden="true">Guárdalo unos días. La batería sigue cargada.</p>
+          <p class="title" aria-hidden="true">Guarda el Mac varios días. La batería sigue cargada.</p>
         </div>
         <p class="lead">Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una pantalla externa o dejar tareas largas en marcha.</p>
         <p class="actions pair">
@@ -89,7 +89,7 @@
       <figure class="shot shot-settings">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../img/settings-es-dark.png" width="640" height="764">
-    <img src="../img/settings-es-light.png" width="640" height="764" alt="Ventana de ajustes de ClamStop, pestaña General: con batería, cerrar la tapa pone el Mac en reposo incluso con una pantalla conectada, e hiberna tras 15 minutos; debajo, ajustes de la barra de menús.">
+    <img src="../img/settings-es-light.png" width="640" height="764" alt="Ventana de ajustes de ClamStop, pestaña General: con batería, al cerrar la tapa el Mac entra en reposo incluso con una pantalla conectada y, tras 15 minutos, hiberna; debajo, los ajustes de la barra de menús.">
   </picture>
   <figcaption>Ajustes para todas las necesidades.</figcaption>
 </figure>
@@ -99,20 +99,20 @@
       <h2 id="features-title">Ejemplos de funciones</h2>
       <ul class="cards">
         <li><h3>Reposo, incluso con pantalla conectada</h3><p>Al cerrar la tapa, el Mac entra en reposo, haya lo que haya conectado, aunque se esté reproduciendo audio o una app le pida seguir activo. No se fuerza la salida de ninguna app.</p></li>
-        <li><h3>Hibernación diferida</h3><p>Tras entre 5 minutos y 4 horas de reposo, de inmediato o nunca, con otra opción con batería si quieres. ClamStop también puede hibernar al momento cuando queda poca batería.</p></li>
-        <li><h3>Activo cuando lo necesites</h3><p>Desde la barra de menús, de 5 minutos a 8 horas, hasta una hora concreta o hasta que lo desactives, incluso con la tapa cerrada. Un aviso ofrece 30 minutos más antes del final.</p></li>
-        <li><h3>Agentes de IA y apps trabajando</h3><p>El Mac puede mantenerse activo mientras trabajan agentes de IA, las apps o los comandos elegidos, y entrar en reposo cuando terminen. Hay hooks para Claude Code, Codex, Gemini CLI, Antigravity, Cursor y GitHub Copilot CLI; por ahora solo se ha probado Claude Code.</p></li>
-        <li><h3>Reglas</h3><p>Reposo, mantener activo o como macOS al cerrar la tapa, según el adaptador de corriente, una pantalla externa, la hora y el día de la semana.</p></li>
-        <li><h3>Protecciones</h3><p>Con la tapa cerrada, un Mac muy caliente o poca batería (por debajo del 20 % por omisión) pone fin al estado activo. También puedes exigir el adaptador, fijar un tiempo máximo, o bloquear la pantalla al cerrar la tapa o cuando el Mac entre en reposo.</p></li>
-        <li><h3>Saber qué ha pasado</h3><p>El registro de reposo muestra cuándo entró el Mac en reposo, cuándo y por qué se reactivó, y la batería consumida; tras un reposo largo puede llegar un informe. Consulta qué lo mantiene activo y qué podría impedir que ClamStop funcione.</p></li>
-        <li><h3>Al alcance de la mano</h3><p>“Reposo ahora” e “Hibernar ahora” (que pide confirmación) desde el menú, o desde cualquier app con ⌃⌘S y ⇧⌃⌘S. Elige el icono de la barra de menús u ocúltalo. En español, inglés, alemán, francés, japonés y chino simplificado.</p></li>
+        <li><h3>Hibernación diferida</h3><p>Tú eliges cuándo hiberna el Mac: de inmediato, nunca o tras un reposo de entre 5 minutos y 4 horas, y si quieres con otra opción cuando funciona con batería. Con poca batería, ClamStop también puede hacer que hiberne al momento.</p></li>
+        <li><h3>Activo cuando lo necesites</h3><p>Desde la barra de menús, mantén activo el Mac, incluso con la tapa cerrada: de 5 minutos a 8 horas, hasta una hora concreta o hasta que lo desactives. Antes del final, un aviso te ofrece 30 minutos más.</p></li>
+        <li><h3>Agentes de IA y apps en actividad</h3><p>El Mac puede mantenerse activo mientras trabajan agentes de IA, las apps o los comandos elegidos, y entrar en reposo cuando terminen. Hay hooks para Claude Code, Codex, Gemini CLI, Antigravity, Cursor y GitHub Copilot CLI; por ahora solo se ha probado Claude Code.</p></li>
+        <li><h3>Reglas</h3><p>Decide qué pasa al cerrar la tapa (reposo, mantener activo o como macOS) según el adaptador de corriente, una pantalla externa, la hora y el día de la semana.</p></li>
+        <li><h3>Protecciones</h3><p>Con la tapa cerrada, el Mac deja de mantenerse activo si se calienta mucho o si queda poca batería (por debajo del 20 % por omisión). También puedes exigir que esté conectado al adaptador de corriente, fijar un tiempo máximo o bloquear la pantalla al cerrar la tapa o cuando el Mac entre en reposo.</p></li>
+        <li><h3>Saber qué ha pasado</h3><p>El registro de reposo muestra cuándo entró el Mac en reposo, cuándo y por qué se reactivó, y la batería consumida. Después de un reposo largo, puedes recibir un informe de reposo. Consulta también qué mantiene activo el Mac y qué podría impedir que ClamStop funcione.</p></li>
+        <li><h3>Al alcance de la mano</h3><p>Usa “Reposo ahora” e “Hibernar ahora” (con confirmación) desde el menú o desde cualquier app con ⌃⌘S y ⇧⌃⌘S. Elige el icono de la barra de menús u ocúltalo. Disponible en español, inglés, alemán, francés, japonés y chino simplificado.</p></li>
         <li><h3>Privado y abierto</h3><p>Sin cuenta, sin rastreo y sin recopilar datos: ClamStop solo se conecta para buscar actualizaciones en GitHub. Todo el código fuente es público, con licencia MIT.</p></li>
       </ul>
     </section>
 
     <section id="editions" class="wrap" aria-labelledby="editions-title">
       <h2 id="editions-title">Dos ediciones</h2>
-      <p>Las dos son gratuitas. ClamStop, descargado desde GitHub, tiene todas las funciones. ClamStop Lite, para el Mac App Store, hace lo que se permite a una app del App Store.</p>
+      <p>Las dos son gratuitas. ClamStop, descargado desde GitHub, tiene todas las funciones. ClamStop Lite, para el Mac App Store, ofrece lo que se le permite hacer a una app del App Store.</p>
       <ul class="cards editions">
         <li>
           <h3>ClamStop</h3>
@@ -120,8 +120,8 @@
           <ul>
             <li>Reposo al cerrar la tapa, también en modo clamshell</li>
             <li>Hibernación diferida para ahorrar batería</li>
-            <li>Activo con la tapa cerrada, también con batería</li>
-            <li>Los agentes de IA y las apps elegidas lo mantienen activo mientras trabajan</li>
+            <li>Se mantiene activo con la tapa cerrada, también con batería</li>
+            <li>Los agentes de IA y las apps elegidas mantienen activo el Mac mientras trabajan</li>
             <li>Código abierto (MIT), se actualiza solo</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">Descargar ClamStop</a></p>
@@ -132,7 +132,7 @@
           <ul>
             <li>Reposo al cerrar la tapa, también en modo clamshell</li>
             <li>Mantener activo, reglas, protecciones y registro de reposo</li>
-            <li>Con la tapa cerrada, solo sigue activo con el adaptador y una pantalla externa</li>
+            <li>Con la tapa cerrada, el Mac solo sigue activo con el adaptador y una pantalla externa</li>
             <li>Sin hibernación, agentes de IA ni apps vigiladas</li>
             <li>Instalación y actualizaciones mediante el App Store</li>
           </ul>
@@ -153,7 +153,7 @@
       <h3>Pasos</h3>
       <ol class="steps">
         <li>Descarga el archivo <code>.dmg</code> de la <a href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">última versión</a>.</li>
-        <li>Ábrelo, arrastra <strong>ClamStop</strong> a <strong>Aplicaciones</strong> y expúlsalo.</li>
+        <li>Ábrelo, arrastra <strong>ClamStop</strong> a <strong>Aplicaciones</strong> y expulsa la imagen de disco.</li>
         <li>Abre ClamStop desde la carpeta Aplicaciones.</li>
         <li>Permite el servicio en segundo plano: en <strong>Ajustes del Sistema &gt; General &gt; Ítems de inicio y extensiones</strong> (<strong>Ítems de inicio</strong> en macOS 14), activa el interruptor de <strong>ClamStop</strong> y autentícate.</li>
       </ol>
@@ -182,7 +182,7 @@
       <h2 id="faq-title">Preguntas y respuestas</h2>
       <details>
         <summary>¿Y si quiero trabajar con la tapa cerrada?</summary>
-        <p>Elige “Mantener activo” en el menú de ClamStop el tiempo que necesites, añade una regla para tu escritorio (el asistente inicial ofrece “Mantener activo si hay una pantalla conectada”) o pon “Al cerrar la tapa” en “Como macOS” en los ajustes.</p>
+        <p>En el menú de ClamStop, elige “Mantener activo” durante el tiempo que necesites, añade una regla para tu escritorio (el asistente inicial ofrece “Mantener activo si hay una pantalla conectada”) o, en los ajustes, pon “Al cerrar la tapa” en “Como macOS”.</p>
       </details>
       <details>
         <summary>¿Cómo reactivo el Mac?</summary>
@@ -199,8 +199,8 @@
       </details>
       <details>
         <summary>¿Recopila datos ClamStop?</summary>
-        <p>No. La app no tiene cuentas ni analíticas. Por sí sola solo se conecta a GitHub, una vez al día, para buscar actualizaciones (puedes desactivarlo), y no envía nada sobre tu Mac. Un informe de problema solo sale de tu Mac si lo envías tú.</p>
-        <p>Este sitio no usa cookies ni carga nada de terceros. Su único script guarda el idioma elegido en tu navegador (almacenamiento local) y muestra la dirección de contacto. Está alojado en GitHub Pages, y GitHub registra las direcciones IP de las visitas por seguridad.</p>
+        <p>No. La app no tiene cuentas ni análisis de uso. Por sí sola solo se conecta a GitHub, una vez al día, para buscar actualizaciones (puedes desactivarlo), y no envía nada sobre tu Mac. Un informe de problema solo sale de tu Mac si lo envías tú.</p>
+        <p>Este sitio no usa cookies ni carga nada de terceros. Su único script guarda en tu navegador (almacenamiento local) el idioma que elijas y muestra la dirección de contacto. Está alojado en GitHub Pages, y GitHub registra las direcciones IP de las visitas por seguridad.</p>
       </details>
       <details>
         <summary>¿Cómo informo de un problema?</summary>
@@ -211,7 +211,7 @@
         <p>Sí. El código está en <a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">GitHub</a> con <a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">licencia MIT</a>. Puedes leerlo, compilarlo y contribuir.</p>
       </details>
       <details>
-        <summary>¿Cómo se desinstala?</summary>
+        <summary>¿Cómo se desinstala ClamStop?</summary>
         <ol>
           <li>Abre la pestaña <strong>App</strong> de los ajustes de ClamStop (icono de la barra de menús &gt; <strong>Ajustes…</strong>, o vuelve a abrir la app desde la carpeta Aplicaciones).</li>
           <li>Haz clic en <strong>Desinstalar ClamStop…</strong> y después en <strong>Desinstalar</strong>. Se restauran los ajustes de reposo por omisión y se elimina el servicio en segundo plano.</li>
