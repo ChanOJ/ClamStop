@@ -286,7 +286,7 @@
 /* macOS’s French term for Sleep. */
 "Sleep" = "Veille";
 "Sleep Journal" = "Journal de veille";
-/* After the Apple menu item (macOS may write “Suspendre d’activité”: to check). */
+/* As the Apple menu item “Suspendre l’activité”. */
 "Sleep Now" = "Suspendre l’activité";
 "Sleep and hibernate immediately" = "Veille et hibernation immédiate";
 "Sleep is disabled on this Mac (pmset disablesleep)" = "La veille est désactivée sur ce Mac (pmset disablesleep)";
