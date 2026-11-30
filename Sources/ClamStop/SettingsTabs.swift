@@ -260,9 +260,18 @@ struct SessionUntilView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Keep your Mac awake until:")
-            DatePicker("Time", selection: $model.sessionUntil, displayedComponents: .hourAndMinute)
-                .datePickerStyle(.stepperField)
-                .labelsHidden()
+            HStack(spacing: 12) {
+                DatePicker("Time", selection: $model.sessionUntil, displayedComponents: .hourAndMinute)
+                    .datePickerStyle(.stepperField)
+                    .labelsHidden()
+                // Back to the current time, to step up from there. The next minute, so that
+                // the end stays today.
+                Button("Now") {
+                    let now = Date()
+                    model.sessionUntil = Calendar.current.date(byAdding: .minute, value: 1, to: now) ?? now
+                }
+                .buttonStyle(.link)
+            }
             Text(Calendar.current.isDateInToday(endDate) ? "Today" : "Tomorrow")
                 .font(.footnote)
                 .foregroundStyle(.secondary)

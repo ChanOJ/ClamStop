@@ -498,3 +498,4 @@
 "Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "Egal ob durch ClamStop oder macOS: Beim Aufwachen wird dein Passwort abgefragt. Bei „Jetzt in den Ruhezustand“ und „Jetzt in den Tiefschlaf“ erscheint zuerst eine Sekunde lang der Sperrbildschirm.";
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "Lege genau fest, wie dein MacBook in den Ruhezustand wechselt, wenn du den Deckel schließt, einen externen Bildschirm anschließt oder lange Aufgaben laufen lässt.";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Lege genau fest, wie dein MacBook in den Ruhezustand wechselt, wenn du den Deckel schließt oder einen externen Bildschirm anschließt.";
+"Now" = "Jetzt";
