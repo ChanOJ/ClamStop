@@ -96,7 +96,10 @@ extension AppModel {
                              since: now - ago, details: [detail])
         }
         return AwakeList(
-            clamStop: [.session(since: now - 720, until: nil), .agents(names: ["Claude Code"], since: now - 240)],
+            // No AI agents in the Mac App Store edition.
+            clamStop: Edition.current.hasBackgroundService
+                ? [.session(since: now - 720, until: nil), .agents(names: ["Claude Code"], since: now - 240)]
+                : [.session(since: now - 720, until: nil)],
             apps: [holder("Music", "/System/Applications/Music.app", 9360, "Playing audio"),
                    holder("Safari", "/Applications/Safari.app", 600, screen: true, "Video playing"),
                    holder("caffeinate", nil, 20, "caffeinate command-line tool")],

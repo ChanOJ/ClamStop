@@ -224,7 +224,8 @@
 "On battery" = "Im Batteriebetrieb";
 "On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake." = "Im Batteriebetrieb verbraucht dein Mac ab diesem Stand bei geschlossenem Deckel gar keine Batterie mehr, auch wenn er gerade wach blieb.";
 /* Same wording as the plugged-in heading, with “Im Batteriebetrieb” first. */
-"On battery, when I close the lid" = "Im Batteriebetrieb beim Schließen des Deckels";
+/* Short: the value next to it is long. */
+"On battery, when I close the lid" = "Zuklappen im Batteriebetrieb";
 "On battery, when you close the lid, macOS decides, as if ClamStop were not installed." = "Wenn du im Batteriebetrieb den Deckel schließt, entscheidet macOS, als wäre ClamStop nicht installiert.";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "Wenn du im Batteriebetrieb den Deckel schließt, wechselt dein Mac in den Ruhezustand, auch mit angeschlossenem Bildschirm.";
 "On battery, your Mac still goes to sleep: “Sleep when the power adapter is unplugged” is on in the Safety tab." = "Im Batteriebetrieb wechselt dein Mac trotzdem in den Ruhezustand: „Ruhezustand beim Trennen des Netzteils“ ist im Tab „Sicherheit“ aktiviert.";
