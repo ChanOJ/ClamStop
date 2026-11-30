@@ -37,6 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var badgeObserver: AnyCancellable?
     private var menuBarIconObserver: AnyCancellable?
     private var menuHeaderObserver: AnyCancellable?
+    private var menuHeaderStyled = false
     private var shortcutsObserver: AnyCancellable?
     private var settingsWindow: FittedWindow?
     private var welcomeWindow: FittedWindow?
@@ -77,9 +78,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { GlobalHotKeys.shared.update(enabled: $0) }
         // SwiftUI menus ignore font modifiers: make the header item semibold in AppKit when the
         // menu opens, like the headers of other menu bar apps.
-        menuHeaderObserver = NotificationCenter.default.publisher(for: NSMenu.didBeginTrackingNotification)
-            .compactMap { $0.object as? NSMenu }
-            .sink { [weak self] menu in self?.styleMenuHeader(menu) }
+        // SwiftUI fills and updates the items after tracking begins (and each minute while open),
+        // so also restyle when items are added or changed, and once more on the next turn.
+        let center = NotificationCenter.default
+        menuHeaderObserver = Publishers.MergeMany(
+            center.publisher(for: NSMenu.didBeginTrackingNotification),
+            center.publisher(for: NSMenu.didAddItemNotification),
+            center.publisher(for: NSMenu.didChangeItemNotification)
+        )
+        .compactMap { $0.object as? NSMenu }
+        .sink { [weak self] menu in
+            self?.styleMenuHeader(menu)
+            DispatchQueue.main.async { self?.styleMenuHeader(menu) }
+        }
         // Development aid: `--check-for-updates` (testing an appcast).
         if CommandLine.arguments.contains("--check-for-updates") { UpdaterModel.shared.checkForUpdates() }
         // After "Restart ClamStop" (language change): back on the Settings window.
@@ -212,8 +223,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let header = model.sleepPreventedTitle ?? model.statusLine
         guard let item = menu.items.first, item.title == header || item.attributedTitle?.string == header else { return }
         let size = NSFont.menuFont(ofSize: 0).pointSize
-        item.attributedTitle = NSAttributedString(string: header,
-                                                  attributes: [.font: NSFont.systemFont(ofSize: size, weight: .semibold)])
+        let font = NSFont.systemFont(ofSize: size, weight: .semibold)
+        if let current = item.attributedTitle, current.string == header, current.length > 0,
+           current.attribute(.font, at: 0, effectiveRange: nil) as? NSFont == font { return }
+        item.attributedTitle = NSAttributedString(string: header, attributes: [.font: font])
+        if !menuHeaderStyled {
+            menuHeaderStyled = true  // logged once per launch, to check it on a real menu bar
+            iconLogger.notice("menu header styled")
+        }
     }
 
     func showWelcome() {
