@@ -40,13 +40,13 @@
 <body>
   <a class="skip" href="#main">跳到正文</a>
 
-  <header class="top">
+  <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#main">
         <img src="../img/icon-64.png" width="32" height="32" alt="">
         <span>ClamStop</span>
       </a>
-      <nav aria-label="主导航">
+      <nav class="nav" aria-label="主导航">
         <ul>
           <li><a href="#features">功能</a></li>
           <li><a href="#editions">版本</a></li>
@@ -61,26 +61,22 @@
 
   <main id="main">
     <section class="hero wrap">
-      <img class="app-icon" src="../img/icon-256.png" width="128" height="128" alt="">
-      <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
-      <div class="rotator">
-        <div class="titles">
+      <div>
+        <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
+        <div class="rotator">
           <h1 class="title current">合上盖子，你的 Mac 进入睡眠。</h1>
           <p class="title" aria-hidden="true">合上盖子，AI 代理继续工作。</p>
           <p class="title" aria-hidden="true">导出视频，完成后 Mac 进入睡眠。</p>
           <p class="title" aria-hidden="true">收起几天，电量依然充足。</p>
         </div>
-        <button type="button" hidden data-pause="暂停标题轮播" data-play="继续标题轮播" aria-label="暂停标题轮播" title="暂停标题轮播">
-          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
-          <svg class="play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg>
-        </button>
+        <p class="lead">精细调整 MacBook 在合盖、连接外部显示器或让耗时任务持续运行时的睡眠方式。</p>
+        <p class="actions">
+          <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">下载 ClamStop</a>
+          <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">查看源代码</a>
+        </p>
+        <p class="fine">macOS 14 Sonoma 或更高版本 · Apple 芯片与 Intel · 免费开源（MIT）</p>
       </div>
-      <p class="lead">精细调整 MacBook 在合盖、连接外部显示器或让耗时任务持续运行时的睡眠方式。</p>
-      <p class="actions">
-        <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">下载 ClamStop</a>
-        <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">查看源代码</a>
-      </p>
-      <p class="fine">macOS 14 Sonoma 或更高版本 · Apple 芯片与 Intel · 免费开源（MIT）</p>
+      <img class="app-icon" src="../img/icon-256.png" width="256" height="256" alt="">
     </section>
 
     <section id="why" class="why wrap" aria-labelledby="why-title">
@@ -95,7 +91,7 @@
     <source media="(prefers-color-scheme: dark)" srcset="../img/settings-zh-Hans-dark.png" width="640" height="711">
     <img src="../img/settings-zh-Hans-light.png" width="640" height="711" alt="ClamStop 设置窗口的“通用”标签页：使用电池时，即使连接了显示器，合盖也会让 Mac 睡眠，15 分钟后休眠；下方是菜单栏设置。">
   </picture>
-  <figcaption>“通用”标签页：合盖时会发生什么。</figcaption>
+  <figcaption>满足各种需求的设置。</figcaption>
 </figure>
     </section>
 
@@ -226,11 +222,17 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      <p><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">源代码</a> · <a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">报告问题</a> · <a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a></p>
-      <p>发行方：<a href="https://www.mach73.eu/en/" target="_blank" rel="noopener noreferrer">MACH 73</a> 无 Cookie，无跟踪器。</p>
-      <p>ClamStop 是独立项目，与 Apple Inc. 无关。Mac、MacBook、macOS 和 App Store 是 Apple Inc. 的商标。</p>
+      <div>
+        <p>发行方：<a href="https://www.mach73.eu/en/" target="_blank" rel="noopener noreferrer">MACH 73</a> 无 Cookie，无跟踪器。</p>
+        <p>ClamStop 是独立项目，与 Apple Inc. 无关。Mac、MacBook、macOS 和 App Store 是 Apple Inc. 的商标。</p>
+      </div>
+      <ul>
+        <li><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">源代码</a></li>
+        <li><a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">报告问题</a></li>
+        <li><a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a></li>
+      </ul>
     </div>
   </footer>
 </body>

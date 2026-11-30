@@ -20,8 +20,6 @@
   "hero.title.agents": "Close the lid. Your AI agent keeps working.",
   "hero.title.video": "Export a video. Your Mac sleeps when it's done.",
   "hero.title.battery": "Put it away for days. The battery stays charged.",
-  "hero.pause": "Pause the headlines",
-  "hero.play": "Play the headlines",
   "hero.download": "Download ClamStop",
   "hero.source": "View the source",
   "hero.requirements": "macOS 14 Sonoma or later · Apple silicon and Intel · Free and open source (MIT)",
@@ -32,7 +30,7 @@
   "why.hibernation": "After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer.",
 
   "shot.settings.alt": "ClamStop settings window, General tab: on battery, closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 15 minutes; menu bar settings below.",
-  "shot.settings.caption": "The General tab: what happens when you close the lid.",
+  "shot.settings.caption": "Settings to suit every need.",
 
   "features.title": "Features",
   "features.clamshell.title": "Sleep, even with a screen plugged in",
@@ -157,7 +155,7 @@
   "privacy.device.title": "What stays on your Mac",
   "privacy.device.text": "To work, ClamStop Lite reads the state of the lid, the power source and battery, the external screens, the heat level and the apps keeping the Mac awake. Its settings, its state and the sleep journal (30 days) stay on your Mac. None of this is sent to anyone.",
   "privacy.report.title": "Problem reports",
-  "privacy.report.text": "Nothing leaves your Mac unless you send it yourself, with “Report by Email…” or by pasting the copied diagnostics. The report holds versions, the Mac model, the health check, your settings, the apps keeping the Mac awake, recent journal events and the app’s log of the last hour; your home folder is written “~”. You can read and edit it before sending. MACH 73 uses your e-mail address and the report only to answer you and fix the problem.",
+  "privacy.report.text": "Nothing leaves your Mac unless you send it yourself, with “Report by Email…” or by pasting the copied diagnostics. The report holds versions, the Mac model, the health check, your settings, the apps keeping the Mac awake, recent journal events and the app's log of the last hour; your home folder is written “~”. You can read and edit it before sending. MACH 73 uses your e-mail address and the report only to answer you and fix the problem.",
   "privacy.store.title": "App Store",
   "privacy.store.text": "Apple distributes the app under its own privacy policy. If you agreed in macOS to share analytics with app developers, Apple may give MACH 73 crash reports and usage statistics that do not identify you.",
   "privacy.site.title": "This website",

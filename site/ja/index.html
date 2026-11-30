@@ -40,13 +40,13 @@
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
 
-  <header class="top">
+  <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#main">
         <img src="../img/icon-64.png" width="32" height="32" alt="">
         <span>ClamStop</span>
       </a>
-      <nav aria-label="メイン">
+      <nav class="nav" aria-label="メイン">
         <ul>
           <li><a href="#features">機能</a></li>
           <li><a href="#editions">エディション</a></li>
@@ -61,26 +61,22 @@
 
   <main id="main">
     <section class="hero wrap">
-      <img class="app-icon" src="../img/icon-256.png" width="128" height="128" alt="">
-      <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
-      <div class="rotator">
-        <div class="titles">
+      <div>
+        <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
+        <div class="rotator">
           <h1 class="title current">ふたを閉じる。Macがスリープする。</h1>
           <p class="title" aria-hidden="true">ふたを閉じる。AIエージェントは作業を続ける。</p>
           <p class="title" aria-hidden="true">動画を書き出す。終わればMacはスリープする。</p>
           <p class="title" aria-hidden="true">数日しまっておく。バッテリーは減らない。</p>
         </div>
-        <button type="button" hidden data-pause="見出しの切り替えを一時停止" data-play="見出しの切り替えを再開" aria-label="見出しの切り替えを一時停止" title="見出しの切り替えを一時停止">
-          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
-          <svg class="play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg>
-        </button>
+        <p class="lead">ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。</p>
+        <p class="actions">
+          <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">ClamStopをダウンロード</a>
+          <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">ソースコードを見る</a>
+        </p>
+        <p class="fine">macOS 14 Sonoma以降 · AppleシリコンとIntel · 無料のオープンソース（MIT）</p>
       </div>
-      <p class="lead">ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。</p>
-      <p class="actions">
-        <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">ClamStopをダウンロード</a>
-        <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">ソースコードを見る</a>
-      </p>
-      <p class="fine">macOS 14 Sonoma以降 · AppleシリコンとIntel · 無料のオープンソース（MIT）</p>
+      <img class="app-icon" src="../img/icon-256.png" width="256" height="256" alt="">
     </section>
 
     <section id="why" class="why wrap" aria-labelledby="why-title">
@@ -95,7 +91,7 @@
     <source media="(prefers-color-scheme: dark)" srcset="../img/settings-ja-dark.png" width="640" height="731">
     <img src="../img/settings-ja-light.png" width="640" height="731" alt="ClamStopの設定ウインドウの“一般”タブ。バッテリー使用時は、ディスプレイを接続していてもふたを閉じるとMacがスリープし、15分後にハイバネーションに入ります。下にはメニューバーの設定があります。">
   </picture>
-  <figcaption>“一般”タブ: ふたを閉じたときの動作。</figcaption>
+  <figcaption>あらゆるニーズに合わせた設定。</figcaption>
 </figure>
     </section>
 
@@ -226,11 +222,17 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      <p><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">ソースコード</a> · <a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">問題を報告</a> · <a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MITライセンス</a></p>
-      <p>発行元：<a href="https://www.mach73.eu/en/" target="_blank" rel="noopener noreferrer">MACH 73</a> Cookieもトラッカーもありません。</p>
-      <p>ClamStopは独立したプロジェクトで、Apple Inc.とは関係ありません。Mac、MacBook、macOS、App StoreはApple Inc.の商標です。</p>
+      <div>
+        <p>発行元：<a href="https://www.mach73.eu/en/" target="_blank" rel="noopener noreferrer">MACH 73</a> Cookieもトラッカーもありません。</p>
+        <p>ClamStopは独立したプロジェクトで、Apple Inc.とは関係ありません。Mac、MacBook、macOS、App StoreはApple Inc.の商標です。</p>
+      </div>
+      <ul>
+        <li><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">ソースコード</a></li>
+        <li><a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">問題を報告</a></li>
+        <li><a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MITライセンス</a></li>
+      </ul>
     </div>
   </footer>
 </body>

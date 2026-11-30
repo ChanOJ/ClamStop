@@ -20,8 +20,6 @@
   "hero.title.agents": "合上盖子，AI 代理继续工作。",
   "hero.title.video": "导出视频，完成后 Mac 进入睡眠。",
   "hero.title.battery": "收起几天，电量依然充足。",
-  "hero.pause": "暂停标题轮播",
-  "hero.play": "继续标题轮播",
   "hero.download": "下载 ClamStop",
   "hero.source": "查看源代码",
   "hero.requirements": "macOS 14 Sonoma 或更高版本 · Apple 芯片与 Intel · 免费开源（MIT）",
@@ -32,7 +30,7 @@
   "why.hibernation": "超过所选时间后，Mac 会进入休眠：内存内容存储到磁盘，不再耗电，从而节省电池。唤醒时会多花几秒钟。",
 
   "shot.settings.alt": "ClamStop 设置窗口的“通用”标签页：使用电池时，即使连接了显示器，合盖也会让 Mac 睡眠，15 分钟后休眠；下方是菜单栏设置。",
-  "shot.settings.caption": "“通用”标签页：合盖时会发生什么。",
+  "shot.settings.caption": "满足各种需求的设置。",
 
   "features.title": "功能",
   "features.clamshell.title": "连接显示器也能睡眠",

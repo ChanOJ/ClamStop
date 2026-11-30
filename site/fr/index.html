@@ -40,13 +40,13 @@
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
 
-  <header class="top">
+  <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#main">
         <img src="../img/icon-64.png" width="32" height="32" alt="">
         <span>ClamStop</span>
       </a>
-      <nav aria-label="Principale">
+      <nav class="nav" aria-label="Principale">
         <ul>
           <li><a href="#features">Fonctions</a></li>
           <li><a href="#editions">Éditions</a></li>
@@ -61,33 +61,29 @@
 
   <main id="main">
     <section class="hero wrap">
-      <img class="app-icon" src="../img/icon-256.png" width="128" height="128" alt="">
-      <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
-      <div class="rotator">
-        <div class="titles">
+      <div>
+        <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
+        <div class="rotator">
           <h1 class="title current">Fermez le capot. Votre Mac se met en veille.</h1>
           <p class="title" aria-hidden="true">Fermez le capot. Votre agent IA continue de travailler.</p>
-          <p class="title" aria-hidden="true">Exportez une vidéo. Votre Mac se met en veille quand c’est fini.</p>
+          <p class="title" aria-hidden="true">Exportez une vidéo. Votre Mac se met en veille quand c&#x27;est fini.</p>
           <p class="title" aria-hidden="true">Rangez-le quelques jours. La batterie reste chargée.</p>
         </div>
-        <button type="button" hidden data-pause="Mettre les titres en pause" data-play="Faire défiler les titres" aria-label="Mettre les titres en pause" title="Mettre les titres en pause">
-          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
-          <svg class="play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg>
-        </button>
+        <p class="lead">Réglez finement la mise en veille de votre MacBook quand vous fermez le capot, branchez un écran externe ou laissez tourner de longues tâches.</p>
+        <p class="actions">
+          <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">Télécharger ClamStop</a>
+          <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">Voir le code source</a>
+        </p>
+        <p class="fine">macOS 14 Sonoma ou ultérieur · Puce Apple et Intel · Gratuit et open source (MIT)</p>
       </div>
-      <p class="lead">Réglez finement la mise en veille de votre MacBook quand vous fermez le capot, branchez un écran externe ou laissez tourner de longues tâches.</p>
-      <p class="actions">
-        <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">Télécharger ClamStop</a>
-        <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">Voir le code source</a>
-      </p>
-      <p class="fine">macOS 14 Sonoma ou ultérieur · Puce Apple et Intel · Gratuit et open source (MIT)</p>
+      <img class="app-icon" src="../img/icon-256.png" width="256" height="256" alt="">
     </section>
 
     <section id="why" class="why wrap" aria-labelledby="why-title">
       <div class="text">
         <h2 id="why-title">Pourquoi ClamStop ?</h2>
         <p>Quand un MacBook est relié à un écran externe, macOS le maintient en éveil après la fermeture du capot (mode clamshell). Depuis macOS 26 Tahoe, plus aucun réglage ne permet de désactiver ce comportement.</p>
-        <p>Avec ClamStop, fermer le capot met toujours le Mac en veille, comme lorsque rien n’est branché. Ouvrez le capot ou appuyez sur une touche pour le réveiller.</p>
+        <p>Avec ClamStop, fermer le capot met toujours le Mac en veille, comme lorsque rien n&#x27;est branché. Ouvrez le capot ou appuyez sur une touche pour le réveiller.</p>
         <p>Après le délai choisi, le Mac passe en hibernation : le contenu de sa mémoire est enregistré sur le disque et il ne consomme plus rien, ce qui préserve la batterie. Le réveil prend alors quelques secondes de plus.</p>
       </div>
       <figure class="shot shot-settings">
@@ -95,32 +91,32 @@
     <source media="(prefers-color-scheme: dark)" srcset="../img/settings-fr-dark.png" width="640" height="764">
     <img src="../img/settings-fr-light.png" width="640" height="764" alt="Fenêtre des réglages de ClamStop, onglet Général : sur batterie, fermer le capot met le Mac en veille même avec un écran branché, et il passe en hibernation après 15 minutes ; en dessous, les réglages de la barre des menus.">
   </picture>
-  <figcaption>L’onglet Général : ce qui se passe quand vous fermez le capot.</figcaption>
+  <figcaption>Des réglages pour convenir à tous les besoins.</figcaption>
 </figure>
     </section>
 
     <section id="features" class="wrap" aria-labelledby="features-title">
       <h2 id="features-title">Fonctions</h2>
       <ul class="cards">
-        <li><h3>La veille, même avec un écran branché</h3><p>Fermer le capot met le Mac en veille, quels que soient les appareils branchés, même si du son est en lecture ou qu’une app lui demande de rester en éveil. Aucune app n’est forcée à quitter.</p></li>
+        <li><h3>La veille, même avec un écran branché</h3><p>Fermer le capot met le Mac en veille, quels que soient les appareils branchés, même si du son est en lecture ou qu&#x27;une app lui demande de rester en éveil. Aucune app n&#x27;est forcée à quitter.</p></li>
         <li><h3>Hibernation différée</h3><p>Après 5 minutes à 4 heures de veille, immédiatement ou jamais, avec au besoin un autre choix sur batterie. ClamStop peut aussi hiberner aussitôt quand la batterie est faible.</p></li>
-        <li><h3>En éveil quand vous en avez besoin</h3><p>Depuis la barre des menus, de 5 minutes à 8 heures, jusqu’à une heure donnée ou jusqu’à nouvel ordre, même capot fermé. Un rappel propose 30 minutes de plus avant la fin.</p></li>
-        <li><h3>Agents IA et apps en activité</h3><p>Le Mac peut rester en éveil pendant que des agents IA, des apps ou des commandes choisies travaillent, puis se mettre en veille quand tout est terminé. Des hooks existent pour Claude Code, Codex, Gemini CLI, Antigravity, Cursor et GitHub Copilot CLI ; seul Claude Code a été testé pour l’instant.</p></li>
-        <li><h3>Règles</h3><p>Veille, maintien en éveil ou comportement de macOS à la fermeture du capot, selon l’adaptateur secteur, un écran externe, l’heure et le jour de la semaine.</p></li>
-        <li><h3>Protections</h3><p>Capot fermé, un Mac très chaud ou une batterie faible (sous 20 % par défaut) met fin au maintien en éveil. Vous pouvez aussi exiger l’adaptateur secteur, fixer une durée maximale, ou verrouiller l’écran à la fermeture du capot ou à la mise en veille.</p></li>
-        <li><h3>Savoir ce qui s’est passé</h3><p>Un journal de veille indique quand le Mac s’est mis en veille, quand et pourquoi il s’est réveillé, et la batterie consommée ; un rapport peut suivre une longue veille. Voyez ce qui le maintient en éveil et ce qui pourrait empêcher ClamStop de fonctionner.</p></li>
-        <li><h3>À portée de main</h3><p>« Suspendre l’activité » et « Mettre en hibernation » (avec confirmation) depuis le menu, ou depuis n’importe quelle app avec ⌃⌘S et ⇧⌃⌘S. Choisissez l’icône de la barre des menus ou masquez-la. En français, anglais, allemand, espagnol, japonais et chinois simplifié.</p></li>
+        <li><h3>En éveil quand vous en avez besoin</h3><p>Depuis la barre des menus, de 5 minutes à 8 heures, jusqu&#x27;à une heure donnée ou jusqu&#x27;à nouvel ordre, même capot fermé. Un rappel propose 30 minutes de plus avant la fin.</p></li>
+        <li><h3>Agents IA et apps en activité</h3><p>Le Mac peut rester en éveil pendant que des agents IA, des apps ou des commandes choisies travaillent, puis se mettre en veille quand tout est terminé. Des hooks existent pour Claude Code, Codex, Gemini CLI, Antigravity, Cursor et GitHub Copilot CLI ; seul Claude Code a été testé pour l&#x27;instant.</p></li>
+        <li><h3>Règles</h3><p>Veille, maintien en éveil ou comportement de macOS à la fermeture du capot, selon l&#x27;adaptateur secteur, un écran externe, l&#x27;heure et le jour de la semaine.</p></li>
+        <li><h3>Protections</h3><p>Capot fermé, un Mac très chaud ou une batterie faible (sous 20 % par défaut) met fin au maintien en éveil. Vous pouvez aussi exiger l&#x27;adaptateur secteur, fixer une durée maximale, ou verrouiller l&#x27;écran à la fermeture du capot ou à la mise en veille.</p></li>
+        <li><h3>Savoir ce qui s&#x27;est passé</h3><p>Un journal de veille indique quand le Mac s&#x27;est mis en veille, quand et pourquoi il s&#x27;est réveillé, et la batterie consommée ; un rapport peut suivre une longue veille. Voyez ce qui le maintient en éveil et ce qui pourrait empêcher ClamStop de fonctionner.</p></li>
+        <li><h3>À portée de main</h3><p>« Suspendre l&#x27;activité » et « Mettre en hibernation » (avec confirmation) depuis le menu, ou depuis n&#x27;importe quelle app avec ⌃⌘S et ⇧⌃⌘S. Choisissez l&#x27;icône de la barre des menus ou masquez-la. En français, anglais, allemand, espagnol, japonais et chinois simplifié.</p></li>
         <li><h3>Privé et ouvert</h3><p>Pas de compte, pas de pistage, aucune donnée collectée : ClamStop ne se connecte que pour chercher des mises à jour sur GitHub. Tout le code source est public, sous licence MIT.</p></li>
       </ul>
     </section>
 
     <section id="editions" class="wrap" aria-labelledby="editions-title">
       <h2 id="editions-title">Deux éditions</h2>
-      <p>Les deux sont gratuites. ClamStop, téléchargé depuis GitHub, a toutes les fonctions. ClamStop Lite, pour le Mac App Store, fait ce qu’une app de l’App Store a le droit de faire.</p>
+      <p>Les deux sont gratuites. ClamStop, téléchargé depuis GitHub, a toutes les fonctions. ClamStop Lite, pour le Mac App Store, fait ce qu&#x27;une app de l&#x27;App Store a le droit de faire.</p>
       <ul class="cards editions">
         <li>
           <h3>ClamStop</h3>
-          <p>L’app complète, téléchargée depuis GitHub.</p>
+          <p>L&#x27;app complète, téléchargée depuis GitHub.</p>
           <ul>
             <li>Veille à la fermeture du capot, mode clamshell compris</li>
             <li>Hibernation différée pour préserver la batterie</li>
@@ -132,13 +128,13 @@
         </li>
         <li>
           <h3>ClamStop Lite</h3>
-          <p>L’essentiel, depuis le Mac App Store.</p>
+          <p>L&#x27;essentiel, depuis le Mac App Store.</p>
           <ul>
             <li>Veille à la fermeture du capot, mode clamshell compris</li>
             <li>Maintien en éveil, règles, protections et journal de veille</li>
-            <li>Capot fermé, ne reste en éveil qu’avec l’adaptateur secteur et un écran externe</li>
+            <li>Capot fermé, ne reste en éveil qu&#x27;avec l&#x27;adaptateur secteur et un écran externe</li>
             <li>Ni hibernation, ni agents IA, ni apps surveillées</li>
-            <li>Installation et mises à jour par l’App Store</li>
+            <li>Installation et mises à jour par l&#x27;App Store</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://apps.apple.com/" target="_blank" rel="noopener noreferrer">Télécharger ClamStop Lite</a></p>
         </li>
@@ -147,12 +143,12 @@
 
     <section id="install" class="wrap" aria-labelledby="install-title">
       <h2 id="install-title">Installation</h2>
-      <p>Ces étapes concernent ClamStop, téléchargé depuis GitHub. ClamStop Lite s’installe depuis le Mac App Store.</p>
+      <p>Ces étapes concernent ClamStop, téléchargé depuis GitHub. ClamStop Lite s&#x27;installe depuis le Mac App Store.</p>
       <h3>Configuration requise</h3>
       <ul>
         <li>macOS 14 Sonoma ou ultérieur.</li>
         <li>Un MacBook avec puce Apple ou processeur Intel.</li>
-        <li>Des droits d’administration, une seule fois, pour autoriser le service en arrière-plan.</li>
+        <li>Des droits d&#x27;administration, une seule fois, pour autoriser le service en arrière-plan.</li>
       </ul>
       <h3>Étapes</h3>
       <ol class="steps">
@@ -161,7 +157,7 @@
         <li>Ouvrez ClamStop depuis le dossier Applications.</li>
         <li>Autorisez le service en arrière-plan : dans <strong>Réglages Système &gt; Général &gt; Ouverture et extensions</strong> (<strong>Ouverture</strong> sous macOS 14), activez le bouton <strong>ClamStop</strong> et authentifiez-vous.</li>
       </ol>
-      <p>Les versions sont signées avec un identifiant Developer ID d’Apple et notarisées par Apple. ClamStop cherche des mises à jour une fois par jour, ce que vous pouvez désactiver ; le menu propose aussi « Rechercher les mises à jour… ».</p>
+      <p>Les versions sont signées avec un identifiant Developer ID d&#x27;Apple et notarisées par Apple. ClamStop cherche des mises à jour une fois par jour, ce que vous pouvez désactiver ; le menu propose aussi « Rechercher les mises à jour… ».</p>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">Télécharger ClamStop</a>
         <a href="https://github.com/ChanOJ/ClamStop/releases" target="_blank" rel="noopener noreferrer">Toutes les versions et sommes de contrôle</a>
@@ -170,13 +166,13 @@
 
     <section id="support" class="wrap" aria-labelledby="support-title">
       <h2 id="support-title">Soutenir ClamStop</h2>
-      <p>ClamStop est gratuit, avec toutes ses fonctions, et le restera. S’il vous est utile, vous pouvez offrir un café à la personne qui le développe.</p>
+      <p>ClamStop est gratuit, avec toutes ses fonctions, et le restera. S&#x27;il vous est utile, vous pouvez offrir un café à la personne qui le développe.</p>
       <p class="actions"><a class="button" href="https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.2a2.8 2.8 0 0 1 0 5.6H16.4M7.5 3.5v3M10.5 3.5v3M13.5 3.5v3"/></svg>Offrir un café</a></p>
       <h3>À propos des dons</h3>
       <ul>
         <li>Un don est un cadeau : il ne débloque aucune fonction et ne donne droit à aucune assistance prioritaire, mention ou autre contrepartie.</li>
-        <li>Les dons vont à MACH 73, la société de la personne qui développe ClamStop : ils aident à financer les comptes Apple Developer et IA, et remercient cette personne pour le temps consacré à l’app.</li>
-        <li>Aucun reçu fiscal n’est délivré : les dons ne sont pas déductibles des impôts.</li>
+        <li>Les dons vont à MACH 73, la société de la personne qui développe ClamStop : ils aident à financer les comptes Apple Developer et IA, et remercient cette personne pour le temps consacré à l&#x27;app.</li>
+        <li>Aucun reçu fiscal n&#x27;est délivré : les dons ne sont pas déductibles des impôts.</li>
         <li>Les paiements sont gérés par Stripe, selon ses propres conditions. ClamStop ne voit jamais vos données de paiement.</li>
         <li>Pour demander un remboursement, utilisez les coordonnées figurant sur votre reçu Stripe.</li>
       </ul>
@@ -186,7 +182,7 @@
       <h2 id="faq-title">Questions et réponses</h2>
       <details>
         <summary>Et si je veux travailler capot fermé ?</summary>
-        <p>Choisissez « Maintenir en éveil » dans le menu ClamStop aussi longtemps que nécessaire, ajoutez une règle pour votre bureau (l’assistant de premier lancement propose « Rester en éveil si un écran est branché »), ou réglez « À la fermeture du capot » sur « Comme macOS » dans les réglages.</p>
+        <p>Choisissez « Maintenir en éveil » dans le menu ClamStop aussi longtemps que nécessaire, ajoutez une règle pour votre bureau (l&#x27;assistant de premier lancement propose « Rester en éveil si un écran est branché »), ou réglez « À la fermeture du capot » sur « Comme macOS » dans les réglages.</p>
       </details>
       <details>
         <summary>Comment réveiller le Mac ?</summary>
@@ -194,21 +190,21 @@
       </details>
       <details>
         <summary>Pourquoi mon Mac ne se met-il pas en veille, ou trop tôt ?</summary>
-        <p><strong>Qu’est-ce qui maintient mon Mac en éveil ?</strong>, dans l’onglet <strong>Diagnostic</strong>, liste ce qui empêche le Mac de se mettre en veille de lui-même. Le journal de veille, dans le même onglet, indique quand il s’est mis en veille, quand et pourquoi il s’est réveillé. ClamStop ne fonctionne que lorsque l’app est ouverte.</p>
+        <p><strong>Qu'est-ce qui maintient mon Mac en éveil ?</strong>, dans l'onglet <strong>Diagnostic</strong>, liste ce qui empêche le Mac de se mettre en veille de lui-même. Le journal de veille, dans le même onglet, indique quand il s'est mis en veille, quand et pourquoi il s'est réveillé. ClamStop ne fonctionne que lorsque l'app est ouverte.</p>
       </details>
       <details>
-        <summary>Pourquoi ClamStop a-t-il besoin d’un service en arrière-plan ?</summary>
-        <p>Mettre le Mac en hibernation, ou le maintenir en éveil capot fermé, demande des droits d’administration. Un petit service en arrière-plan s’en charge, et macOS vous demande de l’approuver. Il rétablit les réglages de veille par défaut à la désinstallation de ClamStop.</p>
-        <p>Si le bouton est activé et que ClamStop attend toujours, cliquez sur <strong>Réinstaller le service</strong> dans l’onglet <strong>Application</strong> des réglages, puis activez le bouton une fois si macOS le demande.</p>
+        <summary>Pourquoi ClamStop a-t-il besoin d&#x27;un service en arrière-plan ?</summary>
+        <p>Mettre le Mac en hibernation, ou le maintenir en éveil capot fermé, demande des droits d&#x27;administration. Un petit service en arrière-plan s&#x27;en charge, et macOS vous demande de l&#x27;approuver. Il rétablit les réglages de veille par défaut à la désinstallation de ClamStop.</p>
+        <p>Si le bouton est activé et que ClamStop attend toujours, cliquez sur <strong>Réinstaller le service</strong> dans l'onglet <strong>Application</strong> des réglages, puis activez le bouton une fois si macOS le demande.</p>
       </details>
       <details>
         <summary>ClamStop collecte-t-il des données ?</summary>
-        <p>Non. L’app n’a ni compte ni mesure d’audience. D’elle-même, elle ne se connecte qu’à GitHub, une fois par jour, pour chercher des mises à jour (désactivable), et n’envoie rien sur votre Mac. Un rapport de problème ne quitte votre Mac que si vous l’envoyez.</p>
-        <p>Ce site ne dépose aucun cookie et ne charge rien de tiers. Son seul script garde la langue choisie dans votre navigateur (stockage local) et affiche l’adresse de contact. Il est hébergé sur GitHub Pages, et GitHub journalise les adresses IP des visites à des fins de sécurité.</p>
+        <p>Non. L&#x27;app n&#x27;a ni compte ni mesure d&#x27;audience. D&#x27;elle-même, elle ne se connecte qu&#x27;à GitHub, une fois par jour, pour chercher des mises à jour (désactivable), et n&#x27;envoie rien sur votre Mac. Un rapport de problème ne quitte votre Mac que si vous l&#x27;envoyez.</p>
+        <p>Ce site ne dépose aucun cookie et ne charge rien de tiers. Son seul script garde la langue choisie dans votre navigateur (stockage local) et affiche l&#x27;adresse de contact. Il est hébergé sur GitHub Pages, et GitHub journalise les adresses IP des visites à des fins de sécurité.</p>
       </details>
       <details>
         <summary>Comment signaler un problème ?</summary>
-        <p>L’onglet <strong>Diagnostic</strong> vérifie ce qui pourrait empêcher ClamStop de fonctionner et indique quoi faire. Pour signaler un problème, utilisez-y <strong>Signaler sur GitHub…</strong> ou <strong>Signaler par e-mail…</strong> : vous lisez le rapport avant de l’envoyer.</p>
+        <p>L'onglet <strong>Diagnostic</strong> vérifie ce qui pourrait empêcher ClamStop de fonctionner et indique quoi faire. Pour signaler un problème, utilisez-y <strong>Signaler sur GitHub…</strong> ou <strong>Signaler par e-mail…</strong> : vous lisez le rapport avant de l'envoyer.</p>
       </details>
       <details>
         <summary>Est-il open source ?</summary>
@@ -217,7 +213,7 @@
       <details>
         <summary>Comment le désinstaller ?</summary>
         <ol>
-          <li>Ouvrez l’onglet <strong>Application</strong> des réglages de ClamStop (icône de la barre des menus &gt; <strong>Réglages…</strong>, ou rouvrez l’app depuis le dossier Applications).</li>
+          <li>Ouvrez l'onglet <strong>Application</strong> des réglages de ClamStop (icône de la barre des menus &gt; <strong>Réglages…</strong>, ou rouvrez l'app depuis le dossier Applications).</li>
           <li>Cliquez sur <strong>Désinstaller ClamStop…</strong>, puis sur <strong>Désinstaller</strong>. Les réglages de veille par défaut sont rétablis et le service en arrière-plan est supprimé.</li>
           <li>Placez ClamStop du dossier Applications dans la Corbeille.</li>
         </ol>
@@ -226,11 +222,17 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      <p><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">Code source</a> · <a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">Signaler un problème</a> · <a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licence MIT</a></p>
-      <p>Édité par <a href="https://www.mach73.eu/fr/" target="_blank" rel="noopener noreferrer">MACH 73</a>. Ni cookies ni traceurs.</p>
-      <p>ClamStop est un projet indépendant, sans lien avec Apple Inc. Mac, MacBook, macOS et App Store sont des marques d’Apple Inc.</p>
+      <div>
+        <p>Édité par <a href="https://www.mach73.eu/fr/" target="_blank" rel="noopener noreferrer">MACH 73</a>. Ni cookies ni traceurs.</p>
+        <p>ClamStop est un projet indépendant, sans lien avec Apple Inc. Mac, MacBook, macOS et App Store sont des marques d&#x27;Apple Inc.</p>
+      </div>
+      <ul>
+        <li><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">Code source</a></li>
+        <li><a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">Signaler un problème</a></li>
+        <li><a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licence MIT</a></li>
+      </ul>
     </div>
   </footer>
 </body>

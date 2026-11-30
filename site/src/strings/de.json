@@ -20,8 +20,6 @@
   "hero.title.agents": "Deckel zu. Dein KI-Agent arbeitet weiter.",
   "hero.title.video": "Exportiere ein Video. Dein Mac geht danach in den Ruhezustand.",
   "hero.title.battery": "Leg ihn tagelang weg. Die Batterie bleibt geladen.",
-  "hero.pause": "Schlagzeilen anhalten",
-  "hero.play": "Schlagzeilen abspielen",
   "hero.download": "ClamStop laden",
   "hero.source": "Quellcode ansehen",
   "hero.requirements": "macOS 14 Sonoma oder neuer · Apple Chips und Intel · Kostenlos und Open Source (MIT)",
@@ -32,7 +30,7 @@
   "why.hibernation": "Nach der gewählten Zeit wechselt der Mac in den Tiefschlaf: Der Arbeitsspeicher wird auf dem Datenträger gesichert und der Mac verbraucht keinen Strom mehr, was die Batterie schont. Das Aufwachen dauert dann einige Sekunden länger.",
 
   "shot.settings.alt": "Einstellungsfenster von ClamStop, Tab „Allgemein“: Im Batteriebetrieb versetzt das Zuklappen den Mac in den Ruhezustand, auch mit angeschlossenem Bildschirm, und nach 15 Minuten in den Tiefschlaf; darunter Einstellungen zur Menüleiste.",
-  "shot.settings.caption": "Der Tab „Allgemein“: Was beim Schließen des Deckels passiert.",
+  "shot.settings.caption": "Einstellungen für jeden Bedarf.",
 
   "features.title": "Funktionen",
   "features.clamshell.title": "Ruhezustand, auch mit Bildschirm",

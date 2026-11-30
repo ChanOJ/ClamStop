@@ -40,13 +40,13 @@
 <body>
   <a class="skip" href="#main">Ir al contenido</a>
 
-  <header class="top">
+  <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#main">
         <img src="../img/icon-64.png" width="32" height="32" alt="">
         <span>ClamStop</span>
       </a>
-      <nav aria-label="Principal">
+      <nav class="nav" aria-label="Principal">
         <ul>
           <li><a href="#features">Funciones</a></li>
           <li><a href="#editions">Ediciones</a></li>
@@ -61,26 +61,22 @@
 
   <main id="main">
     <section class="hero wrap">
-      <img class="app-icon" src="../img/icon-256.png" width="128" height="128" alt="">
-      <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
-      <div class="rotator">
-        <div class="titles">
+      <div>
+        <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
+        <div class="rotator">
           <h1 class="title current">Cierra la tapa. Tu Mac entra en reposo.</h1>
           <p class="title" aria-hidden="true">Cierra la tapa. Tu agente de IA sigue trabajando.</p>
           <p class="title" aria-hidden="true">Exporta un vídeo. Tu Mac entra en reposo al terminar.</p>
           <p class="title" aria-hidden="true">Guárdalo unos días. La batería sigue cargada.</p>
         </div>
-        <button type="button" hidden data-pause="Pausar los titulares" data-play="Reanudar los titulares" aria-label="Pausar los titulares" title="Pausar los titulares">
-          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
-          <svg class="play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg>
-        </button>
+        <p class="lead">Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una pantalla externa o dejar tareas largas en marcha.</p>
+        <p class="actions">
+          <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">Descargar ClamStop</a>
+          <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">Ver el código fuente</a>
+        </p>
+        <p class="fine">macOS 14 Sonoma o posterior · Chip de Apple e Intel · Gratis y de código abierto (MIT)</p>
       </div>
-      <p class="lead">Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una pantalla externa o dejar tareas largas en marcha.</p>
-      <p class="actions">
-        <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">Descargar ClamStop</a>
-        <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">Ver el código fuente</a>
-      </p>
-      <p class="fine">macOS 14 Sonoma o posterior · Chip de Apple e Intel · Gratis y de código abierto (MIT)</p>
+      <img class="app-icon" src="../img/icon-256.png" width="256" height="256" alt="">
     </section>
 
     <section id="why" class="why wrap" aria-labelledby="why-title">
@@ -95,7 +91,7 @@
     <source media="(prefers-color-scheme: dark)" srcset="../img/settings-es-dark.png" width="640" height="764">
     <img src="../img/settings-es-light.png" width="640" height="764" alt="Ventana de ajustes de ClamStop, pestaña General: con batería, cerrar la tapa pone el Mac en reposo incluso con una pantalla conectada, e hiberna tras 15 minutos; debajo, ajustes de la barra de menús.">
   </picture>
-  <figcaption>La pestaña General: lo que ocurre al cerrar la tapa.</figcaption>
+  <figcaption>Ajustes para todas las necesidades.</figcaption>
 </figure>
     </section>
 
@@ -226,11 +222,17 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      <p><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">Código fuente</a> · <a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">Informar de un problema</a> · <a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a></p>
-      <p>Publicado por <a href="https://www.mach73.eu/en/" target="_blank" rel="noopener noreferrer">MACH 73</a>. Sin cookies ni rastreadores.</p>
-      <p>ClamStop es un proyecto independiente, sin relación con Apple Inc. Mac, MacBook, macOS y App Store son marcas comerciales de Apple Inc.</p>
+      <div>
+        <p>Publicado por <a href="https://www.mach73.eu/en/" target="_blank" rel="noopener noreferrer">MACH 73</a>. Sin cookies ni rastreadores.</p>
+        <p>ClamStop es un proyecto independiente, sin relación con Apple Inc. Mac, MacBook, macOS y App Store son marcas comerciales de Apple Inc.</p>
+      </div>
+      <ul>
+        <li><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">Código fuente</a></li>
+        <li><a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">Informar de un problema</a></li>
+        <li><a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a></li>
+      </ul>
     </div>
   </footer>
 </body>

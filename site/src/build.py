@@ -48,6 +48,8 @@ ICONS = {64: b"ic12", 256: b"ic08"}
 
 # The opening tag of a link that leaves the site.
 EXTERNAL_LINK = re.compile(rf'<a\b(?=[^>]*\shref="https?://(?!{re.escape(BASE_URL.split("://")[1])}))[^>]*')
+# The site writes the apostrophe of the keyboard, also where the app writes a curly one.
+STRAIGHT_APOSTROPHES = str.maketrans({"\u2018": "'", "\u2019": "'"})
 PLACEHOLDER = re.compile(r"\{\{\s*([\w.@-]+)\s*\}\}")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
@@ -274,6 +276,8 @@ def main():
         if duplicated := taken.keys() & strings.keys():
             fail(f"{lang}: {', '.join(sorted(duplicated))} comes from the app, remove it")
         strings.update(taken)
+        for key, value in strings.items():
+            strings[key] = value.translate(STRAIGHT_APOSTROPHES)
 
     extract_icons()
     template = (SRC / "template.html").read_text(encoding="utf-8")

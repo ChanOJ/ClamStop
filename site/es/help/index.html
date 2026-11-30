@@ -35,9 +35,20 @@
   <script src="../../site.js"></script>
 </head>
 <body>
-  <main class="wrap narrow help">
-    <nav class="languages" aria-label="Idioma"><details><summary>Español</summary><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es" aria-current="page">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
-    <h1><img src="../../img/icon-64.png" width="48" height="48" alt=""> Ayuda de ClamStop Lite</h1>
+  <!-- No link to the home page: these pages belong to ClamStop Lite. -->
+  <header class="site-header">
+    <div class="wrap">
+      <span class="brand">
+        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <span>ClamStop Lite</span>
+      </span>
+      <nav class="languages" aria-label="Idioma"><details><summary>Español</summary><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es" aria-current="page">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="prose">
+    <h1>Ayuda de ClamStop Lite</h1>
     <p>Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa o conectar una pantalla externa.</p>
 
     <h2>Cerrar la tapa</h2>
@@ -60,13 +71,18 @@
 
     <h2>Contacto</h2>
     <p>Escribe a <a href="mailto:<span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (punto) bmm1z (arroba) passmail (punto) net</span>"><span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (punto) bmm1z (arroba) passmail (punto) net</span></a>. ClamStop Lite lo publica MACH 73.</p>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap narrow">
-      <p><a href="../privacy/">Política de privacidad</a></p>
-      <p>Sin cookies ni rastreadores.</p>
-      <p>ClamStop es un proyecto independiente, sin relación con Apple Inc. Mac, MacBook, macOS y App Store son marcas comerciales de Apple Inc.</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>Sin cookies ni rastreadores.</p>
+        <p>ClamStop es un proyecto independiente, sin relación con Apple Inc. Mac, MacBook, macOS y App Store son marcas comerciales de Apple Inc.</p>
+      </div>
+      <ul>
+        <li><a href="../privacy/">Política de privacidad</a></li>
+      </ul>
     </div>
   </footer>
 </body>

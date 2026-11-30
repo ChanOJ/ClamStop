@@ -29,9 +29,20 @@
   <script src="{{@prefix}}site.js"></script>
 </head>
 <body>
-  <main class="wrap narrow help">
-    {{@switcher}}
-    <h1><img src="{{@prefix}}img/icon-64.png" width="48" height="48" alt=""> {{help.title}}</h1>
+  <!-- No link to the home page: these pages belong to ClamStop Lite. -->
+  <header class="site-header">
+    <div class="wrap">
+      <span class="brand">
+        <img src="{{@prefix}}img/icon-64.png" width="32" height="32" alt="">
+        <span>ClamStop Lite</span>
+      </span>
+      {{@switcher}}
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="prose">
+    <h1>{{help.title}}</h1>
     <p>{{help.intro}}</p>
 
     <h2>{{help.lid.title}}</h2>
@@ -54,13 +65,18 @@
 
     <h2>{{help.contact.title}}</h2>
     <p>{{help.contact.text_html}}</p>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap narrow">
-      <p><a href="../privacy/">{{editions.lite.privacy}}</a></p>
-      <p>{{footer.privacy}}</p>
-      <p>{{footer.apple}}</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>{{footer.privacy}}</p>
+        <p>{{footer.apple}}</p>
+      </div>
+      <ul>
+        <li><a href="../privacy/">{{editions.lite.privacy}}</a></li>
+      </ul>
     </div>
   </footer>
 </body>

@@ -20,8 +20,6 @@
   "hero.title.agents": "Cierra la tapa. Tu agente de IA sigue trabajando.",
   "hero.title.video": "Exporta un vídeo. Tu Mac entra en reposo al terminar.",
   "hero.title.battery": "Guárdalo unos días. La batería sigue cargada.",
-  "hero.pause": "Pausar los titulares",
-  "hero.play": "Reanudar los titulares",
   "hero.download": "Descargar ClamStop",
   "hero.source": "Ver el código fuente",
   "hero.requirements": "macOS 14 Sonoma o posterior · Chip de Apple e Intel · Gratis y de código abierto (MIT)",
@@ -32,7 +30,7 @@
   "why.hibernation": "Pasado el tiempo elegido, el Mac hiberna: el contenido de la memoria se guarda en el disco y deja de consumir energía, lo que ahorra batería. Al reactivarlo, tarda unos segundos más.",
 
   "shot.settings.alt": "Ventana de ajustes de ClamStop, pestaña General: con batería, cerrar la tapa pone el Mac en reposo incluso con una pantalla conectada, e hiberna tras 15 minutos; debajo, ajustes de la barra de menús.",
-  "shot.settings.caption": "La pestaña General: lo que ocurre al cerrar la tapa.",
+  "shot.settings.caption": "Ajustes para todas las necesidades.",
 
   "features.title": "Funciones",
   "features.clamshell.title": "Reposo, incluso con pantalla conectada",
