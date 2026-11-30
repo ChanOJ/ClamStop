@@ -41,6 +41,9 @@ log "Contents: one executable, no daemon, no framework"
 for part in Library Frameworks XPCServices Helpers PlugIns; do
     [ ! -e "$CONTENTS/$part" ] || die "unexpected Contents/$part"
 done
+# App Store Connect refuses files that only root can read once installed (error 90255).
+unreadable=$(find "$APP" ! -perm -o+r)
+[ -z "$unreadable" ] || die "not readable by everyone: $unreadable"
 for arch in arm64 x86_64; do
     lipo "$binary" -verify_arch "$arch" || die "missing $arch slice"
     minos=$(vtool -arch "$arch" -show-build "$binary" | awk '$1 == "minos" { print $2 }')
