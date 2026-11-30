@@ -323,6 +323,8 @@ struct AppTab: View {
                               ? "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app."
                               : "⌃⌘S: Sleep Now. In every app.",
                           isOn: $keyboardShortcuts)
+            } header: {
+                Text("App")
             }
 
             UpdatesSettingsView(updater: .shared)
