@@ -406,8 +406,8 @@ the app's menu).
 
 - A donation is a gift: it unlocks no feature and gives no priority support, listing or other
   benefit in return.
-- Donations go to the company of ClamStop's developer and help pay for the Apple developer account
-  and the time spent on the app.
+- Donations go to MACH 73, the company of ClamStop's developer, and help pay for the Apple
+  developer and AI accounts, and thank them for the time spent on the app.
 - No tax receipt is issued: donations are not tax-deductible.
 - Payments are handled by Stripe, under its own terms. To ask for a refund, use the contact
   details on your Stripe receipt.

@@ -1,15 +1,11 @@
 name: Pages
 
-# Nothing is published until the repository variable PUBLISH_SITE is set to "true": the site
-# goes online only once the app is ready. Until then this workflow only checks that it builds.
+# The site follows the releases: release.yml runs this workflow on main after publishing a final
+# version, so that the pages never describe an app that cannot be downloaded yet. "Run workflow"
+# publishes main at any other time (a fix to the site). Pull requests only check that it builds.
+# Nothing is published unless the repository variable PUBLISH_SITE is "true".
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - site/**
-      - Resources/AppIcon.icns
-      - .github/workflows/pages.yml
   pull_request:
     paths:
       - site/**

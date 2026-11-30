@@ -5,6 +5,8 @@ name: Release
 # SPARKLE_ED_PRIVATE_KEY secret (docs/updates.md), the release also carries appcast.xml, the
 # feed installed apps check for updates.
 #
+# After a final version (no "-rc" or other suffix), the website is published from main.
+#
 # "Run workflow" (workflow_dispatch) is a dry run, version 0.0.0: same build, signature,
 # notarization and appcast, kept as a workflow artifact. Nothing is published, and the run
 # fails when a secret is missing.
@@ -191,3 +193,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: scripts/publish-release.sh
+
+  # Publishes the website from main (pages.yml): final versions only, not release candidates.
+  # A workflow dispatched with the workflow token does start, unlike one on the release event.
+  website:
+    name: Update the website
+    needs: publish
+    if: ${{ !cancelled() && needs.publish.result == 'success' && !contains(github.ref_name, '-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # start the Pages workflow
+    steps:
+      - name: Run the Pages workflow on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Retried for network hiccups; a second deployment of the same commit does no harm.
+          for attempt in 1 2 3; do
+            gh workflow run pages.yml --ref main && exit 0
+            sleep $((attempt * 15))
+          done
+          echo "::error::The website was not updated: Actions > Pages > Run workflow on main."
+          exit 1

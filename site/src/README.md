@@ -1,7 +1,15 @@
 # Website
 
 Published at <https://chanoj.github.io/ClamStop/> by `.github/workflows/pages.yml`, which runs
-the generator and deploys `site/` (without `src/`) on every push to `main` that touches it.
+the generator and deploys `site/` (without `src/`) from `main`.
+
+## When it is published
+
+- **At each final release**: `release.yml` runs the Pages workflow once the GitHub Release is
+  out (not for release candidates). Before pushing the tag, merge the site changes: texts checked
+  against the app, screenshots and Open Graph images refreshed.
+- **At any other time**, such as a fix to the site: **Actions > Pages > Run workflow** on `main`.
+  Merging alone publishes nothing. Check first that `main` describes nothing unreleased.
 
 ## Going online
 
@@ -12,8 +20,12 @@ The site has been online since 2026-11-28. On a fork, or after switching it off,
    `PUBLISH_SITE`, value `true`.
 3. **Actions > Pages > Run workflow** on `main`.
 
-Before that, check that a stable release exists (the download buttons point to it). ClamStop Lite
-is announced as coming soon: set `APP_STORE_URL` in `build.py` once it is on sale.
+Before that, check that a stable release exists (the download buttons point to it). The ClamStop
+Lite button leads to the App Store's home until it is on sale: then set `APP_STORE_URL` in
+`build.py` to its product page and run the workflow.
+
+The contact address of the help and privacy pages is assembled in the browser by `mail.js`, the
+only script of the site: never write it as such in a template or a string.
 
 `help/` and `privacy/` are the pages behind **Help** and **Privacy Policy** in ClamStop Lite (the
 Mac App Store edition), and its App Store support and privacy URLs: no download or donation link

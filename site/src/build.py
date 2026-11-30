@@ -28,9 +28,11 @@ REPO_URL = "https://github.com/ChanOJ/ClamStop"
 DEFAULT_LANG = "en"
 # Stripe Payment Link, same as Links.donation in the app and the link in README.md.
 DONATION_URL = "https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200"
-# ClamStop Lite on the Mac App Store. Empty until it is on sale: the page then says "coming soon".
-APP_STORE_URL = ""
-# Contact of the help and privacy pages, same as Links.reportEmail in the app.
+# ClamStop Lite on the Mac App Store. Placeholder (the store's home) until it is on sale: put the
+# product page here then, build, and run the Pages workflow.
+APP_STORE_URL = "https://apps.apple.com/"
+# Contact of the help and privacy pages, same as Links.reportEmail in the app. Never written as
+# such in a page: see obfuscated_email.
 CONTACT_EMAIL = "clamstop.bmm1z@passmail.net"
 PUBLISHER_URL = "https://www.mach73.eu/"
 # Pages every language has: the home page ("") and one folder per template of this name.
@@ -118,6 +120,17 @@ def language_links(languages, page=""):
     return "\n  ".join(links)
 
 
+def obfuscated_email(email, at, dot):
+    """Reversed parts of an address, assembled in the browser by site/mail.js; spelled out for
+    pages shown without scripts."""
+    user, domain = email.split("@")
+    spelled = email.replace("@", f" ({at}) ").replace(".", f" ({dot}) ")
+    return (
+        f'<span class="mail" data-user="{html.escape(user[::-1])}" '
+        f'data-domain="{html.escape(domain[::-1])}">{html.escape(spelled)}</span>'
+    )
+
+
 def language_switcher(languages, current, prefix, page=""):
     """`prefix`: the relative path from the current page to the root of the site."""
     if len(languages) < 2:
@@ -131,7 +144,12 @@ def language_switcher(languages, current, prefix, page=""):
             f'{html.escape(strings["lang.name"])}</a></li>'
         )
     label = html.escape(languages[current]["lang.switcher"])
-    return f'<nav class="languages" aria-label="{label}"><ul>{"".join(items)}</ul></nav>'
+    # A drop-down that needs no script.
+    return (
+        f'<nav class="languages" aria-label="{label}"><details>'
+        f'<summary>{html.escape(languages[current]["lang.name"])}</summary>'
+        f'<ul>{"".join(items)}</ul></details></nav>'
+    )
 
 
 def render(template, strings, variables, used):
@@ -215,7 +233,8 @@ def main():
             "@download": f"{REPO_URL}/releases/latest",
             "@releases": f"{REPO_URL}/releases",
             "@donation": DONATION_URL,
-            "@contact": CONTACT_EMAIL,
+            "@contact": obfuscated_email(CONTACT_EMAIL, strings["mail.at"], strings["mail.dot"]),
+            "@appstore": APP_STORE_URL,
             # The publisher's site is in French and English.
             "@publisher": f"{PUBLISHER_URL}{'fr' if lang == 'fr' else 'en'}/",
             "@url": f"{BASE_URL}{page_path(lang)}",
@@ -228,17 +247,8 @@ def main():
         variables["@shot_settings"] = screenshot(
             "settings", lang, prefix, strings["shot.settings.alt"], strings["shot.settings.caption"]
         )
-        # Both are marked as used: only one shows, depending on APP_STORE_URL.
-        variables["@store"] = (
-            f'<a class="button primary" href="{APP_STORE_URL}">'
-            f'{html.escape(strings["editions.lite.button"])}</a>'
-            if APP_STORE_URL
-            else f'<span class="fine">{html.escape(strings["editions.lite.soon"])}</span>'
-        )
-
         used = {"lang.name", "lang.switcher", "og.tagline",
-                "shot.settings.alt", "shot.settings.caption",
-                "editions.lite.button", "editions.lite.soon"}
+                "shot.settings.alt", "shot.settings.caption", "mail.at", "mail.dot"}
         page = render(template, strings, variables, used)
         pages = {"index.html": page}
         # GitHub Pages serves a single 404.html, from the root of the site.

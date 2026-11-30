@@ -113,13 +113,13 @@
             <li>{{editions.lite.without}}</li>
             <li>{{editions.lite.store}}</li>
           </ul>
-          <p class="actions">{{@store}}</p>
+          <p class="actions"><a class="button primary" href="{{@appstore}}">{{editions.lite.button}}</a></p>
           <p class="fine"><a href="help/">{{editions.lite.help}}</a> · <a href="privacy/">{{editions.lite.privacy}}</a></p>
         </li>
       </ul>
     </section>
 
-    <section id="support" class="wrap narrow" aria-labelledby="support-title">
+    <section id="support" class="wrap" aria-labelledby="support-title">
       <h2 id="support-title">{{support.title}}</h2>
       <p>{{support.intro}}</p>
       <p class="actions"><a class="button" href="{{@donation}}">{{support.button}}</a></p>
@@ -133,7 +133,7 @@
       </ul>
     </section>
 
-    <section id="install" class="wrap narrow" aria-labelledby="install-title">
+    <section id="install" class="wrap" aria-labelledby="install-title">
       <h2 id="install-title">{{install.title}}</h2>
       <p>{{install.scope}}</p>
       <h3>{{requirements.title}}</h3>
@@ -156,7 +156,7 @@
       </p>
     </section>
 
-    <section id="faq" class="wrap narrow" aria-labelledby="faq-title">
+    <section id="faq" class="wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">{{faq.title}}</h2>
       <details>
         <summary>{{faq.clamshell.q}}</summary>
@@ -202,7 +202,7 @@
 
   <footer>
     <div class="wrap">
-      <p><a href="{{@repo}}">{{footer.repo}}</a> · <a href="{{@repo}}/issues">{{footer.issues}}</a> · <a href="{{@repo}}/blob/main/LICENSE">{{footer.license}}</a> · <a href="#support">{{footer.support}}</a></p>
+      <p><a href="{{@repo}}">{{footer.repo}}</a> · <a href="{{@repo}}/issues">{{footer.issues}}</a> · <a href="{{@repo}}/blob/main/LICENSE">{{footer.license}}</a></p>
       <p>{{footer.publisher_html}} {{footer.privacy}}</p>
       <p>{{footer.apple}}</p>
     </div>

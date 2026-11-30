@@ -120,7 +120,8 @@ branch from `origin/main`.
   responding" until the app registered the service again by itself (about 45 s in all), and the
   new daemon requires the Team ID. Not verified: a Sparkle update between two signed releases.
 - Website online since 2026-11-28: <https://chanoj.github.io/ClamStop/> (variable
-  `PUBLISH_SITE`); a push to `main` touching `site/` deploys it.
+  `PUBLISH_SITE`). Deployed after each final release (`release.yml`) or by hand (Pages > Run
+  workflow on `main`); merging `site/` changes alone publishes nothing.
 
 ## Updates
 
@@ -156,8 +157,9 @@ branch from `origin/main`.
 
 ## Appearance and images
 
-- Release time: `scripts/build-app.sh`, `scripts/screenshots.sh` (site screenshots and Open Graph
-  images in every language, README illustration), `python3 site/src/build.py`.
+- Release time, before the tag: check the site's texts against the app, `scripts/build-app.sh`,
+  `scripts/screenshots.sh` (site screenshots and Open Graph images in every language, README
+  illustration), `python3 site/src/build.py`, then merge: the release publishes the site.
 - DMG window (2026-11-29): `scripts/make-dmg.sh` runs pinned `dmgbuild` (`scripts/dmg-settings.py`,
   background from `swift scripts/make-dmg-background.swift`, committed in `Resources/DMG/`).
   Window 560 x 380 with the title bar: Finder may show the person's path and status bars over the
