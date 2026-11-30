@@ -27,8 +27,13 @@ extension AppModel {
     // MARK: Rules (spec D1)
 
     func saveRuleDraft() {
-        guard let rule = ruleDraft, rule.isValid else { return }
+        guard var rule = ruleDraft, rule.isValid else { return }
         ruleDraft = nil
+        // Mac App Store edition: a closed Mac stays awake only with the adapter and a screen.
+        if rule.action == .stayAwake, !Edition.current.hasBackgroundService {
+            rule.power = .adapter
+            rule.display = .connected
+        }
         changeSettings {
             if let index = $0.rules.firstIndex(where: { $0.id == rule.id }) {
                 $0.rules[index] = rule

@@ -408,7 +408,7 @@
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "ふたを閉じた状態でMacが非常に熱くなると、冷ますためにスリープします。";
 "With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "ふたを閉じている場合は、“安全”タブの保護機能が適用されます: バッテリー残量低下、高温、電源アダプタの取り外し、最長時間。";
 "With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "ふたを閉じた状態でMacのスリープを防止できるのは、電源アダプタと外部ディスプレイを接続している場合のみです。";
-"With the lid closed, your Mac stays awake only with the power adapter and an external screen plugged in. Otherwise it goes to sleep." = "ふたを閉じた状態でMacがスリープしないのは、電源アダプタと外部ディスプレイを接続している場合のみです。それ以外の場合はスリープします。";
+"With the lid closed, ClamStop can keep your Mac awake only with the power adapter and an external screen plugged in: this rule applies only then." = "ふたを閉じた状態でClamStopがMacのスリープを防止できるのは、電源アダプタと外部ディスプレイが接続されているときだけです。このルールはその場合にのみ適用されます。";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "これをオフにすると、熱くなりすぎても、ふたを閉じたMacはスリープしません。";
 "With your agreement, ClamStop adds a small hook to each agent’s settings: the agent tells ClamStop when a task starts and ends. ClamStop also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "同意を得たうえで、ClamStopは各エージェントの設定に小さなフックを追加します。エージェントはタスクの開始と終了をClamStopに知らせます。ClamStopはエージェントがまだ作業中かも確認するため、クラッシュしたエージェントがMacのスリープを妨げ続けることはありません。";
 "Without an external screen" = "外部ディスプレイなし";
