@@ -70,9 +70,24 @@ extension AppModel {
             event(1_800, .sleep, 75),
             event(600, .wake, 75, SleepLog.wakeLidOpen, .keyboard),
         ]
-        // No hibernation nor AI agents in the Store edition.
+        // The Store edition: no hibernation, AI agents or battery floor; it stays awake with the lid
+        // closed only with a screen and the adapter, and says when it cannot.
         if !Edition.current.hasBackgroundService {
-            sleepLog.removeAll { $0.kind == .hibernate || $0.detail == KeepAwakeReason.agents.rawValue }
+            sleepLog = [
+                event(136_000, .lidClosed, 64),
+                event(135_990, .keptAwake, 64, KeepAwakeReason.session.rawValue),
+                event(130_000, .keepAwakeEnded, 64, KeepAwakeEnd.sessionEnded.rawValue),
+                event(129_990, .sleep, 64),
+                event(100_000, .lidOpened, 63),
+                event(99_999, .wake, 63, SleepLog.wakeLidOpen, .lid),
+                event(41_000, .lidClosed, 79),
+                event(40_995, .keptAwake, 79, JournalDetail.cannotStayAwake),
+                event(40_990, .sleep, 79),
+                event(6_660, .lidOpened, 76),
+                event(6_659, .wake, 76, SleepLog.wakeLidOpen, .lid),
+                event(1_800, .sleep, 75),
+                event(600, .wake, 75, SleepLog.wakeLidOpen, .keyboard),
+            ]
         }
     }
 }
