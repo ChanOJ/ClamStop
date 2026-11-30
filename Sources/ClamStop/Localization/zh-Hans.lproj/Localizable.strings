@@ -104,9 +104,11 @@
 "Command…" = "命令…";
 "Contacts sync" = "通讯录同步";
 "Continue" = "继续";
+/* macOS zh-Hans uses 拷贝, 存储 and 好. */
 "Copy Command" = "拷贝命令";
 "Copy Diagnostics" = "拷贝诊断信息";
-"Days" = "日期";
+/* Days of the week: 星期, not 日期 (calendar dates). */
+"Days" = "星期";
 "Delete rule" = "删除规则";
 "Delete rule: %@" = "删除规则：%@";
 "Diagnostics" = "诊断";
@@ -131,6 +133,7 @@
 "Ends the next day. The days are those it starts on." = "次日结束。所选日期为开始日期。";
 "Every day" = "每天";
 "External screen" = "外接显示器";
+/* Invariable state, shared by apps and AI agents. */
 "Finishing" = "即将结束";
 "For %lld Hours" = "持续 %lld 小时";
 "For %lld Minutes" = "持续 %lld 分钟";
@@ -145,6 +148,7 @@
 "Health check" = "健康检查";
 "Help" = "帮助";
 "Hibernate on power adapter" = "使用电源适配器时休眠";
+/* 休眠 for hibernation, distinct from 睡眠 (Sleep). */
 "Hibernate" = "休眠";
 "Hibernate Now" = "立即休眠";
 "Hibernate on battery" = "使用电池时休眠";
@@ -152,6 +156,7 @@
 "Hibernated" = "已休眠";
 "Hibernation mode as expected" = "休眠模式正常";
 "Hibernation mode is not the macOS default" = "休眠模式不是 macOS 默认值";
+/* Invariable state, shared by apps and AI agents. */
 "Idle" = "空闲";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "如果打开开关时 ClamStop 退出，请从“应用程序”文件夹重新打开。";
 "If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "如果这个“hibernatemode”不是你设置的，请在终端中恢复：%@";
@@ -202,12 +207,14 @@
 "Not plugged in" = "未连接";
 "Not running" = "未运行";
 "Not running in background" = "未在后台运行";
-"Note" = "注意";
+/* Information level: 提示; 注意 means caution. */
+"Note" = "提示";
 "Nothing keeps your Mac awake." = "没有任何项目阻止你的 Mac 睡眠。";
 "Nothing recorded yet." = "暂无记录。";
 "Notifications allowed" = "已允许通知";
 "Notifications are turned off" = "通知已关闭";
 "Notifications not allowed yet" = "尚未允许通知";
+/* macOS zh-Hans uses 拷贝, 存储 and 好. */
 "OK" = "好";
 "Off: macOS decides when you close the lid" = "关闭：合盖时由 macOS 决定";
 "On battery" = "使用电池时";
@@ -257,6 +264,7 @@
 "Rules" = "规则";
 "Safety" = "安全";
 "Same start and end: the whole day." = "开始与结束时间相同：全天。";
+/* macOS zh-Hans uses 拷贝, 存储 and 好. */
 "Save" = "存储";
 "Screens while staying awake" = "保持唤醒时的屏幕";
 "See the health check in the Diagnostics tab." = "请查看“诊断”标签页中的健康检查。";
@@ -267,6 +275,7 @@
 "Show the time left of Stay Awake" = "显示“保持唤醒”的剩余时间";
 "Show what keeps my Mac awake" = "显示阻止我的 Mac 睡眠的项目";
 "Show…" = "显示…";
+/* macOS zh-Hans term for Sleep. */
 "Sleep" = "睡眠";
 "Sleep Journal" = "睡眠日志";
 "Sleep Now" = "立即睡眠";
@@ -330,6 +339,7 @@
 "Then" = "则";
 "These stop your Mac from sleeping on its own. Closing the lid still follows your ClamStop settings." = "这些项目阻止你的 Mac 自动睡眠。合盖时仍按你的 ClamStop 设置处理。";
 "Time" = "时间";
+/* macOS zh-Hans name of Time Machine. */
 "Time Machine backup" = "时间机器备份";
 "To" = "至";
 "To change these settings later, open ClamStop again from the Applications folder." = "以后如需更改这些设置，请从“应用程序”文件夹重新打开 ClamStop。";
@@ -374,6 +384,7 @@
 "What keeps my Mac awake?" = "什么在阻止我的 Mac 睡眠？";
 "What should happen when you close the lid?" = "合上盖子时应该怎么做？";
 "When I close the lid" = "合盖时";
+/* 合盖模式 is the usual Chinese name of clamshell mode. */
 "When a MacBook is connected to an external display, macOS keeps it awake after the lid closes (clamshell mode). Since macOS 26 Tahoe, there is no longer a setting to turn this off." = "MacBook 连接外接显示器时，合盖后 macOS 仍让它保持唤醒（合盖模式）。自 macOS 26 Tahoe 起，已没有设置可以关闭此行为。";
 "When all of these are true" = "当以下条件全部满足时";
 "When no rule matches, the settings of the General tab apply." = "没有匹配的规则时，采用“通用”标签页中的设置。";
@@ -407,7 +418,8 @@
 "Without them, you are not told when a safety guard lets your Mac sleep." = "如果没有通知，保护措施让你的 Mac 睡眠时你将无从得知。";
 "Woke up" = "已唤醒";
 "Woke up with the lid closed" = "合盖状态下唤醒";
-"Working now" = "活动中";
+/* “工作中”, matching “正在工作” elsewhere. */
+"Working now" = "工作中";
 "Xcode Builds" = "Xcode 构建";
 "Yesterday" = "昨天";
 "You can change and fine-tune this at any time in Settings." = "你可以随时在设置中更改和调整此项。";
@@ -469,8 +481,10 @@
 "Sleep prevented for %lld min" = "已阻止睡眠 %lld 分钟";
 "Sleep prevented for %lld h" = "已阻止睡眠 %lld 小时";
 "Sleep prevented for %lld h %lld min" = "已阻止睡眠 %lld 小时 %lld 分钟";
-"Stay awake when a screen is plugged in" = "接有显示器时保持唤醒";
-"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "接有显示器时，合盖后 Mac 继续工作，使用电池时也一样。但如果没有 App 或 ClamStop 让它保持唤醒，它仍会在 macOS 设定的闲置时间后睡眠。";
+/* “连接了显示器” as everywhere else. */
+"Stay awake when a screen is plugged in" = "连接显示器时保持唤醒";
+/* “连接了显示器” as everywhere else. */
+"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "连接了显示器时，合盖后 Mac 继续工作，使用电池时也一样。但如果没有 App 或 ClamStop 让它保持唤醒，它仍会在 macOS 设定的闲置时间后睡眠。";
 
 /* Global keyboard shortcuts */
 "Keyboard shortcuts" = "键盘快捷键";
@@ -487,11 +501,13 @@
 "System Language" = "系统语言";
 "ClamStop uses this language after a restart." = "ClamStop 重新启动后将使用此语言。";
 "Restart ClamStop" = "重新启动 ClamStop";
-"App" = "应用";
+/* “App”, as macOS zh-Hans and every other string. */
+"App" = "App";
 "Hibernate now?" = "立即休眠？";
 "Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment." = "你的 Mac 会将内存存储到磁盘，然后关闭。完成之前屏幕会变黑，Mac 也不会响应，这可能需要一点时间。";
 "Hibernate (%lld)" = "休眠（%lld）";
-"Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "规则决定在特定情况下合上机盖时会发生什么：接入显示器时、使用电池时或一天中的某些时段。";
+/* “合盖” and “连接了显示器” as everywhere else. */
+"Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "规则决定在特定情况下合盖时会发生什么：连接了显示器时、使用电池时或一天中的某些时段。";
 "The first rule that matches applies." = "应用第一条匹配的规则。";
 "Screen lock" = "屏幕锁定";
 "Lock the screen when your Mac sleeps" = "Mac 睡眠时锁定屏幕";

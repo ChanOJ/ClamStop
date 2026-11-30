@@ -43,6 +43,7 @@
 "After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "選んだ時間が過ぎると、Macはハイバネーションに入ります。メモリの内容がディスクに保存され、電力を消費しなくなるため、バッテリーを節約できます。そのぶん、復帰には数秒長くかかります。";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "この時間スリープすると、Macはメモリの内容をディスクに保存し、バッテリーをまったく使わなくなります（ハイバネーション）。";
 "Allow ClamStop in System Settings" = "システム設定でClamStopを許可";
+/* System Settings pane name in Japanese (機能拡張, not 拡張機能). */
 "Allow ClamStop in System Settings > General > Login Items & Extensions: turn the ClamStop switch on." = "“システム設定”>“一般”>“ログイン項目と機能拡張”でClamStopを許可してください。ClamStopのスイッチをオンにします。";
 "Already turned on? After an update, use Reinstall Background Service, then turn ClamStop on again if asked." = "すでにオンですか？ アップデート後は“バックグラウンドサービスを再インストール”を使い、求められたらClamStopをもう一度オンにしてください。";
 "An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "アプリが自分でMacのスリープを防いでいるか、プロセッサを使っている間は、作業中とみなします。ふたを閉じている場合は、“安全”タブの保護機能が適用されます。";
@@ -91,9 +92,11 @@
 "ClamStop needs your approval" = "ClamStopに許可が必要です";
 "ClamStop only works while it runs." = "ClamStopは実行中のみ機能します。";
 "ClamStop opens at login" = "ClamStopはログイン時に開きます";
-"ClamStop quit" = "ClamStopが終了";
+/* Journal events use the plain past た form. */
+"ClamStop quit" = "ClamStopが終了した";
 "ClamStop restores the default sleep settings, removes its background service and login item, then quits. To finish, move ClamStop from the Applications folder to the Trash." = "ClamStopはスリープ設定をデフォルトに戻し、バックグラウンドサービスとログイン項目を削除してから終了します。最後に、“アプリケーション”フォルダのClamStopをゴミ箱に入れてください。";
-"ClamStop stopped responding" = "ClamStopが応答停止";
+/* Journal events use the plain past た form. */
+"ClamStop stopped responding" = "ClamStopが応答しなくなった";
 "ClamStop works while it runs: look for its icon in the menu bar." = "ClamStopは起動中にのみ機能します。アイコンはメニューバーにあります。";
 "ClamStop’s background service is not responding." = "ClamStopのバックグラウンドサービスが応答しません。";
 "ClamStop’s notifications are turned off." = "ClamStopの通知はオフです。";
@@ -131,6 +134,7 @@
 "Ends the next day. The days are those it starts on." = "翌日に終了します。曜日は開始する日を指します。";
 "Every day" = "毎日";
 "External screen" = "外部ディスプレイ";
+/* Invariable state, shared by apps and AI agents. */
 "Finishing" = "まもなく完了";
 "For %lld Hours" = "%lld時間";
 "For %lld Minutes" = "%lld分間";
@@ -145,6 +149,7 @@
 "Health check" = "状態チェック";
 "Help" = "ヘルプ";
 "Hibernate on power adapter" = "電源アダプタ使用時のハイバネーション";
+/* Katakana term; macOS shows no Japanese name for hibernation. */
 "Hibernate" = "ハイバネーション";
 "Hibernate Now" = "今すぐハイバネーション";
 "Hibernate on battery" = "バッテリー使用時のハイバネーション";
@@ -152,6 +157,7 @@
 "Hibernated" = "ハイバネーション";
 "Hibernation mode as expected" = "ハイバネーションモードは正常です";
 "Hibernation mode is not the macOS default" = "ハイバネーションモードがmacOSのデフォルトと異なります";
+/* Invariable state, shared by apps and AI agents. */
 "Idle" = "待機中";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "オンにしたときにClamStopが終了した場合は、“アプリケーション”フォルダからもう一度開いてください。";
 "If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "この“hibernatemode”を自分で設定していない場合は、ターミナルで元に戻してください: %@";
@@ -172,6 +178,7 @@
 "Kept for 30 days, on this Mac only." = "30日間、このMacにのみ保存されます。";
 "Laptop" = "ノートパソコン";
 "Let them sleep" = "スリープを許可";
+/* “ふた” in hiragana as macOS; journal events use the plain past た form. */
 "Lid closed" = "ふたを閉じた";
 "Lid opened" = "ふたを開けた";
 "Like a MacBook with nothing connected: close the lid and it sleeps." = "何も接続していないMacBookと同じように、ふたを閉じるとスリープします。";
@@ -202,7 +209,8 @@
 "Not plugged in" = "未接続";
 "Not running" = "実行されていません";
 "Not running in background" = "バックグラウンドで実行されていません";
-"Note" = "メモ";
+/* Information level, next to 問題 and 警告. */
+"Note" = "情報";
 "Nothing keeps your Mac awake." = "Macのスリープを妨げているものはありません。";
 "Nothing recorded yet." = "まだ記録はありません。";
 "Notifications allowed" = "通知は許可されています";
@@ -288,6 +296,7 @@
 "Software update" = "ソフトウェアアップデート";
 "Sound" = "サウンド";
 "Source code" = "ソースコード";
+/* Says what it does (prevents sleep); a literal “起きたまま” sounds odd. */
 "Stay Awake" = "スリープ防止";
 "Stay Awake ended" = "スリープ防止が終了しました";
 "Stay Awake ends at %@" = "スリープ防止は%@に終了します";
@@ -407,7 +416,8 @@
 "Without them, you are not told when a safety guard lets your Mac sleep." = "通知がないと、保護機能がMacをスリープさせたことがわかりません。";
 "Woke up" = "復帰した";
 "Woke up with the lid closed" = "ふたを閉じた状態で復帰した";
-"Working now" = "処理中";
+/* “作業中”, the word used for agents and apps elsewhere. */
+"Working now" = "作業中";
 "Xcode Builds" = "Xcodeのビルド";
 "Yesterday" = "昨日";
 "You can change and fine-tune this at any time in Settings." = "この設定は、いつでも“設定”で変更・調整できます。";
@@ -454,8 +464,10 @@
 "Reset…" = "リセット…";
 "Reset all settings?" = "すべての設定をリセットしますか？";
 "Reset" = "リセット";
-"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、監視するApp、安全のための制限、メニューバーのオプション、「ログイン時に開く」など、すべての設定がデフォルトに戻ります。ClamStopはAIエージェントのフックを削除し、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
-"Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。ClamStopは「ログイン時に開く」をオフにして、実行中の「スリープ防止」を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
+/* Apple-style “ ” quotes, as in every other string. */
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、監視するアプリ、安全のための制限、メニューバーのオプション、“ログイン時に開く”など、すべての設定がデフォルトに戻ります。ClamStopはAIエージェントのフックを削除し、実行中の“スリープ防止”を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
+/* Apple-style “ ” quotes, as in every other string. */
+"Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。ClamStopは“ログイン時に開く”をオフにして、実行中の“スリープ防止”を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
 "Step %lld of %lld" = "ステップ%lld/%lld";
@@ -470,12 +482,15 @@
 "Sleep prevented for %lld h" = "スリープ防止中（%lld時間）";
 "Sleep prevented for %lld h %lld min" = "スリープ防止中（%lld時間%lld分）";
 "Stay awake when a screen is plugged in" = "ディスプレイ接続時はスリープしない";
-"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "ディスプレイを接続していれば、バッテリー駆動でも、ふたを閉じてもMacは動作を続けます。ただし、Appまたは ClamStop がスリープを防いでいない限り、macOSで設定した時間操作がなければスリープします。";
+/* “アプリ”, as in every other string. */
+"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "ディスプレイを接続していれば、バッテリー駆動でも、ふたを閉じてもMacは動作を続けます。ただし、アプリまたはClamStopがスリープを防いでいない限り、macOSで設定した時間操作がなければスリープします。";
 
 /* Global keyboard shortcuts */
 "Keyboard shortcuts" = "キーボードショートカット";
-"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S：今すぐスリープ。⇧⌃⌘S：今すぐハイバネーション。どのAppでも使えます。";
-"⌃⌘S: Sleep Now. In every app." = "⌃⌘S：今すぐスリープ。どのAppでも使えます。";
+/* “アプリ”, as in every other string. */
+"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S：今すぐスリープ。⇧⌃⌘S：今すぐハイバネーション。どのアプリでも使えます。";
+/* “アプリ”, as in every other string. */
+"⌃⌘S: Sleep Now. In every app." = "⌃⌘S：今すぐスリープ。どのアプリでも使えます。";
 "These settings apply when the lid is closed" = "これらの設定は、ふたを閉じているときに適用されます";
 
 /* Battery warning */
@@ -488,14 +503,18 @@
 "ClamStop uses this language after a restart." = "ClamStopを再起動すると、この言語が使われます。";
 "Restart ClamStop" = "ClamStopを再起動";
 "App" = "アプリ";
-"Hibernate now?" = "今すぐハイバネーションしますか?";
+/* Full-width punctuation. */
+"Hibernate now?" = "今すぐハイバネーションしますか？";
 "Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment." = "Macはメモリの内容をディスクに保存してから電源を切ります。完了するまで画面は黒くなり、Macは応答しません。少し時間がかかることがあります。";
-"Hibernate (%lld)" = "ハイバネーション(%lld)";
-"Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "ルールでは、特定の状況で蓋を閉じたときの動作を選べます。たとえば、ディスプレイ接続時、バッテリー使用時、特定の時間帯などです。";
+/* Full-width parentheses. */
+"Hibernate (%lld)" = "ハイバネーション（%lld）";
+/* “ふた” in hiragana, as macOS writes it. */
+"Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "ルールでは、特定の状況でふたを閉じたときの動作を選べます。たとえば、ディスプレイ接続時、バッテリー使用時、特定の時間帯などです。";
 "The first rule that matches applies." = "最初に一致したルールが適用されます。";
 "Screen lock" = "画面ロック";
 "Lock the screen when your Mac sleeps" = "Macがスリープするときに画面をロック";
-"Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "ClamStopとmacOSのどちらによるスリープでも、スリープ解除時にパスワードが求められます。「今すぐスリープ」と「今すぐハイバネーション」では、先にロック画面が1秒間表示されます。";
+/* Apple-style “ ” quotes, as in every other string. “復帰”, the app’s term for waking. */
+"Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "ClamStopとmacOSのどちらによるスリープでも、復帰時にパスワードが求められます。“今すぐスリープ”と“今すぐハイバネーション”では、先にロック画面が1秒間表示されます。";
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "ふたを閉じたときや外部ディスプレイを接続したときのMacBookのスリープ動作を細かく設定できます。";
 "Now" = "現在";

@@ -10,6 +10,7 @@
 "%lld min" = "%lld min";
 "%lld min left" = "encore %lld min";
 "%lldh" = "%lld h";
+/* Compact French time in the menu bar, as in “1 h 30”. */
 "%lldh %lldm" = "%lld h %lld";
 "%lldm" = "%lld min";
 "+30 min" = "+30 min";
@@ -20,10 +21,12 @@
 "A rule says to stay awake" = "Une règle demande de rester en éveil";
 "A setting stops your Mac from sleeping" = "Un réglage empêche votre Mac de se mettre en veille";
 "A wake-up planned by ClamStop is left over" = "Un réveil programmé par ClamStop est resté en place";
+/* “Hook” kept in English, as in the agents’ own documentation. */
 "AI agent hooks" = "Hooks des agents IA";
 "AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "La prise en charge des agents IA s’inspire de [clamshut](https://github.com/IshaanChamoli/clamshut), d’Ishaan Chamoli (licence MIT).";
 "AI agents without ClamStop’s hook" = "Agents IA sans le hook de ClamStop";
-"AI agents working" = "Agents IA au travail";
+/* Invariable state wording “en activité”: the literal “au travail” reads as a person at work. */
+"AI agents working" = "Agents IA en activité";
 "About" = "À propos";
 "About AI agents" = "À propos des agents IA";
 "Activity" = "Activité";
@@ -43,9 +46,11 @@
 "After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Après le délai choisi, le Mac passe en hibernation : le contenu de sa mémoire est enregistré sur le disque et il ne consomme plus rien, ce qui préserve la batterie. Le réveil prend alors quelques secondes de plus.";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "Après ce temps de veille, votre Mac enregistre sa mémoire sur le disque et n’utilise plus du tout la batterie (hibernation).";
 "Allow ClamStop in System Settings" = "Autorisez ClamStop dans Réglages Système";
+/* “Ouverture et extensions” is the System Settings pane name in French. */
 "Allow ClamStop in System Settings > General > Login Items & Extensions: turn the ClamStop switch on." = "Autorisez ClamStop dans Réglages Système > Général > Ouverture et extensions : activez le bouton ClamStop.";
 "Already turned on? After an update, use Reinstall Background Service, then turn ClamStop on again if asked." = "Déjà activé ? Après une mise à jour, utilisez « Réinstaller le service », puis réactivez ClamStop si on vous le demande.";
-"An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "Une app travaille quand elle maintient d’elle-même votre Mac en éveil ou utilise le processeur. Capot fermé, les protections de l’onglet Sécurité s’appliquent.";
+/* Defines the “En activité” state of the list; avoids the literal “travaille”. */
+"An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "Une app est considérée en activité quand elle maintient d’elle-même votre Mac en éveil ou utilise le processeur. Capot fermé, les protections de l’onglet Sécurité s’appliquent.";
 "Animate the icon while staying awake" = "Animer l’icône pendant le maintien en éveil";
 "Another tool or setting turned sleep off on this Mac: closing the lid cannot put it to sleep." = "Un autre outil ou réglage a désactivé la veille sur ce Mac : fermer le capot ne peut pas le mettre en veille.";
 "Applies now" = "En cours d’application";
@@ -62,6 +67,7 @@
 "Battery %lld %%" = "Batterie %lld %%";
 "Battery level for hibernation" = "Niveau de batterie pour l’hibernation";
 "Between two times" = "Entre deux heures";
+/* Infinitive, so the maintainer is not named or gendered. */
 "Buy me a coffee" = "Offrir un café";
 "Cancel" = "Annuler";
 "Check Again" = "Vérifier à nouveau";
@@ -91,9 +97,11 @@
 "ClamStop needs your approval" = "ClamStop a besoin de votre autorisation";
 "ClamStop only works while it runs." = "ClamStop ne fonctionne que lorsqu’il est ouvert.";
 "ClamStop opens at login" = "ClamStop s’ouvre avec la session";
-"ClamStop quit" = "ClamStop a été quitté";
+/* Journal event as a noun, like “Mise en veille” and “Réveil”. */
+"ClamStop quit" = "Fermeture de ClamStop";
 "ClamStop restores the default sleep settings, removes its background service and login item, then quits. To finish, move ClamStop from the Applications folder to the Trash." = "ClamStop rétablit les réglages de veille par défaut, supprime son service en arrière-plan et son ouverture automatique, puis se ferme. Pour terminer, placez ClamStop du dossier Applications dans la Corbeille.";
-"ClamStop stopped responding" = "ClamStop ne répondait plus";
+/* Journal event: passé composé for a dated event. */
+"ClamStop stopped responding" = "ClamStop a cessé de répondre";
 "ClamStop works while it runs: look for its icon in the menu bar." = "ClamStop agit tant qu’il est ouvert : son icône se trouve dans la barre des menus.";
 "ClamStop’s background service is not responding." = "Le service en arrière-plan de ClamStop ne répond pas.";
 "ClamStop’s notifications are turned off." = "Les notifications de ClamStop sont désactivées.";
@@ -131,6 +139,7 @@
 "Ends the next day. The days are those it starts on." = "Se termine le lendemain. Les jours sont ceux où la plage commence.";
 "Every day" = "Tous les jours";
 "External screen" = "Écran externe";
+/* Invariable state, shared by apps and AI agents. */
 "Finishing" = "Se termine";
 "For %lld Hours" = "Pendant %lld heures";
 "For %lld Minutes" = "Pendant %lld minutes";
@@ -152,6 +161,7 @@
 "Hibernated" = "Hibernation";
 "Hibernation mode as expected" = "Mode d’hibernation conforme";
 "Hibernation mode is not the macOS default" = "Le mode d’hibernation n’est pas celui par défaut de macOS";
+/* Invariable state, shared by apps and AI agents. */
 "Idle" = "En attente";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "Si ClamStop se ferme lorsque vous l’activez, rouvrez-le depuis le dossier Applications.";
 "If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "Si vous n’avez pas choisi ce « hibernatemode », rétablissez-le dans Terminal : %@";
@@ -172,6 +182,7 @@
 "Kept for 30 days, on this Mac only." = "Conservé 30 jours, sur ce Mac uniquement.";
 "Laptop" = "Ordinateur portable";
 "Let them sleep" = "Les laisser s’éteindre";
+/* “Capot”, Apple’s French word for a laptop lid. */
 "Lid closed" = "Capot fermé";
 "Lid opened" = "Capot ouvert";
 "Like a MacBook with nothing connected: close the lid and it sleeps." = "Comme un MacBook sans rien de branché : fermez le capot et il se met en veille.";
@@ -180,6 +191,7 @@
 "Mac hot" = "Mac chaud";
 "Mac too hot" = "Mac trop chaud";
 "Mac very hot" = "Mac très chaud";
+/* Lowest of four thermal levels: tiède, chaud, très chaud, trop chaud. */
 "Mac warm" = "Mac tiède";
 "Menu bar icon" = "Icône de la barre des menus";
 "Menu bar icon hidden" = "Icône masquée dans la barre des menus";
@@ -200,7 +212,8 @@
 "No problem found" = "Aucun problème détecté";
 "No supported AI agent was found on this Mac." = "Aucun agent IA pris en charge n’a été trouvé sur ce Mac.";
 "Not plugged in" = "Non branché";
-"Not running" = "Non ouverte";
+/* Invariable “À l’arrêt”: the list holds apps (feminine) and commands, so no agreement. */
+"Not running" = "À l’arrêt";
 "Not running in background" = "Pas d’exécution en arrière-plan";
 "Note" = "Remarque";
 "Nothing keeps your Mac awake." = "Rien ne maintient votre Mac en éveil.";
@@ -219,7 +232,9 @@
 "On battery: stops using the battery after %lld hours asleep" = "Sur batterie : plus aucune consommation après %lld heures de veille";
 "On battery: stops using the battery after %lld minutes asleep" = "Sur batterie : plus aucune consommation après %lld minutes de veille";
 "On battery: stops using the battery after 1 hour asleep" = "Sur batterie : plus aucune consommation après 1 heure de veille";
-"On battery: stops using the battery right away" = "Sur batterie : plus aucune consommation immédiatement";
+/* Noun phrase, in the style of the “Plus aucune consommation après …” summaries. */
+"On battery: stops using the battery right away" = "Sur batterie : arrêt immédiat de la consommation";
+/* macOS’s French wording for running on the power adapter. */
 "On power adapter" = "Sur secteur";
 "Only while staying awake with the lid closed." = "Seulement pendant le maintien en éveil capot fermé.";
 "Open Login Items Settings…" = "Ouvrir les réglages d’ouverture…";
@@ -240,7 +255,8 @@
 "Quit" = "Quitter";
 "Quit ClamStop" = "Quitter ClamStop";
 "Quit ClamStop and turn off Stay Awake?" = "Quitter ClamStop et désactiver le maintien en éveil ?";
-"Reading" = "Lecture";
+/* VoiceOver label while the list loads; “Lecture” alone suggests playback. */
+"Reading" = "Lecture en cours";
 "Recommended" = "Recommandé";
 "Reinstall Background Service" = "Réinstaller le service";
 "Remove %@ from the list" = "Retirer %@ de la liste";
@@ -267,8 +283,10 @@
 "Show the time left of Stay Awake" = "Afficher le temps restant du maintien en éveil";
 "Show what keeps my Mac awake" = "Afficher ce qui maintient mon Mac en éveil";
 "Show…" = "Afficher…";
+/* macOS’s French term for Sleep. */
 "Sleep" = "Veille";
 "Sleep Journal" = "Journal de veille";
+/* After the Apple menu item (macOS may write “Suspendre d’activité”: to check). */
 "Sleep Now" = "Suspendre l’activité";
 "Sleep and hibernate immediately" = "Veille et hibernation immédiate";
 "Sleep is disabled on this Mac (pmset disablesleep)" = "La veille est désactivée sur ce Mac (pmset disablesleep)";
@@ -294,7 +312,8 @@
 "Stay Awake from the menu" = "Maintien en éveil depuis le menu";
 "Stay awake" = "Rester en éveil";
 "Stay awake while AI agents work" = "Rester en éveil pendant que les agents IA travaillent";
-"Stay awake while AI agents work, then sleep" = "Rester en éveil pendant que les agents IA travaillent, puis veille";
+/* Two infinitives: the picker option says what the Mac does. */
+"Stay awake while AI agents work, then sleep" = "Rester en éveil pendant que les agents IA travaillent, puis se mettre en veille";
 "Stay awake while these apps work" = "Rester en éveil pendant que ces apps travaillent";
 "Staying awake until %@ (%@)" = "En éveil jusqu’à %@ (%@)";
 "Staying awake until you turn it off" = "En éveil jusqu’à ce que vous l’arrêtiez";
@@ -307,7 +326,8 @@
 "Stops using the battery after %lld hours asleep" = "Plus aucune consommation après %lld heures de veille";
 "Stops using the battery after %lld minutes asleep" = "Plus aucune consommation après %lld minutes de veille";
 "Stops using the battery after 1 hour asleep" = "Plus aucune consommation après 1 heure de veille";
-"Stops using the battery right away" = "Plus aucune consommation immédiatement";
+/* Noun phrase, in the style of the “Plus aucune consommation après …” summaries. */
+"Stops using the battery right away" = "Arrêt immédiat de la consommation";
 "Supported: %@." = "Pris en charge : %@.";
 "Temperature back to normal" = "Température revenue à la normale";
 "Temperature changed" = "La température a changé";
@@ -335,7 +355,8 @@
 "To change these settings later, open ClamStop again from the Applications folder." = "Pour modifier ces réglages plus tard, rouvrez ClamStop depuis le dossier Applications.";
 "To do this, it saves its memory to disk and turns itself off (this is called hibernation), so the battery is still charged days later. Waking up then takes a few seconds longer." = "Pour cela, il enregistre sa mémoire sur le disque et s’éteint (c’est l’hibernation) : la batterie est encore chargée des jours plus tard. Le réveil prend alors quelques secondes de plus.";
 "To open the settings, open ClamStop from the Applications folder." = "Pour ouvrir les réglages, lancez ClamStop depuis le dossier Applications.";
-"To put your Mac to sleep and stop it using the battery, ClamStop uses a small background service. macOS asks you to allow it once." = "Pour mettre votre Mac en veille et ne plus utiliser la batterie, ClamStop emploie un petit service en arrière-plan. macOS vous demande une fois de l’autoriser.";
+/* The Mac’s battery use stops; ClamStop must not read as the subject of “ne plus utiliser”. */
+"To put your Mac to sleep and stop it using the battery, ClamStop uses a small background service. macOS asks you to allow it once." = "Pour mettre votre Mac en veille et couper sa consommation de batterie, ClamStop utilise un petit service en arrière-plan. macOS vous demande une fois de l’autoriser.";
 "Today" = "Aujourd’hui";
 "Tomorrow" = "Demain";
 "Turn ClamStop on in System Settings > General > Login Items & Extensions, so that it can work." = "Activez ClamStop dans Réglages Système > Général > Ouverture et extensions pour qu’il puisse fonctionner.";
@@ -362,7 +383,8 @@
 "Waiting for you to turn it on…" = "En attente de l’activation…";
 "Warning" = "Avertissement";
 "Warning: the heat guard is off" = "Avertissement : la protection contre la chaleur est désactivée";
-"Watched apps working" = "Apps surveillées au travail";
+/* Invariable state wording “en activité”: the literal “au travail” reads as a person at work. */
+"Watched apps working" = "Apps surveillées en activité";
 "Website" = "Site web";
 "Weekends" = "Week-ends";
 "Welcome to ClamStop" = "Bienvenue dans ClamStop";
@@ -407,6 +429,7 @@
 "Without them, you are not told when a safety guard lets your Mac sleep." = "Sans elles, rien ne vous signale qu’une protection a laissé votre Mac se mettre en veille.";
 "Woke up" = "Réveil";
 "Woke up with the lid closed" = "Réveil capot fermé";
+/* Invariable state shared by apps and agents; the literal “Au travail” reads as a person at work. */
 "Working now" = "En activité";
 "Xcode Builds" = "Compilations Xcode";
 "Yesterday" = "Hier";
@@ -419,7 +442,8 @@
 "Your e-mail is ready in Mail. Read it, then send it." = "Votre e-mail est prêt dans Mail. Relisez-le, puis envoyez-le.";
 "Your e-mail is ready. Read it, then send it. Diagnostics missing? Paste them with ⌘V." = "Votre e-mail est prêt. Relisez-le, puis envoyez-le. Le diagnostic manque ? Collez-le avec ⌘V.";
 "all day" = "toute la journée";
-"apps working" = "apps au travail";
+/* Invariable state wording “en activité”: the literal “au travail” reads as a person at work. */
+"apps working" = "apps en activité";
 "asleep %@" = "en veille %@";
 "battery %lld %% → %lld %%" = "batterie %lld %% → %lld %%";
 "battery %lld %% → %lld %% (−%lld %%)" = "batterie %lld %% → %lld %% (−%lld %%)";
@@ -469,8 +493,10 @@
 "Sleep prevented for %lld min" = "Veille empêchée depuis %lld min";
 "Sleep prevented for %lld h" = "Veille empêchée depuis %lld h";
 "Sleep prevented for %lld h %lld min" = "Veille empêchée depuis %lld h %lld min";
-"Stay awake when a screen is plugged in" = "Rester éveillé si un écran est branché";
-"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "Avec un écran branché, votre Mac continue de travailler capot fermé, même sur batterie. Il se met quand même en veille après le délai d’inactivité réglé dans macOS, sauf si une app ou ClamStop le maintient éveillé.";
+/* “En éveil” as everywhere else; avoids the agreeing adjective “éveillé”. */
+"Stay awake when a screen is plugged in" = "Rester en éveil si un écran est branché";
+/* “En éveil” as everywhere else; avoids the agreeing adjective “éveillé”. */
+"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "Avec un écran branché, votre Mac continue de travailler capot fermé, même sur batterie. Il se met quand même en veille après le délai d’inactivité réglé dans macOS, sauf si une app ou ClamStop le maintient en éveil.";
 
 /* Global keyboard shortcuts */
 "Keyboard shortcuts" = "Raccourcis clavier";
@@ -480,7 +506,8 @@
 
 /* Battery warning */
 "Don't Sleep" = "Ne pas suspendre";
-"The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "La batterie approche de %lld %% : ClamStop laissera alors votre Mac se mettre en veille. Choisissez « Ne pas suspendre » pour le garder éveillé jusqu’à ce que vous branchiez l’adaptateur secteur.";
+/* “En éveil” as everywhere else; avoids the agreeing adjective “éveillé”. */
+"The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "La batterie approche de %lld %% : ClamStop laissera alors votre Mac se mettre en veille. Choisissez « Ne pas suspendre » pour le maintenir en éveil jusqu’à ce que vous branchiez l’adaptateur secteur.";
 "Your Mac will sleep soon (at %lld %% battery)" = "Votre Mac va bientôt se mettre en veille (à %lld %% de batterie)";
 "Menu bar" = "Barre des menus";
 "Language" = "Langue";
