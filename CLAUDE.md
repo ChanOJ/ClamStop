@@ -97,7 +97,8 @@ install ends a running "Stay Awake" session and releases `disablesleep`.
 ## Pull requests
 
 `main` takes pull requests only, with the check "Build, test, package" required (ruleset without
-bypass); `v*` tags cannot be moved or deleted, and published releases are immutable. Auto-merge is
+bypass); a change limited to `docs/`, `site/`, `.claude/`, `CLAUDE.md`, `README.md` or `SECURITY.md`
+skips it (reported as skipped, which passes; job "What changed" in `ci.yml`); `v*` tags cannot be moved or deleted, and published releases are immutable. Auto-merge is
 disabled and desktop sessions must not poll CI: after opening a pull request, read its status once, then merge (squash) when the user asks
 again and the check is green; sync `~/Code/ClamStop` (`git pull --ff-only`) and start the next
 branch from `origin/main`.
