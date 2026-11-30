@@ -42,6 +42,8 @@ enum AwakeReason: CaseIterable {
 enum MenuBarIconStyle: String, CaseIterable, Identifiable {
     case laptop
     case clam
+    /// The app icon's drawing: pause bars over a closed lid.
+    case appIcon
 
     var id: Self { self }
 
@@ -49,6 +51,7 @@ enum MenuBarIconStyle: String, CaseIterable, Identifiable {
         switch self {
         case .laptop: String(localized: "Laptop")
         case .clam: String(localized: "Clam")
+        case .appIcon: Edition.current.appName
         }
     }
 
@@ -90,6 +93,8 @@ enum MenuBarIconStyle: String, CaseIterable, Identifiable {
                             accessibilityDescription: nil) ?? NSImage()
         case .clam:
             image = active ? ClamGlyph.image : ClamGlyph.slashedImage
+        case .appIcon:
+            image = active ? AppIconGlyph.image : AppIconGlyph.slashedImage
         }
         image.isTemplate = true
         return image
@@ -118,6 +123,50 @@ enum MenuBarIconStyle: String, CaseIterable, Identifiable {
             return true
         }
         image.isTemplate = true
+        return image
+    }
+}
+
+/// The app icon's drawing as a template image: two pause bars over the two lines of a closed
+/// MacBook seen from the side (the lower one longer), filled like the icon.
+enum AppIconGlyph {
+    static let size = NSSize(width: 18, height: 16)
+
+    static let image = makeImage(slashed: false)
+    static let slashedImage = makeImage(slashed: true)
+
+    private static func makeImage(slashed: Bool) -> NSImage {
+        let image = NSImage(size: size, flipped: false) { _ in
+            NSColor.black.setFill()
+            let shapes = NSBezierPath()
+            // Lid and base: the base a little longer, as in the app icon.
+            shapes.append(NSBezierPath(roundedRect: NSRect(x: 1.5, y: 5.6, width: 15, height: 1.8),
+                                       xRadius: 0.9, yRadius: 0.9))
+            shapes.append(NSBezierPath(roundedRect: NSRect(x: 0.5, y: 2.6, width: 17, height: 1.8),
+                                       xRadius: 0.9, yRadius: 0.9))
+            // Pause bars.
+            for x in [5.9, 10.1] {
+                shapes.append(NSBezierPath(roundedRect: NSRect(x: x, y: 9, width: 2, height: 5.6),
+                                           xRadius: 1, yRadius: 1))
+            }
+            shapes.fill()
+            if slashed {
+                // Same convention as the ".slash" SF Symbols: a diagonal bar with a clear gap.
+                let slash = NSBezierPath()
+                slash.move(to: NSPoint(x: 3, y: 15.2))
+                slash.line(to: NSPoint(x: 15.5, y: 0.8))
+                slash.lineCapStyle = .round
+                slash.lineWidth = 3.4
+                NSGraphicsContext.current?.compositingOperation = .destinationOut
+                slash.stroke()
+                NSGraphicsContext.current?.compositingOperation = .sourceOver
+                slash.lineWidth = 1.2
+                slash.stroke()
+            }
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = Edition.current.appName
         return image
     }
 }
