@@ -37,7 +37,7 @@
   "features.clamshell.title": "En veille, même avec un écran branché",
   "features.clamshell.text": "Fermez le capot : le Mac se met en veille, quels que soient les appareils branchés, même pendant la lecture d'un son ou quand une app lui demande de rester en éveil. Aucune app n'est fermée de force.",
   "features.hibernate.title": "Hibernation différée",
-  "features.hibernate.text": "Choisissez quand le Mac passe en hibernation : tout de suite, jamais, ou après 5 minutes à 4 heures de veille, avec un autre réglage sur batterie si vous le souhaitez. Quand la batterie est faible, ClamStop peut aussi l'y faire passer sans attendre.",
+  "features.hibernate.text": "Choisissez quand le Mac passe en hibernation : tout de suite, jamais, ou après un délai de veille que vous réglez entre 5 minutes et 4 heures, avec un autre choix sur batterie si vous le souhaitez. Quand la batterie est faible, ClamStop peut aussi l'y faire passer sans attendre.",
   "features.awake.title": "En éveil quand vous en avez besoin",
   "features.awake.text": "Depuis la barre des menus, gardez le Mac en éveil, même capot fermé : de 5 minutes à 8 heures, jusqu'à une heure précise ou jusqu'à ce que vous l'arrêtiez. Un rappel avant la fin propose 30 minutes de plus.",
   "features.agents.title": "Agents IA et apps en activité",
