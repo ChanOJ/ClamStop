@@ -48,7 +48,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         let visible = defaults.object(forKey: DefaultsKey.showMenuBarIcon) as? Bool ?? true
         if statusItem.isVisible != visible { statusItem.isVisible = visible }
         guard let button = statusItem.button else { return }
-        let style = MenuBarIconStyle(rawValue: defaults.string(forKey: DefaultsKey.menuBarIconStyle) ?? "") ?? .laptop
+        let style = MenuBarIconStyle.current
         let badgeOpacity = BadgeAnimator.enabled ? BadgeAnimator.dimmedOpacity : 1
         button.image = style.image(model.iconState, badgeOpacity: badgeOpacity)
         let timeLeft = defaults.bool(forKey: DefaultsKey.showTimeLeft) ? model.sessionTimeLeft : nil

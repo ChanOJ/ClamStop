@@ -40,10 +40,17 @@ enum AwakeReason: CaseIterable {
 
 /// Icon shown in the menu bar, chosen in the settings.
 enum MenuBarIconStyle: String, CaseIterable, Identifiable {
+    /// The app icon's drawing: pause bars over a closed lid. The default (2026-11-30).
+    case appIcon
     case laptop
     case clam
-    /// The app icon's drawing: pause bars over a closed lid.
-    case appIcon
+
+    static let standard = MenuBarIconStyle.appIcon
+
+    /// The style saved in the preferences, or the default.
+    static var current: MenuBarIconStyle {
+        MenuBarIconStyle(rawValue: UserDefaults.standard.string(forKey: DefaultsKey.menuBarIconStyle) ?? "") ?? standard
+    }
 
     var id: Self { self }
 
