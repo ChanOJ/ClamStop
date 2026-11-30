@@ -42,7 +42,7 @@ enum DefaultsKey {
     static let sleepReportMinimumMinutes = "sleepReportMinimumMinutes"
     /// "Lock the screen when the lid closes" is on (off by default).
     static let lockOnLidClose = "lockOnLidClose"
-    /// "Lock the screen before sleeping" (Sleep Now, Hibernate Now; off by default).
+    /// "Lock the screen when your Mac sleeps" (every sleep; off by default).
     static let lockBeforeSleep = "lockBeforeSleep"
     /// ⌃⌘S and ⇧⌃⌘S from any app (on by default).
     static let keyboardShortcuts = "sleepKeyboardShortcuts"

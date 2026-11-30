@@ -494,6 +494,6 @@
 "Hibernate (%lld)" = "Tiefschlaf (%lld)";
 "Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "Regeln legen fest, was beim Zuklappen in einer bestimmten Situation passiert: mit angeschlossenem Bildschirm, im Batteriebetrieb oder zu bestimmten Tageszeiten.";
 "The first rule that matches applies." = "Es gilt die erste passende Regel.";
-"Lock the screen before sleeping" = "Bildschirm vor dem Ruhezustand sperren";
-"With Sleep Now and Hibernate Now, from the menu or the keyboard shortcuts: the lock screen shows for a second, then your Mac sleeps." = "Mit „Jetzt in den Ruhezustand“ und „Jetzt in den Tiefschlaf“, über das Menü oder die Tastaturkurzbefehle: Der Sperrbildschirm erscheint eine Sekunde lang, dann wechselt dein Mac in den Ruhezustand.";
 "Screen lock" = "Bildschirmsperre";
+"Lock the screen when your Mac sleeps" = "Bildschirm sperren, wenn dein Mac in den Ruhezustand wechselt";
+"Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "Egal ob durch ClamStop oder macOS: Beim Aufwachen wird dein Passwort abgefragt. Bei „Jetzt in den Ruhezustand“ und „Jetzt in den Tiefschlaf“ erscheint zuerst eine Sekunde lang der Sperrbildschirm.";

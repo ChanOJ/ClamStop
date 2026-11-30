@@ -241,7 +241,10 @@ branch from `origin/main`.
   `LidLock` in `ClamStopAppCore`). The reminder is posted from
   the status poll; "+30 min" starts a new session through XPC. `ScreenLocker` calls the private
   `SACLockScreenImmediate` (`login.framework`, full edition only; falls back to
-  `pmset displaysleepnow`). macOS asks the app to reopen when a notification is clicked: ignored
+  `pmset displaysleepnow`). "Lock the screen when your Mac sleeps" (`SleepLock`, app,
+  `IORegisterForSystemPower`): locks before every sleep and holds it 0.5 s (macOS does not lock
+  on sleep by default, seen 2026-11-30); Sleep Now / Hibernate Now lock 1 s before asking.
+  macOS asks the app to reopen when a notification is clicked: ignored
   for 2 s after a click.
 - Sleep report (spec B5, 2026-11-28): app only. On `didWakeNotification` and on lid open, 5 s
   and 30 s later, `SleepReport.latest` reads the journal (newest sleep of 4 h or more, ended less

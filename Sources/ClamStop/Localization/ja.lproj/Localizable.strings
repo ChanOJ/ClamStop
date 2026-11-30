@@ -494,6 +494,6 @@
 "Hibernate (%lld)" = "ハイバネーション(%lld)";
 "Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "ルールでは、特定の状況で蓋を閉じたときの動作を選べます。たとえば、ディスプレイ接続時、バッテリー使用時、特定の時間帯などです。";
 "The first rule that matches applies." = "最初に一致したルールが適用されます。";
-"Lock the screen before sleeping" = "スリープの前に画面をロック";
-"With Sleep Now and Hibernate Now, from the menu or the keyboard shortcuts: the lock screen shows for a second, then your Mac sleeps." = "メニューまたはキーボードショートカットの「今すぐスリープ」と「今すぐハイバネーション」で、ロック画面を1秒間表示してからMacをスリープします。";
 "Screen lock" = "画面ロック";
+"Lock the screen when your Mac sleeps" = "Macがスリープするときに画面をロック";
+"Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "ClamStopとmacOSのどちらによるスリープでも、スリープ解除時にパスワードが求められます。「今すぐスリープ」と「今すぐハイバネーション」では、先にロック画面が1秒間表示されます。";

@@ -140,8 +140,8 @@ struct SafetyTab: View {
             BatteryLevelSection(model: model)
             if Edition.current == .full {
                 Section {
-                    ToggleRow(title: "Lock the screen before sleeping",
-                              note: "With Sleep Now and Hibernate Now, from the menu or the keyboard shortcuts: the lock screen shows for a second, then your Mac sleeps.",
+                    ToggleRow(title: "Lock the screen when your Mac sleeps",
+                              note: "Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first.",
                               isOn: $lockBeforeSleep)
                     ToggleRow(title: "Lock the screen when the lid closes",
                               note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",

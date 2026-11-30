@@ -67,8 +67,9 @@ extension AppModel {
         lockFirstIfAsked(reason: "Hibernate Now") { [self] in update { try await $0.hibernateNow() } }
     }
 
-    /// "Lock the screen before sleeping" (full edition): the lock screen shows for a second, so
-    /// the Mac is seen locked before it sleeps, then `sleep` runs.
+    /// "Lock the screen when your Mac sleeps" (full edition): for Sleep Now and Hibernate Now the
+    /// lock screen shows for a second first, so the Mac is seen locked before it sleeps (other
+    /// sleeps lock in `SleepLock`, just before them).
     private func lockFirstIfAsked(reason: String, then sleep: @escaping @MainActor () -> Void) {
         guard Edition.current == .full, UserDefaults.standard.bool(forKey: DefaultsKey.lockBeforeSleep) else {
             sleep()
