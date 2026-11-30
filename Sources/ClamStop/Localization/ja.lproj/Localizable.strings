@@ -236,7 +236,6 @@
 "Power management" = "電源管理";
 "Privacy Policy" = "プライバシーポリシー";
 "Problem" = "問題";
-"Puts your MacBook to sleep when you close the lid, even with a screen plugged in, or keeps it awake when you choose." = "ディスプレイを接続していても、ふたを閉じるとMacBookをスリープさせます。必要なときはスリープを防ぐこともできます。";
 "Quick wake-ups during the day, a full battery the next morning." = "日中はすばやく復帰し、翌朝もバッテリーは満タンのままです。";
 "Quit" = "終了";
 "Quit ClamStop" = "ClamStopを終了";
@@ -497,3 +496,5 @@
 "Screen lock" = "画面ロック";
 "Lock the screen when your Mac sleeps" = "Macがスリープするときに画面をロック";
 "Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "ClamStopとmacOSのどちらによるスリープでも、スリープ解除時にパスワードが求められます。「今すぐスリープ」と「今すぐハイバネーション」では、先にロック画面が1秒間表示されます。";
+"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or run AI or video encoding tasks." = "ふたを閉じたとき、外部ディスプレイを接続したとき、AIや動画エンコードの処理を実行しているときのMacBookのスリープ動作を細かく設定できます。";
+"Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "ふたを閉じたときや外部ディスプレイを接続したときのMacBookのスリープ動作を細かく設定できます。";

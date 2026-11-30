@@ -236,7 +236,6 @@
 "Power management" = "Energieverwaltung";
 "Privacy Policy" = "Datenschutzrichtlinie";
 "Problem" = "Problem";
-"Puts your MacBook to sleep when you close the lid, even with a screen plugged in, or keeps it awake when you choose." = "Versetzt dein MacBook beim Schließen des Deckels in den Ruhezustand, auch mit angeschlossenem Bildschirm, oder hält es wach, wann du willst.";
 "Quick wake-ups during the day, a full battery the next morning." = "Tagsüber schnell wieder da, am nächsten Morgen noch volle Batterie.";
 "Quit" = "Beenden";
 "Quit ClamStop" = "ClamStop beenden";
@@ -497,3 +496,5 @@
 "Screen lock" = "Bildschirmsperre";
 "Lock the screen when your Mac sleeps" = "Bildschirm sperren, wenn dein Mac in den Ruhezustand wechselt";
 "Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "Egal ob durch ClamStop oder macOS: Beim Aufwachen wird dein Passwort abgefragt. Bei „Jetzt in den Ruhezustand“ und „Jetzt in den Tiefschlaf“ erscheint zuerst eine Sekunde lang der Sperrbildschirm.";
+"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or run AI or video encoding tasks." = "Lege genau fest, wie dein MacBook in den Ruhezustand wechselt, wenn du den Deckel schließt, einen externen Bildschirm anschließt oder KI- oder Videokodierungsaufgaben laufen lässt.";
+"Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Lege genau fest, wie dein MacBook in den Ruhezustand wechselt, wenn du den Deckel schließt oder einen externen Bildschirm anschließt.";

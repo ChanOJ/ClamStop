@@ -217,7 +217,10 @@ struct AboutTab: View {
                 .font(.title.bold())
             Text("Version \(version)")
                 .foregroundStyle(.secondary)
-            Text("Puts your MacBook to sleep when you close the lid, even with a screen plugged in, or keeps it awake when you choose.")
+            // The Store edition has no AI agents or watched apps.
+            Text(Edition.current.hasBackgroundService
+                 ? "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or run AI or video encoding tasks."
+                 : "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen.")
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 4)

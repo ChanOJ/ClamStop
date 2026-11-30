@@ -236,7 +236,6 @@
 "Power management" = "Gestion de l’alimentation";
 "Privacy Policy" = "Politique de confidentialité";
 "Problem" = "Problème";
-"Puts your MacBook to sleep when you close the lid, even with a screen plugged in, or keeps it awake when you choose." = "Met votre MacBook en veille quand vous fermez le capot, même avec un écran branché, ou le maintient en éveil quand vous le souhaitez.";
 "Quick wake-ups during the day, a full battery the next morning." = "Réveil rapide dans la journée, batterie pleine le lendemain matin.";
 "Quit" = "Quitter";
 "Quit ClamStop" = "Quitter ClamStop";
@@ -497,3 +496,5 @@
 "Screen lock" = "Verrouillage de l’écran";
 "Lock the screen when your Mac sleeps" = "Verrouiller l’écran quand votre Mac se met en veille";
 "Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "Quelle que soit la cause, ClamStop ou macOS : votre mot de passe est demandé au réveil. Avec « Suspendre l’activité » et « Mettre en hibernation », l’écran de verrouillage s’affiche d’abord une seconde.";
+"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or run AI or video encoding tasks." = "Réglez finement la mise en veille de votre MacBook quand vous fermez le capot, branchez un écran externe ou lancez des tâches d’IA ou d’encodage vidéo.";
+"Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Réglez finement la mise en veille de votre MacBook quand vous fermez le capot ou branchez un écran externe.";
