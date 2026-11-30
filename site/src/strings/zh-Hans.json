@@ -21,6 +21,7 @@
   "hero.title.video": "导出视频，完成后 Mac 进入睡眠。",
   "hero.title.battery": "收起几天，电量依然充足。",
   "hero.download": "下载 ClamStop",
+  "hero.download.short": "下载",
   "hero.source": "查看源代码",
   "hero.requirements": "macOS 14 Sonoma 或更高版本 · Apple 芯片与 Intel · 免费开源（MIT）",
 
@@ -32,7 +33,7 @@
   "shot.settings.alt": "ClamStop 设置窗口的“通用”标签页：使用电池时，即使连接了显示器，合盖也会让 Mac 睡眠，15 分钟后休眠；下方是菜单栏设置。",
   "shot.settings.caption": "满足各种需求的设置。",
 
-  "features.title": "功能",
+  "features.title": "功能示例",
   "features.clamshell.title": "连接显示器也能睡眠",
   "features.clamshell.text": "无论连接了什么设备，即使正在播放音频或某个 App 要求保持唤醒，合盖都会让 Mac 进入睡眠。不会强制退出任何 App。",
   "features.hibernate.title": "延时休眠",

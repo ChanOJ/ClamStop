@@ -21,6 +21,7 @@
   "hero.title.video": "Exportez une vidéo. Votre Mac se met en veille quand c'est fini.",
   "hero.title.battery": "Rangez-le quelques jours. La batterie reste chargée.",
   "hero.download": "Télécharger ClamStop",
+  "hero.download.short": "Télécharger",
   "hero.source": "Voir le code source",
   "hero.requirements": "macOS 14 Sonoma ou ultérieur · Puce Apple et Intel · Gratuit et open source (MIT)",
 
@@ -32,7 +33,7 @@
   "shot.settings.alt": "Fenêtre des réglages de ClamStop, onglet Général : sur batterie, fermer le capot met le Mac en veille même avec un écran branché, et il passe en hibernation après 15 minutes ; en dessous, les réglages de la barre des menus.",
   "shot.settings.caption": "Des réglages pour convenir à tous les besoins.",
 
-  "features.title": "Fonctions",
+  "features.title": "Exemples de fonctionnalités",
   "features.clamshell.title": "La veille, même avec un écran branché",
   "features.clamshell.text": "Fermer le capot met le Mac en veille, quels que soient les appareils branchés, même si du son est en lecture ou qu'une app lui demande de rester en éveil. Aucune app n'est forcée à quitter.",
   "features.hibernate.title": "Hibernation différée",

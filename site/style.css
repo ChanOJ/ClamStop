@@ -208,6 +208,9 @@ section { scroll-margin-top: 1rem; }
 .button.primary { border-color: var(--button); background: var(--button); color: var(--on-button); }
 .button.primary:hover { border-color: var(--button-hover); background: var(--button-hover); }
 
+/* The two buttons under the lead: one label each, shorter on narrow screens. */
+.button .narrow { display: none; }
+
 .why { display: flex; flex-wrap: wrap; align-items: center; gap: 0 3rem; }
 .why .text { flex: 1 1 18rem; }
 .why .shot { flex: 0 1 440px; }
@@ -240,6 +243,13 @@ section { scroll-margin-top: 1rem; }
 .cards h3 { margin: 0 0 0.5rem; }
 .cards p { margin: 0; color: var(--muted); }
 
+/* A card's title fills its line: balancing would break it early. */
+.cards h3 { text-wrap: wrap; }
+
+/* More room before the titles from the editions on. */
+#editions h2, #editions ~ section h2 { margin-top: 3.75rem; }
+#editions ~ section h3 { margin-top: 2.25rem; }
+
 .editions > li { display: flex; flex-direction: column; }
 .editions .actions { margin: auto 0 0; padding-top: 0.75rem; color: inherit; }
 .editions ul { color: var(--muted); }
@@ -268,6 +278,8 @@ section > details > summary { padding-block: 0.85rem; }
 .site-footer li { margin: 0; }
 .site-footer a { color: var(--muted); }
 .site-footer p { margin: 0; }
+.site-footer .coffee { margin-top: 1rem; }
+.site-footer .coffee a { color: var(--text); }
 
 /* Narrow screens: tighter spacing and smaller text, to scroll less. The menu takes its own line,
    so the language menu sits at the end of the brand line. */
@@ -283,4 +295,10 @@ section > details > summary { padding-block: 0.85rem; }
   h2 { margin-top: 2rem; font-size: 1.2rem; }
   h3 { font-size: 1rem; }
   .lead { font-size: 1rem; }
+  #editions h2, #editions ~ section h2 { margin-top: 3rem; }
+  /* Two buttons of the same width, together as wide as the text. */
+  .actions.pair { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .actions.pair .button { display: grid; place-items: center; padding-inline: 0.5rem; text-align: center; }
+  .actions.pair .wide { display: none; }
+  .actions.pair .narrow { display: inline; }
 }

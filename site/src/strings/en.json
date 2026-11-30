@@ -21,6 +21,7 @@
   "hero.title.video": "Export a video. Your Mac sleeps when it's done.",
   "hero.title.battery": "Put it away for days. The battery stays charged.",
   "hero.download": "Download ClamStop",
+  "hero.download.short": "Download",
   "hero.source": "View the source",
   "hero.requirements": "macOS 14 Sonoma or later · Apple silicon and Intel · Free and open source (MIT)",
 
@@ -32,7 +33,7 @@
   "shot.settings.alt": "ClamStop settings window, General tab: on battery, closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 15 minutes; menu bar settings below.",
   "shot.settings.caption": "Settings to suit every need.",
 
-  "features.title": "Features",
+  "features.title": "Feature examples",
   "features.clamshell.title": "Sleep, even with a screen plugged in",
   "features.clamshell.text": "Closing the lid puts the Mac to sleep, whatever is connected, even while audio plays or an app asks it to stay awake. No app is force-quit.",
   "features.hibernate.title": "Delayed hibernation",
