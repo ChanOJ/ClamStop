@@ -137,7 +137,6 @@ main > section { padding-block: 3rem; scroll-margin-top: 1rem; }
   box-shadow: var(--shadow);
 }
 .shot figcaption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted); }
-.shot-menu { margin-top: 2.5rem; }
 
 .cards {
   display: grid;

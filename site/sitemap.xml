@@ -109,4 +109,58 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://chanoj.github.io/ClamStop/ja/help/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chanoj.github.io/ClamStop/zh-Hans/help/"/>
   </url>
+  <url>
+    <loc>https://chanoj.github.io/ClamStop/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chanoj.github.io/ClamStop/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chanoj.github.io/ClamStop/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chanoj.github.io/ClamStop/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chanoj.github.io/ClamStop/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chanoj.github.io/ClamStop/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chanoj.github.io/ClamStop/zh-Hans/privacy/"/>
+  </url>
+  <url>
+    <loc>https://chanoj.github.io/ClamStop/de/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chanoj.github.io/ClamStop/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chanoj.github.io/ClamStop/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chanoj.github.io/ClamStop/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chanoj.github.io/ClamStop/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chanoj.github.io/ClamStop/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chanoj.github.io/ClamStop/zh-Hans/privacy/"/>
+  </url>
+  <url>
+    <loc>https://chanoj.github.io/ClamStop/es/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chanoj.github.io/ClamStop/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chanoj.github.io/ClamStop/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chanoj.github.io/ClamStop/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chanoj.github.io/ClamStop/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chanoj.github.io/ClamStop/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chanoj.github.io/ClamStop/zh-Hans/privacy/"/>
+  </url>
+  <url>
+    <loc>https://chanoj.github.io/ClamStop/fr/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chanoj.github.io/ClamStop/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chanoj.github.io/ClamStop/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chanoj.github.io/ClamStop/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chanoj.github.io/ClamStop/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chanoj.github.io/ClamStop/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chanoj.github.io/ClamStop/zh-Hans/privacy/"/>
+  </url>
+  <url>
+    <loc>https://chanoj.github.io/ClamStop/ja/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chanoj.github.io/ClamStop/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chanoj.github.io/ClamStop/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chanoj.github.io/ClamStop/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chanoj.github.io/ClamStop/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chanoj.github.io/ClamStop/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chanoj.github.io/ClamStop/zh-Hans/privacy/"/>
+  </url>
+  <url>
+    <loc>https://chanoj.github.io/ClamStop/zh-Hans/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chanoj.github.io/ClamStop/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chanoj.github.io/ClamStop/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chanoj.github.io/ClamStop/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chanoj.github.io/ClamStop/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chanoj.github.io/ClamStop/ja/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chanoj.github.io/ClamStop/zh-Hans/privacy/"/>
+  </url>
 </urlset>

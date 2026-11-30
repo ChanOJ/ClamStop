@@ -60,12 +60,12 @@
     <section class="hero wrap">
       <img class="app-icon" src="../img/icon-256.png" width="128" height="128" alt="">
       <h1>ふたを閉じる。Macがスリープする。</h1>
-      <p class="lead">ClamStopは、外部ディスプレイを接続していても、ふたを閉じるとMacBookをスリープさせ、選んだ時間の経過後にハイバネーションに移行させるメニューバーアプリです。</p>
+      <p class="lead">ClamStopは、外部ディスプレイを接続していても、ふたを閉じるとMacBookをスリープさせ、選んだ時間の経過後にハイバネーションに移行させるメニューバーアプリです。必要なときはスリープを防止することもできます。</p>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest">ClamStopをダウンロード</a>
         <a class="button" href="https://github.com/ChanOJ/ClamStop">ソースコードを見る</a>
       </p>
-      <p class="fine">macOS 14 Sonoma以降 · AppleシリコンとIntel · オープンソース（MIT） · 初期バージョン（0.x）</p>
+      <p class="fine">macOS 14 Sonoma以降 · AppleシリコンとIntel · 無料のオープンソース（MIT）</p>
     </section>
 
     <section id="why" class="why wrap" aria-labelledby="why-title">
@@ -87,22 +87,21 @@
     <section id="features" class="wrap" aria-labelledby="features-title">
       <h2 id="features-title">機能</h2>
       <ul class="cards">
-        <li><h3>クラムシェルモードでもスリープ</h3><p>ディスプレイ、キーボード、電源アダプタの接続にかかわらず、ふたを閉じるとMacがスリープします。</p></li>
-        <li><h3>アプリに妨げられない</h3><p>音声の再生中や、アプリがスリープを妨げようとしていても、ふたを閉じればMacはスリープします。アプリが強制終了されることはありません。</p></li>
-        <li><h3>時間差ハイバネーション</h3><p>すぐに、スリープから5分〜4時間後に、またはハイバネーションしない、から選べます。ハイバネーション中のMacはバッテリーを消費しません。</p></li>
-        <li><h3>必要なときはスリープ防止</h3><p>メニューバーから、5分〜8時間、指定の時刻まで、またはオフにするまで、ふたを閉じた状態でもMacのスリープを防げます。</p></li>
-        <li><h3>AIエージェントと作業中のアプリ</h3><p>AIエージェントや選んだアプリの作業中はスリープせず、終わったらスリープできます。Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI向けのフックがあります。現時点で動作確認済みなのはClaude Codeのみです。</p></li>
-        <li><h3>ルール</h3><p>電源アダプタ、外部ディスプレイ、時刻に応じて、ふたを閉じたときの動作を決められます。</p></li>
-        <li><h3>保護機能</h3><p>Macが非常に熱くなったとき、電源アダプタが外されたとき、バッテリーが少なくなったときは、ふたを閉じた状態のスリープ防止が終了します。</p></li>
-        <li><h3>スリープの履歴と状態チェック</h3><p>Macがいつスリープし、いつなぜ復帰したか、何がスリープを妨げているか、ClamStopの動作を妨げる可能性があるものを確認できます。</p></li>
-        <li><h3>プライベートでオープン</h3><p>アカウントもトラッキングもデータ収集もありません。ソースコードはすべてMITライセンスで公開されています。</p></li>
+        <li><h3>ディスプレイを接続していてもスリープ</h3><p>何を接続していても、音声の再生中やアプリがスリープを妨げようとしているときでも、ふたを閉じればMacはスリープします。アプリが強制終了されることはありません。</p></li>
+        <li><h3>時間差ハイバネーション</h3><p>スリープから5分〜4時間後、すぐに、またはハイバネーションしない、から選べ、バッテリー使用時は別の設定にもできます。バッテリー残量が少ないときに、すぐハイバネーションさせることもできます。</p></li>
+        <li><h3>必要なときはスリープ防止</h3><p>メニューバーから、5分〜8時間、指定の時刻まで、またはオフにするまで、ふたを閉じた状態でもスリープを防げます。終了前の通知で30分延長できます。</p></li>
+        <li><h3>AIエージェントと作業中のアプリ</h3><p>AIエージェントや、選んだアプリ・コマンドの作業中はスリープせず、終わったらスリープできます。Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI向けのフックがあります。現時点で動作確認済みなのはClaude Codeのみです。</p></li>
+        <li><h3>ルール</h3><p>電源アダプタ、外部ディスプレイ、時刻、曜日に応じて、ふたを閉じたときにスリープする、スリープしない、macOSの動作に従う、を決められます。</p></li>
+        <li><h3>保護機能</h3><p>ふたを閉じた状態では、Macが非常に熱くなるか、バッテリー残量が少なくなると（デフォルトは20%未満）、スリープ防止が終了します。電源アダプタを必須にする、最長時間を決める、画面をロックすることもできます。</p></li>
+        <li><h3>何が起きたかわかる</h3><p>スリープの履歴で、いつスリープし、いつなぜ復帰したか、消費したバッテリーを確認できます。長いスリープのあとにレポートを受け取ることもできます。何がスリープを妨げているか、ClamStopの動作を妨げる可能性があるものもわかります。</p></li>
+        <li><h3>すぐに操作</h3><p>メニューの“今すぐスリープ”と“今すぐハイバネーション”は、どのアプリからでも⌃⌘Sと⇧⌃⌘Sで実行できます。メニューバーのアイコンは選択も非表示もできます。日本語、英語、ドイツ語、スペイン語、フランス語、簡体字中国語に対応しています。</p></li>
+        <li><h3>プライベートでオープン</h3><p>アカウントもトラッキングもデータ収集もありません。通信するのはGitHubでアップデートを確認するときだけです。ソースコードはすべてMITライセンスで公開されています。</p></li>
       </ul>
-      
     </section>
 
     <section id="editions" class="wrap" aria-labelledby="editions-title">
       <h2 id="editions-title">2つのエディション</h2>
-      <p>ClamStopは公開中です。Mac App Store向けの小さなエディション、ClamStop Lightは後日公開します。</p>
+      <p>どちらも無料です。GitHubからダウンロードするClamStopは全機能を備えています。Mac App Store向けのClamStop Liteは、App Storeのアプリに許される範囲で動作します。</p>
       <ul class="cards editions">
         <li>
           <h3>ClamStop</h3>
@@ -110,19 +109,24 @@
           <ul>
             <li>ふたを閉じるとスリープ（クラムシェルモードを含む）</li>
             <li>時間差ハイバネーションでバッテリーを節約</li>
-            <li>オープンソース（MIT）</li>
+            <li>ふたを閉じた状態のスリープ防止は、バッテリー使用時も可能</li>
+            <li>AIエージェントや選んだアプリの作業中はスリープしない</li>
+            <li>オープンソース（MIT）、自動アップデート対応</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest">ClamStopをダウンロード</a></p>
         </li>
         <li>
-          <h3>ClamStop Light</h3>
+          <h3>ClamStop Lite</h3>
           <p>基本機能を、Mac App Storeから。</p>
           <ul>
             <li>ふたを閉じるとスリープ（クラムシェルモードを含む）</li>
-            <li>ハイバネーションなし</li>
+            <li>スリープ防止、ルール、安全機能、スリープの履歴</li>
+            <li>ふたを閉じた状態でスリープを防げるのは、電源アダプタと外部ディスプレイの接続時のみ</li>
+            <li>ハイバネーション、AIエージェント、アプリの監視はなし</li>
             <li>App Storeでインストールとアップデート</li>
           </ul>
-          <p class="actions fine">後日公開</p>
+          <p class="actions"><span class="fine">Mac App Storeで近日公開</span></p>
+          <p class="fine"><a href="help/">ヘルプ</a> · <a href="privacy/">プライバシーポリシー</a></p>
         </li>
       </ul>
     </section>
@@ -134,17 +138,16 @@
       <h3>寄付について</h3>
       <ul>
         <li>寄付は贈与です。機能が追加されることはなく、優先サポート、名前の掲載、その他の見返りもありません。</li>
-        <li>寄付はClamStopを開発する会社に支払われ、Apple Developerアカウントの費用と開発時間に充てられます。</li>
+        <li>寄付はClamStopを開発する会社MACH 73に支払われ、Apple Developerアカウントの費用と開発時間に充てられます。</li>
         <li>税控除用の領収書は発行しません。寄付は税控除の対象外です。</li>
         <li>支払いはStripeが同社の規約に基づいて処理します。ClamStopが支払い情報を目にすることはありません。</li>
         <li>返金を希望する場合は、Stripeの領収書に記載の連絡先にお問い合わせください。</li>
       </ul>
     </section>
 
-
     <section id="install" class="wrap narrow" aria-labelledby="install-title">
       <h2 id="install-title">インストール</h2>
-      <p>以下はGitHubからダウンロードするClamStopの手順です。ClamStop LightはMac App Storeからインストールします。</p>
+      <p>以下はGitHubからダウンロードするClamStopの手順です。ClamStop LiteはMac App Storeからインストールします。</p>
       <h3>動作環境</h3>
       <ul>
         <li>macOS 14 Sonoma以降。</li>
@@ -158,7 +161,7 @@
         <li>“アプリケーション”フォルダからClamStopを開きます。</li>
         <li>バックグラウンドサービスを許可します。<strong>システム設定 &gt; 一般 &gt; ログイン項目と機能拡張</strong>（macOS 14では<strong>ログイン項目</strong>）で<strong>ClamStop</strong>のスイッチをオンにして認証します。</li>
       </ol>
-      <p>リリースはAppleのDeveloper IDで署名され、Appleの公証を受けています。 ClamStopは自動でアップデートできます。自動確認するかどうかを尋ね、メニューには“アップデートを確認…”があります。</p>
+      <p>リリースはAppleのDeveloper IDで署名され、Appleの公証を受けています。 ClamStopは1日1回アップデートを確認します（オフにできます）。メニューの“アップデートを確認…”からも確認できます。</p>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest">ClamStopをダウンロード</a>
         <a href="https://github.com/ChanOJ/ClamStop/releases">すべてのリリースとチェックサム</a>
@@ -169,20 +172,29 @@
       <h2 id="faq-title">よくある質問</h2>
       <details>
         <summary>ふたを閉じて作業したいときは？</summary>
-        <p>ClamStopメニューの“スリープ防止”を必要な時間だけ選ぶか、デスク環境向けのルールを追加するか、設定で“ふたを閉じたら”を“macOSの動作に従う”にします。</p>
+        <p>ClamStopメニューの“スリープ防止”を必要な時間だけ選ぶか、デスク環境向けのルールを追加するか（初回設定では“ディスプレイ接続時はスリープしない”も選べます）、設定で“ふたを閉じたら”を“macOSの動作に従う”にします。</p>
       </details>
       <details>
         <summary>Macを復帰させるには？</summary>
         <p>ふたを開けるかキーを押します。ハイバネーションのあとは、ディスクからメモリを読み戻すため数秒長くかかります。</p>
       </details>
       <details>
+        <summary>Macがスリープしない、または早くスリープするのはなぜですか？</summary>
+        <p><strong>診断</strong>タブの<strong>Macのスリープを妨げているもの</strong>には、自動スリープを妨げているものが一覧表示されます。同じタブのスリープの履歴では、いつスリープし、いつなぜ復帰したかを確認できます。ClamStopはアプリの実行中のみ機能します。</p>
+      </details>
+      <details>
         <summary>なぜバックグラウンドサービスが必要ですか？</summary>
         <p>Macをハイバネーションさせたり、ふたを閉じた状態でスリープを防いだりするには管理者権限が必要です。小さなバックグラウンドサービスがその部分を担当し、macOSが承認を求めます。ClamStopをアンインストールすると、スリープ設定はデフォルトに戻ります。</p>
+        <p>スイッチがオンなのにClamStopが待機したままの場合は、設定の<strong>バックグラウンドサービスを再インストール</strong>をクリックし、macOSに求められたらスイッチをもう一度オンにします。</p>
       </details>
       <details>
         <summary>ClamStopはデータを収集しますか？</summary>
-        <p>いいえ。アカウントも解析機能もありません。アプリが自ら接続するのは、自動確認を許可した場合や“アップデートを確認…”を選んだ場合のアップデート確認のためのGitHubだけで、Macの情報は送信しません。問題レポートは、ご自身で送信しない限りMacの外に出ません。</p>
+        <p>いいえ。アカウントも解析機能もありません。アプリが自ら接続するのは、1日1回のアップデート確認のためのGitHubだけで（オフにできます）、Macの情報は送信しません。問題レポートは、ご自身で送信しない限りMacの外に出ません。</p>
         <p>このWebサイトはCookieを使わず、スクリプトを実行せず、第三者のコンテンツも読み込みません。GitHub Pagesでホストされており、GitHubはセキュリティ目的でアクセス元のIPアドレスを記録します。</p>
+      </details>
+      <details>
+        <summary>問題を報告するには？</summary>
+        <p><strong>診断</strong>タブは、ClamStopの動作を妨げる可能性があるものを確認し、対処方法を示します。問題を報告するには、そこにある<strong>GitHubで報告…</strong>または<strong>メールで報告…</strong>を使います。送信前にレポートを確認できます。</p>
       </details>
       <details>
         <summary>オープンソースですか？</summary>
@@ -202,8 +214,8 @@
 
   <footer>
     <div class="wrap">
-      <p><a href="https://github.com/ChanOJ/ClamStop">ソースコード</a> · <a href="https://github.com/ChanOJ/ClamStop/issues">問題を報告</a> · <a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE">MITライセンス</a> · <a href="#support">支援</a> · <a href="help/">ヘルプ</a></p>
-      <p>Cookieもトラッカーもありません。</p>
+      <p><a href="https://github.com/ChanOJ/ClamStop">ソースコード</a> · <a href="https://github.com/ChanOJ/ClamStop/issues">問題を報告</a> · <a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE">MITライセンス</a> · <a href="#support">支援</a></p>
+      <p>発行元：<a href="https://www.mach73.eu/en/">MACH 73</a> Cookieもトラッカーもありません。</p>
       <p>ClamStopは独立したプロジェクトで、Apple Inc.とは関係ありません。Mac、MacBook、macOS、App StoreはApple Inc.の商標です。</p>
     </div>
   </footer>

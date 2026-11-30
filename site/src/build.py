@@ -5,9 +5,10 @@ Standard library only. Run from anywhere:
 
     python3 site/src/build.py
 
-Reads site/src/{template,help,404}.html and site/src/strings/<lang>.json, writes site/index.html,
-site/<lang>/index.html, the help page of each language (help/), site/404.html, site/sitemap.xml, site/robots.txt, and extracts the
-icons of site/img/ from Resources/AppIcon.icns. See site/src/README.md.
+Reads site/src/{template,help,privacy,404}.html and site/src/strings/<lang>.json, writes
+site/index.html, site/<lang>/index.html, the help and privacy pages of each language (help/,
+privacy/), site/404.html, site/sitemap.xml and site/robots.txt, and extracts the icons of
+site/img/ from Resources/AppIcon.icns. See site/src/README.md.
 """
 
 import html
@@ -27,6 +28,13 @@ REPO_URL = "https://github.com/ChanOJ/ClamStop"
 DEFAULT_LANG = "en"
 # Stripe Payment Link, same as Links.donation in the app and the link in README.md.
 DONATION_URL = "https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200"
+# ClamStop Lite on the Mac App Store. Empty until it is on sale: the page then says "coming soon".
+APP_STORE_URL = ""
+# Contact of the help and privacy pages, same as Links.reportEmail in the app.
+CONTACT_EMAIL = "clamstop.bmm1z@passmail.net"
+PUBLISHER_URL = "https://www.mach73.eu/"
+# Pages every language has: the home page ("") and one folder per template of this name.
+SUBPAGES = ("help", "privacy")
 
 # Pixel size of the PNG to extract -> icns entry that holds it.
 ICONS = {64: b"ic12", 256: b"ic08"}
@@ -101,7 +109,7 @@ def page_path(lang):
 
 
 def language_links(languages, page=""):
-    """`page`: the folder of the page below each language ("" or "help/")."""
+    """`page`: the folder of the page below each language ("", "help/" or "privacy/")."""
     links = [
         f'<link rel="alternate" hreflang="{code}" href="{BASE_URL}{page_path(code)}{page}">'
         for code in languages
@@ -158,7 +166,7 @@ def check_local_files(page, folder):
 
 def sitemap(languages):
     urls = []
-    for page in ("", "help/"):
+    for page in ("", *(f"{name}/" for name in SUBPAGES)):
         for code in languages:
             alternates = "".join(
                 f'\n    <xhtml:link rel="alternate" hreflang="{other}" '
@@ -190,7 +198,7 @@ def main():
     extract_icons()
     template = (SRC / "template.html").read_text(encoding="utf-8")
     not_found = (SRC / "404.html").read_text(encoding="utf-8")
-    help_template = (SRC / "help.html").read_text(encoding="utf-8")
+    subpages = {name: (SRC / f"{name}.html").read_text(encoding="utf-8") for name in SUBPAGES}
 
     written = []
     for lang, strings in languages.items():
@@ -207,6 +215,9 @@ def main():
             "@download": f"{REPO_URL}/releases/latest",
             "@releases": f"{REPO_URL}/releases",
             "@donation": DONATION_URL,
+            "@contact": CONTACT_EMAIL,
+            # The publisher's site is in French and English.
+            "@publisher": f"{PUBLISHER_URL}{'fr' if lang == 'fr' else 'en'}/",
             "@url": f"{BASE_URL}{page_path(lang)}",
             "@og_image": f"{BASE_URL}{og_image}",
             "@og_width": str(og_width),
@@ -214,17 +225,20 @@ def main():
             "@hreflang": language_links(languages),
             "@switcher": language_switcher(languages, lang, prefix),
         }
-        for token, name, key in (
-            ("@shot_settings", "settings", "shot.settings"),
-            ("@shot_menu", "menu", "shot.menu"),
-        ):
-            variables[token] = screenshot(
-                name, lang, prefix, strings[f"{key}.alt"], strings[f"{key}.caption"]
-            )
+        variables["@shot_settings"] = screenshot(
+            "settings", lang, prefix, strings["shot.settings.alt"], strings["shot.settings.caption"]
+        )
+        # Both are marked as used: only one shows, depending on APP_STORE_URL.
+        variables["@store"] = (
+            f'<a class="button primary" href="{APP_STORE_URL}">'
+            f'{html.escape(strings["editions.lite.button"])}</a>'
+            if APP_STORE_URL
+            else f'<span class="fine">{html.escape(strings["editions.lite.soon"])}</span>'
+        )
 
         used = {"lang.name", "lang.switcher", "og.tagline",
                 "shot.settings.alt", "shot.settings.caption",
-                "shot.menu.alt", "shot.menu.caption"}
+                "editions.lite.button", "editions.lite.soon"}
         page = render(template, strings, variables, used)
         pages = {"index.html": page}
         # GitHub Pages serves a single 404.html, from the root of the site.
@@ -232,11 +246,15 @@ def main():
         if lang == DEFAULT_LANG:
             pages["404.html"] = error_page
 
-        help_variables = variables | {
-            "@hreflang": language_links(languages, "help/"),
-            "@switcher": language_switcher(languages, lang, f"{prefix}../", "help/"),
-        }
-        help_page = render(help_template, strings, help_variables, used)
+        sub_rendered = {}
+        for name, source in subpages.items():
+            page_variables = variables | {
+                "@prefix": f"{prefix}../",
+                "@url": f"{BASE_URL}{page_path(lang)}{name}/",
+                "@hreflang": language_links(languages, f"{name}/"),
+                "@switcher": language_switcher(languages, lang, f"{prefix}../", f"{name}/"),
+            }
+            sub_rendered[name] = render(source, strings, page_variables, used)
 
         unused = set(strings) - used
         if unused:
@@ -247,10 +265,11 @@ def main():
         for name, content in pages.items():
             written.append((content, folder))
             (folder / name).write_text(content, encoding="utf-8")
-        help_folder = folder / "help"
-        help_folder.mkdir(exist_ok=True)
-        written.append((help_page, help_folder))
-        (help_folder / "index.html").write_text(help_page, encoding="utf-8")
+        for name, content in sub_rendered.items():
+            subfolder = folder / name
+            subfolder.mkdir(exist_ok=True)
+            written.append((content, subfolder))
+            (subfolder / "index.html").write_text(content, encoding="utf-8")
         print(f"{lang}: {(folder / 'index.html').relative_to(SITE.parent)}")
 
     (SITE / "sitemap.xml").write_text(sitemap(languages), encoding="utf-8")

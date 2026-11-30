@@ -76,16 +76,15 @@
       <h2 id="features-title">{{features.title}}</h2>
       <ul class="cards">
         <li><h3>{{features.clamshell.title}}</h3><p>{{features.clamshell.text}}</p></li>
-        <li><h3>{{features.assertions.title}}</h3><p>{{features.assertions.text}}</p></li>
         <li><h3>{{features.hibernate.title}}</h3><p>{{features.hibernate.text}}</p></li>
         <li><h3>{{features.awake.title}}</h3><p>{{features.awake.text}}</p></li>
         <li><h3>{{features.agents.title}}</h3><p>{{features.agents.text}}</p></li>
         <li><h3>{{features.rules.title}}</h3><p>{{features.rules.text}}</p></li>
         <li><h3>{{features.safety.title}}</h3><p>{{features.safety.text}}</p></li>
         <li><h3>{{features.journal.title}}</h3><p>{{features.journal.text}}</p></li>
+        <li><h3>{{features.menu.title}}</h3><p>{{features.menu.text}}</p></li>
         <li><h3>{{features.private.title}}</h3><p>{{features.private.text}}</p></li>
       </ul>
-      {{@shot_menu}}
     </section>
 
     <section id="editions" class="wrap" aria-labelledby="editions-title">
@@ -98,19 +97,24 @@
           <ul>
             <li>{{editions.sleep}}</li>
             <li>{{editions.full.hibernation}}</li>
+            <li>{{editions.full.awake}}</li>
+            <li>{{editions.full.agents}}</li>
             <li>{{editions.full.source}}</li>
           </ul>
           <p class="actions"><a class="button primary" href="{{@download}}">{{hero.download}}</a></p>
         </li>
         <li>
-          <h3>ClamStop Light</h3>
-          <p>{{editions.light.text}}</p>
+          <h3>ClamStop Lite</h3>
+          <p>{{editions.lite.text}}</p>
           <ul>
             <li>{{editions.sleep}}</li>
-            <li>{{editions.light.hibernation}}</li>
-            <li>{{editions.light.source}}</li>
+            <li>{{editions.lite.features}}</li>
+            <li>{{editions.lite.awake}}</li>
+            <li>{{editions.lite.without}}</li>
+            <li>{{editions.lite.store}}</li>
           </ul>
-          <p class="actions fine">{{editions.light.soon}}</p>
+          <p class="actions">{{@store}}</p>
+          <p class="fine"><a href="help/">{{editions.lite.help}}</a> · <a href="privacy/">{{editions.lite.privacy}}</a></p>
         </li>
       </ul>
     </section>
@@ -128,7 +132,6 @@
         <li>{{support.terms.refund}}</li>
       </ul>
     </section>
-
 
     <section id="install" class="wrap narrow" aria-labelledby="install-title">
       <h2 id="install-title">{{install.title}}</h2>
@@ -164,13 +167,22 @@
         <p>{{faq.wake.a}}</p>
       </details>
       <details>
+        <summary>{{faq.sleep.q}}</summary>
+        <p>{{faq.sleep.a_html}}</p>
+      </details>
+      <details>
         <summary>{{faq.service.q}}</summary>
         <p>{{faq.service.a}}</p>
+        <p>{{faq.service.stuck_html}}</p>
       </details>
       <details>
         <summary>{{faq.privacy.q}}</summary>
         <p>{{faq.privacy.app}}</p>
         <p>{{faq.privacy.site}}</p>
+      </details>
+      <details>
+        <summary>{{faq.report.q}}</summary>
+        <p>{{faq.report.a_html}}</p>
       </details>
       <details>
         <summary>{{faq.source.q}}</summary>
@@ -190,8 +202,8 @@
 
   <footer>
     <div class="wrap">
-      <p><a href="{{@repo}}">{{footer.repo}}</a> · <a href="{{@repo}}/issues">{{footer.issues}}</a> · <a href="{{@repo}}/blob/main/LICENSE">{{footer.license}}</a> · <a href="#support">{{footer.support}}</a> · <a href="help/">{{footer.help}}</a></p>
-      <p>{{footer.privacy}}</p>
+      <p><a href="{{@repo}}">{{footer.repo}}</a> · <a href="{{@repo}}/issues">{{footer.issues}}</a> · <a href="{{@repo}}/blob/main/LICENSE">{{footer.license}}</a> · <a href="#support">{{footer.support}}</a></p>
+      <p>{{footer.publisher_html}} {{footer.privacy}}</p>
       <p>{{footer.apple}}</p>
     </div>
   </footer>
