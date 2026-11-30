@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>ClamStop: close the lid and your MacBook sleeps</title>
   <meta name="description" content="Open source menu bar app for macOS: closing the lid puts your MacBook to sleep, even with an external display connected, then hibernates it after a delay.">
@@ -33,6 +33,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
   <link rel="apple-touch-icon" href="img/icon-256.png">
   <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -126,22 +127,7 @@
             <li>Installed and updated by the App Store</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://apps.apple.com/">Download ClamStop Lite</a></p>
-          <p class="fine"><a href="help/">Help</a> · <a href="privacy/">Privacy policy</a></p>
         </li>
-      </ul>
-    </section>
-
-    <section id="support" class="wrap" aria-labelledby="support-title">
-      <h2 id="support-title">Support ClamStop</h2>
-      <p>ClamStop is free, with every feature, and stays free. If it is useful to you, you can buy its developer a coffee.</p>
-      <p class="actions"><a class="button" href="https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200">Buy me a coffee</a></p>
-      <h3>About donations</h3>
-      <ul>
-        <li>A donation is a gift: it unlocks no feature and gives no priority support, listing or other benefit in return.</li>
-        <li>Donations go to MACH 73, the company of ClamStop&#x27;s developer, and help pay for the Apple developer and AI accounts, and thank them for the time spent on the app.</li>
-        <li>No tax receipt is issued: donations are not tax-deductible.</li>
-        <li>Payments are handled by Stripe, under its own terms. ClamStop never sees your payment details.</li>
-        <li>To ask for a refund, use the contact details on your Stripe receipt.</li>
       </ul>
     </section>
 
@@ -168,6 +154,20 @@
       </p>
     </section>
 
+    <section id="support" class="wrap" aria-labelledby="support-title">
+      <h2 id="support-title">Support ClamStop</h2>
+      <p>ClamStop is free, with every feature, and stays free. If it is useful to you, you can buy its developer a coffee.</p>
+      <p class="actions"><a class="button" href="https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.2a2.8 2.8 0 0 1 0 5.6H16.4M7.5 3.5v3M10.5 3.5v3M13.5 3.5v3"/></svg>Buy me a coffee</a></p>
+      <h3>About donations</h3>
+      <ul>
+        <li>A donation is a gift: it unlocks no feature and gives no priority support, listing or other benefit in return.</li>
+        <li>Donations go to MACH 73, the company of ClamStop&#x27;s developer, and help pay for the Apple developer and AI accounts, and thank them for the time spent on the app.</li>
+        <li>No tax receipt is issued: donations are not tax-deductible.</li>
+        <li>Payments are handled by Stripe, under its own terms. ClamStop never sees your payment details.</li>
+        <li>To ask for a refund, use the contact details on your Stripe receipt.</li>
+      </ul>
+    </section>
+
     <section id="faq" class="wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">Questions and answers</h2>
       <details>
@@ -190,7 +190,7 @@
       <details>
         <summary>Does ClamStop collect any data?</summary>
         <p>No. The app has no account and no analytics. By itself it only connects to GitHub, once a day, to check for updates (you can turn this off), and sends nothing about your Mac. A problem report leaves your Mac only if you send it yourself.</p>
-        <p>This website sets no cookies and loads nothing from third parties; its only script displays the contact address. It is hosted on GitHub Pages, and GitHub logs the IP addresses of visitors for security purposes.</p>
+        <p>This website sets no cookies and loads nothing from third parties. Its only script keeps the language you choose in your browser (local storage), and displays the contact address. It is hosted on GitHub Pages, and GitHub logs the IP addresses of visitors for security purposes.</p>
       </details>
       <details>
         <summary>How do I report a problem?</summary>

@@ -24,8 +24,14 @@ Before that, check that a stable release exists (the download buttons point to i
 Lite button leads to the App Store's home until it is on sale: then set `APP_STORE_URL` in
 `build.py` to its product page and run the workflow.
 
-The contact address of the help and privacy pages is assembled in the browser by `mail.js`, the
-only script of the site: never write it as such in a template or a string.
+`site.js` is the only script of the site (no cookie, nothing sent):
+
+- English is the default address (`/`, `help/`, `privacy/`): it leads to the language last chosen
+  in the menu (local storage), else to the browser's, among those of the site. Addresses of a
+  language (`fr/`...) are shown as asked.
+- The language menu closes on a click elsewhere and on Escape.
+- It assembles the contact address of the help and privacy pages: never write that address as such
+  in a template or a string.
 
 `help/` and `privacy/` are the pages behind **Help** and **Privacy Policy** in ClamStop Lite (the
 Mac App Store edition), and its App Store support and privacy URLs: no download or donation link

@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>ClamStop：合上盖子，MacBook 即进入睡眠</title>
   <meta name="description" content="开源的 macOS 菜单栏 App：即使连接了外接显示器，合盖也会让 MacBook 进入睡眠，并在一段时间后休眠。">
@@ -33,6 +33,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="../img/icon-64.png">
   <link rel="apple-touch-icon" href="../img/icon-256.png">
   <link rel="stylesheet" href="../style.css">
+  <script src="../site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -126,22 +127,7 @@
             <li>通过 App Store 安装和更新</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://apps.apple.com/">下载 ClamStop Lite</a></p>
-          <p class="fine"><a href="help/">帮助</a> · <a href="privacy/">隐私政策</a></p>
         </li>
-      </ul>
-    </section>
-
-    <section id="support" class="wrap" aria-labelledby="support-title">
-      <h2 id="support-title">支持 ClamStop</h2>
-      <p>ClamStop 全部功能免费，并将一直免费。如果它对你有用，可以请开发者喝杯咖啡。</p>
-      <p class="actions"><a class="button" href="https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200">请我喝杯咖啡</a></p>
-      <h3>关于捐款</h3>
-      <ul>
-        <li>捐款是一份赠与：不解锁任何功能，也不提供优先支持、署名或其他回报。</li>
-        <li>捐款归 ClamStop 开发者的公司 MACH 73 所有，用于支付 Apple 开发者账户和 AI 账户费用，并感谢开发者为 App 投入的时间。</li>
-        <li>不开具抵税收据：捐款不可抵税。</li>
-        <li>付款由 Stripe 按其自身条款处理。ClamStop 不会看到你的支付信息。</li>
-        <li>如需退款，请使用 Stripe 收据上的联系方式。</li>
       </ul>
     </section>
 
@@ -168,6 +154,20 @@
       </p>
     </section>
 
+    <section id="support" class="wrap" aria-labelledby="support-title">
+      <h2 id="support-title">支持 ClamStop</h2>
+      <p>ClamStop 全部功能免费，并将一直免费。如果它对你有用，可以请开发者喝杯咖啡。</p>
+      <p class="actions"><a class="button" href="https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.2a2.8 2.8 0 0 1 0 5.6H16.4M7.5 3.5v3M10.5 3.5v3M13.5 3.5v3"/></svg>请我喝杯咖啡</a></p>
+      <h3>关于捐款</h3>
+      <ul>
+        <li>捐款是一份赠与：不解锁任何功能，也不提供优先支持、署名或其他回报。</li>
+        <li>捐款归 ClamStop 开发者的公司 MACH 73 所有，用于支付 Apple 开发者账户和 AI 账户费用，并感谢开发者为 App 投入的时间。</li>
+        <li>不开具抵税收据：捐款不可抵税。</li>
+        <li>付款由 Stripe 按其自身条款处理。ClamStop 不会看到你的支付信息。</li>
+        <li>如需退款，请使用 Stripe 收据上的联系方式。</li>
+      </ul>
+    </section>
+
     <section id="faq" class="wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">常见问题</h2>
       <details>
@@ -190,7 +190,7 @@
       <details>
         <summary>ClamStop 会收集数据吗？</summary>
         <p>不会。App 没有账户，也没有分析统计。它自身只会每天连接一次 GitHub 检查更新（可关闭），并且不发送任何关于你 Mac 的信息。只有你亲自发送时，问题报告才会离开你的 Mac。</p>
-        <p>本网站不设置 Cookie，也不加载任何第三方内容；唯一的脚本用于显示联系邮箱。网站托管于 GitHub Pages，GitHub 出于安全目的记录访问的 IP 地址。</p>
+        <p>本网站不设置 Cookie，也不加载任何第三方内容。唯一的脚本将你选择的语言保存在浏览器中（本地存储），并显示联系邮箱。网站托管于 GitHub Pages，GitHub 出于安全目的记录访问的 IP 地址。</p>
       </details>
       <details>
         <summary>如何报告问题？</summary>

@@ -121,7 +121,7 @@ def language_links(languages, page=""):
 
 
 def obfuscated_email(email, at, dot):
-    """Reversed parts of an address, assembled in the browser by site/mail.js; spelled out for
+    """Reversed parts of an address, assembled in the browser by site/site.js; spelled out for
     pages shown without scripts."""
     user, domain = email.split("@")
     spelled = email.replace("@", f" ({at}) ").replace(".", f" ({dot}) ")
@@ -144,7 +144,7 @@ def language_switcher(languages, current, prefix, page=""):
             f'{html.escape(strings["lang.name"])}</a></li>'
         )
     label = html.escape(languages[current]["lang.switcher"])
-    # A drop-down that needs no script.
+    # A drop-down that opens without a script; site.js closes it and remembers the choice.
     return (
         f'<nav class="languages" aria-label="{label}"><details>'
         f'<summary>{html.escape(languages[current]["lang.name"])}</summary>'

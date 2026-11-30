@@ -106,7 +106,7 @@
   "faq.service.stuck_html": "Ist der Schalter aktiviert und ClamStop wartet trotzdem, klicke in den Einstellungen auf <strong>Hintergrunddienst neu installieren</strong> und aktiviere den Schalter dann einmal, falls macOS danach fragt.",
   "faq.privacy.q": "Sammelt ClamStop Daten?",
   "faq.privacy.app": "Nein. Die App hat keinen Account und keine Analyse. Von sich aus verbindet sie sich nur einmal täglich mit GitHub, um nach Updates zu suchen (abschaltbar), und sendet nichts über deinen Mac. Ein Problembericht verlässt deinen Mac nur, wenn du ihn selbst abschickst.",
-  "faq.privacy.site": "Diese Website setzt keine Cookies und lädt nichts von Dritten; ihr einziges Skript zeigt die Kontaktadresse an. Sie liegt auf GitHub Pages, und GitHub protokolliert aus Sicherheitsgründen die IP-Adressen der Seitenaufrufe.",
+  "faq.privacy.site": "Diese Website setzt keine Cookies und lädt nichts von Dritten. Ihr einziges Skript merkt sich die gewählte Sprache in deinem Browser (lokaler Speicher) und zeigt die Kontaktadresse an. Sie liegt auf GitHub Pages, und GitHub protokolliert aus Sicherheitsgründen die IP-Adressen der Seitenaufrufe.",
   "faq.report.q": "Wie melde ich ein Problem?",
   "faq.report.a_html": "Der Tab <strong>Diagnose</strong> prüft, was ClamStop am Funktionieren hindern könnte, und sagt, was zu tun ist. Um ein Problem zu melden, nutze dort <strong>Auf GitHub melden …</strong> oder <strong>Per E-Mail melden …</strong>: Du liest den Bericht, bevor du ihn abschickst.",
   "faq.source.q": "Ist ClamStop Open Source?",

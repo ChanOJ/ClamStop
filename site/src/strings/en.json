@@ -106,7 +106,7 @@
   "faq.service.stuck_html": "If the switch is on and ClamStop still waits, click <strong>Reinstall Background Service</strong> in the settings, then turn the switch on once if macOS asks.",
   "faq.privacy.q": "Does ClamStop collect any data?",
   "faq.privacy.app": "No. The app has no account and no analytics. By itself it only connects to GitHub, once a day, to check for updates (you can turn this off), and sends nothing about your Mac. A problem report leaves your Mac only if you send it yourself.",
-  "faq.privacy.site": "This website sets no cookies and loads nothing from third parties; its only script displays the contact address. It is hosted on GitHub Pages, and GitHub logs the IP addresses of visitors for security purposes.",
+  "faq.privacy.site": "This website sets no cookies and loads nothing from third parties. Its only script keeps the language you choose in your browser (local storage), and displays the contact address. It is hosted on GitHub Pages, and GitHub logs the IP addresses of visitors for security purposes.",
   "faq.report.q": "How do I report a problem?",
   "faq.report.a_html": "The <strong>Diagnostics</strong> tab checks what could stop ClamStop from working and says what to do. To report a problem, use <strong>Report on GitHub…</strong> or <strong>Report by Email…</strong> there: you read the report before sending it.",
   "faq.source.q": "Is it open source?",

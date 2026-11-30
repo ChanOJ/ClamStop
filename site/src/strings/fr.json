@@ -106,7 +106,7 @@
   "faq.service.stuck_html": "Si le bouton est activé et que ClamStop attend toujours, cliquez sur <strong>Réinstaller le service</strong> dans les réglages, puis activez le bouton une fois si macOS le demande.",
   "faq.privacy.q": "ClamStop collecte-t-il des données ?",
   "faq.privacy.app": "Non. L’app n’a ni compte ni mesure d’audience. D’elle-même, elle ne se connecte qu’à GitHub, une fois par jour, pour chercher des mises à jour (désactivable), et n’envoie rien sur votre Mac. Un rapport de problème ne quitte votre Mac que si vous l’envoyez.",
-  "faq.privacy.site": "Ce site ne dépose aucun cookie et ne charge rien de tiers ; son seul script affiche l’adresse de contact. Il est hébergé sur GitHub Pages, et GitHub journalise les adresses IP des visites à des fins de sécurité.",
+  "faq.privacy.site": "Ce site ne dépose aucun cookie et ne charge rien de tiers. Son seul script garde la langue choisie dans votre navigateur (stockage local) et affiche l’adresse de contact. Il est hébergé sur GitHub Pages, et GitHub journalise les adresses IP des visites à des fins de sécurité.",
   "faq.report.q": "Comment signaler un problème ?",
   "faq.report.a_html": "L’onglet <strong>Diagnostic</strong> vérifie ce qui pourrait empêcher ClamStop de fonctionner et indique quoi faire. Pour signaler un problème, utilisez-y <strong>Signaler sur GitHub…</strong> ou <strong>Signaler par e-mail…</strong> : vous lisez le rapport avant de l’envoyer.",
   "faq.source.q": "Est-il open source ?",

@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>ClamStop: cierra la tapa y tu MacBook entra en reposo</title>
   <meta name="description" content="App de código abierto para la barra de menús de macOS: al cerrar la tapa, tu MacBook entra en reposo, incluso con una pantalla externa, y después hiberna.">
@@ -33,6 +33,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="../img/icon-64.png">
   <link rel="apple-touch-icon" href="../img/icon-256.png">
   <link rel="stylesheet" href="../style.css">
+  <script src="../site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Ir al contenido</a>
@@ -126,22 +127,7 @@
             <li>Instalación y actualizaciones mediante el App Store</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://apps.apple.com/">Descargar ClamStop Lite</a></p>
-          <p class="fine"><a href="help/">Ayuda</a> · <a href="privacy/">Política de privacidad</a></p>
         </li>
-      </ul>
-    </section>
-
-    <section id="support" class="wrap" aria-labelledby="support-title">
-      <h2 id="support-title">Apoya ClamStop</h2>
-      <p>ClamStop es gratuito, con todas sus funciones, y seguirá siéndolo. Si te resulta útil, puedes invitar a un café a quien lo desarrolla.</p>
-      <p class="actions"><a class="button" href="https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200">Invítame a un café</a></p>
-      <h3>Sobre las donaciones</h3>
-      <ul>
-        <li>Una donación es un regalo: no desbloquea ninguna función ni da derecho a asistencia prioritaria, mención u otra contrapartida.</li>
-        <li>Las donaciones van a MACH 73, la empresa de quien desarrolla ClamStop: ayudan a pagar las cuentas de Apple Developer y de IA, y agradecen a esa persona el tiempo dedicado a la app.</li>
-        <li>No se emite certificado fiscal: las donaciones no son deducibles de impuestos.</li>
-        <li>Los pagos los gestiona Stripe, con sus propias condiciones. ClamStop nunca ve tus datos de pago.</li>
-        <li>Para pedir un reembolso, usa los datos de contacto de tu recibo de Stripe.</li>
       </ul>
     </section>
 
@@ -168,6 +154,20 @@
       </p>
     </section>
 
+    <section id="support" class="wrap" aria-labelledby="support-title">
+      <h2 id="support-title">Apoya ClamStop</h2>
+      <p>ClamStop es gratuito, con todas sus funciones, y seguirá siéndolo. Si te resulta útil, puedes invitar a un café a quien lo desarrolla.</p>
+      <p class="actions"><a class="button" href="https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.2a2.8 2.8 0 0 1 0 5.6H16.4M7.5 3.5v3M10.5 3.5v3M13.5 3.5v3"/></svg>Invítame a un café</a></p>
+      <h3>Sobre las donaciones</h3>
+      <ul>
+        <li>Una donación es un regalo: no desbloquea ninguna función ni da derecho a asistencia prioritaria, mención u otra contrapartida.</li>
+        <li>Las donaciones van a MACH 73, la empresa de quien desarrolla ClamStop: ayudan a pagar las cuentas de Apple Developer y de IA, y agradecen a esa persona el tiempo dedicado a la app.</li>
+        <li>No se emite certificado fiscal: las donaciones no son deducibles de impuestos.</li>
+        <li>Los pagos los gestiona Stripe, con sus propias condiciones. ClamStop nunca ve tus datos de pago.</li>
+        <li>Para pedir un reembolso, usa los datos de contacto de tu recibo de Stripe.</li>
+      </ul>
+    </section>
+
     <section id="faq" class="wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">Preguntas y respuestas</h2>
       <details>
@@ -190,7 +190,7 @@
       <details>
         <summary>¿Recopila datos ClamStop?</summary>
         <p>No. La app no tiene cuentas ni analíticas. Por sí sola solo se conecta a GitHub, una vez al día, para buscar actualizaciones (puedes desactivarlo), y no envía nada sobre tu Mac. Un informe de problema solo sale de tu Mac si lo envías tú.</p>
-        <p>Este sitio no usa cookies ni carga nada de terceros; su único script muestra la dirección de contacto. Está alojado en GitHub Pages, y GitHub registra las direcciones IP de las visitas por seguridad.</p>
+        <p>Este sitio no usa cookies ni carga nada de terceros. Su único script guarda el idioma elegido en tu navegador (almacenamiento local) y muestra la dirección de contacto. Está alojado en GitHub Pages, y GitHub registra las direcciones IP de las visitas por seguridad.</p>
       </details>
       <details>
         <summary>¿Cómo informo de un problema?</summary>
