@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>{{meta.title}}</title>
   <meta name="description" content="{{meta.description}}">
@@ -24,9 +24,12 @@
   <meta property="og:image:height" content="{{@og_height}}">
   <meta property="og:image:alt" content="{{meta.og_alt}}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" sizes="64x64" href="{{@prefix}}img/icon-64.png">
+  <link rel="icon" href="{{@prefix}}favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="{{@prefix}}img/icon-96.png">
   <link rel="apple-touch-icon" href="{{@prefix}}img/icon-256.png">
   <link rel="stylesheet" href="{{@prefix}}style.css">
+  <script src="{{@prefix}}site.js"></script>
+  <script type="application/ld+json">{{@structured_data}}</script>
 </head>
 <body>
   <a class="skip" href="#main">{{nav.skip}}</a>
@@ -76,16 +79,15 @@
       <h2 id="features-title">{{features.title}}</h2>
       <ul class="cards">
         <li><h3>{{features.clamshell.title}}</h3><p>{{features.clamshell.text}}</p></li>
-        <li><h3>{{features.assertions.title}}</h3><p>{{features.assertions.text}}</p></li>
         <li><h3>{{features.hibernate.title}}</h3><p>{{features.hibernate.text}}</p></li>
         <li><h3>{{features.awake.title}}</h3><p>{{features.awake.text}}</p></li>
         <li><h3>{{features.agents.title}}</h3><p>{{features.agents.text}}</p></li>
         <li><h3>{{features.rules.title}}</h3><p>{{features.rules.text}}</p></li>
         <li><h3>{{features.safety.title}}</h3><p>{{features.safety.text}}</p></li>
         <li><h3>{{features.journal.title}}</h3><p>{{features.journal.text}}</p></li>
+        <li><h3>{{features.menu.title}}</h3><p>{{features.menu.text}}</p></li>
         <li><h3>{{features.private.title}}</h3><p>{{features.private.text}}</p></li>
       </ul>
-      {{@shot_menu}}
     </section>
 
     <section id="editions" class="wrap" aria-labelledby="editions-title">
@@ -98,39 +100,28 @@
           <ul>
             <li>{{editions.sleep}}</li>
             <li>{{editions.full.hibernation}}</li>
+            <li>{{editions.full.awake}}</li>
+            <li>{{editions.full.agents}}</li>
             <li>{{editions.full.source}}</li>
           </ul>
           <p class="actions"><a class="button primary" href="{{@download}}">{{hero.download}}</a></p>
         </li>
         <li>
-          <h3>ClamStop Light</h3>
-          <p>{{editions.light.text}}</p>
+          <h3>ClamStop Lite</h3>
+          <p>{{editions.lite.text}}</p>
           <ul>
             <li>{{editions.sleep}}</li>
-            <li>{{editions.light.hibernation}}</li>
-            <li>{{editions.light.source}}</li>
+            <li>{{editions.lite.features}}</li>
+            <li>{{editions.lite.awake}}</li>
+            <li>{{editions.lite.without}}</li>
+            <li>{{editions.lite.store}}</li>
           </ul>
-          <p class="actions fine">{{editions.light.soon}}</p>
+          <p class="actions"><a class="button primary" href="{{@appstore}}">{{editions.lite.button}}</a></p>
         </li>
       </ul>
     </section>
 
-    <section id="support" class="wrap narrow" aria-labelledby="support-title">
-      <h2 id="support-title">{{support.title}}</h2>
-      <p>{{support.intro}}</p>
-      <p class="actions"><a class="button" href="{{@donation}}">{{support.button}}</a></p>
-      <h3>{{support.terms.title}}</h3>
-      <ul>
-        <li>{{support.terms.gift}}</li>
-        <li>{{support.terms.recipient}}</li>
-        <li>{{support.terms.receipt}}</li>
-        <li>{{support.terms.payment}}</li>
-        <li>{{support.terms.refund}}</li>
-      </ul>
-    </section>
-
-
-    <section id="install" class="wrap narrow" aria-labelledby="install-title">
+    <section id="install" class="wrap" aria-labelledby="install-title">
       <h2 id="install-title">{{install.title}}</h2>
       <p>{{install.scope}}</p>
       <h3>{{requirements.title}}</h3>
@@ -153,7 +144,21 @@
       </p>
     </section>
 
-    <section id="faq" class="wrap narrow" aria-labelledby="faq-title">
+    <section id="support" class="wrap" aria-labelledby="support-title">
+      <h2 id="support-title">{{support.title}}</h2>
+      <p>{{support.intro}}</p>
+      <p class="actions"><a class="button" href="{{@donation}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.2a2.8 2.8 0 0 1 0 5.6H16.4M7.5 3.5v3M10.5 3.5v3M13.5 3.5v3"/></svg>{{support.button}}</a></p>
+      <h3>{{support.terms.title}}</h3>
+      <ul>
+        <li>{{support.terms.gift}}</li>
+        <li>{{support.terms.recipient}}</li>
+        <li>{{support.terms.receipt}}</li>
+        <li>{{support.terms.payment}}</li>
+        <li>{{support.terms.refund}}</li>
+      </ul>
+    </section>
+
+    <section id="faq" class="wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">{{faq.title}}</h2>
       <details>
         <summary>{{faq.clamshell.q}}</summary>
@@ -164,13 +169,22 @@
         <p>{{faq.wake.a}}</p>
       </details>
       <details>
+        <summary>{{faq.sleep.q}}</summary>
+        <p>{{faq.sleep.a_html}}</p>
+      </details>
+      <details>
         <summary>{{faq.service.q}}</summary>
         <p>{{faq.service.a}}</p>
+        <p>{{faq.service.stuck_html}}</p>
       </details>
       <details>
         <summary>{{faq.privacy.q}}</summary>
         <p>{{faq.privacy.app}}</p>
         <p>{{faq.privacy.site}}</p>
+      </details>
+      <details>
+        <summary>{{faq.report.q}}</summary>
+        <p>{{faq.report.a_html}}</p>
       </details>
       <details>
         <summary>{{faq.source.q}}</summary>
@@ -190,8 +204,8 @@
 
   <footer>
     <div class="wrap">
-      <p><a href="{{@repo}}">{{footer.repo}}</a> · <a href="{{@repo}}/issues">{{footer.issues}}</a> · <a href="{{@repo}}/blob/main/LICENSE">{{footer.license}}</a> · <a href="#support">{{footer.support}}</a> · <a href="help/">{{footer.help}}</a></p>
-      <p>{{footer.privacy}}</p>
+      <p><a href="{{@repo}}">{{footer.repo}}</a> · <a href="{{@repo}}/issues">{{footer.issues}}</a> · <a href="{{@repo}}/blob/main/LICENSE">{{footer.license}}</a></p>
+      <p>{{footer.publisher_html}} {{footer.privacy}}</p>
       <p>{{footer.apple}}</p>
     </div>
   </footer>

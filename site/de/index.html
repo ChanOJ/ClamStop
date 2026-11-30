@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>ClamStop: Deckel zu, und dein MacBook ruht</title>
-  <meta name="description" content="Open-Source-App für die macOS-Menüleiste: Beim Zuklappen wechselt dein MacBook in den Ruhezustand, auch mit externem Bildschirm, und nach einer Weile in den Tiefschlaf.">
+  <title>ClamStop: Deckel zu, MacBook im Ruhezustand</title>
+  <meta name="description" content="Kostenlose Open-Source-App für macOS: Deckel zu, und dein MacBook geht auch im Clamshell-Modus mit externem Bildschirm in den Ruhezustand.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1222">
@@ -23,16 +23,19 @@
   <meta property="og:site_name" content="ClamStop">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://chanoj.github.io/ClamStop/de/">
-  <meta property="og:title" content="ClamStop: Deckel zu, und dein MacBook ruht">
-  <meta property="og:description" content="Open-Source-App für die macOS-Menüleiste: Beim Zuklappen wechselt dein MacBook in den Ruhezustand, auch mit externem Bildschirm, und nach einer Weile in den Tiefschlaf.">
+  <meta property="og:title" content="ClamStop: Deckel zu, MacBook im Ruhezustand">
+  <meta property="og:description" content="Kostenlose Open-Source-App für macOS: Deckel zu, und dein MacBook geht auch im Clamshell-Modus mit externem Bildschirm in den Ruhezustand.">
   <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-de.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ClamStop: Deckel zu, und dein Mac ruht.">
+  <meta property="og:image:alt" content="ClamStop: Deckel zu, Mac im Ruhezustand.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" sizes="64x64" href="../img/icon-64.png">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png">
   <link rel="apple-touch-icon" href="../img/icon-256.png">
   <link rel="stylesheet" href="../style.css">
+  <script src="../site.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "Kostenlose Open-Source-App für macOS: Deckel zu, und dein MacBook geht auch im Clamshell-Modus mit externem Bildschirm in den Ruhezustand.", "url": "https://chanoj.github.io/ClamStop/de/", "inLanguage": "de", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-de-light.png"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -52,7 +55,7 @@
           <li><a href="https://github.com/ChanOJ/ClamStop">GitHub</a></li>
         </ul>
       </nav>
-      <nav class="languages" aria-label="Sprache"><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../de/" lang="de" hreflang="de" aria-current="page">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></nav>
+      <nav class="languages" aria-label="Sprache"><details><summary>Deutsch</summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../de/" lang="de" hreflang="de" aria-current="page">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
     </div>
   </header>
 
@@ -60,12 +63,12 @@
     <section class="hero wrap">
       <img class="app-icon" src="../img/icon-256.png" width="128" height="128" alt="">
       <h1>Deckel zu. Dein Mac geht in den Ruhezustand.</h1>
-      <p class="lead">ClamStop ist eine Menüleisten-App, die ein MacBook beim Zuklappen in den Ruhezustand versetzt, auch mit angeschlossenem externem Bildschirm, und nach der gewählten Zeit in den Tiefschlaf.</p>
+      <p class="lead">ClamStop ist eine Menüleisten-App, die ein MacBook beim Zuklappen in den Ruhezustand versetzt, auch mit angeschlossenem externem Bildschirm, und nach der gewählten Zeit in den Tiefschlaf. Sie hält den Mac auch wach, wenn du es willst.</p>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest">ClamStop laden</a>
         <a class="button" href="https://github.com/ChanOJ/ClamStop">Quellcode ansehen</a>
       </p>
-      <p class="fine">macOS 14 Sonoma oder neuer · Apple Chips und Intel · Open Source (MIT) · Frühe Version (0.x)</p>
+      <p class="fine">macOS 14 Sonoma oder neuer · Apple Chips und Intel · Kostenlos und Open Source (MIT)</p>
     </section>
 
     <section id="why" class="why wrap" aria-labelledby="why-title">
@@ -87,22 +90,21 @@
     <section id="features" class="wrap" aria-labelledby="features-title">
       <h2 id="features-title">Funktionen</h2>
       <ul class="cards">
-        <li><h3>Ruhezustand auch im Clamshell-Modus</h3><p>Beim Zuklappen wechselt der Mac in den Ruhezustand, ob Bildschirm, Tastatur oder Netzteil angeschlossen sind oder nicht.</p></li>
-        <li><h3>Keine App hält ihn wach</h3><p>Der Mac ruht beim Zuklappen, auch wenn Audio läuft oder eine App ihn wach halten will. Keine App wird zwangsweise beendet.</p></li>
-        <li><h3>Verzögerter Tiefschlaf</h3><p>Tiefschlaf sofort, nach 5 Minuten bis 4 Stunden Ruhezustand oder nie. Im Tiefschlaf zieht der Mac keinen Strom aus der Batterie.</p></li>
-        <li><h3>Wach bleiben, wenn du es brauchst</h3><p>Halte den Mac aus der Menüleiste 5 Minuten bis 8 Stunden wach, bis zu einer Uhrzeit oder bis du es ausschaltest, auch bei geschlossenem Deckel.</p></li>
-        <li><h3>KI-Agenten und arbeitende Apps</h3><p>Der Mac kann wach bleiben, solange KI-Agenten oder ausgewählte Apps arbeiten, und dann ruhen. Hooks gibt es für Claude Code, Codex, Gemini CLI, Antigravity, Cursor und GitHub Copilot CLI; bisher wurde nur Claude Code getestet.</p></li>
-        <li><h3>Regeln</h3><p>Lege je nach Netzteil, externem Bildschirm und Uhrzeit fest, was das Zuklappen bewirkt.</p></li>
-        <li><h3>Schutzfunktionen</h3><p>Das Wachbleiben bei geschlossenem Deckel endet, wenn der Mac sehr heiß wird, das Netzteil getrennt wird oder die Batterie zur Neige geht.</p></li>
-        <li><h3>Ruheprotokoll und Systemprüfung</h3><p>Sieh, wann der Mac geruht hat, wann und warum er aufgewacht ist, was ihn wach hält und was ClamStop am Funktionieren hindern könnte.</p></li>
-        <li><h3>Privat und offen</h3><p>Kein Account, kein Tracking, keine Datensammlung. Der gesamte Quellcode ist öffentlich, unter der MIT-Lizenz.</p></li>
+        <li><h3>Ruhezustand, auch mit Bildschirm</h3><p>Beim Zuklappen wechselt der Mac in den Ruhezustand, egal was angeschlossen ist, auch wenn Audio läuft oder eine App ihn wach halten will. Keine App wird zwangsweise beendet.</p></li>
+        <li><h3>Verzögerter Tiefschlaf</h3><p>Nach 5 Minuten bis 4 Stunden Ruhezustand, sofort oder nie, auf Wunsch mit eigener Wahl im Batteriebetrieb. Bei niedrigem Batteriestand kann ClamStop auch sofort in den Tiefschlaf wechseln.</p></li>
+        <li><h3>Wach bleiben, wenn du es brauchst</h3><p>Aus der Menüleiste: 5 Minuten bis 8 Stunden, bis zu einer Uhrzeit oder bis du es ausschaltest, auch bei geschlossenem Deckel. Vor dem Ende bietet eine Erinnerung 30 Minuten mehr an.</p></li>
+        <li><h3>KI-Agenten und arbeitende Apps</h3><p>Der Mac kann wach bleiben, solange KI-Agenten, ausgewählte Apps oder Befehle arbeiten, und danach in den Ruhezustand wechseln. Hooks gibt es für Claude Code, Codex, Gemini CLI, Antigravity, Cursor und GitHub Copilot CLI; bisher wurde nur Claude Code getestet.</p></li>
+        <li><h3>Regeln</h3><p>Ruhezustand, wach bleiben oder wie macOS: Lege fürs Zuklappen fest, was je nach Netzteil, externem Bildschirm, Uhrzeit und Wochentag passiert.</p></li>
+        <li><h3>Schutzfunktionen</h3><p>Bei geschlossenem Deckel beendet ein sehr heißer Mac oder ein niedriger Batteriestand (standardmäßig unter 20 %) das Wachbleiben. Du kannst auch das Netzteil voraussetzen, eine längste Wachzeit festlegen oder den Bildschirm sperren, wenn der Deckel schließt oder der Mac in den Ruhezustand wechselt.</p></li>
+        <li><h3>Wissen, was passiert ist</h3><p>Das Ruheprotokoll zeigt, wann der Mac im Ruhezustand war, wann und warum er aufgewacht ist und wie viel Batterie er verbraucht hat; nach langem Ruhezustand kann ein Bericht folgen. Sieh, was ihn wach hält und was ClamStop am Funktionieren hindern könnte.</p></li>
+        <li><h3>Schnell zur Hand</h3><p>„Jetzt in den Ruhezustand“ und „Jetzt in den Tiefschlaf“ (mit Rückfrage) im Menü oder in jeder App mit ⌃⌘S und ⇧⌃⌘S. Wähle das Menüleistensymbol oder blende es aus. Auf Deutsch, Englisch, Spanisch, Französisch, Japanisch und vereinfachtem Chinesisch.</p></li>
+        <li><h3>Privat und offen</h3><p>Kein Account, kein Tracking, keine Datensammlung: ClamStop geht nur online, um auf GitHub nach Updates zu suchen. Der gesamte Quellcode ist öffentlich, unter der MIT-Lizenz.</p></li>
       </ul>
-      
     </section>
 
     <section id="editions" class="wrap" aria-labelledby="editions-title">
       <h2 id="editions-title">Zwei Editionen</h2>
-      <p>ClamStop ist jetzt verfügbar. ClamStop Light, eine kleinere Edition für den Mac App Store, folgt später.</p>
+      <p>Beide sind kostenlos. ClamStop von GitHub hat alle Funktionen. ClamStop Lite für den Mac App Store kann, was eine App aus dem App Store darf.</p>
       <ul class="cards editions">
         <li>
           <h3>ClamStop</h3>
@@ -110,41 +112,30 @@
           <ul>
             <li>Ruhezustand beim Zuklappen, auch im Clamshell-Modus</li>
             <li>Verzögerter Tiefschlaf schont die Batterie</li>
-            <li>Open Source (MIT)</li>
+            <li>Wach bleiben bei geschlossenem Deckel, auch im Batteriebetrieb</li>
+            <li>KI-Agenten und ausgewählte Apps halten ihn wach, solange sie arbeiten</li>
+            <li>Open Source (MIT), aktualisiert sich selbst</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest">ClamStop laden</a></p>
         </li>
         <li>
-          <h3>ClamStop Light</h3>
+          <h3>ClamStop Lite</h3>
           <p>Das Wesentliche, aus dem Mac App Store.</p>
           <ul>
             <li>Ruhezustand beim Zuklappen, auch im Clamshell-Modus</li>
-            <li>Kein Tiefschlaf</li>
+            <li>Wach bleiben, Regeln, Schutzfunktionen und Ruheprotokoll</li>
+            <li>Bleibt bei geschlossenem Deckel nur mit Netzteil und externem Bildschirm wach</li>
+            <li>Kein Tiefschlaf, keine KI-Agenten oder überwachten Apps</li>
             <li>Installation und Updates über den App Store</li>
           </ul>
-          <p class="actions fine">Folgt später</p>
+          <p class="actions"><a class="button primary" href="https://apps.apple.com/">ClamStop Lite laden</a></p>
         </li>
       </ul>
     </section>
 
-    <section id="support" class="wrap narrow" aria-labelledby="support-title">
-      <h2 id="support-title">ClamStop unterstützen</h2>
-      <p>ClamStop ist kostenlos, mit allen Funktionen, und bleibt es. Wenn es dir nützt, kannst du der Person dahinter einen Kaffee spendieren.</p>
-      <p class="actions"><a class="button" href="https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200">Spendier einen Kaffee</a></p>
-      <h3>Über Spenden</h3>
-      <ul>
-        <li>Eine Spende ist ein Geschenk: Sie schaltet keine Funktion frei und bringt weder bevorzugten Support noch eine Nennung oder andere Gegenleistung.</li>
-        <li>Spenden gehen an das Unternehmen, das ClamStop entwickelt, und helfen, den Apple-Developer-Account und die Entwicklungszeit zu bezahlen.</li>
-        <li>Es wird keine Spendenquittung ausgestellt: Spenden sind nicht steuerlich absetzbar.</li>
-        <li>Zahlungen werden von Stripe zu dessen Bedingungen abgewickelt. ClamStop sieht deine Zahlungsdaten nie.</li>
-        <li>Für eine Erstattung nutze die Kontaktangaben auf deinem Stripe-Beleg.</li>
-      </ul>
-    </section>
-
-
-    <section id="install" class="wrap narrow" aria-labelledby="install-title">
+    <section id="install" class="wrap" aria-labelledby="install-title">
       <h2 id="install-title">Installation</h2>
-      <p>Diese Schritte gelten für ClamStop von GitHub. ClamStop Light wird über den Mac App Store installiert.</p>
+      <p>Diese Schritte gelten für ClamStop von GitHub. ClamStop Lite wird über den Mac App Store installiert.</p>
       <h3>Voraussetzungen</h3>
       <ul>
         <li>macOS 14 Sonoma oder neuer.</li>
@@ -158,31 +149,54 @@
         <li>Öffne ClamStop aus dem Ordner „Programme“.</li>
         <li>Erlaube den Hintergrunddienst: Aktiviere unter <strong>Systemeinstellungen &gt; Allgemein &gt; Anmeldeobjekte &amp; Erweiterungen</strong> (<strong>Anmeldeobjekte</strong> unter macOS 14) den Schalter bei <strong>ClamStop</strong> und authentifiziere dich.</li>
       </ol>
-      <p>Die Versionen sind mit einer Apple Developer ID signiert und von Apple notarisiert. ClamStop aktualisiert sich selbst: Es fragt, ob automatisch gesucht werden soll, und das Menü bietet „Nach Updates suchen …“.</p>
+      <p>Die Versionen sind mit einer Apple Developer ID signiert und von Apple notarisiert. ClamStop sucht einmal täglich nach Updates, was du abschalten kannst; das Menü bietet auch „Nach Updates suchen …“.</p>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest">ClamStop laden</a>
         <a href="https://github.com/ChanOJ/ClamStop/releases">Alle Versionen und Prüfsummen</a>
       </p>
     </section>
 
-    <section id="faq" class="wrap narrow" aria-labelledby="faq-title">
+    <section id="support" class="wrap" aria-labelledby="support-title">
+      <h2 id="support-title">ClamStop unterstützen</h2>
+      <p>ClamStop ist kostenlos, mit allen Funktionen, und bleibt es. Wenn es dir nützt, kannst du der Person dahinter einen Kaffee spendieren.</p>
+      <p class="actions"><a class="button" href="https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.2a2.8 2.8 0 0 1 0 5.6H16.4M7.5 3.5v3M10.5 3.5v3M13.5 3.5v3"/></svg>Spendier mir einen Kaffee</a></p>
+      <h3>Über Spenden</h3>
+      <ul>
+        <li>Eine Spende ist ein Geschenk: Sie schaltet keine Funktion frei und bringt weder bevorzugten Support noch eine Nennung oder andere Gegenleistung.</li>
+        <li>Spenden gehen an MACH 73, das Unternehmen der Person, die ClamStop entwickelt. Sie helfen, den Apple-Developer-Account und die KI-Accounts zu bezahlen, und danken dieser Person für die Zeit, die in die App fließt.</li>
+        <li>Es wird keine Spendenquittung ausgestellt: Spenden sind nicht steuerlich absetzbar.</li>
+        <li>Zahlungen werden von Stripe zu dessen Bedingungen abgewickelt. ClamStop sieht deine Zahlungsdaten nie.</li>
+        <li>Für eine Erstattung nutze die Kontaktangaben auf deinem Stripe-Beleg.</li>
+      </ul>
+    </section>
+
+    <section id="faq" class="wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">Fragen und Antworten</h2>
       <details>
         <summary>Und wenn ich mit geschlossenem Deckel arbeiten will?</summary>
-        <p>Wähle im ClamStop-Menü „Wach bleiben“ so lange wie nötig, füge eine Regel für deinen Schreibtisch hinzu oder stelle in den Einstellungen „Beim Schließen des Deckels“ auf „Wie macOS verfahren“.</p>
+        <p>Wähle im ClamStop-Menü „Wach bleiben“ so lange wie nötig, füge eine Regel für deinen Schreibtisch hinzu (der Einrichtungsassistent bietet „Wach bleiben, wenn ein Bildschirm angeschlossen ist“ an) oder stelle in den Einstellungen „Beim Schließen des Deckels“ auf „Wie macOS“.</p>
       </details>
       <details>
         <summary>Wie wecke ich den Mac auf?</summary>
         <p>Öffne den Deckel oder drücke eine Taste. Nach dem Tiefschlaf dauert das Aufwachen einige Sekunden länger, weil der Arbeitsspeicher vom Datenträger gelesen wird.</p>
       </details>
       <details>
+        <summary>Warum geht mein Mac nicht oder zu früh in den Ruhezustand?</summary>
+        <p><strong>Was hält meinen Mac wach?</strong> im Tab <strong>Diagnose</strong> zeigt, was den Mac vom automatischen Ruhezustand abhält. Das Ruheprotokoll im selben Tab zeigt, wann er im Ruhezustand war, wann und warum er aufgewacht ist. ClamStop funktioniert nur, solange die App läuft.</p>
+      </details>
+      <details>
         <summary>Warum braucht ClamStop einen Hintergrunddienst?</summary>
         <p>Den Mac in den Tiefschlaf zu versetzen oder bei geschlossenem Deckel wach zu halten, erfordert Administratorrechte. Diesen Teil übernimmt ein kleiner Hintergrunddienst, den macOS dich genehmigen lässt. Bei der Deinstallation von ClamStop stellt er die Standardeinstellungen für den Ruhezustand wieder her.</p>
+        <p>Ist der Schalter aktiviert und ClamStop wartet trotzdem, klicke in den Einstellungen im Tab <strong>App</strong> auf <strong>Hintergrunddienst neu installieren</strong> und aktiviere den Schalter dann einmal, falls macOS danach fragt.</p>
       </details>
       <details>
         <summary>Sammelt ClamStop Daten?</summary>
-        <p>Nein. Die App hat keinen Account und keine Analyse. Von sich aus verbindet sie sich nur mit GitHub, um nach Updates zu suchen, wenn du automatische Prüfungen erlaubst oder „Nach Updates suchen …“ wählst, und sendet nichts über deinen Mac. Ein Problembericht verlässt deinen Mac nur, wenn du ihn selbst abschickst.</p>
-        <p>Diese Website setzt keine Cookies, führt keine Skripte aus und lädt nichts von Dritten. Sie liegt auf GitHub Pages, und GitHub protokolliert aus Sicherheitsgründen die IP-Adressen der Seitenaufrufe.</p>
+        <p>Nein. Die App hat keinen Account und keine Analyse. Von sich aus verbindet sie sich nur einmal täglich mit GitHub, um nach Updates zu suchen (abschaltbar), und sendet nichts über deinen Mac. Ein Problembericht verlässt deinen Mac nur, wenn du ihn selbst abschickst.</p>
+        <p>Diese Website setzt keine Cookies und lädt nichts von Dritten. Ihr einziges Skript merkt sich die gewählte Sprache in deinem Browser (lokaler Speicher) und zeigt die Kontaktadresse an. Sie liegt auf GitHub Pages, und GitHub protokolliert aus Sicherheitsgründen die IP-Adressen der Seitenaufrufe.</p>
+      </details>
+      <details>
+        <summary>Wie melde ich ein Problem?</summary>
+        <p>Der Tab <strong>Diagnose</strong> prüft, was ClamStop am Funktionieren hindern könnte, und sagt, was zu tun ist. Um ein Problem zu melden, nutze dort <strong>Auf GitHub melden …</strong> oder <strong>Per E-Mail melden …</strong>: Du liest den Bericht, bevor du ihn abschickst.</p>
       </details>
       <details>
         <summary>Ist ClamStop Open Source?</summary>
@@ -191,7 +205,7 @@
       <details>
         <summary>Wie deinstalliere ich ClamStop?</summary>
         <ol>
-          <li>Öffne die ClamStop-Einstellungen (Menüleistensymbol &gt; <strong>Einstellungen …</strong>, oder öffne die App erneut aus dem Ordner „Programme“).</li>
+          <li>Öffne in den ClamStop-Einstellungen den Tab <strong>App</strong> (Menüleistensymbol &gt; <strong>Einstellungen …</strong>, oder öffne die App erneut aus dem Ordner „Programme“).</li>
           <li>Klicke auf <strong>ClamStop deinstallieren …</strong> und dann auf <strong>Deinstallieren</strong>. Die Standardeinstellungen für den Ruhezustand werden wiederhergestellt und der Hintergrunddienst entfernt.</li>
           <li>Bewege ClamStop aus dem Ordner „Programme“ in den Papierkorb.</li>
         </ol>
@@ -202,8 +216,8 @@
 
   <footer>
     <div class="wrap">
-      <p><a href="https://github.com/ChanOJ/ClamStop">Quellcode</a> · <a href="https://github.com/ChanOJ/ClamStop/issues">Problem melden</a> · <a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE">MIT-Lizenz</a> · <a href="#support">Unterstützen</a> · <a href="help/">Hilfe</a></p>
-      <p>Keine Cookies, keine Tracker.</p>
+      <p><a href="https://github.com/ChanOJ/ClamStop">Quellcode</a> · <a href="https://github.com/ChanOJ/ClamStop/issues">Problem melden</a> · <a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE">MIT-Lizenz</a></p>
+      <p>Herausgegeben von <a href="https://www.mach73.eu/en/">MACH 73</a>. Keine Cookies, keine Tracker.</p>
       <p>ClamStop ist ein unabhängiges Projekt und steht in keiner Verbindung zu Apple Inc. Mac, MacBook, macOS und App Store sind Marken von Apple Inc.</p>
     </div>
   </footer>

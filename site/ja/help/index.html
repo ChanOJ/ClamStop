@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>ClamStopヘルプ</title>
-  <meta name="description" content="ClamStopのヘルプ: ふたを閉じたときの動作、バックグラウンドサービス、スリープ防止、トラブルシューティング。">
+  <title>ClamStop Liteヘルプ</title>
+  <meta name="description" content="ClamStop Liteのヘルプ: ふたを閉じたときの動作、スリープ防止、トラブルシューティング、お問い合わせ。">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://chanoj.github.io/ClamStop/ja/help/">
   <link rel="alternate" hreflang="en" href="https://chanoj.github.io/ClamStop/help/">
@@ -17,40 +17,54 @@
   <link rel="alternate" hreflang="ja" href="https://chanoj.github.io/ClamStop/ja/help/">
   <link rel="alternate" hreflang="zh-Hans" href="https://chanoj.github.io/ClamStop/zh-Hans/help/">
   <link rel="alternate" hreflang="x-default" href="https://chanoj.github.io/ClamStop/help/">
-  <link rel="icon" type="image/png" sizes="64x64" href="../../img/icon-64.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ClamStop Lite">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://chanoj.github.io/ClamStop/ja/help/">
+  <meta property="og:title" content="ClamStop Liteヘルプ">
+  <meta property="og:description" content="ClamStop Liteのヘルプ: ふたを閉じたときの動作、スリープ防止、トラブルシューティング、お問い合わせ。">
+  <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-ja.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ClamStop: ふたを閉じれば、Macはスリープ。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png">
+  <link rel="apple-touch-icon" href="../../img/icon-256.png">
   <link rel="stylesheet" href="../../style.css">
+  <script src="../../site.js"></script>
 </head>
 <body>
   <main class="wrap narrow help">
-    <nav class="languages" aria-label="言語"><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja" aria-current="page">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></nav>
-    <h1><img src="../../img/icon-64.png" width="48" height="48" alt=""> ClamStopヘルプ</h1>
+    <nav class="languages" aria-label="言語"><details><summary>日本語</summary><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja" aria-current="page">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
+    <h1><img src="../../img/icon-64.png" width="48" height="48" alt=""> ClamStop Liteヘルプ</h1>
+    <p>ClamStop Liteは、ディスプレイを接続していてもふたを閉じるとMacBookをスリープさせ、必要なときはスリープを防止します。</p>
 
     <h2>ふたを閉じる</h2>
-    <p>設定の“一般”タブにある“ふたを閉じたら”で、ディスプレイを接続していてもスリープするか、macOS本来の動作にするかを選びます。“ハイバネーション”では、メモリをディスクに保存してバッテリー消費を止めるまでのスリープ時間を設定します。</p>
-
-    <h2>バックグラウンドサービス</h2>
-    <p>ClamStopにはバックグラウンドサービスが必要です。<strong>システム設定 &gt; 一般 &gt; ログイン項目と機能拡張</strong>（macOS 14では<strong>ログイン項目</strong>）で一度だけ許可します。<strong>ClamStop</strong>のスイッチをオンにして認証してください。</p>
-    <p>スイッチがオンなのにClamStopが待機したままの場合は、設定の<strong>バックグラウンドサービスを再インストール</strong>をクリックし、macOSに求められたらスイッチをもう一度オンにします。</p>
+    <p>設定の“一般”タブにある“ふたを閉じたら”で、“ディスプレイを接続していてもスリープ”か“macOSの動作に従う”を選びます。初回起動時または設定でスリープを選ぶまで、ClamStop Liteは何も強制しません。バッテリー使用時は別の設定にできます。</p>
 
     <h2>スリープ防止</h2>
-    <p>メニューの“スリープ防止”、ルール、AIエージェント、選んだアプリは、“安全”タブの制限の範囲内で、ふたを閉じたMacのスリープを防げます。</p>
+    <p>メニューの“スリープ防止”は、選んだ時間だけ自動スリープを防ぎます。ルールでは、電源アダプタ、外部ディスプレイ、時刻に応じて防げます。ふたを閉じた状態で有効なのは、電源アダプタと外部ディスプレイを接続しているときだけです。“安全”タブでは、熱や最長時間などの制限を設定します。</p>
 
     <h2>Macがスリープしない、または早くスリープする</h2>
-    <p>メニューの<strong>Macのスリープを妨げているもの…</strong>には、自動スリープを妨げているものが一覧表示されます。<strong>診断</strong>タブのスリープの履歴では、いつスリープし、いつなぜ復帰したかを確認できます。ClamStopはアプリの実行中のみ機能します。</p>
+    <p><strong>診断</strong>タブの<strong>Macのスリープを妨げているもの</strong>には、自動スリープを妨げているものが一覧表示され、スリープの履歴ではスリープと復帰の時刻を確認できます。ClamStop Liteは起動中のみ機能します。設定の<strong>アプリ</strong>タブで<strong>ログイン時に開く</strong>をオンにしてください。</p>
+
+    <h2>メニューバーのアイコンを非表示にした場合</h2>
+    <p>“アプリケーション”フォルダからClamStop Liteをもう一度開くと、設定ウインドウが表示されます。</p>
 
     <h2>状態チェックと問題の報告</h2>
-    <p><strong>診断</strong>タブは、ClamStopの動作を妨げる可能性があるものを確認し、対処方法を示します。問題を報告するには、そこにある<strong>GitHubで報告…</strong>または<strong>メールで報告…</strong>を使います。送信前にレポートを確認できます。</p>
+    <p><strong>診断</strong>タブは、ClamStop Liteの動作を妨げる可能性があるものを確認し、対処方法を示します。問題を報告するには、そこにある<strong>メールで報告…</strong>を使います。送信前にレポートを確認できます。</p>
 
     <h2>アンインストール</h2>
-    <ol>
-      <li>ClamStopの設定を開きます（メニューバーのアイコン &gt; <strong>設定…</strong>、または“アプリケーション”フォルダからアプリをもう一度開きます）。</li>
-      <li><strong>ClamStopをアンインストール…</strong>をクリックし、<strong>アンインストール</strong>をクリックします。スリープ設定がデフォルトに戻り、バックグラウンドサービスが削除されます。</li>
-      <li>“アプリケーション”フォルダのClamStopをゴミ箱に入れます。</li>
-    </ol>
+    <p>メニューからClamStop Liteを終了し、“アプリケーション”フォルダからゴミ箱に入れます。</p>
+
+    <h2>お問い合わせ</h2>
+    <p><a href="mailto:<span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (ドット) bmm1z (アットマーク) passmail (ドット) net</span>"><span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (ドット) bmm1z (アットマーク) passmail (ドット) net</span></a>までご連絡ください。ClamStop Liteの発行元はMACH 73です。</p>
   </main>
 
   <footer>
     <div class="wrap narrow">
+      <p><a href="../privacy/">プライバシーポリシー</a></p>
       <p>Cookieもトラッカーもありません。</p>
       <p>ClamStopは独立したプロジェクトで、Apple Inc.とは関係ありません。Mac、MacBook、macOS、App StoreはApple Inc.の商標です。</p>
     </div>

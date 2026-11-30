@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>ClamStop help</title>
-  <meta name="description" content="Help for ClamStop: what happens when the lid closes, the background service, staying awake and troubleshooting.">
+  <title>ClamStop Lite help</title>
+  <meta name="description" content="Help for ClamStop Lite: closing the lid, staying awake, troubleshooting and contact.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://chanoj.github.io/ClamStop/help/">
   <link rel="alternate" hreflang="en" href="https://chanoj.github.io/ClamStop/help/">
@@ -17,40 +17,54 @@
   <link rel="alternate" hreflang="ja" href="https://chanoj.github.io/ClamStop/ja/help/">
   <link rel="alternate" hreflang="zh-Hans" href="https://chanoj.github.io/ClamStop/zh-Hans/help/">
   <link rel="alternate" hreflang="x-default" href="https://chanoj.github.io/ClamStop/help/">
-  <link rel="icon" type="image/png" sizes="64x64" href="../img/icon-64.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ClamStop Lite">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://chanoj.github.io/ClamStop/help/">
+  <meta property="og:title" content="ClamStop Lite help">
+  <meta property="og:description" content="Help for ClamStop Lite: closing the lid, staying awake, troubleshooting and contact.">
+  <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ClamStop: close the lid, and your Mac sleeps.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png">
+  <link rel="apple-touch-icon" href="../img/icon-256.png">
   <link rel="stylesheet" href="../style.css">
+  <script src="../site.js"></script>
 </head>
 <body>
   <main class="wrap narrow help">
-    <nav class="languages" aria-label="Language"><ul><li><a href="../help/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></nav>
-    <h1><img src="../img/icon-64.png" width="48" height="48" alt=""> ClamStop help</h1>
+    <nav class="languages" aria-label="Language"><details><summary>English</summary><ul><li><a href="../help/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
+    <h1><img src="../img/icon-64.png" width="48" height="48" alt=""> ClamStop Lite help</h1>
+    <p>ClamStop Lite puts your MacBook to sleep when you close the lid, even with a screen plugged in, or keeps it awake when you choose.</p>
 
     <h2>Closing the lid</h2>
-    <p>In the settings, General tab, “When I close the lid” chooses between sleep, even with a screen plugged in, and what macOS does on its own. “Hibernate” sets how long the Mac sleeps before it saves its memory to disk and stops using the battery.</p>
-
-    <h2>Background service</h2>
-    <p>ClamStop needs its background service, approved once in <strong>System Settings &gt; General &gt; Login Items &amp; Extensions</strong> (<strong>Login Items</strong> on macOS 14): turn the <strong>ClamStop</strong> switch on and authenticate.</p>
-    <p>If the switch is on and ClamStop still waits, click <strong>Reinstall Background Service</strong> in the settings, then turn the switch on once if macOS asks.</p>
+    <p>In the settings, General tab, “When I close the lid” chooses between “Sleep, even with a screen plugged in” and “Do what macOS does”. ClamStop Lite forces nothing until you choose to sleep, at first launch or in the settings. Battery power can have its own settings.</p>
 
     <h2>Staying awake</h2>
-    <p>“Stay Awake” in the menu, rules, AI agents and chosen apps can keep the Mac awake with the lid closed, within the limits of the Safety tab. By default this only works on the power adapter.</p>
+    <p>“Stay Awake” in the menu keeps the Mac from sleeping on its own for the time you choose; rules do it according to the power adapter, an external screen or the time. With the lid closed, this works only with the power adapter and an external screen plugged in. The Safety tab sets limits, such as heat and a longest time.</p>
 
     <h2>The Mac does not sleep, or sleeps too soon</h2>
-    <p><strong>What Keeps My Mac Awake…</strong> in the menu lists what stops the Mac from sleeping on its own. The sleep journal, in the <strong>Diagnostics</strong> tab, shows when it slept, woke and why. ClamStop works only while the app runs.</p>
+    <p>In the <strong>Diagnostics</strong> tab, <strong>What keeps my Mac awake?</strong> lists what stops the Mac from sleeping on its own, and the sleep journal shows when it slept and woke. ClamStop Lite works only while it runs: turn on <strong>Open at login</strong> in the <strong>App</strong> tab of the settings.</p>
+
+    <h2>The menu bar icon is hidden</h2>
+    <p>Open ClamStop Lite again from the Applications folder: its settings window appears.</p>
 
     <h2>Health check and problem reports</h2>
-    <p>The <strong>Diagnostics</strong> tab checks what could stop ClamStop from working and says what to do. To report a problem, use <strong>Report on GitHub…</strong> or <strong>Report by Email…</strong> there: you read the report before sending it.</p>
+    <p>The <strong>Diagnostics</strong> tab checks what could stop ClamStop Lite from working and says what to do. To report a problem, use <strong>Report by Email…</strong> there: you read the report before sending it.</p>
 
     <h2>Uninstall</h2>
-    <ol>
-      <li>Open the ClamStop settings (menu bar icon &gt; <strong>Settings…</strong>, or open the app again from the Applications folder).</li>
-      <li>Click <strong>Uninstall ClamStop…</strong>, then <strong>Uninstall</strong>. The default sleep settings are restored and the background service is removed.</li>
-      <li>Move ClamStop from the Applications folder to the Trash.</li>
-    </ol>
+    <p>Quit ClamStop Lite from its menu, then move it from the Applications folder to the Trash.</p>
+
+    <h2>Contact</h2>
+    <p>Write to <a href="mailto:<span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (dot) bmm1z (at) passmail (dot) net</span>"><span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (dot) bmm1z (at) passmail (dot) net</span></a>. ClamStop Lite is published by MACH 73.</p>
   </main>
 
   <footer>
     <div class="wrap narrow">
+      <p><a href="../privacy/">Privacy policy</a></p>
       <p>No cookies, no trackers.</p>
       <p>ClamStop is an independent project, not affiliated with Apple Inc. Mac, MacBook, macOS and App Store are trademarks of Apple Inc.</p>
     </div>

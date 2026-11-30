@@ -1,7 +1,15 @@
 # Website
 
 Published at <https://chanoj.github.io/ClamStop/> by `.github/workflows/pages.yml`, which runs
-the generator and deploys `site/` (without `src/`) on every push to `main` that touches it.
+the generator and deploys `site/` (without `src/`) from `main`.
+
+## When it is published
+
+- **At each final release**: `release.yml` runs the Pages workflow once the GitHub Release is
+  out (not for release candidates). Before pushing the tag, merge the site changes: texts checked
+  against the app, screenshots and Open Graph images refreshed.
+- **At any other time**, such as a fix to the site: **Actions > Pages > Run workflow** on `main`.
+  Merging alone publishes nothing. Check first that `main` describes nothing unreleased.
 
 ## Going online
 
@@ -12,16 +20,29 @@ The site has been online since 2026-11-28. On a fork, or after switching it off,
    `PUBLISH_SITE`, value `true`.
 3. **Actions > Pages > Run workflow** on `main`.
 
-Before that, check that a stable release exists (the download buttons point to it). ClamStop Light
-is announced as coming later: add its App Store link in `template.html` once it is published.
+Before that, check that a stable release exists (the download buttons point to it). The ClamStop
+Lite button leads to the App Store's home until it is on sale: then set `APP_STORE_URL` in
+`build.py` to its product page and run the workflow.
 
-`help/` is the page behind **Help** in the app, the only web link of the Mac App Store edition:
-no download or donation link there, and no mention of another edition.
+`site.js` is the only script of the site (no cookie, nothing sent):
+
+- English is the default address (`/`, `help/`, `privacy/`): it leads to the language last chosen
+  in the menu (local storage), else to the browser's, among those of the site. Addresses of a
+  language (`fr/`...) are shown as asked.
+- The language menu closes on a click elsewhere and on Escape.
+- It assembles the contact address of the help and privacy pages: never write that address as such
+  in a template or a string.
+
+`help/` and `privacy/` are the pages behind **Help** and **Privacy Policy** in ClamStop Lite (the
+Mac App Store edition), and its App Store support and privacy URLs: no download or donation link
+there, no link to the home page or the publisher's site, and no mention of another edition. Help for
+ClamStop itself is in the questions of the home page. Update the date of `privacy.updated` with the
+policy.
 
 ## Edit
 
-Change `template.html`, `help.html`, `404.html`, `strings/*.json` or `../style.css`, then build
-and commit the generated files too:
+Change `template.html`, `help.html`, `privacy.html`, `404.html`, `strings/*.json` or
+`../style.css`, then build and commit the generated files too:
 
 ```bash
 python3 site/src/build.py
@@ -33,11 +54,19 @@ Preview:
 python3 -m http.server 3417 --directory site
 ```
 
+## Search engines
+
+Each page has its canonical address, `hreflang` links and Open Graph tags; the home pages also
+describe the app as `schema.org` structured data. The site lives below `chanoj.github.io`, so two
+things belong to that host's own repository (`ChanOJ/ChanOJ.github.io`): `robots.txt`, which
+names `sitemap.xml` (the copy here is ignored by search engines), and the icon shown in search
+results.
+
 ## Languages
 
-One `strings/<code>.json` per language (`en`, `de`, `es`, `fr`, `ja`, `zh-Hans`): a page and a help
-page in `site/<code>/` (English at the root), with the language switcher, `hreflang` links and
-sitemap entries. Keys ending in `_html` hold markup. The build fails on a missing or unused key.
+One `strings/<code>.json` per language of the app (`en`, `de`, `es`, `fr`, `ja`, `zh-Hans`): a home,
+a help and a privacy page in `site/<code>/` (English at the root), with the language switcher,
+`hreflang` links and sitemap entries. Keys ending in `_html` hold markup. The build fails on a missing or unused key.
 The 404 page stays in English. UI names quoted in the texts are those of the app's translations
 (`Sources/ClamStop/Localization`).
 
@@ -49,9 +78,9 @@ language) and `meta.og_locale`, add it to `scripts/screenshots.sh`, run it, then
 | File | Content |
 | --- | --- |
 | `settings-<code>-light.png`, `settings-<code>-dark.png` | Settings window, 2x pixels |
-| `menu-<code>-light.png`, `menu-<code>-dark.png` | Menu bar menu, 2x pixels (hidden while missing) |
 | `og-<code>.png` | Open Graph image (`og.tagline`) |
-| `icon-*.png` | Extracted from `Resources/AppIcon.icns` by the build: do not edit |
+| `icon-64.png`, `icon-256.png` | Extracted from `Resources/AppIcon.icns` by the build: do not edit |
+| `icon-96.png`, `../favicon.ico` | Favicons: `swift site/src/favicons.swift` after a change of icon |
 
 A missing localized image falls back to the English one. Refresh the settings screenshots and Open
 Graph images in every language with a local build (demonstration settings, no Screen Recording

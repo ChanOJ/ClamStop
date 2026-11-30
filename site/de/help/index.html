@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>ClamStop-Hilfe</title>
-  <meta name="description" content="Hilfe zu ClamStop: was beim Zuklappen passiert, der Hintergrunddienst, Wachbleiben und Fehlerbehebung.">
+  <title>ClamStop-Lite-Hilfe</title>
+  <meta name="description" content="Hilfe zu ClamStop Lite: Zuklappen, Wachbleiben, Fehlerbehebung und Kontakt.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://chanoj.github.io/ClamStop/de/help/">
   <link rel="alternate" hreflang="en" href="https://chanoj.github.io/ClamStop/help/">
@@ -17,40 +17,54 @@
   <link rel="alternate" hreflang="ja" href="https://chanoj.github.io/ClamStop/ja/help/">
   <link rel="alternate" hreflang="zh-Hans" href="https://chanoj.github.io/ClamStop/zh-Hans/help/">
   <link rel="alternate" hreflang="x-default" href="https://chanoj.github.io/ClamStop/help/">
-  <link rel="icon" type="image/png" sizes="64x64" href="../../img/icon-64.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ClamStop Lite">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://chanoj.github.io/ClamStop/de/help/">
+  <meta property="og:title" content="ClamStop-Lite-Hilfe">
+  <meta property="og:description" content="Hilfe zu ClamStop Lite: Zuklappen, Wachbleiben, Fehlerbehebung und Kontakt.">
+  <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-de.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ClamStop: Deckel zu, Mac im Ruhezustand.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png">
+  <link rel="apple-touch-icon" href="../../img/icon-256.png">
   <link rel="stylesheet" href="../../style.css">
+  <script src="../../site.js"></script>
 </head>
 <body>
   <main class="wrap narrow help">
-    <nav class="languages" aria-label="Sprache"><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de" aria-current="page">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></nav>
-    <h1><img src="../../img/icon-64.png" width="48" height="48" alt=""> ClamStop-Hilfe</h1>
+    <nav class="languages" aria-label="Sprache"><details><summary>Deutsch</summary><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de" aria-current="page">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
+    <h1><img src="../../img/icon-64.png" width="48" height="48" alt=""> ClamStop-Lite-Hilfe</h1>
+    <p>ClamStop Lite versetzt dein MacBook beim Zuklappen in den Ruhezustand, auch mit angeschlossenem Bildschirm, oder hält es wach, wenn du es willst.</p>
 
     <h2>Deckel schließen</h2>
-    <p>In den Einstellungen, Tab „Allgemein“, wählst du bei „Beim Schließen des Deckels“ zwischen Ruhezustand, auch mit angeschlossenem Bildschirm, und dem Verhalten von macOS. „Tiefschlaf“ legt fest, wie lange der Mac ruht, bevor er seinen Arbeitsspeicher auf dem Datenträger sichert und keine Batterie mehr verbraucht.</p>
-
-    <h2>Hintergrunddienst</h2>
-    <p>ClamStop braucht seinen Hintergrunddienst, den du einmal unter <strong>Systemeinstellungen &gt; Allgemein &gt; Anmeldeobjekte &amp; Erweiterungen</strong> (<strong>Anmeldeobjekte</strong> unter macOS 14) erlaubst: Aktiviere den Schalter bei <strong>ClamStop</strong> und authentifiziere dich.</p>
-    <p>Ist der Schalter aktiviert und ClamStop wartet trotzdem, klicke in den Einstellungen auf <strong>Hintergrunddienst neu installieren</strong> und aktiviere den Schalter dann einmal, falls macOS danach fragt.</p>
+    <p>In den Einstellungen, Tab „Allgemein“, wählst du bei „Beim Schließen des Deckels“ zwischen „Ruhezustand, auch mit angeschlossenem Bildschirm“ und „Wie macOS“. ClamStop Lite erzwingt nichts, bis du beim ersten Start oder in den Einstellungen den Ruhezustand wählst. Für den Batteriebetrieb sind eigene Einstellungen möglich.</p>
 
     <h2>Wach bleiben</h2>
-    <p>„Wach bleiben“ im Menü, Regeln, KI-Agenten und ausgewählte Apps können den Mac bei geschlossenem Deckel wach halten, innerhalb der Grenzen des Tabs „Sicherheit“.</p>
+    <p>„Wach bleiben“ im Menü verhindert den automatischen Ruhezustand für die gewählte Zeit; Regeln tun das je nach Netzteil, externem Bildschirm oder Uhrzeit. Bei geschlossenem Deckel geht das nur mit angeschlossenem Netzteil und externem Bildschirm. Der Tab „Sicherheit“ setzt Grenzen, etwa bei Hitze und für die längste Wachzeit.</p>
 
-    <h2>Der Mac ruht nicht oder zu früh</h2>
-    <p><strong>Was hält meinen Mac wach …</strong> im Menü zeigt, was den Mac vom automatischen Ruhezustand abhält. Das Ruheprotokoll im Tab <strong>Diagnose</strong> zeigt, wann er geruht hat, wann und warum er aufgewacht ist. ClamStop funktioniert nur, solange die App läuft.</p>
+    <h2>Der Mac geht nicht oder zu früh in den Ruhezustand</h2>
+    <p>Im Tab <strong>Diagnose</strong> zeigt <strong>Was hält meinen Mac wach?</strong>, was den Mac vom automatischen Ruhezustand abhält, und das Ruheprotokoll, wann er im Ruhezustand war und aufgewacht ist. ClamStop Lite wirkt nur, solange es läuft: Aktiviere in den Einstellungen im Tab <strong>App</strong> die Option <strong>Bei der Anmeldung öffnen</strong>.</p>
+
+    <h2>Das Menüleistensymbol ist ausgeblendet</h2>
+    <p>Öffne ClamStop Lite erneut aus dem Ordner „Programme“: Das Einstellungsfenster erscheint.</p>
 
     <h2>Systemprüfung und Problemberichte</h2>
-    <p>Der Tab <strong>Diagnose</strong> prüft, was ClamStop am Funktionieren hindern könnte, und sagt, was zu tun ist. Um ein Problem zu melden, nutze dort <strong>Auf GitHub melden …</strong> oder <strong>Per E-Mail melden …</strong>: Du liest den Bericht, bevor du ihn abschickst.</p>
+    <p>Der Tab <strong>Diagnose</strong> prüft, was ClamStop Lite am Funktionieren hindern könnte, und sagt, was zu tun ist. Um ein Problem zu melden, nutze dort <strong>Per E-Mail melden …</strong>: Du liest den Bericht, bevor du ihn abschickst.</p>
 
     <h2>Deinstallieren</h2>
-    <ol>
-      <li>Öffne die ClamStop-Einstellungen (Menüleistensymbol &gt; <strong>Einstellungen …</strong>, oder öffne die App erneut aus dem Ordner „Programme“).</li>
-      <li>Klicke auf <strong>ClamStop deinstallieren …</strong> und dann auf <strong>Deinstallieren</strong>. Die Standardeinstellungen für den Ruhezustand werden wiederhergestellt und der Hintergrunddienst entfernt.</li>
-      <li>Bewege ClamStop aus dem Ordner „Programme“ in den Papierkorb.</li>
-    </ol>
+    <p>Beende ClamStop Lite über sein Menü und bewege es dann aus dem Ordner „Programme“ in den Papierkorb.</p>
+
+    <h2>Kontakt</h2>
+    <p>Schreib an <a href="mailto:<span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (Punkt) bmm1z (at) passmail (Punkt) net</span>"><span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (Punkt) bmm1z (at) passmail (Punkt) net</span></a>. ClamStop Lite wird von MACH 73 herausgegeben.</p>
   </main>
 
   <footer>
     <div class="wrap narrow">
+      <p><a href="../privacy/">Datenschutzerklärung</a></p>
       <p>Keine Cookies, keine Tracker.</p>
       <p>ClamStop ist ein unabhängiges Projekt und steht in keiner Verbindung zu Apple Inc. Mac, MacBook, macOS und App Store sind Marken von Apple Inc.</p>
     </div>

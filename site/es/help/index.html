@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Ayuda de ClamStop</title>
-  <meta name="description" content="Ayuda de ClamStop: qué ocurre al cerrar la tapa, el servicio en segundo plano, mantener activo el Mac y solución de problemas.">
+  <title>Ayuda de ClamStop Lite</title>
+  <meta name="description" content="Ayuda de ClamStop Lite: cerrar la tapa, mantener activo el Mac, solución de problemas y contacto.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://chanoj.github.io/ClamStop/es/help/">
   <link rel="alternate" hreflang="en" href="https://chanoj.github.io/ClamStop/help/">
@@ -17,40 +17,54 @@
   <link rel="alternate" hreflang="ja" href="https://chanoj.github.io/ClamStop/ja/help/">
   <link rel="alternate" hreflang="zh-Hans" href="https://chanoj.github.io/ClamStop/zh-Hans/help/">
   <link rel="alternate" hreflang="x-default" href="https://chanoj.github.io/ClamStop/help/">
-  <link rel="icon" type="image/png" sizes="64x64" href="../../img/icon-64.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ClamStop Lite">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://chanoj.github.io/ClamStop/es/help/">
+  <meta property="og:title" content="Ayuda de ClamStop Lite">
+  <meta property="og:description" content="Ayuda de ClamStop Lite: cerrar la tapa, mantener activo el Mac, solución de problemas y contacto.">
+  <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-es.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ClamStop: cierra la tapa y tu Mac entra en reposo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png">
+  <link rel="apple-touch-icon" href="../../img/icon-256.png">
   <link rel="stylesheet" href="../../style.css">
+  <script src="../../site.js"></script>
 </head>
 <body>
   <main class="wrap narrow help">
-    <nav class="languages" aria-label="Idioma"><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es" aria-current="page">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></nav>
-    <h1><img src="../../img/icon-64.png" width="48" height="48" alt=""> Ayuda de ClamStop</h1>
+    <nav class="languages" aria-label="Idioma"><details><summary>Español</summary><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es" aria-current="page">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
+    <h1><img src="../../img/icon-64.png" width="48" height="48" alt=""> Ayuda de ClamStop Lite</h1>
+    <p>ClamStop Lite pone tu MacBook en reposo al cerrar la tapa, incluso con una pantalla conectada, o lo mantiene activo cuando tú lo decidas.</p>
 
     <h2>Cerrar la tapa</h2>
-    <p>En los ajustes, pestaña General, “Al cerrar la tapa” permite elegir entre el reposo, incluso con una pantalla conectada, y el comportamiento propio de macOS. “Hibernar” fija cuánto tiempo está el Mac en reposo antes de guardar la memoria en el disco y dejar de gastar batería.</p>
-
-    <h2>Servicio en segundo plano</h2>
-    <p>ClamStop necesita su servicio en segundo plano, que se aprueba una vez en <strong>Ajustes del Sistema &gt; General &gt; Ítems de inicio y extensiones</strong> (<strong>Ítems de inicio</strong> en macOS 14): activa el interruptor de <strong>ClamStop</strong> y autentícate.</p>
-    <p>Si el interruptor está activado y ClamStop sigue esperando, haz clic en <strong>Reinstalar el servicio</strong> en los ajustes y activa el interruptor una vez si macOS lo pide.</p>
+    <p>En los ajustes, pestaña General, “Al cerrar la tapa” permite elegir entre “Reposo, incluso con una pantalla conectada” y “Como macOS”. ClamStop Lite no fuerza nada hasta que elijas el reposo, al abrirlo por primera vez o en los ajustes. La batería puede tener sus propios ajustes.</p>
 
     <h2>Mantener activo</h2>
-    <p>“Mantener activo” en el menú, las reglas, los agentes de IA y las apps elegidas pueden mantener el Mac activo con la tapa cerrada, dentro de los límites de la pestaña Seguridad.</p>
+    <p>“Mantener activo”, en el menú, impide que el Mac entre en reposo por sí solo durante el tiempo que elijas; las reglas lo hacen según el adaptador, una pantalla externa o la hora. Con la tapa cerrada, solo funciona con el adaptador y una pantalla externa conectados. La pestaña Seguridad fija límites, como el calor y un tiempo máximo.</p>
 
     <h2>El Mac no entra en reposo, o lo hace demasiado pronto</h2>
-    <p><strong>Qué mantiene activo mi Mac…</strong>, en el menú, muestra lo que impide que el Mac entre en reposo por sí solo. El diario de reposo, en la pestaña <strong>Diagnóstico</strong>, muestra cuándo entró en reposo, cuándo y por qué se reactivó. ClamStop solo funciona mientras la app está abierta.</p>
+    <p>En la pestaña <strong>Diagnóstico</strong>, <strong>¿Qué mantiene activo mi Mac?</strong> muestra lo que impide que el Mac entre en reposo por sí solo, y el registro de reposo, cuándo entró en reposo y se reactivó. ClamStop Lite solo actúa mientras está abierto: activa <strong>Abrir al iniciar sesión</strong> en la pestaña <strong>App</strong> de los ajustes.</p>
+
+    <h2>El icono de la barra de menús está oculto</h2>
+    <p>Vuelve a abrir ClamStop Lite desde la carpeta Aplicaciones: aparece su ventana de ajustes.</p>
 
     <h2>Comprobación del estado e informes</h2>
-    <p>La pestaña <strong>Diagnóstico</strong> comprueba qué podría impedir que ClamStop funcione e indica qué hacer. Para informar de un problema, usa allí <strong>Informar en GitHub…</strong> o <strong>Informar por correo…</strong>: lees el informe antes de enviarlo.</p>
+    <p>La pestaña <strong>Diagnóstico</strong> comprueba qué podría impedir que ClamStop Lite funcione e indica qué hacer. Para informar de un problema, usa allí <strong>Informar por correo…</strong>: lees el informe antes de enviarlo.</p>
 
     <h2>Desinstalar</h2>
-    <ol>
-      <li>Abre los ajustes de ClamStop (icono de la barra de menús &gt; <strong>Ajustes…</strong>, o vuelve a abrir la app desde la carpeta Aplicaciones).</li>
-      <li>Haz clic en <strong>Desinstalar ClamStop…</strong> y después en <strong>Desinstalar</strong>. Se restauran los ajustes de reposo por omisión y se elimina el servicio en segundo plano.</li>
-      <li>Traslada ClamStop de la carpeta Aplicaciones a la Papelera.</li>
-    </ol>
+    <p>Sal de ClamStop Lite desde su menú y trasládalo de la carpeta Aplicaciones a la Papelera.</p>
+
+    <h2>Contacto</h2>
+    <p>Escribe a <a href="mailto:<span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (punto) bmm1z (arroba) passmail (punto) net</span>"><span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (punto) bmm1z (arroba) passmail (punto) net</span></a>. ClamStop Lite lo publica MACH 73.</p>
   </main>
 
   <footer>
     <div class="wrap narrow">
+      <p><a href="../privacy/">Política de privacidad</a></p>
       <p>Sin cookies ni rastreadores.</p>
       <p>ClamStop es un proyecto independiente, sin relación con Apple Inc. Mac, MacBook, macOS y App Store son marcas comerciales de Apple Inc.</p>
     </div>
