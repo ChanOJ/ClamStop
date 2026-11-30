@@ -494,3 +494,6 @@
 "Hibernate (%lld)" = "休眠（%lld）";
 "Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "规则决定在特定情况下合上机盖时会发生什么：接入显示器时、使用电池时或一天中的某些时段。";
 "The first rule that matches applies." = "应用第一条匹配的规则。";
+"Lock the screen before sleeping" = "睡眠前锁定屏幕";
+"With Sleep Now and Hibernate Now, from the menu or the keyboard shortcuts: the lock screen shows for a second, then your Mac sleeps." = "通过菜单或键盘快捷键使用“立即睡眠”和“立即休眠”时：锁定屏幕显示一秒钟，然后你的 Mac 进入睡眠。";
+"Screen lock" = "屏幕锁定";

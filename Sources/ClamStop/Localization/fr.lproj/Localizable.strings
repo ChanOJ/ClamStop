@@ -494,3 +494,6 @@
 "Hibernate (%lld)" = "Hibernation (%lld)";
 "Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "Les règles choisissent ce qui se passe quand vous fermez le capot dans une situation donnée : avec un écran branché, sur batterie ou à certaines heures.";
 "The first rule that matches applies." = "La première règle qui correspond s’applique.";
+"Lock the screen before sleeping" = "Verrouiller l’écran avant la mise en veille";
+"With Sleep Now and Hibernate Now, from the menu or the keyboard shortcuts: the lock screen shows for a second, then your Mac sleeps." = "Avec « Suspendre l’activité » et « Mettre en hibernation », depuis le menu ou les raccourcis clavier : l’écran de verrouillage s’affiche une seconde, puis votre Mac se met en veille.";
+"Screen lock" = "Verrouillage de l’écran";

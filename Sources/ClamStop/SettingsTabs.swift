@@ -103,6 +103,7 @@ struct StayAwakeTab: View {
 struct SafetyTab: View {
     @ObservedObject var model: AppModel
     @AppStorage(DefaultsKey.lockOnLidClose) private var lockOnLidClose = false
+    @AppStorage(DefaultsKey.lockBeforeSleep) private var lockBeforeSleep = false
 
     var body: some View {
         Form {
@@ -132,16 +133,23 @@ struct SafetyTab: View {
                     .labelsHidden()
                     .fixedSize()
                 }
-                if Edition.current == .full {
-                    ToggleRow(title: "Lock the screen when the lid closes",
-                              note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
-                              isOn: $lockOnLidClose)
-                }
             } header: {
                 Text("These settings apply when the lid is closed")
             }
             .disabled(!model.serviceRunning)
             BatteryLevelSection(model: model)
+            if Edition.current == .full {
+                Section {
+                    ToggleRow(title: "Lock the screen before sleeping",
+                              note: "With Sleep Now and Hibernate Now, from the menu or the keyboard shortcuts: the lock screen shows for a second, then your Mac sleeps.",
+                              isOn: $lockBeforeSleep)
+                    ToggleRow(title: "Lock the screen when the lid closes",
+                              note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
+                              isOn: $lockOnLidClose)
+                } header: {
+                    Text("Screen lock")
+                }
+            }
         }
     }
 

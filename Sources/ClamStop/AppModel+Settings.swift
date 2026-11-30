@@ -60,12 +60,27 @@ extension AppModel {
     // MARK: Menu actions
 
     func sleepNow() {
-        update { try await $0.sleepNow() }
+        lockFirstIfAsked(reason: "Sleep Now") { [self] in update { try await $0.sleepNow() } }
     }
 
     func hibernateNow() {
-        update { try await $0.hibernateNow() }
+        lockFirstIfAsked(reason: "Hibernate Now") { [self] in update { try await $0.hibernateNow() } }
     }
+
+    /// "Lock the screen before sleeping" (full edition): the lock screen shows for a second, so
+    /// the Mac is seen locked before it sleeps, then `sleep` runs.
+    private func lockFirstIfAsked(reason: String, then sleep: @escaping @MainActor () -> Void) {
+        guard Edition.current == .full, UserDefaults.standard.bool(forKey: DefaultsKey.lockBeforeSleep) else {
+            sleep()
+            return
+        }
+        ScreenLocker.lock(reason: reason)
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.lockBeforeSleepDelay) {
+            MainActor.assumeIsolated { sleep() }
+        }
+    }
+
+    static let lockBeforeSleepDelay: TimeInterval = 1
 
     /// "Hibernate Now" from the menu or ⇧⌃⌘S: hibernation blacks out the screen and the Mac does
     /// not answer for a while, so say it first. Hibernates after 5 s unless cancelled.
