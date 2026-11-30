@@ -10,16 +10,10 @@ private let iconLogger = Logger(subsystem: ClamStopID.appBundleID, category: "ic
 /// Started by `Main` (not `@main`, so that `--agent-hook` runs without any UI).
 struct ClamStopApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
-    @AppStorage(DefaultsKey.showMenuBarIcon) private var showMenuBarIcon = true
 
+    // The menu bar item is AppKit (`StatusMenuController`); windows are opened by the delegate.
     var body: some Scene {
-        MenuBarExtra(isInserted: $showMenuBarIcon) {
-            MenuContent(model: delegate.model,
-                        openSettings: { delegate.showSettings() },
-                        openUntil: { delegate.showSessionUntil() })
-        } label: {
-            MenuBarIcon(model: delegate.model)
-        }
+        Settings { EmptyView() }
     }
 }
 
@@ -36,8 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var notifierObservers: [AnyCancellable] = []
     private var badgeObserver: AnyCancellable?
     private var menuBarIconObserver: AnyCancellable?
-    private var menuHeaderObserver: AnyCancellable?
-    private var menuHeaderStyled = false
+    private var statusMenu: StatusMenuController?
     private var shortcutsObserver: AnyCancellable?
     private var settingsWindow: FittedWindow?
     private var welcomeWindow: FittedWindow?
@@ -76,21 +69,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .removeDuplicates()
             .receive(on: RunLoop.main)
             .sink { GlobalHotKeys.shared.update(enabled: $0) }
-        // SwiftUI menus ignore font modifiers: make the header item semibold in AppKit when the
-        // menu opens, like the headers of other menu bar apps.
-        // SwiftUI fills and updates the items after tracking begins (and each minute while open),
-        // so also restyle when items are added or changed, and once more on the next turn.
-        let center = NotificationCenter.default
-        menuHeaderObserver = Publishers.MergeMany(
-            center.publisher(for: NSMenu.didBeginTrackingNotification),
-            center.publisher(for: NSMenu.didAddItemNotification),
-            center.publisher(for: NSMenu.didChangeItemNotification)
-        )
-        .compactMap { $0.object as? NSMenu }
-        .sink { [weak self] menu in
-            self?.styleMenuHeader(menu)
-            DispatchQueue.main.async { self?.styleMenuHeader(menu) }
-        }
+        statusMenu = StatusMenuController(model: model)
+        statusMenu?.openSettings = { [weak self] in self?.showSettings() }
+        statusMenu?.openUntil = { [weak self] in self?.showSessionUntil() }
         // Development aid: `--check-for-updates` (testing an appcast).
         if CommandLine.arguments.contains("--check-for-updates") { UpdaterModel.shared.checkForUpdates() }
         // After "Restart ClamStop" (language change): back on the Settings window.
@@ -219,20 +200,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// First-run assistant (first launch only).
-    private func styleMenuHeader(_ menu: NSMenu) {
-        let header = model.sleepPreventedTitle ?? model.statusLine
-        guard let item = menu.items.first, item.title == header || item.attributedTitle?.string == header else { return }
-        let size = NSFont.menuFont(ofSize: 0).pointSize
-        let font = NSFont.systemFont(ofSize: size, weight: .semibold)
-        if let current = item.attributedTitle, current.string == header, current.length > 0,
-           current.attribute(.font, at: 0, effectiveRange: nil) as? NSFont == font { return }
-        item.attributedTitle = NSAttributedString(string: header, attributes: [.font: font])
-        if !menuHeaderStyled {
-            menuHeaderStyled = true  // logged once per launch, to check it on a real menu bar
-            iconLogger.notice("menu header styled")
-        }
-    }
-
     func showWelcome() {
         if welcomeWindow == nil {
             welcomeWindow = FittedWindow(title: String(localized: "Welcome to ClamStop"), model: model,

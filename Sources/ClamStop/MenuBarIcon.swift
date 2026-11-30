@@ -122,27 +122,6 @@ enum MenuBarIconStyle: String, CaseIterable, Identifiable {
     }
 }
 
-/// Label of the `MenuBarExtra`.
-struct MenuBarIcon: View {
-    @ObservedObject var model: AppModel
-    @AppStorage(DefaultsKey.menuBarIconStyle) private var style = MenuBarIconStyle.laptop
-    @AppStorage(DefaultsKey.showTimeLeft) private var showTimeLeft = false
-    @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
-
-    var body: some View {
-        HStack(spacing: 3) {
-            Image(nsImage: style.image(model.iconState,
-                                       badgeOpacity: animateBadge && BadgeAnimator.enabled ? BadgeAnimator.dimmedOpacity : 1))
-            if showTimeLeft, let left = model.sessionTimeLeft {
-                Text(left)
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("ClamStop")
-        .accessibilityValue(model.sessionLine ?? model.statusLine)
-    }
-}
-
 /// Closed clam in isometric view, drawn as a vector template image in the line style of the
 /// menu bar's SF Symbols. Original artwork: the domed top valve, the wavy seam where the two
 /// valves meet, the thin lower valve, and folds running from the hinge to the seam.
