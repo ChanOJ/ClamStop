@@ -131,7 +131,7 @@
 "Ends the next day. The days are those it starts on." = "翌日に終了します。曜日は開始する日を指します。";
 "Every day" = "毎日";
 "External screen" = "外部ディスプレイ";
-"Finishing" = "終了処理中";
+"Finishing" = "まもなく完了";
 "For %lld Hours" = "%lld時間";
 "For %lld Minutes" = "%lld分間";
 "For 1 Hour" = "1時間";
@@ -408,7 +408,7 @@
 "Without them, you are not told when a safety guard lets your Mac sleep." = "通知がないと、保護機能がMacをスリープさせたことがわかりません。";
 "Woke up" = "復帰した";
 "Woke up with the lid closed" = "ふたを閉じた状態で復帰した";
-"Working now" = "作業中";
+"Working now" = "処理中";
 "Xcode Builds" = "Xcodeのビルド";
 "Yesterday" = "昨日";
 "You can change and fine-tune this at any time in Settings." = "この設定は、いつでも“設定”で変更・調整できます。";
