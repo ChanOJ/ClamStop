@@ -73,13 +73,21 @@ extension AppModel {
             return
         }
         guard awakeSince == nil else { return }
+        awakeSince = awakeStart
+    }
+
+    /// The session's or the first agent's start when known, else now.
+    private var awakeStart: Date {
         let known = [status?.session?.started] + (status?.agents ?? []).map { Optional($0.since) }
-        awakeSince = known.compactMap { $0 }.min() ?? Date()
+        return known.compactMap { $0 }.min() ?? Date()
     }
 
     /// Menu header while ClamStop holds sleep off: "Sleep prevented for 1 h 5 min".
     var sleepPreventedTitle: String? {
-        guard case .awake = iconState, let since = awakeSince else { return nil }
+        // Never the plain lid line while the icon says the Mac is kept awake, even before
+        // `awakeSince` caught up (it follows `status` and `serviceState`).
+        guard case .awake = iconState else { return nil }
+        let since = awakeSince ?? awakeStart
         let minutes = max(1, Int(Date().timeIntervalSince(since) / 60))
         switch minutes {
         case ..<60: return String(localized: "Sleep prevented for \(minutes) min")

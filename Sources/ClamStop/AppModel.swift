@@ -62,6 +62,9 @@ final class AppModel: ObservableObject {
         didSet {
             // Kept in the log (`notice`), to trace approvals and repairs after the fact.
             guard serviceState != oldValue else { return }
+            // The first status arrives just before the state turns to running: the icon state
+            // changes here too.
+            updateAwakeSince()
             logger.notice("service \(String(describing: self.serviceState), privacy: .public) (registration \(self.daemonService.status.rawValue), refused \(self.registrationDenied))")
         }
     }
