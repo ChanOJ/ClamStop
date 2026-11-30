@@ -137,7 +137,8 @@ struct SafetyTab: View {
                 Text("These settings apply when the lid is closed")
             }
             .disabled(!model.serviceRunning)
-            BatteryLevelSection(model: model)
+            // Mac App Store edition: with the lid closed it stays awake only on the power adapter.
+            if Edition.current.hasBackgroundService { BatteryLevelSection(model: model) }
             if Edition.current == .full {
                 Section {
                     ToggleRow(title: "Lock the screen when your Mac sleeps",

@@ -529,3 +529,8 @@
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una pantalla externa o dejar tareas largas en marcha.";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa o conectar una pantalla externa.";
 "Now" = "Ahora";
+
+/* Mac App Store edition only. */
+"Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "“Mantener activo” y las reglas solo lo mantienen activo con la tapa cerrada si el adaptador de corriente y una pantalla externa están conectados.";
+"Could not stay awake with the lid closed" = "No se pudo mantener activo con la tapa cerrada";
+"Needs an external screen and the power adapter" = "Requiere una pantalla externa y el adaptador de corriente";

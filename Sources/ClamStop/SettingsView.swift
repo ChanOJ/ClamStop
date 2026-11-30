@@ -37,7 +37,7 @@ struct SettingsRootView: View {
         } message: {
             Text("ClamStop adds its hook to \(model.agentHookFiles.formatted(.list(type: .and))), so the agents tell it when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file.")
         }
-        .alert("ClamStop", isPresented: Binding(
+        .alert(Text(verbatim: Edition.current.appName), isPresented: Binding(
             get: { model.errorMessage != nil },
             set: { if !$0 { model.errorMessage = nil } }
         )) {

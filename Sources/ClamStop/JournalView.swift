@@ -121,7 +121,10 @@ private struct JournalRow: View {
         case .wake:
             entry.event.detail == SleepLog.wakeLidOpen ? String(localized: "Woke up")
                 : String(localized: "Woke up with the lid closed")
-        case .keptAwake: String(localized: "Staying awake with the lid closed")
+        case .keptAwake:
+            entry.event.detail == JournalDetail.cannotStayAwake
+                ? String(localized: "Could not stay awake with the lid closed")
+                : String(localized: "Staying awake with the lid closed")
         case .keepAwakeEnded: String(localized: "Stopped staying awake")
         case .thermalChanged:
             switch thermalLevel {
@@ -158,7 +161,9 @@ private struct JournalRow: View {
         case .wake:
             if let reason = entry.event.wakeReason.flatMap(WakeReason.init) { parts.append(text(reason)) }
         case .keptAwake:
-            if let reason = KeepAwakeReason(rawValue: detail) { parts.append(text(reason)) }
+            if detail == JournalDetail.cannotStayAwake {
+                parts.append(String(localized: "Needs an external screen and the power adapter"))
+            } else if let reason = KeepAwakeReason(rawValue: detail) { parts.append(text(reason)) }
         case .keepAwakeEnded:
             if let reason = KeepAwakeEnd(rawValue: detail) { parts.append(text(reason)) }
         default:
@@ -218,4 +223,10 @@ private struct JournalRow: View {
         formatter.maximumUnitCount = 2
         return formatter.string(from: max(60, end.timeIntervalSince(start))) ?? "–"
     }
+}
+
+/// Journal details written by the app alone (the Mac App Store edition), next to the daemon's.
+enum JournalDetail {
+    /// The edition cannot keep a Mac awake with the lid closed without a screen and the adapter.
+    static let cannotStayAwake = "cannotStayAwake"
 }

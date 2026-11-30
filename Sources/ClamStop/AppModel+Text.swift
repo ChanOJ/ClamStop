@@ -223,6 +223,10 @@ extension AppModel {
             case (false, false): break
             }
         }
+        if !Edition.current.hasBackgroundService, action != .macOS {
+            // Without a root service, macOS sleeps a closed Mac on its own unless both are plugged in.
+            parts.append(String(localized: "Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in."))
+        }
         // No space after a Chinese or Japanese full stop.
         return parts.reduce(into: "") { text, sentence in
             if !text.isEmpty, !text.hasSuffix("。") { text += " " }

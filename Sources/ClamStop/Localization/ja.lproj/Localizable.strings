@@ -518,3 +518,8 @@
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "ふたを閉じたときや外部ディスプレイを接続したときのMacBookのスリープ動作を細かく設定できます。";
 "Now" = "現在";
+
+/* Mac App Store edition only. */
+"Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "ふたを閉じた状態では、“スリープ防止”とルールでスリープを防止できるのは、電源アダプタと外部ディスプレイが接続されているときだけです。";
+"Could not stay awake with the lid closed" = "ふたを閉じた状態でスリープを防止できませんでした";
+"Needs an external screen and the power adapter" = "外部ディスプレイと電源アダプタが必要です";

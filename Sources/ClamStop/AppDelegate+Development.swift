@@ -107,10 +107,10 @@ extension AppDelegate {
         // A popover or a sheet would be placed on screen: its content gets a window of its own.
         var contentWindow: FittedWindow?
         if args.contains("--show-help") {
-            contentWindow = FittedWindow(title: "ClamStop", model: model, rootView: args.contains("agent")
+            contentWindow = FittedWindow(title: Edition.current.appName, model: model, rootView: args.contains("agent")
                                          ? AnyView(AgentHelpView()) : AnyView(LidHelpView()))
         } else if args.contains("--edit-rule") {
-            contentWindow = FittedWindow(title: "ClamStop", model: model,
+            contentWindow = FittedWindow(title: Edition.current.appName, model: model,
                                          rootView: RuleEditor(model: model))
         }
         if let contentWindow {
