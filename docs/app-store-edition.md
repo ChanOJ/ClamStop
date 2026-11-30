@@ -231,33 +231,25 @@ To check the uploaded build as installed by Apple's tools:
 
 ### 6. Product page and submission
 
-1. Version page: add the localizations **Chinese (Simplified)**, **Japanese**, **German**,
-   **French**, **Spanish (Spain)**; paste the texts of
-   [app-store-metadata.md](app-store-metadata.md).
-2. Screenshots (1 to 10 per language, 2880 × 1800, no transparency), from the localization
-   scripts, then framed:
+1. Version page, once: add the localizations **German**, **French**, **Japanese**, **Chinese
+   (Simplified)**, **Spanish (Spain)** (language menu next to "Product Page Information").
+2. **Actions > App Store page > Run workflow** on `main` (build number of the upload, screenshots
+   ticked), then approve it. `scripts/appstore-metadata.swift` fills, in every language, the
+   subtitle and privacy policy URL, description, keywords, promotional text and support URL
+   (texts of [app-store-metadata.md](app-store-metadata.md), website pages per language), uploads
+   the screenshots it takes (2880 × 1800, `scripts/screenshots.sh` then
+   `scripts/appstore-frames.swift`), and sets the version string, copyright `2026 MACH 73`, manual
+   release and the build. It needs a team key with the **App Manager** role (secrets
+   `APPSTORE_API_*` of the `appstore` environment; the same key uploads builds). Check the texts
+   locally first:
 
    ```bash
-   APPSTORE_SANDBOX=0 scripts/build-appstore.sh
+   swift scripts/appstore-metadata.swift --metadata docs/app-store-metadata.md --version 1.0.0 --dry-run
    ```
 
-   ```bash
-   scripts/screenshots.sh --app "dist/appstore/ClamStop Lite.app" --all tmp/store-windows --appearance light --shots "general rules safety awake journal welcome-1"
-   ```
-
-   ```bash
-   for l in en de es fr ja zh-Hans; do swift scripts/appstore-frames.swift tmp/store-screenshots/$l tmp/store-windows/$l/*.png; done
-   ```
-
-   (`scripts/screenshots.sh` and off-screen snapshots arrive with the localization work. The
-   screenshot build holds private calls: look at every image, then rebuild without
-   `APPSTORE_SANDBOX=0`.)
-3. **Support URL**: the Store help page. **Marketing URL**: leave empty (the home page offers the
-   full edition and donations). **Copyright**: `2026 MACH 73` (confirm the owner to name).
-4. **Build**: select the uploaded build.
-5. **App Review Information**: your contact; **Sign-in required** off; notes below.
-6. **Version Release**: **Manually release this version**.
-7. **Add for Review**, then **Submit for Review**.
+3. By hand in App Store Connect: **App Review Information** (contact, **Sign-in required** off,
+   the notes below), a last look at every language, then **Add for Review** and **Submit for
+   Review**. Marketing URL stays empty (the home page offers the full edition and donations).
 
 ## Review notes
 
