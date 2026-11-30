@@ -496,5 +496,5 @@
 "Screen lock" = "画面ロック";
 "Lock the screen when your Mac sleeps" = "Macがスリープするときに画面をロック";
 "Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "ClamStopとmacOSのどちらによるスリープでも、スリープ解除時にパスワードが求められます。「今すぐスリープ」と「今すぐハイバネーション」では、先にロック画面が1秒間表示されます。";
-"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or run AI or video encoding tasks." = "ふたを閉じたとき、外部ディスプレイを接続したとき、AIや動画エンコードの処理を実行しているときのMacBookのスリープ動作を細かく設定できます。";
+"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "ふたを閉じたときや外部ディスプレイを接続したときのMacBookのスリープ動作を細かく設定できます。";

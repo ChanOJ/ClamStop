@@ -496,5 +496,5 @@
 "Screen lock" = "Bloqueo de pantalla";
 "Lock the screen when your Mac sleeps" = "Bloquear la pantalla cuando el Mac entre en reposo";
 "Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "Lo provoque ClamStop o macOS: se pide tu contraseña al reactivarlo. Con «Reposo ahora» e «Hibernar ahora», la pantalla de bloqueo aparece primero un segundo.";
-"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or run AI or video encoding tasks." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una pantalla externa o ejecutar tareas de IA o de codificación de vídeo.";
+"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una pantalla externa o dejar tareas largas en marcha.";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa o conectar una pantalla externa.";
