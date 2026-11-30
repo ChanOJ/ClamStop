@@ -9,6 +9,8 @@
 *.p12
 *.pfx
 *.cer
+# Apple's public intermediate certificate, used by the App Store CI.
+!Resources/AppStore/AppleWWDRCAG3.cer
 *.mobileprovision
 *.provisionprofile
 *.p8

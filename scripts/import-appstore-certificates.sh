@@ -39,6 +39,13 @@ security set-keychain-settings -lut 21600 "$keychain"
 security unlock-keychain -p "$keychain_password" "$keychain"
 security import "$p12" -k "$keychain" -P "$password" -f pkcs12 \
     -T /usr/bin/codesign -T /usr/bin/productbuild
+# Apple's intermediate for both certificates (Worldwide Developer Relations G3, from
+# https://www.apple.com/certificateauthority/): without it in a keychain, an identity is not valid.
+intermediate="$ROOT/Resources/AppStore/AppleWWDRCAG3.cer"
+[ "$(shasum -a 256 "$intermediate" | cut -d' ' -f1)" = \
+    dcf21878c77f4198e4b4614f03d696d89c66c66008d4244e1b99161aac91601f ] ||
+    die "unexpected $intermediate"
+security import "$intermediate" -k "$keychain" -f x509 -t cert
 security set-key-partition-list -S apple-tool:,apple:,codesign: -s \
     -k "$keychain_password" "$keychain" >/dev/null
 # Prepend to the search list, keeping the existing keychains.
@@ -58,6 +65,10 @@ find_identity() {
 application=$(find_identity 'Apple Distribution|3rd Party Mac Developer Application' -p codesigning)
 # Installer certificates are not code signing ones: no policy filter.
 installer=$(find_identity '3rd Party Mac Developer Installer|Mac Installer Distribution')
+if [ -z "$application" ] || [ -z "$installer" ]; then
+    # Names and validity only: helps tell a missing identity from an untrusted one.
+    security find-identity "$keychain" | sed -n 's/^ *[0-9]*) [0-9A-F]* //p' >&2
+fi
 [ -n "$application" ] || die "no valid 'Apple Distribution' identity in the .p12"
 [ -n "$installer" ] || die "no valid 'Mac Installer Distribution' identity in the .p12"
 {
