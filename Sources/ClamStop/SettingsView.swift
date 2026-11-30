@@ -120,7 +120,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .rules: "list.bullet.rectangle"
         case .safety: "checkmark.shield"
         case .diagnostics: "stethoscope"
-        case .app: "app"
+        case .app: "slider.horizontal.3"
         case .about: "info.circle"
         }
     }
