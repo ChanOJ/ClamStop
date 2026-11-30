@@ -17,7 +17,11 @@
   "nav.faq": "FAQ",
 
   "hero.title": "Close the lid. Your Mac goes to sleep.",
+  "hero.title.agents": "Close the lid. Your AI agent keeps working.",
+  "hero.title.video": "Export a video. Your Mac sleeps when it's done.",
+  "hero.title.battery": "Put it away for days. The battery stays charged.",
   "hero.download": "Download ClamStop",
+  "hero.download.short": "Download",
   "hero.source": "View the source",
   "hero.requirements": "macOS 14 Sonoma or later · Apple silicon and Intel · Free and open source (MIT)",
 
@@ -27,9 +31,9 @@
   "why.hibernation": "After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer.",
 
   "shot.settings.alt": "ClamStop settings window, General tab: on battery, closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 15 minutes; menu bar settings below.",
-  "shot.settings.caption": "The General tab: what happens when you close the lid.",
+  "shot.settings.caption": "Settings to suit every need.",
 
-  "features.title": "Features",
+  "features.title": "Feature examples",
   "features.clamshell.title": "Sleep, even with a screen plugged in",
   "features.clamshell.text": "Closing the lid puts the Mac to sleep, whatever is connected, even while audio plays or an app asks it to stay awake. No app is force-quit.",
   "features.hibernate.title": "Delayed hibernation",
@@ -143,7 +147,7 @@
   "help.uninstall.title": "Uninstall",
   "help.uninstall.text": "Quit ClamStop Lite from its menu, then move it from the Applications folder to the Trash.",
   "help.contact.title": "Contact",
-  "help.contact.text_html": "Write to <a href=\"mailto:{{@contact}}\">{{@contact}}</a>. ClamStop Lite is published by MACH 73.",
+  "help.contact.text_html": "Write to {{@contact}}. ClamStop Lite is published by MACH 73.",
 
   "privacy.meta.title": "ClamStop Lite privacy policy",
   "privacy.meta.description": "ClamStop Lite collects no data: what stays on your Mac, problem reports and contact.",
@@ -152,10 +156,10 @@
   "privacy.device.title": "What stays on your Mac",
   "privacy.device.text": "To work, ClamStop Lite reads the state of the lid, the power source and battery, the external screens, the heat level and the apps keeping the Mac awake. Its settings, its state and the sleep journal (30 days) stay on your Mac. None of this is sent to anyone.",
   "privacy.report.title": "Problem reports",
-  "privacy.report.text": "Nothing leaves your Mac unless you send it yourself, with “Report by Email…” or by pasting the copied diagnostics. The report holds versions, the Mac model, the health check, your settings, the apps keeping the Mac awake, recent journal events and the app’s log of the last hour; your home folder is written “~”. You can read and edit it before sending. MACH 73 uses your e-mail address and the report only to answer you and fix the problem.",
+  "privacy.report.text": "Nothing leaves your Mac unless you send it yourself, with “Report by Email…” or by pasting the copied diagnostics. The report holds versions, the Mac model, the health check, your settings, the apps keeping the Mac awake, recent journal events and the app's log of the last hour; your home folder is written “~”. You can read and edit it before sending. MACH 73 uses your e-mail address and the report only to answer you and fix the problem.",
   "privacy.store.title": "App Store",
   "privacy.store.text": "Apple distributes the app under its own privacy policy. If you agreed in macOS to share analytics with app developers, Apple may give MACH 73 crash reports and usage statistics that do not identify you.",
   "privacy.site.title": "This website",
   "privacy.rights.title": "Your rights and contact",
-  "privacy.rights.text_html": "MACH 73 (France) is responsible for the messages you send. To see or delete them, write to <a href=\"mailto:{{@contact}}\">{{@contact}}</a>. You can also lodge a complaint with your data protection authority (in France, the CNIL)."
+  "privacy.rights.text_html": "MACH 73 (France) is responsible for the messages you send. To see or delete them, write to {{@contact}}. You can also lodge a complaint with your data protection authority (in France, the CNIL)."
 }

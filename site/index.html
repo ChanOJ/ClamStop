@@ -40,13 +40,13 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top">
+  <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#main">
         <img src="img/icon-64.png" width="32" height="32" alt="">
         <span>ClamStop</span>
       </a>
-      <nav aria-label="Main">
+      <nav class="nav" aria-label="Main">
         <ul>
           <li><a href="#features">Features</a></li>
           <li><a href="#editions">Editions</a></li>
@@ -61,14 +61,22 @@
 
   <main id="main">
     <section class="hero wrap">
-      <img class="app-icon" src="img/icon-256.png" width="128" height="128" alt="">
-      <h1>Close the lid. Your Mac goes to sleep.</h1>
-      <p class="lead">Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running.</p>
-      <p class="actions">
-        <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">Download ClamStop</a>
-        <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">View the source</a>
-      </p>
-      <p class="fine">macOS 14 Sonoma or later · Apple silicon and Intel · Free and open source (MIT)</p>
+      <div>
+        <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
+        <div class="rotator">
+          <h1 class="title current">Close the lid. Your Mac goes to sleep.</h1>
+          <p class="title" aria-hidden="true">Close the lid. Your AI agent keeps working.</p>
+          <p class="title" aria-hidden="true">Export a video. Your Mac sleeps when it&#x27;s done.</p>
+          <p class="title" aria-hidden="true">Put it away for days. The battery stays charged.</p>
+        </div>
+        <p class="lead">Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running.</p>
+        <p class="actions pair">
+          <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer"><span class="wide">Download ClamStop</span><span class="narrow">Download</span></a>
+          <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">View the source</a>
+        </p>
+        <p class="fine">macOS 14 Sonoma or later · Apple silicon and Intel · Free and open source (MIT)</p>
+      </div>
+      <img class="app-icon" src="img/icon-256.png" width="256" height="256" alt="">
     </section>
 
     <section id="why" class="why wrap" aria-labelledby="why-title">
@@ -83,12 +91,12 @@
     <source media="(prefers-color-scheme: dark)" srcset="img/settings-en-dark.png" width="640" height="731">
     <img src="img/settings-en-light.png" width="640" height="731" alt="ClamStop settings window, General tab: on battery, closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 15 minutes; menu bar settings below.">
   </picture>
-  <figcaption>The General tab: what happens when you close the lid.</figcaption>
+  <figcaption>Settings to suit every need.</figcaption>
 </figure>
     </section>
 
     <section id="features" class="wrap" aria-labelledby="features-title">
-      <h2 id="features-title">Features</h2>
+      <h2 id="features-title">Feature examples</h2>
       <ul class="cards">
         <li><h3>Sleep, even with a screen plugged in</h3><p>Closing the lid puts the Mac to sleep, whatever is connected, even while audio plays or an app asks it to stay awake. No app is force-quit.</p></li>
         <li><h3>Delayed hibernation</h3><p>After 5 minutes to 4 hours of sleep, immediately, or never, with another choice on battery if you like. ClamStop can also hibernate at once when the battery is low.</p></li>
@@ -214,11 +222,20 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      <p><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></p>
-      <p>Published by <a href="https://www.mach73.eu/en/" target="_blank" rel="noopener noreferrer">MACH 73</a>. No cookies, no trackers.</p>
-      <p>ClamStop is an independent project, not affiliated with Apple Inc. Mac, MacBook, macOS and App Store are trademarks of Apple Inc.</p>
+      <div>
+        <p>Published by <a href="https://www.mach73.eu/en/" target="_blank" rel="noopener noreferrer">MACH 73</a>. No cookies, no trackers.</p>
+        <p>ClamStop is an independent project, not affiliated with Apple Inc. Mac, MacBook, macOS and App Store are trademarks of Apple Inc.</p>
+      </div>
+      <div>
+        <ul>
+          <li><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">Source code</a></li>
+          <li><a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">Report a problem</a></li>
+          <li><a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+        </ul>
+        <p class="coffee"><a class="button" href="https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.2a2.8 2.8 0 0 1 0 5.6H16.4M7.5 3.5v3M10.5 3.5v3M13.5 3.5v3"/></svg>Buy me a coffee</a></p>
+      </div>
     </div>
   </footer>
 </body>

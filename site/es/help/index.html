@@ -35,38 +35,54 @@
   <script src="../../site.js"></script>
 </head>
 <body>
-  <main class="wrap narrow help">
-    <nav class="languages" aria-label="Idioma"><details><summary>Español</summary><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es" aria-current="page">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
-    <h1><img src="../../img/icon-64.png" width="48" height="48" alt=""> Ayuda de ClamStop Lite</h1>
+  <!-- No link to the home page: these pages belong to ClamStop Lite. -->
+  <header class="site-header">
+    <div class="wrap">
+      <span class="brand">
+        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <span>ClamStop Lite</span>
+      </span>
+      <nav class="languages" aria-label="Idioma"><details><summary>Español</summary><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es" aria-current="page">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="prose">
+    <h1>Ayuda de ClamStop Lite</h1>
     <p>Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa o conectar una pantalla externa.</p>
 
     <h2>Cerrar la tapa</h2>
     <p>En los ajustes, pestaña General, “Al cerrar la tapa” permite elegir entre “Reposo, incluso con una pantalla conectada” y “Como macOS”. ClamStop Lite no fuerza nada hasta que elijas el reposo, al abrirlo por primera vez o en los ajustes. La batería puede tener sus propios ajustes.</p>
 
     <h2>Mantener activo</h2>
-    <p>“Mantener activo”, en el menú, impide que el Mac entre en reposo por sí solo durante el tiempo que elijas; las reglas lo hacen según el adaptador, una pantalla externa o la hora. Con la tapa cerrada, solo funciona con el adaptador y una pantalla externa conectados. La pestaña Seguridad fija límites, como el calor y un tiempo máximo.</p>
+    <p>“Mantener activo”, en el menú, impide que el Mac entre en reposo por sí solo durante el tiempo que elijas; las reglas también pueden hacerlo según el adaptador, una pantalla externa o la hora. Con la tapa cerrada, solo funciona con el adaptador y una pantalla externa conectados. En la pestaña Seguridad puedes fijar límites, por ejemplo según el calor, o un tiempo máximo.</p>
 
     <h2>El Mac no entra en reposo, o lo hace demasiado pronto</h2>
-    <p>En la pestaña <strong>Diagnóstico</strong>, <strong>¿Qué mantiene activo mi Mac?</strong> muestra lo que impide que el Mac entre en reposo por sí solo, y el registro de reposo, cuándo entró en reposo y se reactivó. ClamStop Lite solo actúa mientras está abierto: activa <strong>Abrir al iniciar sesión</strong> en la pestaña <strong>App</strong> de los ajustes.</p>
+    <p>En la pestaña <strong>Diagnóstico</strong>, <strong>¿Qué mantiene activo mi Mac?</strong> muestra lo que impide que el Mac entre en reposo por sí solo, y el registro de reposo indica cuándo entró en reposo y cuándo se reactivó. ClamStop Lite solo actúa mientras está abierto: activa <strong>Abrir al iniciar sesión</strong> en la pestaña <strong>App</strong> de los ajustes.</p>
 
     <h2>El icono de la barra de menús está oculto</h2>
     <p>Vuelve a abrir ClamStop Lite desde la carpeta Aplicaciones: aparece su ventana de ajustes.</p>
 
-    <h2>Comprobación del estado e informes</h2>
+    <h2>Comprobación del estado e informes de problemas</h2>
     <p>La pestaña <strong>Diagnóstico</strong> comprueba qué podría impedir que ClamStop Lite funcione e indica qué hacer. Para informar de un problema, usa allí <strong>Informar por correo…</strong>: lees el informe antes de enviarlo.</p>
 
     <h2>Desinstalar</h2>
     <p>Sal de ClamStop Lite desde su menú y trasládalo de la carpeta Aplicaciones a la Papelera.</p>
 
     <h2>Contacto</h2>
-    <p>Escribe a <a href="mailto:<span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (punto) bmm1z (arroba) passmail (punto) net</span>"><span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (punto) bmm1z (arroba) passmail (punto) net</span></a>. ClamStop Lite lo publica MACH 73.</p>
+    <p>Escribe a <span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (punto) bmm1z (arroba) passmail (punto) net</span>. ClamStop Lite lo publica MACH 73.</p>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap narrow">
-      <p><a href="../privacy/">Política de privacidad</a></p>
-      <p>Sin cookies ni rastreadores.</p>
-      <p>ClamStop es un proyecto independiente, sin relación con Apple Inc. Mac, MacBook, macOS y App Store son marcas comerciales de Apple Inc.</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>Sin cookies ni rastreadores.</p>
+        <p>ClamStop es un proyecto independiente, sin relación con Apple Inc. Mac, MacBook, macOS y App Store son marcas comerciales de Apple Inc.</p>
+      </div>
+      <ul>
+        <li><a href="../privacy/">Política de privacidad</a></li>
+      </ul>
     </div>
   </footer>
 </body>

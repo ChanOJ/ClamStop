@@ -35,9 +35,20 @@
   <script src="../../site.js"></script>
 </head>
 <body>
-  <main class="wrap narrow help">
-    <nav class="languages" aria-label="言語"><details><summary>日本語</summary><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja" aria-current="page">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
-    <h1><img src="../../img/icon-64.png" width="48" height="48" alt=""> ClamStop Liteヘルプ</h1>
+  <!-- No link to the home page: these pages belong to ClamStop Lite. -->
+  <header class="site-header">
+    <div class="wrap">
+      <span class="brand">
+        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <span>ClamStop Lite</span>
+      </span>
+      <nav class="languages" aria-label="言語"><details><summary>日本語</summary><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja" aria-current="page">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="prose">
+    <h1>ClamStop Liteヘルプ</h1>
     <p>ふたを閉じたときや外部ディスプレイを接続したときのMacBookのスリープ動作を細かく設定できます。</p>
 
     <h2>ふたを閉じる</h2>
@@ -46,10 +57,10 @@
     <h2>スリープ防止</h2>
     <p>メニューの“スリープ防止”は、選んだ時間だけ自動スリープを防ぎます。ルールでは、電源アダプタ、外部ディスプレイ、時刻に応じて防げます。ふたを閉じた状態で有効なのは、電源アダプタと外部ディスプレイを接続しているときだけです。“安全”タブでは、熱や最長時間などの制限を設定します。</p>
 
-    <h2>Macがスリープしない、または早くスリープする</h2>
+    <h2>Macがスリープしない、またはすぐにスリープしてしまう</h2>
     <p><strong>診断</strong>タブの<strong>Macのスリープを妨げているもの</strong>には、自動スリープを妨げているものが一覧表示され、スリープの履歴ではスリープと復帰の時刻を確認できます。ClamStop Liteは起動中のみ機能します。設定の<strong>アプリ</strong>タブで<strong>ログイン時に開く</strong>をオンにしてください。</p>
 
-    <h2>メニューバーのアイコンを非表示にした場合</h2>
+    <h2>メニューバーのアイコンが非表示になっている場合</h2>
     <p>“アプリケーション”フォルダからClamStop Liteをもう一度開くと、設定ウインドウが表示されます。</p>
 
     <h2>状態チェックと問題の報告</h2>
@@ -59,14 +70,19 @@
     <p>メニューからClamStop Liteを終了し、“アプリケーション”フォルダからゴミ箱に入れます。</p>
 
     <h2>お問い合わせ</h2>
-    <p><a href="mailto:<span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (ドット) bmm1z (アットマーク) passmail (ドット) net</span>"><span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (ドット) bmm1z (アットマーク) passmail (ドット) net</span></a>までご連絡ください。ClamStop Liteの発行元はMACH 73です。</p>
+    <p><span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (ドット) bmm1z (アットマーク) passmail (ドット) net</span>までご連絡ください。ClamStop Liteの発行元はMACH 73です。</p>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap narrow">
-      <p><a href="../privacy/">プライバシーポリシー</a></p>
-      <p>Cookieもトラッカーもありません。</p>
-      <p>ClamStopは独立したプロジェクトで、Apple Inc.とは関係ありません。Mac、MacBook、macOS、App StoreはApple Inc.の商標です。</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>Cookieもトラッカーもありません。</p>
+        <p>ClamStopは独立したプロジェクトで、Apple Inc.とは関係ありません。Mac、MacBook、macOS、App StoreはApple Inc.の商標です。</p>
+      </div>
+      <ul>
+        <li><a href="../privacy/">プライバシーポリシー</a></li>
+      </ul>
     </div>
   </footer>
 </body>

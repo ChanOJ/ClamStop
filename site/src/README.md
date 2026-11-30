@@ -30,8 +30,12 @@ Lite button leads to the App Store's home until it is on sale: then set `APP_STO
   in the menu (local storage), else to the browser's, among those of the site. Addresses of a
   language (`fr/`...) are shown as asked.
 - The language menu closes on a click elsewhere and on Escape.
+- The titles of the home page (`hero.title` and `hero.title.*`) show in turn and stop under the
+  pointer; no rotation with reduced motion (no pause button, a deliberate choice). `hero.title` is the page's heading: it comes first and stays the
+  one in the page title and the Open Graph image.
 - It assembles the contact address of the help and privacy pages: never write that address as such
-  in a template or a string.
+  in a template or a string. Write `{{@contact}}` alone in a string: it becomes the whole element,
+  which `site.js` turns into a link.
 
 `help/` and `privacy/` are the pages behind **Help** and **Privacy Policy** in ClamStop Lite (the
 Mac App Store edition), and its App Store support and privacy URLs: no download or donation link
@@ -53,6 +57,12 @@ Preview:
 ```bash
 python3 -m http.server 3417 --directory site
 ```
+
+## Style
+
+Sizes, spacing and layout follow <https://www.mach73.eu/>, with ClamStop's colors (`style.css`).
+Texts use the straight apostrophe of the keyboard (`'`): the build also replaces the curly ones of
+the taglines taken from the app.
 
 ## Search engines
 

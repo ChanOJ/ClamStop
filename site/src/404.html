@@ -14,11 +14,15 @@
   <link rel="stylesheet" href="{{@base_path}}style.css">
 </head>
 <body>
-  <main class="hero wrap">
-    <img class="app-icon" src="{{@base_path}}img/icon-256.png" width="128" height="128" alt="">
-    <h1>{{notfound.title}}</h1>
-    <p class="lead">{{notfound.text}}</p>
-    <p class="actions"><a class="button primary" href="{{@base_path}}">{{notfound.home}}</a></p>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>{{notfound.title}}</h1>
+        <p class="lead">{{notfound.text}}</p>
+        <p class="actions"><a class="button primary" href="{{@base_path}}">{{notfound.home}}</a></p>
+      </div>
+      <img class="app-icon" src="{{@base_path}}img/icon-256.png" width="256" height="256" alt="">
+    </div>
   </main>
 </body>
 </html>

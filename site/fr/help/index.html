@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Aide ClamStop Lite</title>
-  <meta name="description" content="Aide de ClamStop Lite : fermeture du capot, maintien en éveil, dépannage et contact.">
+  <title>Aide de ClamStop Lite</title>
+  <meta name="description" content="Aide de ClamStop Lite : fermeture du capot, maintien en éveil, dépannage et contact.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://chanoj.github.io/ClamStop/fr/help/">
   <link rel="alternate" hreflang="en" href="https://chanoj.github.io/ClamStop/help/">
@@ -21,8 +21,8 @@
   <meta property="og:site_name" content="ClamStop Lite">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://chanoj.github.io/ClamStop/fr/help/">
-  <meta property="og:title" content="Aide ClamStop Lite">
-  <meta property="og:description" content="Aide de ClamStop Lite : fermeture du capot, maintien en éveil, dépannage et contact.">
+  <meta property="og:title" content="Aide de ClamStop Lite">
+  <meta property="og:description" content="Aide de ClamStop Lite : fermeture du capot, maintien en éveil, dépannage et contact.">
   <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-fr.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,38 +35,54 @@
   <script src="../../site.js"></script>
 </head>
 <body>
-  <main class="wrap narrow help">
-    <nav class="languages" aria-label="Langue"><details><summary>Français</summary><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr" aria-current="page">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
-    <h1><img src="../../img/icon-64.png" width="48" height="48" alt=""> Aide ClamStop Lite</h1>
+  <!-- No link to the home page: these pages belong to ClamStop Lite. -->
+  <header class="site-header">
+    <div class="wrap">
+      <span class="brand">
+        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <span>ClamStop Lite</span>
+      </span>
+      <nav class="languages" aria-label="Langue"><details><summary>Français</summary><ul><li><a href="../../help/" lang="en" hreflang="en">English</a></li><li><a href="../../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/help/" lang="fr" hreflang="fr" aria-current="page">Français</a></li><li><a href="../../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="prose">
+    <h1>Aide de ClamStop Lite</h1>
     <p>Réglez finement la mise en veille de votre MacBook quand vous fermez le capot ou branchez un écran externe.</p>
 
     <h2>Fermer le capot</h2>
-    <p>Dans les réglages, onglet Général, « À la fermeture du capot » permet de choisir entre « Mise en veille, même avec un écran branché » et « Comme macOS ». ClamStop Lite n’impose rien tant que vous n’avez pas choisi la mise en veille, au premier lancement ou dans les réglages. La batterie peut avoir ses propres réglages.</p>
+    <p>Dans les réglages, onglet Général, « À la fermeture du capot » permet de choisir entre « Mise en veille, même avec un écran branché » et « Comme macOS ». ClamStop Lite n&#x27;impose rien tant que vous n&#x27;avez pas choisi la mise en veille, au premier lancement ou dans les réglages. Vous pouvez choisir des réglages différents sur batterie.</p>
 
     <h2>Maintenir en éveil</h2>
-    <p>« Maintenir en éveil », dans le menu, empêche le Mac de se mettre en veille de lui-même pendant la durée choisie ; les règles le font selon l’adaptateur secteur, un écran externe ou l’heure. Capot fermé, cela ne fonctionne qu’avec l’adaptateur secteur et un écran externe branchés. L’onglet Sécurité fixe des limites, comme la chaleur et une durée maximale.</p>
+    <p>« Maintenir en éveil », dans le menu, empêche le Mac de se mettre en veille de lui-même pendant la durée choisie ; des règles peuvent aussi le faire selon l&#x27;adaptateur secteur, un écran externe ou l&#x27;heure. Capot fermé, cela ne fonctionne qu&#x27;avec l&#x27;adaptateur secteur et un écran externe branchés. L&#x27;onglet Sécurité permet de fixer des limites, par exemple en cas de forte chaleur, ou une durée maximale.</p>
 
-    <h2>Le Mac ne se met pas en veille, ou trop tôt</h2>
-    <p>Dans l’onglet <strong>Diagnostic</strong>, <strong>Qu’est-ce qui maintient mon Mac en éveil ?</strong> liste ce qui empêche le Mac de se mettre en veille de lui-même, et le journal de veille indique quand il s’est mis en veille et réveillé. ClamStop Lite n’agit que lorsqu’il est ouvert : activez <strong>Ouvrir avec la session</strong> dans l’onglet <strong>Application</strong> des réglages.</p>
+    <h2>Le Mac ne se met pas en veille, ou s&#x27;y met trop tôt</h2>
+    <p>Dans l'onglet <strong>Diagnostic</strong>, <strong>Qu'est-ce qui maintient mon Mac en éveil ?</strong> liste ce qui empêche le Mac de se mettre en veille de lui-même, et le journal de veille indique quand il s'est mis en veille et réveillé. ClamStop Lite n'agit que lorsqu'il est ouvert : activez <strong>Ouvrir avec la session</strong> dans l'onglet <strong>Application</strong> des réglages.</p>
 
-    <h2>L’icône de la barre des menus est masquée</h2>
-    <p>Rouvrez ClamStop Lite depuis le dossier Applications : sa fenêtre de réglages apparaît.</p>
+    <h2>L&#x27;icône de la barre des menus est masquée</h2>
+    <p>Rouvrez ClamStop Lite depuis le dossier Applications : sa fenêtre de réglages apparaît.</p>
 
-    <h2>Bilan de santé et signalement</h2>
-    <p>L’onglet <strong>Diagnostic</strong> vérifie ce qui pourrait empêcher ClamStop Lite de fonctionner et indique quoi faire. Pour signaler un problème, utilisez-y <strong>Signaler par e-mail…</strong> : vous lisez le rapport avant de l’envoyer.</p>
+    <h2>Bilan de santé et signalement de problèmes</h2>
+    <p>L'onglet <strong>Diagnostic</strong> vérifie ce qui pourrait empêcher ClamStop Lite de fonctionner et indique quoi faire. Pour signaler un problème, cliquez, dans cet onglet, sur <strong>Signaler par e-mail…</strong> : vous lisez le rapport avant de l'envoyer.</p>
 
     <h2>Désinstaller</h2>
-    <p>Quittez ClamStop Lite depuis son menu, puis placez-le du dossier Applications dans la Corbeille.</p>
+    <p>Quittez ClamStop Lite depuis son menu puis, dans le dossier Applications, placez-le dans la Corbeille.</p>
 
     <h2>Contact</h2>
-    <p>Écrivez à <a href="mailto:<span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (point) bmm1z (arobase) passmail (point) net</span>"><span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (point) bmm1z (arobase) passmail (point) net</span></a>. ClamStop Lite est édité par MACH 73.</p>
+    <p>Écrivez à <span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (point) bmm1z (arobase) passmail (point) net</span>. ClamStop Lite est édité par MACH 73.</p>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap narrow">
-      <p><a href="../privacy/">Politique de confidentialité</a></p>
-      <p>Ni cookies ni traceurs.</p>
-      <p>ClamStop est un projet indépendant, sans lien avec Apple Inc. Mac, MacBook, macOS et App Store sont des marques d’Apple Inc.</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>Ni cookies ni traceurs.</p>
+        <p>ClamStop est un projet indépendant, sans lien avec Apple Inc. Mac, MacBook, macOS et App Store sont des marques d&#x27;Apple Inc.</p>
+      </div>
+      <ul>
+        <li><a href="../privacy/">Politique de confidentialité</a></li>
+      </ul>
     </div>
   </footer>
 </body>

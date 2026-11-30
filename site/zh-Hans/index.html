@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>ClamStop：合上盖子，MacBook 即进入睡眠</title>
-  <meta name="description" content="免费开源的 macOS 菜单栏 App：即使在合盖模式（clamshell）下连接外接显示器，合上盖子 MacBook 也会进入睡眠，之后还可休眠。">
+  <meta name="description" content="免费开源的 macOS 菜单栏 App：合上盖子，MacBook 即进入睡眠，连接外接显示器使用合盖模式（clamshell）时也一样，之后还会休眠。">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1222">
@@ -24,7 +24,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://chanoj.github.io/ClamStop/zh-Hans/">
   <meta property="og:title" content="ClamStop：合上盖子，MacBook 即进入睡眠">
-  <meta property="og:description" content="免费开源的 macOS 菜单栏 App：即使在合盖模式（clamshell）下连接外接显示器，合上盖子 MacBook 也会进入睡眠，之后还可休眠。">
+  <meta property="og:description" content="免费开源的 macOS 菜单栏 App：合上盖子，MacBook 即进入睡眠，连接外接显示器使用合盖模式（clamshell）时也一样，之后还会休眠。">
   <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-zh-Hans.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,18 +35,18 @@
   <link rel="apple-touch-icon" href="../img/icon-256.png">
   <link rel="stylesheet" href="../style.css">
   <script src="../site.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "免费开源的 macOS 菜单栏 App：即使在合盖模式（clamshell）下连接外接显示器，合上盖子 MacBook 也会进入睡眠，之后还可休眠。", "url": "https://chanoj.github.io/ClamStop/zh-Hans/", "inLanguage": "zh-Hans", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-zh-Hans-light.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "免费开源的 macOS 菜单栏 App：合上盖子，MacBook 即进入睡眠，连接外接显示器使用合盖模式（clamshell）时也一样，之后还会休眠。", "url": "https://chanoj.github.io/ClamStop/zh-Hans/", "inLanguage": "zh-Hans", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-zh-Hans-light.png"}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
 
-  <header class="top">
+  <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#main">
         <img src="../img/icon-64.png" width="32" height="32" alt="">
         <span>ClamStop</span>
       </a>
-      <nav aria-label="主导航">
+      <nav class="nav" aria-label="主导航">
         <ul>
           <li><a href="#features">功能</a></li>
           <li><a href="#editions">版本</a></li>
@@ -61,14 +61,22 @@
 
   <main id="main">
     <section class="hero wrap">
-      <img class="app-icon" src="../img/icon-256.png" width="128" height="128" alt="">
-      <h1>合上盖子，你的 Mac 进入睡眠。</h1>
-      <p class="lead">精细调整 MacBook 在合盖、连接外部显示器或让耗时任务持续运行时的睡眠方式。</p>
-      <p class="actions">
-        <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">下载 ClamStop</a>
-        <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">查看源代码</a>
-      </p>
-      <p class="fine">macOS 14 Sonoma 或更高版本 · Apple 芯片与 Intel · 免费开源（MIT）</p>
+      <div>
+        <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
+        <div class="rotator">
+          <h1 class="title current">合上盖子，Mac 即进入睡眠。</h1>
+          <p class="title" aria-hidden="true">合上盖子，AI 代理继续工作。</p>
+          <p class="title" aria-hidden="true">导出视频，完成后 Mac 自动睡眠。</p>
+          <p class="title" aria-hidden="true">收起来放几天，电量依然充足。</p>
+        </div>
+        <p class="lead">精细调整 MacBook 在合盖、连接外部显示器或让耗时任务持续运行时的睡眠方式。</p>
+        <p class="actions pair">
+          <a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer"><span class="wide">下载 ClamStop</span><span class="narrow">下载</span></a>
+          <a class="button" href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">查看源代码</a>
+        </p>
+        <p class="fine">macOS 14 Sonoma 或更高版本 · Apple 芯片与 Intel · 免费开源（MIT）</p>
+      </div>
+      <img class="app-icon" src="../img/icon-256.png" width="256" height="256" alt="">
     </section>
 
     <section id="why" class="why wrap" aria-labelledby="why-title">
@@ -83,28 +91,28 @@
     <source media="(prefers-color-scheme: dark)" srcset="../img/settings-zh-Hans-dark.png" width="640" height="711">
     <img src="../img/settings-zh-Hans-light.png" width="640" height="711" alt="ClamStop 设置窗口的“通用”标签页：使用电池时，即使连接了显示器，合盖也会让 Mac 睡眠，15 分钟后休眠；下方是菜单栏设置。">
   </picture>
-  <figcaption>“通用”标签页：合盖时会发生什么。</figcaption>
+  <figcaption>满足各种需求的设置。</figcaption>
 </figure>
     </section>
 
     <section id="features" class="wrap" aria-labelledby="features-title">
-      <h2 id="features-title">功能</h2>
+      <h2 id="features-title">功能示例</h2>
       <ul class="cards">
         <li><h3>连接显示器也能睡眠</h3><p>无论连接了什么设备，即使正在播放音频或某个 App 要求保持唤醒，合盖都会让 Mac 进入睡眠。不会强制退出任何 App。</p></li>
-        <li><h3>延时休眠</h3><p>可在睡眠 5 分钟到 4 小时后休眠、立即休眠或从不休眠，使用电池时还可另设。电量低时，ClamStop 也可以立即休眠。</p></li>
-        <li><h3>需要时保持唤醒</h3><p>从菜单栏设置 5 分钟到 8 小时、直到指定时间，或直到你将其关闭，合盖时也可以。结束前会提醒你，可延长 30 分钟。</p></li>
-        <li><h3>AI 代理和正在工作的 App</h3><p>AI 代理、所选 App 或命令工作时，Mac 可保持唤醒，完成后进入睡眠。提供适用于 Claude Code、Codex、Gemini CLI、Antigravity、Cursor 和 GitHub Copilot CLI 的钩子；目前仅测试过 Claude Code。</p></li>
+        <li><h3>延时休眠</h3><p>何时休眠由你决定：立即、睡眠 5 分钟到 4 小时后，或从不休眠；使用电池时还可单独设置。电量低时，ClamStop 也可以让 Mac 立即休眠。</p></li>
+        <li><h3>需要时保持唤醒</h3><p>在菜单栏中让 Mac 保持唤醒，合盖时也可以：持续 5 分钟到 8 小时、直到指定时间，或直到你将其关闭。结束前会发出提醒，可延长 30 分钟。</p></li>
+        <li><h3>AI 代理和 App 工作时</h3><p>AI 代理、所选 App 或命令工作时，Mac 可保持唤醒，完成后进入睡眠。提供适用于 Claude Code、Codex、Gemini CLI、Antigravity、Cursor 和 GitHub Copilot CLI 的钩子；目前仅测试过 Claude Code。</p></li>
         <li><h3>规则</h3><p>根据电源适配器、外接显示器、时间和星期，决定合盖时睡眠、保持唤醒还是按 macOS 默认行为处理。</p></li>
-        <li><h3>保护措施</h3><p>合盖时，如果 Mac 温度很高或电量不足（默认低于 20%），保持唤醒会结束。你还可以要求连接电源适配器、设定最长时间，或在合盖或 Mac 睡眠时锁定屏幕。</p></li>
-        <li><h3>了解发生了什么</h3><p>睡眠日志显示 Mac 何时睡眠、何时以及为何唤醒、用了多少电量；长时间睡眠后还可收到报告。查看什么在阻止它睡眠，以及什么可能导致 ClamStop 无法工作。</p></li>
+        <li><h3>保护措施</h3><p>合盖时，如果 Mac 温度很高或电量不足（默认低于 20%），就会停止保持唤醒。你还可以要求连接电源适配器、设定最长时间，或在合盖或 Mac 睡眠时锁定屏幕。</p></li>
+        <li><h3>了解发生了什么</h3><p>睡眠日志显示 Mac 何时睡眠、何时以及为何唤醒、用了多少电量；长时间睡眠后还可收到睡眠报告。还能查看是什么在阻止 Mac 睡眠，以及哪些问题可能导致 ClamStop 无法工作。</p></li>
         <li><h3>随手可用</h3><p>在菜单中选择“立即睡眠”和“立即休眠”（会先确认），或在任何 App 中按 ⌃⌘S 和 ⇧⌃⌘S。可选择菜单栏图标或将其隐藏。支持简体中文、英语、德语、西班牙语、法语和日语。</p></li>
-        <li><h3>注重隐私且开放</h3><p>无需账户，不跟踪，不收集数据：ClamStop 仅为在 GitHub 上检查更新而联网。全部源代码按 MIT 许可证公开。</p></li>
+        <li><h3>注重隐私，代码开放</h3><p>无需账户，不跟踪，不收集数据：ClamStop 仅为在 GitHub 上检查更新而联网。全部源代码按 MIT 许可证公开。</p></li>
       </ul>
     </section>
 
     <section id="editions" class="wrap" aria-labelledby="editions-title">
       <h2 id="editions-title">两个版本</h2>
-      <p>两个版本都免费。从 GitHub 下载的 ClamStop 拥有全部功能。面向 Mac App Store 的 ClamStop Lite 提供 App Store App 获准实现的功能。</p>
+      <p>两个版本都免费。从 GitHub 下载的 ClamStop 拥有全部功能。面向 Mac App Store 的 ClamStop Lite 只提供 App Store 允许 App 实现的功能。</p>
       <ul class="cards editions">
         <li>
           <h3>ClamStop</h3>
@@ -114,16 +122,16 @@
             <li>延时休眠，节省电池</li>
             <li>合盖保持唤醒，使用电池时也可以</li>
             <li>AI 代理和所选 App 工作时保持唤醒</li>
-            <li>开源（MIT），可自行更新</li>
+            <li>开源（MIT），内置更新功能</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">下载 ClamStop</a></p>
         </li>
         <li>
           <h3>ClamStop Lite</h3>
-          <p>核心功能，来自 Mac App Store。</p>
+          <p>核心功能，从 Mac App Store 获取。</p>
           <ul>
             <li>合盖即睡眠，包括合盖模式</li>
-            <li>保持唤醒、规则、安全保护和睡眠日志</li>
+            <li>保持唤醒、规则、保护措施和睡眠日志</li>
             <li>合盖时仅在连接电源适配器和外接显示器的情况下保持唤醒</li>
             <li>无休眠、AI 代理和 App 监视功能</li>
             <li>通过 App Store 安装和更新</li>
@@ -145,7 +153,7 @@
       <h3>步骤</h3>
       <ol class="steps">
         <li>从<a href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">最新版本</a>下载 <code>.dmg</code> 文件。</li>
-        <li>打开它，将 <strong>ClamStop</strong> 拖到<strong>应用程序</strong>上，然后推出。</li>
+        <li>打开它，将 <strong>ClamStop</strong> 拖到<strong>应用程序</strong>上，然后推出磁盘映像。</li>
         <li>从“应用程序”文件夹打开 ClamStop。</li>
         <li>允许后台服务：在<strong>系统设置 &gt; 通用 &gt; 登录项与扩展</strong>（macOS 14 中为<strong>登录项</strong>）中打开 <strong>ClamStop</strong> 开关并进行认证。</li>
       </ol>
@@ -174,7 +182,7 @@
       <h2 id="faq-title">常见问题</h2>
       <details>
         <summary>如果我想合盖工作怎么办？</summary>
-        <p>在 ClamStop 菜单中按需选择“保持唤醒”，为桌面环境添加规则（首次启动助理提供“连接显示器时保持唤醒”选项），或在设置中将“合盖时”设为“按 macOS 默认行为”。</p>
+        <p>在 ClamStop 菜单中选择“保持唤醒”并设定所需时长；也可以针对办公桌上的使用场景添加规则（首次启动助理提供“连接显示器时保持唤醒”选项），或在设置中将“合盖时”设为“按 macOS 默认行为”。</p>
       </details>
       <details>
         <summary>如何唤醒 Mac？</summary>
@@ -191,12 +199,12 @@
       </details>
       <details>
         <summary>ClamStop 会收集数据吗？</summary>
-        <p>不会。App 没有账户，也没有分析统计。它自身只会每天连接一次 GitHub 检查更新（可关闭），并且不发送任何关于你 Mac 的信息。只有你亲自发送时，问题报告才会离开你的 Mac。</p>
+        <p>不会。App 没有账户，也没有分析统计。它主动联网仅限于每天连接一次 GitHub 检查更新（可关闭），并且不发送任何有关你 Mac 的信息。只有你亲自发送时，问题报告才会离开你的 Mac。</p>
         <p>本网站不设置 Cookie，也不加载任何第三方内容。唯一的脚本将你选择的语言保存在浏览器中（本地存储），并显示联系邮箱。网站托管于 GitHub Pages，GitHub 出于安全目的记录访问的 IP 地址。</p>
       </details>
       <details>
         <summary>如何报告问题？</summary>
-        <p><strong>诊断</strong>标签页会检查什么可能导致 ClamStop 无法工作，并说明该怎么做。要报告问题，请使用其中的<strong>在 GitHub 上报告…</strong>或<strong>通过电子邮件报告…</strong>：发送前由你阅读报告。</p>
+        <p><strong>诊断</strong>标签页会检查什么可能导致 ClamStop 无法工作，并说明该怎么做。要报告问题，请使用其中的<strong>在 GitHub 上报告…</strong>或<strong>通过电子邮件报告…</strong>：发送前你可以先查看报告。</p>
       </details>
       <details>
         <summary>它是开源的吗？</summary>
@@ -214,11 +222,20 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      <p><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">源代码</a> · <a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">报告问题</a> · <a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a></p>
-      <p>发行方：<a href="https://www.mach73.eu/en/" target="_blank" rel="noopener noreferrer">MACH 73</a> 无 Cookie，无跟踪器。</p>
-      <p>ClamStop 是独立项目，与 Apple Inc. 无关。Mac、MacBook、macOS 和 App Store 是 Apple Inc. 的商标。</p>
+      <div>
+        <p>发行方：<a href="https://www.mach73.eu/en/" target="_blank" rel="noopener noreferrer">MACH 73</a> 无 Cookie，无跟踪器。</p>
+        <p>ClamStop 是独立项目，与 Apple Inc. 无关。Mac、MacBook、macOS 和 App Store 是 Apple Inc. 的商标。</p>
+      </div>
+      <div>
+        <ul>
+          <li><a href="https://github.com/ChanOJ/ClamStop" target="_blank" rel="noopener noreferrer">源代码</a></li>
+          <li><a href="https://github.com/ChanOJ/ClamStop/issues" target="_blank" rel="noopener noreferrer">报告问题</a></li>
+          <li><a href="https://github.com/ChanOJ/ClamStop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a></li>
+        </ul>
+        <p class="coffee"><a class="button" href="https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.2a2.8 2.8 0 0 1 0 5.6H16.4M7.5 3.5v3M10.5 3.5v3M13.5 3.5v3"/></svg>请我喝杯咖啡</a></p>
+      </div>
     </div>
   </footer>
 </body>

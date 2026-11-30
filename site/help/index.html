@@ -35,9 +35,20 @@
   <script src="../site.js"></script>
 </head>
 <body>
-  <main class="wrap narrow help">
-    <nav class="languages" aria-label="Language"><details><summary>English</summary><ul><li><a href="../help/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
-    <h1><img src="../img/icon-64.png" width="48" height="48" alt=""> ClamStop Lite help</h1>
+  <!-- No link to the home page: these pages belong to ClamStop Lite. -->
+  <header class="site-header">
+    <div class="wrap">
+      <span class="brand">
+        <img src="../img/icon-64.png" width="32" height="32" alt="">
+        <span>ClamStop Lite</span>
+      </span>
+      <nav class="languages" aria-label="Language"><details><summary>English</summary><ul><li><a href="../help/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="../de/help/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/help/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/help/" lang="fr" hreflang="fr">Français</a></li><li><a href="../ja/help/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-Hans/help/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="prose">
+    <h1>ClamStop Lite help</h1>
     <p>Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen.</p>
 
     <h2>Closing the lid</h2>
@@ -59,14 +70,19 @@
     <p>Quit ClamStop Lite from its menu, then move it from the Applications folder to the Trash.</p>
 
     <h2>Contact</h2>
-    <p>Write to <a href="mailto:<span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (dot) bmm1z (at) passmail (dot) net</span>"><span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (dot) bmm1z (at) passmail (dot) net</span></a>. ClamStop Lite is published by MACH 73.</p>
+    <p>Write to <span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (dot) bmm1z (at) passmail (dot) net</span>. ClamStop Lite is published by MACH 73.</p>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap narrow">
-      <p><a href="../privacy/">Privacy policy</a></p>
-      <p>No cookies, no trackers.</p>
-      <p>ClamStop is an independent project, not affiliated with Apple Inc. Mac, MacBook, macOS and App Store are trademarks of Apple Inc.</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>No cookies, no trackers.</p>
+        <p>ClamStop is an independent project, not affiliated with Apple Inc. Mac, MacBook, macOS and App Store are trademarks of Apple Inc.</p>
+      </div>
+      <ul>
+        <li><a href="../privacy/">Privacy policy</a></li>
+      </ul>
     </div>
   </footer>
 </body>

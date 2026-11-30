@@ -35,17 +35,28 @@
   <script src="../../site.js"></script>
 </head>
 <body>
-  <main class="wrap narrow help">
-    <nav class="languages" aria-label="语言"><details><summary>简体中文</summary><ul><li><a href="../../privacy/" lang="en" hreflang="en">English</a></li><li><a href="../../de/privacy/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/privacy/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/privacy/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/privacy/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/privacy/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li></ul></details></nav>
-    <h1><img src="../../img/icon-64.png" width="48" height="48" alt=""> ClamStop Lite 隐私政策</h1>
+  <!-- No link to the home page: these pages belong to ClamStop Lite. -->
+  <header class="site-header">
+    <div class="wrap">
+      <span class="brand">
+        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <span>ClamStop Lite</span>
+      </span>
+      <nav class="languages" aria-label="语言"><details><summary>简体中文</summary><ul><li><a href="../../privacy/" lang="en" hreflang="en">English</a></li><li><a href="../../de/privacy/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/privacy/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/privacy/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../ja/privacy/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-Hans/privacy/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li></ul></details></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="prose">
+    <h1>ClamStop Lite 隐私政策</h1>
     <p class="fine">最后更新：2026 年 11 月 30 日。</p>
     <p>ClamStop Lite 不收集任何数据。它没有账户、分析统计、广告或跟踪，也不连接网络。</p>
 
     <h2>保留在你 Mac 上的信息</h2>
-    <p>为实现功能，ClamStop Lite 会读取盖子状态、电源与电池、外接显示器、发热级别以及阻止 Mac 睡眠的 App。设置、状态和睡眠日志（30 天）保留在你的 Mac 上。这些信息不会发送给任何人。</p>
+    <p>为了正常运行，ClamStop Lite 会读取盖子状态、电源与电池、外接显示器、发热级别以及阻止 Mac 睡眠的 App。设置、状态和睡眠日志（30 天）保留在你的 Mac 上。这些信息不会发送给任何人。</p>
 
     <h2>问题报告</h2>
-    <p>除非你亲自发送（使用“通过电子邮件报告…”或粘贴拷贝的诊断信息），否则任何内容都不会离开你的 Mac。报告包含版本、Mac 机型、健康检查、你的设置、阻止 Mac 睡眠的 App、最近的日志事件以及 App 过去一小时的日志；个人文件夹写作“~”。发送前你可以阅读和修改。MACH 73 仅将你的邮箱地址和报告用于回复你并解决问题。</p>
+    <p>除非你亲自发送（使用“通过电子邮件报告…”或粘贴拷贝的诊断信息），否则任何内容都不会离开你的 Mac。报告包含版本、Mac 机型、健康检查、你的设置、阻止 Mac 睡眠的 App、睡眠日志中的最近事件，以及 App 最近一小时的日志；个人文件夹显示为“~”。发送前你可以阅读和修改。MACH 73 仅将你的邮箱地址和报告用于回复你并解决问题。</p>
 
     <h2>App Store</h2>
     <p>Apple 按其自身的隐私政策分发本 App。如果你在 macOS 中同意与 App 开发者共享分析数据，Apple 可能向 MACH 73 提供无法识别你身份的崩溃报告和使用统计。</p>
@@ -54,14 +65,19 @@
     <p>本网站不设置 Cookie，也不加载任何第三方内容。唯一的脚本将你选择的语言保存在浏览器中（本地存储），并显示联系邮箱。网站托管于 GitHub Pages，GitHub 出于安全目的记录访问的 IP 地址。</p>
 
     <h2>你的权利与联系方式</h2>
-    <p>MACH 73（法国）是你所发送邮件的数据负责方。如需查阅或删除，请发送邮件至 <a href="mailto:<span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (点) bmm1z (at) passmail (点) net</span>"><span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (点) bmm1z (at) passmail (点) net</span></a>。你也可以向所在地的数据保护机构投诉（法国为 CNIL）。</p>
+    <p>对于你发送的邮件，MACH 73（法国）是数据控制者。如需查阅或删除，请发送邮件至 <span class="mail" data-user="z1mmb.potsmalc" data-domain="ten.liamssap">clamstop (点) bmm1z (at) passmail (点) net</span>。你也可以向所在地的数据保护机构投诉（法国为 CNIL）。</p>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap narrow">
-      <p><a href="../help/">帮助</a></p>
-      <p>无 Cookie，无跟踪器。</p>
-      <p>ClamStop 是独立项目，与 Apple Inc. 无关。Mac、MacBook、macOS 和 App Store 是 Apple Inc. 的商标。</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>无 Cookie，无跟踪器。</p>
+        <p>ClamStop 是独立项目，与 Apple Inc. 无关。Mac、MacBook、macOS 和 App Store 是 Apple Inc. 的商标。</p>
+      </div>
+      <ul>
+        <li><a href="../help/">帮助</a></li>
+      </ul>
     </div>
   </footer>
 </body>

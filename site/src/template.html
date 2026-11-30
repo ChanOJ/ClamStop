@@ -34,13 +34,13 @@
 <body>
   <a class="skip" href="#main">{{nav.skip}}</a>
 
-  <header class="top">
+  <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#main">
         <img src="{{@prefix}}img/icon-64.png" width="32" height="32" alt="">
         <span>ClamStop</span>
       </a>
-      <nav aria-label="{{nav.label}}">
+      <nav class="nav" aria-label="{{nav.label}}">
         <ul>
           <li><a href="#features">{{nav.features}}</a></li>
           <li><a href="#editions">{{nav.editions}}</a></li>
@@ -55,14 +55,22 @@
 
   <main id="main">
     <section class="hero wrap">
-      <img class="app-icon" src="{{@prefix}}img/icon-256.png" width="128" height="128" alt="">
-      <h1>{{hero.title}}</h1>
-      <p class="lead">{{hero.lead}}</p>
-      <p class="actions">
-        <a class="button primary" href="{{@download}}">{{hero.download}}</a>
-        <a class="button" href="{{@repo}}">{{hero.source}}</a>
-      </p>
-      <p class="fine">{{hero.requirements}}</p>
+      <div>
+        <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
+        <div class="rotator">
+          <h1 class="title current">{{hero.title}}</h1>
+          <p class="title" aria-hidden="true">{{hero.title.agents}}</p>
+          <p class="title" aria-hidden="true">{{hero.title.video}}</p>
+          <p class="title" aria-hidden="true">{{hero.title.battery}}</p>
+        </div>
+        <p class="lead">{{hero.lead}}</p>
+        <p class="actions pair">
+          <a class="button primary" href="{{@download}}"><span class="wide">{{hero.download}}</span><span class="narrow">{{hero.download.short}}</span></a>
+          <a class="button" href="{{@repo}}">{{hero.source}}</a>
+        </p>
+        <p class="fine">{{hero.requirements}}</p>
+      </div>
+      <img class="app-icon" src="{{@prefix}}img/icon-256.png" width="256" height="256" alt="">
     </section>
 
     <section id="why" class="why wrap" aria-labelledby="why-title">
@@ -202,11 +210,20 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      <p><a href="{{@repo}}">{{footer.repo}}</a> · <a href="{{@repo}}/issues">{{footer.issues}}</a> · <a href="{{@repo}}/blob/main/LICENSE">{{footer.license}}</a></p>
-      <p>{{footer.publisher_html}} {{footer.privacy}}</p>
-      <p>{{footer.apple}}</p>
+      <div>
+        <p>{{footer.publisher_html}} {{footer.privacy}}</p>
+        <p>{{footer.apple}}</p>
+      </div>
+      <div>
+        <ul>
+          <li><a href="{{@repo}}">{{footer.repo}}</a></li>
+          <li><a href="{{@repo}}/issues">{{footer.issues}}</a></li>
+          <li><a href="{{@repo}}/blob/main/LICENSE">{{footer.license}}</a></li>
+        </ul>
+        <p class="coffee"><a class="button" href="{{@donation}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.2a2.8 2.8 0 0 1 0 5.6H16.4M7.5 3.5v3M10.5 3.5v3M13.5 3.5v3"/></svg>{{support.button}}</a></p>
+      </div>
     </div>
   </footer>
 </body>

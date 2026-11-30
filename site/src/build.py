@@ -48,6 +48,8 @@ ICONS = {64: b"ic12", 256: b"ic08"}
 
 # The opening tag of a link that leaves the site.
 EXTERNAL_LINK = re.compile(rf'<a\b(?=[^>]*\shref="https?://(?!{re.escape(BASE_URL.split("://")[1])}))[^>]*')
+# The site writes the apostrophe of the keyboard, also where the app writes a curly one.
+STRAIGHT_APOSTROPHES = str.maketrans({"\u2018": "'", "\u2019": "'"})
 PLACEHOLDER = re.compile(r"\{\{\s*([\w.@-]+)\s*\}\}")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
@@ -229,6 +231,12 @@ def open_external_links_apart(page):
     return EXTERNAL_LINK.sub(r'\g<0> target="_blank" rel="noopener noreferrer"', page)
 
 
+def check_markup(page, folder):
+    """A value holding markup (the contact address) put inside an attribute would show as text."""
+    if broken := re.search(r'="[^"<>]*<', page):
+        fail(f"markup inside an attribute in a page of {folder}: {page[broken.start():][:80]}")
+
+
 def check_local_files(page, folder):
     for target in re.findall(r'(?:src|href|srcset)="([^"#:]+)"', page):
         path = SITE / target[len(BASE_PATH):] if target.startswith(BASE_PATH) else folder / target
@@ -274,6 +282,8 @@ def main():
         if duplicated := taken.keys() & strings.keys():
             fail(f"{lang}: {', '.join(sorted(duplicated))} comes from the app, remove it")
         strings.update(taken)
+        for key, value in strings.items():
+            strings[key] = value.translate(STRAIGHT_APOSTROPHES)
 
     extract_icons()
     template = (SRC / "template.html").read_text(encoding="utf-8")
@@ -356,6 +366,7 @@ def main():
     )
     # Checked last: pages link to each other.
     for content, folder in written:
+        check_markup(content, folder)
         check_local_files(content, folder)
 
 
