@@ -410,7 +410,7 @@
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "合盖时，温度很高的 Mac 会进入睡眠以降温。";
 "With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "合盖时，“安全”标签页中的保护措施适用：电量低、过热、电源适配器断开、最长时间。";
 "With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "合盖时，只有连接电源适配器和外接显示器，你的 Mac 才能保持唤醒。";
-"With the lid closed, your Mac stays awake only with the power adapter and an external screen plugged in. Otherwise it goes to sleep." = "合盖时，只有连接电源适配器和外接显示器，你的 Mac 才会保持唤醒，否则会进入睡眠。";
+"With the lid closed, ClamStop can keep your Mac awake only with the power adapter and an external screen plugged in: this rule applies only then." = "合盖时，只有连接电源适配器和外接显示器，ClamStop 才能让你的 Mac 保持唤醒：此规则仅在这种情况下适用。";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "关闭此项后，即使过热，你的 Mac 合盖时仍保持唤醒。";
 "With your agreement, ClamStop adds a small hook to each agent’s settings: the agent tells ClamStop when a task starts and ends. ClamStop also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "经你同意，ClamStop 会在每个代理的设置中添加一个小钩子：代理告知 ClamStop 任务何时开始和结束。ClamStop 还会检查代理是否仍在忙碌，避免崩溃的代理让你的 Mac 一直无法睡眠。";
 "Without an external screen" = "未连接外接显示器";

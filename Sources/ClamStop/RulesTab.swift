@@ -102,12 +102,36 @@ private struct RuleRow: View {
 struct RuleEditor: View {
     @ObservedObject var model: AppModel
 
-    private var draft: Rule { model.ruleDraft ?? Rule() }
+    private var draft: Rule {
+        var rule = model.ruleDraft ?? Rule()
+        // Shown as saved by `AppModel.saveRuleDraft` (Mac App Store edition).
+        if rule.action == .stayAwake, !Edition.current.hasBackgroundService {
+            rule.power = .adapter
+            rule.display = .connected
+        }
+        return rule
+    }
     private var isNew: Bool { !model.settings.rules.contains { $0.id == draft.id } }
 
     private func field<Value>(_ keyPath: WritableKeyPath<Rule, Value>) -> Binding<Value> {
         Binding(get: { draft[keyPath: keyPath] },
                 set: { value in model.ruleDraft?[keyPath: keyPath] = value })
+    }
+
+    /// Mac App Store edition: a closed Mac stays awake only with the power adapter and an external
+    /// screen, so a "Stay awake" rule takes both conditions and they cannot be changed.
+    private var liteStaysAwake: Bool {
+        !Edition.current.hasBackgroundService && draft.action == .stayAwake
+    }
+
+    private var actionField: Binding<Rule.Action> {
+        Binding(get: { draft.action }, set: { action in
+            model.ruleDraft?.action = action
+            if action == .stayAwake, !Edition.current.hasBackgroundService {
+                model.ruleDraft?.power = .adapter
+                model.ruleDraft?.display = .connected
+            }
+        })
     }
 
     var body: some View {
@@ -122,11 +146,13 @@ struct RuleEditor: View {
                         Text("Power adapter").tag(Rule.Power?.some(.adapter))
                         Text("Battery").tag(Rule.Power?.some(.battery))
                     }
+                    .disabled(liteStaysAwake)
                     Picker("External screen", selection: field(\.display)) {
                         Text("Does not matter").tag(Rule.Display?.none)
                         Text("Plugged in").tag(Rule.Display?.some(.connected))
                         Text("Not plugged in").tag(Rule.Display?.some(.notConnected))
                     }
+                    .disabled(liteStaysAwake)
                     Picker("Time", selection: Binding(
                         get: { draft.time != nil },
                         set: { model.ruleDraft?.time = $0 ? TimeWindow(start: 22 * 60, end: 7 * 60) : nil }
@@ -146,7 +172,7 @@ struct RuleEditor: View {
                     }
                 }
                 Section("Then") {
-                    Picker("When I close the lid", selection: field(\.action)) {
+                    Picker("When I close the lid", selection: actionField) {
                         Text("Sleep, even with a screen plugged in").tag(Rule.Action.sleep)
                         Text("Stay awake").tag(Rule.Action.stayAwake)
                         Text("Do what macOS does").tag(Rule.Action.macOS)
@@ -186,7 +212,7 @@ struct RuleEditor: View {
 
     @ViewBuilder private var stayAwakeNotes: some View {
         if !Edition.current.hasBackgroundService {
-            warning("With the lid closed, your Mac stays awake only with the power adapter and an external screen plugged in. Otherwise it goes to sleep.")
+            Footnote("With the lid closed, ClamStop can keep your Mac awake only with the power adapter and an external screen plugged in: this rule applies only then.")
         } else {
             fullStayAwakeNotes
         }
