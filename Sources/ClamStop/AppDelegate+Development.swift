@@ -91,6 +91,15 @@ extension AppDelegate {
     /// reviews. Nothing shows on screen (`OffScreenWindow`). A development run
     /// without `--snapshot` has nothing to do and quits too.
     func snapshotIfRequested() {
+        if let path = Self.argument(after: "--dump-menu") {
+            // With `--preview-settings [--preview-session]`: the menu as text (test plans).
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [model] in
+                try? StatusMenuController.dump(model: model).appending("\n")
+                    .write(toFile: path, atomically: true, encoding: .utf8)
+                NSApp.terminate(nil)
+            }
+            return
+        }
         guard let path = Self.argument(after: "--snapshot") else {
             if Main.isDevelopmentRun { NSApp.terminate(nil) }
             return

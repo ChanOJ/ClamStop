@@ -201,6 +201,25 @@ Flags: `--preview-settings --welcome 1`
 - **L-WEL-2** MUST NOT: the AI agents choice, a background service approval step, a hibernation
   step.
 
+## Menu bar menu (text)
+
+An open menu cannot be captured without Screen Recording: `menu` and `menu-session` write
+`<lang>/menu-light.txt` and `menu-session-light.txt` (`--preview-settings [--preview-session]
+--dump-menu <file>`), one item per line: `[header]` lines, `---` separators, submenus indented,
+shortcuts in brackets, "(disabled)" when greyed. Read them like the images, in every language.
+
+### L-MNU: `menu`, `menu-session`
+
+- **L-MNU-1** MUST: a bold header then items in this order: Stay Awake (submenu: Until I Turn It
+  Off, durations from 5 minutes to 8 hours, Until…), Sleep Now [⌃⌘S], Settings… [⌘,],
+  "Quit ClamStop Lite" [⌘Q].
+- **L-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;
+  the header says until when it stays awake.
+- **L-MNU-3** MUST NOT: Hibernate Now, Donate…, Check for Updates… or Update Available…, AI agents
+  in the header, the name "ClamStop" without "Lite".
+- **L-MNU-4** MUST: every item translated (no English left in de, es, fr, ja, zh-Hans), no item
+  disabled.
+
 ## Manual checklist (not covered by screenshots)
 
 See [manual-lite.md](manual-lite.md).

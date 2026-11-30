@@ -175,7 +175,8 @@ branch from `origin/main`.
 
 - Menu bar menu: AppKit `NSStatusItem` (`StatusMenuController`, `StatusMenu.swift`, adapted from
   DigUp, MIT), rebuilt on each opening; the header is a SwiftUI view (bold title, grey lines,
-  not an action). `--export-menu-header <png>` renders it.
+  not an action). `--export-menu-header <png>` renders it. `--preview-settings [--preview-session] --dump-menu <txt>` writes the
+  whole menu as text (test plans).
 - Menu bar icon: template images only (`MenuBarIconStyle` in `Sources/ClamStop/MenuBarIcon.swift`;
   default `appIcon`, the app icon's drawing, since 2026-11-30),
   so macOS tints them for light, dark, tinted and opaque ("Reduce transparency") menu bars. The

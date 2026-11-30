@@ -43,12 +43,13 @@ case $EDITION in
     full)
         APP="$DIST/$APP_NAME.app"
         SHOTS="general general-adapter sessions rules rule-editor safety diagnostics app about
-            lid-help agent-help welcome-1 welcome-2 welcome-3 approval until journal awake"
+            lid-help agent-help welcome-1 welcome-2 welcome-3 approval until journal awake menu
+            menu-session"
         ;;
     lite)
         APP="$DIST/appstore/$STORE_NAME.app"
         SHOTS="general general-adapter sessions rules rule-editor safety diagnostics app about
-            lid-help welcome until journal awake"
+            lid-help welcome until journal awake menu menu-session"
         ;;
     *) die "edition must be full or lite, not $EDITION" ;;
 esac

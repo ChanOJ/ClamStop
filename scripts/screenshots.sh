@@ -96,6 +96,18 @@ shot() {
             cp "$WORK/shot.png" "$target"
             return
             ;;
+        menu | menu-session)
+            # The menu bar menu as text (an open menu cannot be captured without Screen Recording):
+            # <name>-<appearance>.txt next to the images.
+            flags="--preview-settings"
+            [ "$name" = menu ] || flags="$flags --preview-session"
+            rm -f "$WORK/menu.txt"
+            # shellcheck disable=SC2086 # the flags are separate words
+            run_app "$language" $flags --appearance "$appearance" --dump-menu "$WORK/menu.txt"
+            wait_for "$WORK/menu.txt"
+            cp "$WORK/menu.txt" "${target%.png}.txt"
+            return
+            ;;
         general) flags="--preview-settings --on-battery --tab general" ;;
         general-adapter) flags="--preview-settings --tab general" ;;
         sessions | rules | safety | diagnostics | app | about) flags="--preview-settings --tab $name" ;;

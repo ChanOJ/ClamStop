@@ -239,6 +239,25 @@ Flags: `--preview-settings --welcome 3`
   its hibernation explanation; choices "After 1 hour" (selected) and "Never"; note on choosing
   another delay; "Back" and "Done".
 
+## Menu bar menu (text)
+
+An open menu cannot be captured without Screen Recording: `menu` and `menu-session` write
+`<lang>/menu-light.txt` and `menu-session-light.txt` (`--preview-settings [--preview-session]
+--dump-menu <file>`), one item per line: `[header]` lines, `---` separators, submenus indented,
+shortcuts in brackets, "(disabled)" when greyed. Read them like the images, in every language.
+The icon itself is drawn by `--export-icons` and checked by eye in the menu bar (manual-full.md).
+
+### F-MNU: `menu`, `menu-session`
+
+- **F-MNU-1** MUST: a bold header (sleep prevented, the working agent, the rule) then items in
+  this order: Stay Awake (submenu: Until I Turn It Off, durations from 5 minutes to 8 hours,
+  Until…), Sleep Now [⌃⌘S], Hibernate Now [⌃⇧⌘S], Donate…, Settings… [⌘,], Check for Updates…,
+  "Quit ClamStop" [⌘Q].
+- **F-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;
+  the header says until when it stays awake.
+- **F-MNU-3** MUST: every item translated (no English left in de, es, fr, ja, zh-Hans), no item
+  disabled with the service running.
+
 ## Manual checklist (not covered by screenshots)
 
 See [manual-full.md](manual-full.md).

@@ -53,7 +53,9 @@ truncated or overlapping text. They cannot check behavior: see "Manual checklist
    `scripts/ui-test.sh full <folder>` for the full edition. `--no-build` reuses the app already in
    `dist/`; `--lang "en fr"` limits the languages. The images land in
    `<folder>/<lang>/<shot>-<appearance>.png`: every shot in English in light and dark, every shot
-   in light in de, es, fr, ja and zh-Hans. `<folder>/run.txt` names the edition, commit and
+   in light in de, es, fr, ja and zh-Hans. The menu bar menu comes as text
+   (`menu-light.txt`, `menu-session-light.txt`): an open menu cannot be captured without Screen
+   Recording. `<folder>/run.txt` names the edition, commit and
    version. The Lite images come from an ad-hoc build without the sandbox
    (`APPSTORE_SANDBOX=0 scripts/build-appstore.sh`): never submit it.
 
