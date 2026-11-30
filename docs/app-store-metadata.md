@@ -52,7 +52,7 @@ Promotional text: `Choisissez ce que fait votre MacBook quand vous fermez le cap
 Keywords: `capot,veille,clamshell,écran,moniteur,éveil,batterie,barre des menus,dock,règles`
 
 ```text
-Avec un écran externe branché, un MacBook reste en éveil quand vous fermez le capot. ClamStop Lite le met en veille, comme lorsque rien n’est connecté.
+Avec un écran externe branché, un MacBook reste en éveil quand vous fermez le capot. ClamStop Lite le met en veille, comme lorsque rien n’est branché.
 
 MISE EN VEILLE À LA FERMETURE DU CAPOT
 • Même avec un écran, un clavier et l’adaptateur secteur branchés
@@ -73,10 +73,10 @@ POUR COMPRENDRE CE QUI SE PASSE
 • Un journal de veille : capot, veille, réveil et batterie consommée
 • Un rapport facultatif après une longue veille
 
-CONFIDENTIEL
+VIE PRIVÉE
 Aucun compte, aucun pistage, aucune donnée collectée, aucune connexion au réseau.
 
-ClamStop Lite agit tant qu’il est ouvert : activez l’ouverture à la connexion pour l’avoir toujours prêt. Nécessite macOS 14 ou ultérieur.
+ClamStop Lite agit tant qu’il est ouvert : activez « Ouvrir avec la session » pour l’avoir toujours prêt. Nécessite macOS 14 ou version ultérieure.
 ```
 
 ## German
@@ -88,31 +88,31 @@ Promotional text: `Lege fest, was dein MacBook tut, wenn du den Deckel schließt
 Keywords: `deckel,ruhezustand,clamshell,display,monitor,bildschirm,wach,batterie,menüleiste,dock,regeln`
 
 ```text
-Mit angeschlossenem externem Display bleibt ein MacBook wach, wenn du den Deckel schließt. ClamStop Lite versetzt es in den Ruhezustand, wie ohne angeschlossene Geräte.
+Mit angeschlossenem externem Bildschirm bleibt ein MacBook wach, wenn du den Deckel schließt. ClamStop Lite versetzt es in den Ruhezustand, wie ohne angeschlossene Geräte.
 
 DECKEL ZU, RUHEZUSTAND
 • Auch mit Bildschirm, Tastatur und Netzteil
-• Eigene Einstellungen für Netzbetrieb und Batterie
+• Eigene Einstellungen am Netzteil und im Batteriebetrieb
 • Regeln für externen Bildschirm, Stromquelle oder Uhrzeit
 
 WACH BLEIBEN, WANN DU WILLST
 • Aus der Menüleiste: für Minuten oder Stunden, bis zu einer Uhrzeit oder bis du es ausschaltest
-• Bildschirme ruhen lassen oder anlassen
-• Mit geschlossenem Deckel bleibt dein Mac nur wach, wenn Netzteil und externer Bildschirm angeschlossen sind
+• Bildschirme in den Ruhezustand wechseln lassen oder eingeschaltet lassen
+• Bei geschlossenem Deckel bleibt dein Mac nur wach, wenn Netzteil und externer Bildschirm angeschlossen sind
 
 SCHUTZFUNKTIONEN
 • Ruhezustand, wenn der Mac sehr heiß wird
 • Eine Höchstdauer für das Wachbleiben
 
 VERSTEHEN, WAS PASSIERT
-• Was deinen Mac wach hält, und seit wann
+• Was deinen Mac wach hält und seit wann
 • Ein Ruheprotokoll: Deckel, Ruhezustand, Aufwachen und Batterieverbrauch
 • Auf Wunsch ein Bericht nach langem Ruhezustand
 
-PRIVAT
+DATENSCHUTZ
 Kein Konto, kein Tracking, keine Datenerfassung, keine Netzwerkverbindung.
 
-ClamStop Lite wirkt, solange es läuft: Aktiviere das Öffnen bei der Anmeldung, damit es immer bereit ist. Erfordert macOS 14 oder neuer.
+ClamStop Lite wirkt, solange es läuft: Aktiviere „Bei der Anmeldung öffnen“, damit es immer bereit ist. Erfordert macOS 14 oder neuer.
 ```
 
 ## Spanish (Spain)
@@ -141,14 +141,14 @@ PROTECCIONES
 • Un tiempo máximo de actividad
 
 ENTIENDE LO QUE PASA
-• Qué mantiene activo tu Mac, y desde cuándo
-• Un diario de reposo: tapa, reposo, activación y batería consumida
+• Qué mantiene activo tu Mac y desde cuándo
+• Un registro de reposo: tapa, reposo, reactivación y batería consumida
 • Un informe opcional tras un reposo largo
 
-PRIVADO
+PRIVACIDAD
 Sin cuenta, sin rastreo, sin recopilación de datos, sin conexión a la red.
 
-ClamStop Lite actúa mientras está abierto: activa la apertura al iniciar sesión para tenerlo siempre a punto. Requiere macOS 14 o posterior.
+ClamStop Lite actúa mientras está abierto: activa “Abrir al iniciar sesión” para tenerlo siempre a punto. Requiere macOS 14 o posterior.
 ```
 
 ## Japanese
@@ -184,7 +184,7 @@ Keywords: `ふた,スリープ,クラムシェル,ディスプレイ,バッテ�
 プライバシー
 アカウント不要。トラッキングなし、データ収集なし、ネットワーク接続なし。
 
-ClamStop Liteは起動中に動作します。「ログイン時に開く」をオンにすると、いつでも使えます。macOS 14以降が必要です。
+ClamStop Liteは起動中に動作します。“ログイン時に開く”をオンにすると、いつでも使えます。macOS 14以降が必要です。
 ```
 
 ## Chinese (Simplified)
@@ -196,7 +196,7 @@ Promotional text: `选择合盖或连接外接显示器时 MacBook 的行为。`
 Keywords: `合盖,睡眠,合盖模式,显示器,唤醒,电池,菜单栏,规则`
 
 ```text
-连接外接显示器后，合上盖子的 MacBook 仍会保持唤醒。ClamStop Lite 让它进入睡眠，如同未连接任何设备。
+连接外接显示器后，MacBook 合盖仍会保持唤醒。ClamStop Lite 让它进入睡眠，如同未连接任何设备。
 
 合盖即睡眠
 • 即使连接了显示器、键盘和电源适配器
