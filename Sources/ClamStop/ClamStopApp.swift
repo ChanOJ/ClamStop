@@ -96,7 +96,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { [weak self] _ in
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                     guard let self else { return }
-                    let style = MenuBarIconStyle(rawValue: UserDefaults.standard.string(forKey: DefaultsKey.menuBarIconStyle) ?? "") ?? .laptop
+                    let style = MenuBarIconStyle.current
                     self.badgeAnimator.update(self.model.iconState, style: style)
                 }
             }

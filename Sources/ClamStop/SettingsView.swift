@@ -176,7 +176,7 @@ private struct SettingsTabBar: View {
 struct GeneralTab: View {
     @ObservedObject var model: AppModel
     @AppStorage(DefaultsKey.showMenuBarIcon) private var showMenuBarIcon = true
-    @AppStorage(DefaultsKey.menuBarIconStyle) private var menuBarIconStyle = MenuBarIconStyle.laptop
+    @AppStorage(DefaultsKey.menuBarIconStyle) private var menuBarIconStyle = MenuBarIconStyle.standard
     @AppStorage(DefaultsKey.showTimeLeft) private var showTimeLeft = false
     @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
 

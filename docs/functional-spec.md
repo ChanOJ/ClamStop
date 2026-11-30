@@ -177,7 +177,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 |---|---|---|---|
 | J1 | First-run assistant (section 5) and background service approval with an illustrated step | F+S | M (exists, extend) |
 | J2 | Open at login; reopening the app shows the window when the icon is hidden | F+S | M (exists) |
-| J3 | Menu bar icon styles (laptop, clam, more) | F+S | M (exists) |
+| J3 | Menu bar icon styles (ClamStop app icon by default, laptop, clam) | F+S | M (exists) |
 | J4 | Languages: English, Simplified Chinese, Japanese, German, French, Spanish | F+S | 1 |
 | J5 | Automatic updates (Sparkle) | F | M |
 | J6 | "Buy me a coffee" link in the About tab and at the bottom of the first settings tab, "Donate…" in the menu bar menu; never a pop-up or a reminder. A donation gives nothing in return (no feature, no support priority, no listing) and no tax receipt: said next to the link in the app's windows (the menu item opens the donation page without it, decided 2026-11-27), and in full in the website's Support section and the README | F | M |
