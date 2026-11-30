@@ -1,0 +1,80 @@
+name: App Store page
+
+# "Run workflow" fills the App Store page of ClamStop Lite (scripts/appstore-metadata.swift): texts
+# of docs/app-store-metadata.md in every language, screenshots taken here, version, copyright,
+# manual release and, when given, the build. It never submits for review: the person does that
+# in App Store Connect. Secrets: the "appstore" environment (an App Manager key).
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Build number to select (empty = leave the build as it is)
+        required: false
+        default: ""
+      screenshots:
+        description: Take and upload the screenshots
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: appstore
+  cancel-in-progress: false
+
+jobs:
+  page:
+    name: Fill the App Store page
+    runs-on: macos-26
+    timeout-minutes: 60
+    environment: appstore
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the latest v* tag gives the version
+          persist-credentials: false
+
+      - name: Version from the latest tag
+        run: |
+          version=$(git describe --tags --abbrev=0 --match 'v[0-9]*' | sed 's/^v//; s/-.*//')
+          echo "VERSION=$version" >>"$GITHUB_ENV"
+
+      - name: Check the texts
+        run: swift scripts/appstore-metadata.swift --metadata docs/app-store-metadata.md --version "$VERSION" --dry-run
+
+      # The screenshot build (no sandbox, never submitted) renders every window off screen.
+      - name: Screenshots
+        if: inputs.screenshots
+        run: |
+          swift package --force-resolved-versions resolve
+          APPSTORE_SANDBOX=0 scripts/build-appstore.sh
+          scripts/screenshots.sh --app "dist/appstore/ClamStop Lite.app" --all tmp/store-windows \
+            --appearance light --shots "general rules safety awake journal welcome-1"
+          for l in en de es fr ja zh-Hans; do
+            swift scripts/appstore-frames.swift "tmp/store-screenshots/$l" tmp/store-windows/$l/*.png
+          done
+
+      - name: Keep the screenshots
+        if: inputs.screenshots
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: store-screenshots
+          path: tmp/store-screenshots
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Fill the page
+        env:
+          APPSTORE_API_KEY_P8_BASE64: ${{ secrets.APPSTORE_API_KEY_P8_BASE64 }}
+          APPSTORE_API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          APPSTORE_API_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+          BUILD: ${{ inputs.build }}
+          SCREENSHOTS: ${{ inputs.screenshots }}
+        run: |
+          args=(--metadata docs/app-store-metadata.md --version "$VERSION")
+          [ -z "$BUILD" ] || args+=(--build "$BUILD")
+          [ "$SCREENSHOTS" != true ] || args+=(--screenshots tmp/store-screenshots)
+          swift scripts/appstore-metadata.swift "${args[@]}"
