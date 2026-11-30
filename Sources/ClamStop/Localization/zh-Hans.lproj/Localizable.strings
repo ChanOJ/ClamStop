@@ -512,6 +512,7 @@
 "Screen lock" = "屏幕锁定";
 "Lock the screen when your Mac sleeps" = "Mac 睡眠时锁定屏幕";
 "Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "无论是 ClamStop 还是 macOS 让它睡眠，唤醒时都会要求输入密码。使用“立即睡眠”和“立即休眠”时，会先显示锁定屏幕一秒钟。";
-"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "精细调整 MacBook 在合上机盖、接入外部显示器或让耗时任务持续运行时的睡眠方式。";
-"Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "精细调整 MacBook 在合上机盖或接入外部显示器时的睡眠方式。";
+/* “合盖” and “连接” as everywhere else in the app. */
+"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "精细调整 MacBook 在合盖、连接外部显示器或让耗时任务持续运行时的睡眠方式。";
+"Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "精细调整 MacBook 在合盖或连接外部显示器时的睡眠方式。";
 "Now" = "现在";

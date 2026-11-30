@@ -27,7 +27,7 @@
   "why.solution": "With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it.",
   "why.hibernation": "After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer.",
 
-  "shot.settings.alt": "ClamStop settings window, General tab: on battery, closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 15 minutes; menu bar, login, update and background service settings below.",
+  "shot.settings.alt": "ClamStop settings window, General tab: on battery, closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 15 minutes; menu bar settings below.",
   "shot.settings.caption": "The General tab: what happens when you close the lid.",
 
   "features.title": "Features",

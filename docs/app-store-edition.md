@@ -159,11 +159,13 @@ in Proton Pass; commit none.
 
 ### 0. Before App Store Connect
 
-1. Publish two web pages (not there yet): `https://chanoj.github.io/ClamStop/privacy/` (the app
-   links to it: no data collected, no network use, e-mail reports sent by the user only) and a
-   Store help page with a contact address (support URL). Neither may link to a download or
-   donation page; the current help page also describes the full edition.
-2. Have the Store strings translated (they ship in the same `.lproj` folders).
+1. Web pages (in `site/` since 2026-11-30, PR 82; online once the site is published, by the
+   release or by hand): `https://chanoj.github.io/ClamStop/privacy/` (privacy policy, the app
+   links to it: no data collected, no network use, e-mail reports sent by the user only) and
+   `https://chanoj.github.io/ClamStop/help/` (ClamStop Lite help with a contact address: the
+   support URL). Neither links to a download or donation page. Check that both answer before
+   submitting.
+2. Store strings: translated (they ship in the same `.lproj` folders).
 
 ### 1. Identifier, certificates, profile (developer.apple.com/account)
 
