@@ -5,7 +5,8 @@ import ClamStopShared
 
 /// Menu bar item and menu (spec section 5 "Menu bar menu"), in AppKit: a SwiftUI `MenuBarExtra`
 /// menu cannot style its items, and the header needs a bold title over grey, tight lines.
-/// The menu is rebuilt each time it opens.
+/// The menu is rebuilt each time it opens. Adapted from DigUp's status menu (MIT, notice in
+/// `THIRD_PARTY_NOTICES.md`).
 @MainActor
 final class StatusMenuController: NSObject, NSMenuDelegate {
     private let model: AppModel
@@ -117,7 +118,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         menu.addItem(sleep)
         if Edition.current.hasBackgroundService {
             let hibernate = ActionMenuItem(String(localized: "Hibernate Now"), symbol: "snowflake") { [model] in
-                model.hibernateNow()
+                model.confirmHibernateNow()
             }
             hibernate.isEnabled = model.serviceRunning
             if shortcuts {

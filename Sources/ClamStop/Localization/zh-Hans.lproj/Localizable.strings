@@ -490,3 +490,6 @@
 "ClamStop uses this language after a restart." = "ClamStop 重新启动后将使用此语言。";
 "Restart ClamStop" = "重新启动 ClamStop";
 "App" = "App";
+"Hibernate now?" = "立即休眠？";
+"Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment." = "你的 Mac 会将内存存储到磁盘，然后关闭。完成之前屏幕会变黑，Mac 也不会响应，这可能需要一点时间。";
+"Hibernate (%lld)" = "休眠（%lld）";

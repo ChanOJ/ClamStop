@@ -71,6 +71,8 @@ final class AppModel: ObservableObject {
     /// Since when ClamStop holds sleep off (menu header), nil while it does not.
     @Published var awakeSince: Date?
     @Published var launchAtLogin = false
+    /// The "Hibernate now?" alert is on screen.
+    var hibernateConfirmationShown = false
     /// The language chosen in General (nil: the system language), and the one this process uses.
     @Published private(set) var appLanguage = AppLanguage.chosen
     let launchLanguage = AppLanguage.chosen

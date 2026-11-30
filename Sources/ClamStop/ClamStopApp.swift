@@ -62,7 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.start()
         UpdaterModel.shared.start()
         GlobalHotKeys.shared.onSleep = { [weak self] in self?.model.sleepNow() }
-        GlobalHotKeys.shared.onHibernate = { [weak self] in self?.model.hibernateNow() }
+        GlobalHotKeys.shared.onHibernate = { [weak self] in self?.model.confirmHibernateNow() }
         shortcutsObserver = NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .map { _ in UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts) }
             .prepend(UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts))
