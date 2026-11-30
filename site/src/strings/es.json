@@ -27,7 +27,7 @@
   "why.solution": "Con ClamStop, al cerrar la tapa el Mac siempre entra en reposo, como cuando no hay nada conectado. Abre la tapa o pulsa una tecla para reactivarlo.",
   "why.hibernation": "Pasado el tiempo elegido, el Mac hiberna: el contenido de la memoria se guarda en el disco y deja de consumir energía, lo que ahorra batería. Al reactivarlo, tarda unos segundos más.",
 
-  "shot.settings.alt": "Ventana de ajustes de ClamStop, pestaña General: con batería, cerrar la tapa pone el Mac en reposo incluso con una pantalla conectada, e hiberna tras 15 minutos; debajo, ajustes de la barra de menús, del inicio de sesión, de las actualizaciones y del servicio en segundo plano.",
+  "shot.settings.alt": "Ventana de ajustes de ClamStop, pestaña General: con batería, cerrar la tapa pone el Mac en reposo incluso con una pantalla conectada, e hiberna tras 15 minutos; debajo, ajustes de la barra de menús.",
   "shot.settings.caption": "La pestaña General: lo que ocurre al cerrar la tapa.",
 
   "features.title": "Funciones",

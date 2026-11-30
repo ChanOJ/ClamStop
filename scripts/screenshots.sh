@@ -63,7 +63,7 @@ run_app() {
     locale=$(locale_of "$language")
     shift
     "$BINARY" "$@" -AppleLanguages "($language)" -AppleLocale "$locale" \
-        -showMenuBarIcon YES -menuBarIconStyle laptop -showTimeLeftInMenuBar NO \
+        -showMenuBarIcon YES -menuBarIconStyle appIcon -showTimeLeftInMenuBar NO \
         -animateMenuBarBadge NO -lockOnLidClose NO -sleepReport NO \
         -SUEnableAutomaticChecks YES >"$WORK/log" 2>&1 &
     PID=$!

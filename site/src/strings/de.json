@@ -27,7 +27,7 @@
   "why.solution": "Mit ClamStop versetzt das Schließen des Deckels den Mac immer in den Ruhezustand, so wie ohne angeschlossene Geräte. Zum Aufwecken den Deckel öffnen oder eine Taste drücken.",
   "why.hibernation": "Nach der gewählten Zeit wechselt der Mac in den Tiefschlaf: Der Arbeitsspeicher wird auf dem Datenträger gesichert und der Mac verbraucht keinen Strom mehr, was die Batterie schont. Das Aufwachen dauert dann einige Sekunden länger.",
 
-  "shot.settings.alt": "Einstellungsfenster von ClamStop, Tab „Allgemein“: Im Batteriebetrieb versetzt das Zuklappen den Mac in den Ruhezustand, auch mit angeschlossenem Bildschirm, und nach 15 Minuten in den Tiefschlaf; darunter Einstellungen zu Menüleiste, Anmeldung, Updates und Hintergrunddienst.",
+  "shot.settings.alt": "Einstellungsfenster von ClamStop, Tab „Allgemein“: Im Batteriebetrieb versetzt das Zuklappen den Mac in den Ruhezustand, auch mit angeschlossenem Bildschirm, und nach 15 Minuten in den Tiefschlaf; darunter Einstellungen zur Menüleiste.",
   "shot.settings.caption": "Der Tab „Allgemein“: Was beim Schließen des Deckels passiert.",
 
   "features.title": "Funktionen",

@@ -27,7 +27,7 @@
   "why.solution": "使用 ClamStop 后，合盖总会让 Mac 进入睡眠，就像未连接任何设备时一样。开盖或按任意键即可唤醒。",
   "why.hibernation": "超过所选时间后，Mac 会进入休眠：内存内容存储到磁盘，不再耗电，从而节省电池。唤醒时会多花几秒钟。",
 
-  "shot.settings.alt": "ClamStop 设置窗口的“通用”标签页：使用电池时，即使连接了显示器，合盖也会让 Mac 睡眠，15 分钟后休眠；下方是菜单栏、登录、更新和后台服务设置。",
+  "shot.settings.alt": "ClamStop 设置窗口的“通用”标签页：使用电池时，即使连接了显示器，合盖也会让 Mac 睡眠，15 分钟后休眠；下方是菜单栏设置。",
   "shot.settings.caption": "“通用”标签页：合盖时会发生什么。",
 
   "features.title": "功能",
