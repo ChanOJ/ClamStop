@@ -4,7 +4,7 @@
   "mail.at": "at",
   "mail.dot": "dot",
   "meta.title": "ClamStop: close the lid and your MacBook sleeps",
-  "meta.description": "Open source menu bar app for macOS: closing the lid puts your MacBook to sleep, even with an external display connected, then hibernates it after a delay.",
+  "meta.description": "Free, open source macOS menu bar app: close the lid and your MacBook sleeps, even in clamshell mode with an external display, then hibernates.",
   "meta.og_locale": "en_US",
   "meta.og_alt": "ClamStop: close the lid, and your Mac sleeps.",
   "og.tagline": "Close the lid, and your Mac sleeps.",

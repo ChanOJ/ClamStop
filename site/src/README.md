@@ -54,6 +54,14 @@ Preview:
 python3 -m http.server 3417 --directory site
 ```
 
+## Search engines
+
+Each page has its canonical address, `hreflang` links and Open Graph tags; the home pages also
+describe the app as `schema.org` structured data. The site lives below `chanoj.github.io`, so two
+things belong to that host's own repository (`ChanOJ/ChanOJ.github.io`): `robots.txt`, which
+names `sitemap.xml` (the copy here is ignored by search engines), and the icon shown in search
+results.
+
 ## Languages
 
 One `strings/<code>.json` per language of the app (`en`, `de`, `es`, `fr`, `ja`, `zh-Hans`): a home,
@@ -71,7 +79,8 @@ language) and `meta.og_locale`, add it to `scripts/screenshots.sh`, run it, then
 | --- | --- |
 | `settings-<code>-light.png`, `settings-<code>-dark.png` | Settings window, 2x pixels |
 | `og-<code>.png` | Open Graph image (`og.tagline`) |
-| `icon-*.png` | Extracted from `Resources/AppIcon.icns` by the build: do not edit |
+| `icon-64.png`, `icon-256.png` | Extracted from `Resources/AppIcon.icns` by the build: do not edit |
+| `icon-96.png`, `../favicon.ico` | Favicons: `swift site/src/favicons.swift` after a change of icon |
 
 A missing localized image falls back to the English one. Refresh the settings screenshots and Open
 Graph images in every language with a local build (demonstration settings, no Screen Recording

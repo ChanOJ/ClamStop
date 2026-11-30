@@ -4,7 +4,7 @@
   "mail.at": "at",
   "mail.dot": "点",
   "meta.title": "ClamStop：合上盖子，MacBook 即进入睡眠",
-  "meta.description": "开源的 macOS 菜单栏 App：即使连接了外接显示器，合盖也会让 MacBook 进入睡眠，并在一段时间后休眠。",
+  "meta.description": "免费开源的 macOS 菜单栏 App：即使在合盖模式（clamshell）下连接外接显示器，合上盖子 MacBook 也会进入睡眠，之后还可休眠。",
   "meta.og_locale": "zh_CN",
   "meta.og_alt": "ClamStop：合上盖子，Mac 即进入睡眠。",
   "og.tagline": "合上盖子，Mac 即进入睡眠。",

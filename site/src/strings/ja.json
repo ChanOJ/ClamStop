@@ -4,7 +4,7 @@
   "mail.at": "アットマーク",
   "mail.dot": "ドット",
   "meta.title": "ClamStop: ふたを閉じればMacBookがスリープ",
-  "meta.description": "macOS用のオープンソースのメニューバーアプリ。外部ディスプレイを接続していても、ふたを閉じるとMacBookがスリープし、一定時間後にハイバネーションに入ります。",
+  "meta.description": "無料でオープンソースのmacOSメニューバーアプリ。クラムシェルモードで外部ディスプレイを使っていても、ふたを閉じるとMacBookがスリープし、その後ハイバネーションします。",
   "meta.og_locale": "ja_JP",
   "meta.og_alt": "ClamStop: ふたを閉じれば、Macはスリープ。",
   "og.tagline": "ふたを閉じれば、Macはスリープ。",

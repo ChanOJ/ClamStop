@@ -131,6 +131,31 @@ def obfuscated_email(email, at, dot):
     )
 
 
+def structured_data(strings, lang, variables, screenshot_path):
+    """The app described for search engines (schema.org), on the home pages. No rating: there
+    is none to report."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "ClamStop",
+        "description": strings["meta.description"],
+        "url": variables["@url"],
+        "inLanguage": lang,
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 14 or later",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "downloadUrl": variables["@download"],
+        "license": f"{REPO_URL}/blob/main/LICENSE",
+        "image": f"{BASE_URL}img/icon-256.png",
+        "publisher": {"@type": "Organization", "name": "MACH 73", "url": PUBLISHER_URL},
+    }
+    if screenshot_path:
+        data["screenshot"] = f"{BASE_URL}{screenshot_path}"
+    # Inside a <script> element: no "<" may close it.
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+
+
 def language_switcher(languages, current, prefix, page=""):
     """`prefix`: the relative path from the current page to the root of the site."""
     if len(languages) < 2:
@@ -247,6 +272,10 @@ def main():
         variables["@shot_settings"] = screenshot(
             "settings", lang, prefix, strings["shot.settings.alt"], strings["shot.settings.caption"]
         )
+        variables["@structured_data"] = structured_data(
+            strings, lang, variables, localized_image("settings", lang, "-light")
+        )
+
         used = {"lang.name", "lang.switcher", "og.tagline",
                 "shot.settings.alt", "shot.settings.caption", "mail.at", "mail.dot"}
         page = render(template, strings, variables, used)
