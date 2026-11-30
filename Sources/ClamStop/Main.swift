@@ -37,6 +37,6 @@ enum Main {
     /// Development aids that render windows or write images (see `AppDelegate`).
     private static let developmentRunFlags: Set<String> = [
         "--preview-settings", "--preview-approval", "--snapshot", "--export-icons",
-        "--export-illustration", "--export-diagnostics",
+        "--export-illustration", "--export-diagnostics", "--export-menu-header",
     ]
 }

@@ -1,7 +1,7 @@
 import SwiftUI
 import ClamStopShared
 
-/// Content of the settings window: a tab bar over six tabs (spec section 5). Only settings with
+/// Content of the settings window: a tab bar over seven tabs (spec section 5). Only settings with
 /// real behavior behind them are shown.
 struct SettingsRootView: View {
     @ObservedObject var model: AppModel
@@ -19,6 +19,7 @@ struct SettingsRootView: View {
                     case .rules: RulesTab(model: model)
                     case .safety: SafetyTab(model: model)
                     case .diagnostics: DiagnosticsTab(model: model)
+                    case .app: AppTab(model: model)
                     case .about: AboutTab()
                     }
                 }
@@ -82,6 +83,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     case rules
     case safety
     case diagnostics
+    case app
     case about
 
     var id: String { rawValue }
@@ -93,6 +95,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .rules: "Rules"
         case .safety: "Safety"
         case .diagnostics: "Diagnostics"
+        case .app: "App"
         case .about: "About"
         }
     }
@@ -105,6 +108,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .rules: String(localized: "Rules")
         case .safety: String(localized: "Safety")
         case .diagnostics: String(localized: "Diagnostics")
+        case .app: String(localized: "App")
         case .about: String(localized: "About")
         }
     }
@@ -116,6 +120,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .rules: "list.bullet.rectangle"
         case .safety: "checkmark.shield"
         case .diagnostics: "stethoscope"
+        case .app: "slider.horizontal.3"
         case .about: "info.circle"
         }
     }
@@ -174,7 +179,6 @@ struct GeneralTab: View {
     @AppStorage(DefaultsKey.menuBarIconStyle) private var menuBarIconStyle = MenuBarIconStyle.laptop
     @AppStorage(DefaultsKey.showTimeLeft) private var showTimeLeft = false
     @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
-    @AppStorage(DefaultsKey.keyboardShortcuts) private var keyboardShortcuts = true
 
     private var settings: ClamStopSettings { model.settings }
 
@@ -186,17 +190,7 @@ struct GeneralTab: View {
     var body: some View {
         Form {
             Section {
-                HStack(alignment: .top, spacing: 12) {
-                    Image(systemName: "moon.zzz.fill")
-                        .font(.title)
-                        .foregroundStyle(Color.accentColor)
-                        .accessibilityHidden(true)
-                    Text(model.summary)
-                        .font(.title3)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .padding(.vertical, 4)
+                TabHeader(symbol: "moon.zzz.fill", text: Text(model.summary))
             }
 
             Section {
@@ -256,11 +250,6 @@ struct GeneralTab: View {
                 Toggle("Animate the icon while staying awake", isOn: $animateBadge)
                     .toggleStyle(.switch)
                     .disabled(!showMenuBarIcon)
-                ToggleRow(title: "Keyboard shortcuts",
-                          note: Edition.current.hasBackgroundService
-                              ? "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app."
-                              : "⌃⌘S: Sleep Now. In every app.",
-                          isOn: $keyboardShortcuts)
             } header: {
                 Text("Menu bar")
             } footer: {
@@ -268,7 +257,38 @@ struct GeneralTab: View {
                     Footnote("To change these settings later, open ClamStop again from the Applications folder.")
                 }
             }
+        }
+    }
+}
 
+/// Top of a tab: an icon and a sentence in a larger font (General's live summary, Rules).
+struct TabHeader: View {
+    let symbol: String
+    let text: Text
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: symbol)
+                .font(.title)
+                .foregroundStyle(Color.accentColor)
+                .accessibilityHidden(true)
+            text
+                .font(.title3)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+/// App: how ClamStop itself starts and runs (login, language, shortcuts), updates and the
+/// background service, with the donation link.
+struct AppTab: View {
+    @ObservedObject var model: AppModel
+    @AppStorage(DefaultsKey.keyboardShortcuts) private var keyboardShortcuts = true
+
+    var body: some View {
+        Form {
             Section {
                 Toggle(isOn: Binding(
                     get: { model.launchAtLogin },
@@ -298,6 +318,11 @@ struct GeneralTab: View {
                         }
                     }
                 }
+                ToggleRow(title: "Keyboard shortcuts",
+                          note: Edition.current.hasBackgroundService
+                              ? "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app."
+                              : "⌃⌘S: Sleep Now. In every app.",
+                          isOn: $keyboardShortcuts)
             } header: {
                 Text("App")
             }

@@ -10,16 +10,10 @@ private let iconLogger = Logger(subsystem: ClamStopID.appBundleID, category: "ic
 /// Started by `Main` (not `@main`, so that `--agent-hook` runs without any UI).
 struct ClamStopApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
-    @AppStorage(DefaultsKey.showMenuBarIcon) private var showMenuBarIcon = true
 
+    // The menu bar item is AppKit (`StatusMenuController`); windows are opened by the delegate.
     var body: some Scene {
-        MenuBarExtra(isInserted: $showMenuBarIcon) {
-            MenuContent(model: delegate.model,
-                        openSettings: { delegate.showSettings() },
-                        openUntil: { delegate.showSessionUntil() })
-        } label: {
-            MenuBarIcon(model: delegate.model)
-        }
+        Settings { EmptyView() }
     }
 }
 
@@ -29,6 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let badgeAnimator = BadgeAnimator()
     #if !APPSTORE
     private let audioPauser = AudioPauser()
+    private let sleepLock = SleepLock()
     #endif
     private let lidMonitor = LidMonitor()
     private var screenObserver: AnyCancellable?
@@ -36,7 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var notifierObservers: [AnyCancellable] = []
     private var badgeObserver: AnyCancellable?
     private var menuBarIconObserver: AnyCancellable?
-    private var menuHeaderObserver: AnyCancellable?
+    private var statusMenu: StatusMenuController?
     private var shortcutsObserver: AnyCancellable?
     private var settingsWindow: FittedWindow?
     private var welcomeWindow: FittedWindow?
@@ -68,18 +63,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.start()
         UpdaterModel.shared.start()
         GlobalHotKeys.shared.onSleep = { [weak self] in self?.model.sleepNow() }
-        GlobalHotKeys.shared.onHibernate = { [weak self] in self?.model.hibernateNow() }
+        GlobalHotKeys.shared.onHibernate = { [weak self] in self?.model.confirmHibernateNow() }
         shortcutsObserver = NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .map { _ in UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts) }
             .prepend(UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts))
             .removeDuplicates()
             .receive(on: RunLoop.main)
             .sink { GlobalHotKeys.shared.update(enabled: $0) }
-        // SwiftUI menus ignore font modifiers: make the header item semibold in AppKit when the
-        // menu opens, like the headers of other menu bar apps.
-        menuHeaderObserver = NotificationCenter.default.publisher(for: NSMenu.didBeginTrackingNotification)
-            .compactMap { $0.object as? NSMenu }
-            .sink { [weak self] menu in self?.styleMenuHeader(menu) }
+        statusMenu = StatusMenuController(model: model)
+        statusMenu?.openSettings = { [weak self] in self?.showSettings() }
+        statusMenu?.openUntil = { [weak self] in self?.showSessionUntil() }
         // Development aid: `--check-for-updates` (testing an appcast).
         if CommandLine.arguments.contains("--check-for-updates") { UpdaterModel.shared.checkForUpdates() }
         // After "Restart ClamStop" (language change): back on the Settings window.
@@ -91,6 +84,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             model.serviceState == .running && model.enabled && model.delayMinutes != ClamStopSettings.never
         }
         audioPauser.start()
+        sleepLock.isEnabled = { UserDefaults.standard.bool(forKey: DefaultsKey.lockBeforeSleep) }
+        sleepLock.start()
         #endif
         startScreenDimming()
         startNotifications()
@@ -208,14 +203,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// First-run assistant (first launch only).
-    private func styleMenuHeader(_ menu: NSMenu) {
-        let header = model.sleepPreventedTitle ?? model.statusLine
-        guard let item = menu.items.first, item.title == header || item.attributedTitle?.string == header else { return }
-        let size = NSFont.menuFont(ofSize: 0).pointSize
-        item.attributedTitle = NSAttributedString(string: header,
-                                                  attributes: [.font: NSFont.systemFont(ofSize: size, weight: .semibold)])
-    }
-
     func showWelcome() {
         if welcomeWindow == nil {
             welcomeWindow = FittedWindow(title: String(localized: "Welcome to ClamStop"), model: model,

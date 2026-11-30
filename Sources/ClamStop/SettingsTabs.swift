@@ -103,6 +103,7 @@ struct StayAwakeTab: View {
 struct SafetyTab: View {
     @ObservedObject var model: AppModel
     @AppStorage(DefaultsKey.lockOnLidClose) private var lockOnLidClose = false
+    @AppStorage(DefaultsKey.lockBeforeSleep) private var lockBeforeSleep = false
 
     var body: some View {
         Form {
@@ -132,16 +133,23 @@ struct SafetyTab: View {
                     .labelsHidden()
                     .fixedSize()
                 }
-                if Edition.current == .full {
-                    ToggleRow(title: "Lock the screen when the lid closes",
-                              note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
-                              isOn: $lockOnLidClose)
-                }
             } header: {
                 Text("These settings apply when the lid is closed")
             }
             .disabled(!model.serviceRunning)
             BatteryLevelSection(model: model)
+            if Edition.current == .full {
+                Section {
+                    ToggleRow(title: "Lock the screen when your Mac sleeps",
+                              note: "Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first.",
+                              isOn: $lockBeforeSleep)
+                    ToggleRow(title: "Lock the screen when the lid closes",
+                              note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
+                              isOn: $lockOnLidClose)
+                } header: {
+                    Text("Screen lock")
+                }
+            }
         }
     }
 
@@ -252,9 +260,18 @@ struct SessionUntilView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Keep your Mac awake until:")
-            DatePicker("Time", selection: $model.sessionUntil, displayedComponents: .hourAndMinute)
-                .datePickerStyle(.stepperField)
-                .labelsHidden()
+            HStack(spacing: 12) {
+                DatePicker("Time", selection: $model.sessionUntil, displayedComponents: .hourAndMinute)
+                    .datePickerStyle(.stepperField)
+                    .labelsHidden()
+                // Back to the current time, to step up from there. The next minute, so that
+                // the end stays today.
+                Button("Now") {
+                    let now = Date()
+                    model.sessionUntil = Calendar.current.date(byAdding: .minute, value: 1, to: now) ?? now
+                }
+                .buttonStyle(.link)
+            }
             Text(Calendar.current.isDateInToday(endDate) ? "Today" : "Tomorrow")
                 .font(.footnote)
                 .foregroundStyle(.secondary)

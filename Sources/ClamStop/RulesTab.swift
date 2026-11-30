@@ -11,8 +11,12 @@ struct RulesTab: View {
     var body: some View {
         Form {
             Section {
+                TabHeader(symbol: "list.bullet.rectangle",
+                          text: Text("Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day."))
+            }
+            Section {
                 OptionRow(title: "Rules",
-                          note: "Other choices for a screen, the power source or a time of day. The first rule that matches applies.") {
+                          note: "The first rule that matches applies.") {
                     Button("Add Rule…") { model.ruleDraft = Rule() }
                 }
                 ForEach(Array(settings.rules.enumerated()), id: \.element.id) { index, rule in

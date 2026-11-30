@@ -40,6 +40,22 @@ extension AppDelegate {
             NSApp.terminate(nil)
             return true
         }
+        if let path = Self.argument(after: "--export-menu-header") {
+            // The menu header with sample lines, 2x, on the menu's background (review aid).
+            let header = MenuHeaderView(title: String(localized: "Sleep prevented for \(12) min"),
+                                        lines: ["Staying awake while Claude Code works",
+                                                "Stops using the battery after 1 hour asleep"])
+                .background(Color(nsColor: .windowBackgroundColor))
+                .environment(\.colorScheme, NSApp.effectiveAppearance.name == .darkAqua ? .dark : .light)
+            let renderer = ImageRenderer(content: header)
+            renderer.scale = 2
+            if let image = renderer.cgImage {
+                let rep = NSBitmapImageRep(cgImage: image)
+                try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
+            }
+            NSApp.terminate(nil)
+            return true
+        }
         if let path = Self.argument(after: "--export-diagnostics") {
             Task {
                 await model.readServiceOnce()

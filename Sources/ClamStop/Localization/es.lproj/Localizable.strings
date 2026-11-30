@@ -19,12 +19,14 @@
 "A rule applies now." = "Ahora se aplica una regla.";
 "A rule says to stay awake" = "Una regla pide mantenerlo activo";
 "A setting stops your Mac from sleeping" = "Un ajuste impide que tu Mac entre en reposo";
-"A wake-up planned by ClamStop is left over" = "Ha quedado un encendido programado por ClamStop";
+/* “Reactivación” as for every wake: the Mac is asleep, not off. */
+"A wake-up planned by ClamStop is left over" = "Queda una reactivación programada por ClamStop";
 "AI agent hooks" = "Hooks de agentes de IA";
 "AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "La compatibilidad con agentes de IA se basa en ideas de [clamshut](https://github.com/IshaanChamoli/clamshut), de Ishaan Chamoli (licencia MIT).";
 "AI agents without ClamStop’s hook" = "Agentes de IA sin el hook de ClamStop";
 "AI agents working" = "Agentes de IA trabajando";
-"About" = "Información";
+/* “Acerca de”, macOS’s Spanish for About. */
+"About" = "Acerca de";
 "About AI agents" = "Acerca de los agentes de IA";
 "Activity" = "Actividad";
 "Add" = "Añadir";
@@ -43,6 +45,7 @@
 "After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Pasado el tiempo elegido, el Mac hiberna: el contenido de la memoria se guarda en el disco y deja de consumir energía, lo que ahorra batería. Al reactivarlo, tarda unos segundos más.";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "Pasado este tiempo en reposo, tu Mac guarda la memoria en el disco y deja de gastar batería por completo (hibernación).";
 "Allow ClamStop in System Settings" = "Permite ClamStop en Ajustes del Sistema";
+/* System Settings pane name in Spanish. */
 "Allow ClamStop in System Settings > General > Login Items & Extensions: turn the ClamStop switch on." = "Permite ClamStop en Ajustes del Sistema > General > Ítems de inicio y extensiones: activa el interruptor de ClamStop.";
 "Already turned on? After an update, use Reinstall Background Service, then turn ClamStop on again if asked." = "¿Ya estaba activado? Tras una actualización, usa “Reinstalar el servicio” y vuelve a activar ClamStop si se te pide.";
 "An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador. Con la tapa cerrada, se aplican las protecciones de la pestaña Seguridad.";
@@ -69,7 +72,8 @@
 "Checking" = "Comprobando";
 "Checking…" = "Comprobando…";
 "Checks with a problem: %lld" = "Comprobaciones con problemas: %lld";
-"Choose an app. Your Mac stays awake while it works." = "Elige una app. Tu Mac se mantiene activo mientras trabaja.";
+/* Names the app: “mientras trabaja” alone reads as the Mac working. */
+"Choose an app. Your Mac stays awake while it works." = "Elige una app. Tu Mac se mantiene activo mientras la app trabaja.";
 "Choose another lid action and hibernation delay when unplugged." = "Elige otra acción al cerrar la tapa y otro tiempo de hibernación sin conexión a la corriente.";
 "Choose another lid action when unplugged." = "Elige otra acción al cerrar la tapa sin conexión a la corriente.";
 "Choose at least one condition." = "Elige al menos una condición.";
@@ -91,7 +95,8 @@
 "ClamStop needs your approval" = "ClamStop necesita tu aprobación";
 "ClamStop only works while it runs." = "ClamStop solo funciona mientras está abierto.";
 "ClamStop opens at login" = "ClamStop se abre al iniciar sesión";
-"ClamStop quit" = "Se salió de ClamStop";
+/* Journal event with ClamStop as the subject. */
+"ClamStop quit" = "ClamStop se cerró";
 "ClamStop restores the default sleep settings, removes its background service and login item, then quits. To finish, move ClamStop from the Applications folder to the Trash." = "ClamStop restaura los ajustes de reposo por omisión, elimina su servicio en segundo plano y su ítem de inicio, y se cierra. Para terminar, traslada ClamStop de la carpeta Aplicaciones a la Papelera.";
 "ClamStop stopped responding" = "ClamStop dejó de responder";
 "ClamStop works while it runs: look for its icon in the menu bar." = "ClamStop funciona mientras está abierto: busca su icono en la barra de menús.";
@@ -121,6 +126,7 @@
 "Do what macOS does" = "Como macOS";
 "Does not matter" = "Indiferente";
 "Donate…" = "Hacer una donación…";
+/* Button that closes a sheet (check against macOS: “OK” or “Listo”?). */
 "Done" = "Aceptar";
 "Done: ClamStop is allowed." = "Listo: ClamStop tiene permiso.";
 "Edit Rule" = "Editar regla";
@@ -131,6 +137,7 @@
 "Ends the next day. The days are those it starts on." = "Termina al día siguiente. Los días son aquellos en los que empieza.";
 "Every day" = "Todos los días";
 "External screen" = "Pantalla externa";
+/* Invariable state, shared by apps and AI agents. */
 "Finishing" = "Terminando";
 "For %lld Hours" = "Durante %lld horas";
 "For %lld Minutes" = "Durante %lld minutos";
@@ -152,7 +159,8 @@
 "Hibernated" = "En hibernación";
 "Hibernation mode as expected" = "Modo de hibernación correcto";
 "Hibernation mode is not the macOS default" = "El modo de hibernación no es el habitual de macOS";
-"Idle" = "Inactiva";
+/* “Sin actividad”: “reposo” is macOS’s Sleep; invariable for agents and apps, pairs with “En actividad”. */
+"Idle" = "Sin actividad";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "Si ClamStop se cierra al activarlo, vuelve a abrirlo desde la carpeta Aplicaciones.";
 "If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "Si no has elegido este “hibernatemode”, restáuralo en Terminal: %@";
 "Immediately" = "Inmediatamente";
@@ -194,13 +202,16 @@
 "Never" = "Nunca";
 "New Rule" = "Nueva regla";
 "No AI agent is missing its hook" = "A ningún agente de IA le falta su hook";
-"No leftover setting blocks sleep" = "Ningún ajuste pendiente bloquea el reposo";
-"No leftover wake-up" = "Ningún encendido pendiente";
+/* “No queda”: leftover, not “pendiente” (pending). */
+"No leftover setting blocks sleep" = "No queda ningún ajuste que bloquee el reposo";
+/* “Reactivación” as for every wake: the Mac is asleep, not off. */
+"No leftover wake-up" = "No queda ninguna reactivación programada";
 "No limit" = "Sin límite";
 "No problem found" = "No se han encontrado problemas";
 "No supported AI agent was found on this Mac." = "No se ha encontrado en este Mac ningún agente de IA compatible.";
 "Not plugged in" = "No conectada";
-"Not running" = "No está abierta";
+/* Invariable: the list holds apps (feminine) and commands. */
+"Not running" = "No se ejecuta";
 "Not running in background" = "No se está ejecutando en segundo plano";
 "Note" = "Nota";
 "Nothing keeps your Mac awake." = "Nada mantiene activo tu Mac.";
@@ -229,15 +240,14 @@
 "Open at login" = "Abrir al iniciar sesión";
 "Open at login could not be changed: %@" = "No se ha podido cambiar la apertura al iniciar sesión: %@";
 "Other App…" = "Otra app…";
-"Other choices for a screen, the power source or a time of day. The first rule that matches applies." = "Otras opciones según la pantalla, la fuente de alimentación o la hora. Se aplica la primera regla que coincida.";
 "Paste the diagnostics below this line (⌘V):" = "Pega el diagnóstico debajo de esta línea (⌘V):";
+/* Feminine: refers to the external screen (pantalla) in the rule editor. */
 "Plugged in" = "Conectada";
 "Power" = "Alimentación";
 "Power adapter" = "Adaptador de corriente";
 "Power management" = "Gestión de la energía";
 "Privacy Policy" = "Política de privacidad";
 "Problem" = "Problema";
-"Puts your MacBook to sleep when you close the lid, even with a screen plugged in, or keeps it awake when you choose." = "Pone tu MacBook en reposo al cerrar la tapa, incluso con una pantalla conectada, o lo mantiene activo cuando tú quieras.";
 "Quick wake-ups during the day, a full battery the next morning." = "Reactivación rápida durante el día y batería llena a la mañana siguiente.";
 "Quit" = "Salir";
 "Quit ClamStop" = "Salir de ClamStop";
@@ -265,17 +275,21 @@
 "Settings tabs" = "Pestañas de ajustes";
 "Settings…" = "Ajustes…";
 "Show in the menu bar" = "Mostrar en la barra de menús";
-"Show the sleep journal" = "Mostrar el diario de reposo";
+/* “Registro” is a log; “diario” is a personal diary. */
+"Show the sleep journal" = "Mostrar el registro de reposo";
 "Show the time left of Stay Awake" = "Mostrar el tiempo restante de “Mantener activo”";
 "Show what keeps my Mac awake" = "Mostrar qué mantiene activo mi Mac";
 "Show…" = "Mostrar…";
+/* macOS’s Spanish term for Sleep. */
 "Sleep" = "Reposo";
-"Sleep Journal" = "Diario de reposo";
+/* “Registro” is a log; “diario” is a personal diary. */
+"Sleep Journal" = "Registro de reposo";
 "Sleep Now" = "Reposo ahora";
 "Sleep and hibernate immediately" = "Reposo e hibernación inmediata";
 "Sleep is disabled on this Mac (pmset disablesleep)" = "El reposo está desactivado en este Mac (pmset disablesleep)";
 "Sleep is turned off (“disablesleep”)" = "El reposo está desactivado (“disablesleep”)";
-"Sleep journal" = "Diario de reposo";
+/* “Registro” is a log; “diario” is a personal diary. */
+"Sleep journal" = "Registro de reposo";
 "Sleep report" = "Informe de reposo";
 "Sleep when the Mac gets hot" = "Reposo si el Mac se calienta";
 "Sleep when the battery falls below" = "Reposo cuando la batería baje de";
@@ -290,6 +304,7 @@
 "Software update" = "Actualización de software";
 "Sound" = "Sonido";
 "Source code" = "Código fuente";
+/* “Activo”, as macOS opposes it to “reposo”; avoids the literal “despierto”. */
 "Stay Awake" = "Mantener activo";
 "Stay Awake ended" = "“Mantener activo” ha terminado";
 "Stay Awake ends at %@" = "“Mantener activo” termina a las %@";
@@ -326,8 +341,8 @@
 "The battery fell below %lld %%." = "La batería ha bajado del %lld %%.";
 "The battery fell to %lld %%, so your Mac hibernated." = "La batería ha bajado al %lld %%, así que tu Mac ha hibernado.";
 "The diagnostics are attached." = "Se adjunta el diagnóstico.";
-"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "El diagnóstico incluye tus ajustes (con los nombres de las apps y comandos vigilados), las comprobaciones anteriores, las apps que mantienen activo tu Mac, el diario de reposo y el registro de ClamStop de la última hora. ClamStop no envía nada por sí solo: tú lees el informe y lo envías.";
-"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "El diagnóstico incluye tus ajustes, las comprobaciones anteriores, las apps que mantienen activo tu Mac, el diario de reposo y el registro de ClamStop de la última hora. ClamStop no envía nada por sí solo: tú lees el informe y lo envías.";
+"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "El diagnóstico incluye tus ajustes (con los nombres de las apps y comandos vigilados), las comprobaciones anteriores, las apps que mantienen activo tu Mac, el registro de reposo y el registro de ClamStop de la última hora. ClamStop no envía nada por sí solo: tú lees el informe y lo envías.";
+"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "El diagnóstico incluye tus ajustes, las comprobaciones anteriores, las apps que mantienen activo tu Mac, el registro de reposo y el registro de ClamStop de la última hora. ClamStop no envía nada por sí solo: tú lees el informe y lo envías.";
 "The power adapter was disconnected while the lid was closed." = "El adaptador de corriente se desconectó con la tapa cerrada.";
 "Then" = "Entonces";
 "These stop your Mac from sleeping on its own. Closing the lid still follows your ClamStop settings." = "Esto impide que tu Mac entre en reposo por sí solo. Al cerrar la tapa se siguen aplicando tus ajustes de ClamStop.";
@@ -343,7 +358,8 @@
 "Turn ClamStop on in System Settings > General > Login Items & Extensions, so that it can work." = "Activa ClamStop en Ajustes del Sistema > General > Ítems de inicio y extensiones para que pueda funcionar.";
 "Turn ClamStop on in System Settings > General > Login Items & Extensions." = "Activa ClamStop en Ajustes del Sistema > General > Ítems de inicio y extensiones.";
 "Turn Off Stay Awake" = "Desactivar “Mantener activo”";
-"Type the name of the program, as in Terminal. Your Mac stays awake while it works." = "Escribe el nombre del programa, como en Terminal. Tu Mac se mantiene activo mientras trabaja.";
+/* Names the program: “mientras trabaja” alone reads as the Mac working. */
+"Type the name of the program, as in Terminal. Your Mac stays awake while it works." = "Escribe el nombre del programa, como en Terminal. Tu Mac se mantiene activo mientras el programa trabaja.";
 "Uninstall" = "Desinstalar";
 "Uninstall ClamStop?" = "¿Desinstalar ClamStop?";
 "Uninstall ClamStop…" = "Desinstalar ClamStop…";
@@ -367,6 +383,7 @@
 "Watched apps working" = "Apps vigiladas trabajando";
 "Website" = "Sitio web";
 "Weekends" = "Fines de semana";
+/* Avoids the gendered “Bienvenido”. */
 "Welcome to ClamStop" = "Te damos la bienvenida a ClamStop";
 "Went to sleep" = "Ha entrado en reposo";
 "What Keeps My Mac Awake?" = "¿Qué mantiene activo mi Mac?";
@@ -409,7 +426,8 @@
 "Without them, you are not told when a safety guard lets your Mac sleep." = "Sin ellas, no se te avisa cuando una protección deja que tu Mac entre en reposo.";
 "Woke up" = "Reactivado";
 "Woke up with the lid closed" = "Reactivado con la tapa cerrada";
-"Working now" = "Trabajando";
+/* Invariable state, shared by apps and AI agents. */
+"Working now" = "En actividad";
 "Xcode Builds" = "Compilaciones de Xcode";
 "Yesterday" = "Ayer";
 "You can change and fine-tune this at any time in Settings." = "Puedes cambiarlo y ajustarlo en cualquier momento en Ajustes.";
@@ -443,7 +461,8 @@
 "power adapter" = "adaptador de corriente";
 "power adapter unplugged" = "adaptador desconectado";
 "rule" = "regla";
-"scheduled wake" = "encendido programado";
+/* “Reactivación” as for every wake: the Mac is asleep, not off. */
+"scheduled wake" = "reactivación programada";
 "settings or conditions changed" = "ajustes o condiciones modificados";
 "trackpad" = "trackpad";
 "user activity" = "actividad en el Mac";
@@ -456,8 +475,10 @@
 "Reset…" = "Restablecer…";
 "Reset all settings?" = "¿Restablecer todos los ajustes?";
 "Reset" = "Restablecer";
-"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Las reglas, las apps vigiladas, los límites de seguridad, las opciones de la barra de menús, «Abrir al iniciar sesión» y todos los demás ajustes vuelven a sus valores por omisión. ClamStop elimina sus hooks de agentes de IA y termina cualquier sesión de «Mantener activo». El diario de reposo se conserva. Después se abre el asistente de bienvenida.";
-"Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Las reglas, los límites de seguridad, las opciones de la barra de menús y todos los demás ajustes vuelven a sus valores por omisión. ClamStop desactiva «Abrir al iniciar sesión» y termina cualquier sesión de «Mantener activo». El diario de reposo se conserva. Después se abre el asistente de bienvenida.";
+/* Quotes “ ” as in every other string. */
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Las reglas, las apps vigiladas, los límites de seguridad, las opciones de la barra de menús, “Abrir al iniciar sesión” y todos los demás ajustes vuelven a sus valores por omisión. ClamStop elimina sus hooks de agentes de IA y termina cualquier sesión de “Mantener activo”. El registro de reposo se conserva. Después se abre el asistente de bienvenida.";
+/* Quotes “ ” as in every other string. */
+"Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Las reglas, los límites de seguridad, las opciones de la barra de menús y todos los demás ajustes vuelven a sus valores por omisión. ClamStop desactiva “Abrir al iniciar sesión” y termina cualquier sesión de “Mantener activo”. El registro de reposo se conserva. Después se abre el asistente de bienvenida.";
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
 "Step %lld of %lld" = "Paso %lld de %lld";
@@ -468,21 +489,27 @@
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Mientras trabajan las apps elegidas, se mantiene activo; con la tapa cerrada, solo con el adaptador de corriente.";
 
 /* Menu header */
-"Sleep prevented for %lld min" = "Reposo impedido desde hace %lld min";
-"Sleep prevented for %lld h" = "Reposo impedido desde hace %lld h";
-"Sleep prevented for %lld h %lld min" = "Reposo impedido desde hace %lld h %lld min";
+/* Natural status line; “Reposo impedido” is a literal calque. */
+"Sleep prevented for %lld min" = "Sin reposo desde hace %lld min";
+/* Natural status line; “Reposo impedido” is a literal calque. */
+"Sleep prevented for %lld h" = "Sin reposo desde hace %lld h";
+/* Natural status line; “Reposo impedido” is a literal calque. */
+"Sleep prevented for %lld h %lld min" = "Sin reposo desde hace %lld h %lld min";
 "Stay awake when a screen is plugged in" = "Mantener activo si hay una pantalla conectada";
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "Con una pantalla conectada, tu Mac sigue trabajando con la tapa cerrada, incluso con batería. Aun así entra en reposo tras el tiempo de inactividad definido en macOS, salvo que una app o ClamStop lo mantenga activo.";
 
 /* Global keyboard shortcuts */
+/* macOS’s Spanish term. */
 "Keyboard shortcuts" = "Funciones rápidas de teclado";
 "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S: Reposo ahora. ⇧⌃⌘S: Hibernar ahora. En cualquier app.";
 "⌃⌘S: Sleep Now. In every app." = "⌃⌘S: Reposo ahora. En cualquier app.";
 "These settings apply when the lid is closed" = "Estos ajustes se aplican con la tapa cerrada";
 
 /* Battery warning */
-"Don't Sleep" = "No reposar";
-"The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "La batería se acerca al %lld %%: entonces ClamStop deja que tu Mac entre en reposo. Elige «No reposar» para mantenerlo activo hasta que conectes el adaptador de corriente.";
+/* Describes the Mac’s state; “No reposar” read as an order to a person. */
+"Don't Sleep" = "No entrar en reposo";
+/* Quotes “ ” as in every other string. */
+"The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "La batería se acerca al %lld %%: entonces ClamStop deja que tu Mac entre en reposo. Elige “No entrar en reposo” para mantenerlo activo hasta que conectes el adaptador de corriente.";
 "Your Mac will sleep soon (at %lld %% battery)" = "Tu Mac entrará pronto en reposo (con un %lld %% de batería)";
 "Menu bar" = "Barra de menús";
 "Language" = "Idioma";
@@ -490,3 +517,15 @@
 "ClamStop uses this language after a restart." = "ClamStop usa este idioma tras reiniciarse.";
 "Restart ClamStop" = "Reiniciar ClamStop";
 "App" = "App";
+"Hibernate now?" = "¿Hibernar ahora?";
+"Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment." = "Tu Mac guarda su memoria en el disco y luego se apaga. La pantalla se pone negra y el Mac no responde hasta terminar, lo que puede tardar un momento.";
+"Hibernate (%lld)" = "Hibernar (%lld)";
+"Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "Las reglas eligen qué pasa al cerrar la tapa en una situación concreta: con una pantalla conectada, con batería o a ciertas horas del día.";
+"The first rule that matches applies." = "Se aplica la primera regla que coincida.";
+"Screen lock" = "Bloqueo de pantalla";
+"Lock the screen when your Mac sleeps" = "Bloquear la pantalla cuando el Mac entre en reposo";
+/* Quotes “ ” as in every other string. */
+"Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "Lo provoque ClamStop o macOS: se pide tu contraseña al reactivarlo. Con “Reposo ahora” e “Hibernar ahora”, la pantalla de bloqueo aparece primero un segundo.";
+"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una pantalla externa o dejar tareas largas en marcha.";
+"Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa o conectar una pantalla externa.";
+"Now" = "Ahora";

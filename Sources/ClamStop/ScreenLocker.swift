@@ -19,14 +19,15 @@ enum ScreenLocker {
     }()
 #endif
 
-    static func lock() {
+    /// `reason` goes to the log ("lid closed", "Sleep Now").
+    static func lock(reason: String = "lid closed") {
 #if !APPSTORE
         if let lockNow {
             let result = lockNow()
-            logger.notice("lid closed: screen lock asked, result \(result)")
+            logger.notice("\(reason, privacy: .public): screen lock asked, result \(result)")
             if result == 0 { return }
         }
-        logger.notice("lid closed: putting the screens to sleep to lock")
+        logger.notice("\(reason, privacy: .public): putting the screens to sleep to lock")
         let pmset = Process()
         pmset.executableURL = URL(fileURLWithPath: "/usr/bin/pmset")
         pmset.arguments = ["displaysleepnow"]

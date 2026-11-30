@@ -42,17 +42,19 @@ enum DefaultsKey {
     static let sleepReportMinimumMinutes = "sleepReportMinimumMinutes"
     /// "Lock the screen when the lid closes" is on (off by default).
     static let lockOnLidClose = "lockOnLidClose"
+    /// "Lock the screen when your Mac sleeps" (every sleep; off by default).
+    static let lockBeforeSleep = "lockBeforeSleep"
     /// ⌃⌘S and ⇧⌃⌘S from any app (on by default).
     static let keyboardShortcuts = "sleepKeyboardShortcuts"
 
     /// Every key, removed on uninstall.
     static let all = [showMenuBarIcon, hasLaunchedBefore, pauseAudio, menuBarIconStyle, lastNoticeDate,
                       skipQuitConfirmation, showTimeLeft, animateBadge, savedScreenBrightness, sleepReport,
-                      lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose, keyboardShortcuts,
+                      lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep, keyboardShortcuts,
                       AppLanguage.key]
     /// The user's choices, removed by "Reset Settings" (the other keys are state, not settings).
     static let preferences = [showMenuBarIcon, menuBarIconStyle, skipQuitConfirmation, showTimeLeft,
-                              animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose,
+                              animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep,
                               keyboardShortcuts, AppLanguage.key]
 }
 
@@ -62,6 +64,9 @@ final class AppModel: ObservableObject {
         didSet {
             // Kept in the log (`notice`), to trace approvals and repairs after the fact.
             guard serviceState != oldValue else { return }
+            // The first status arrives just before the state turns to running: the icon state
+            // changes here too.
+            updateAwakeSince()
             logger.notice("service \(String(describing: self.serviceState), privacy: .public) (registration \(self.daemonService.status.rawValue), refused \(self.registrationDenied))")
         }
     }
@@ -71,6 +76,8 @@ final class AppModel: ObservableObject {
     /// Since when ClamStop holds sleep off (menu header), nil while it does not.
     @Published var awakeSince: Date?
     @Published var launchAtLogin = false
+    /// The "Hibernate now?" alert is on screen.
+    var hibernateConfirmationShown = false
     /// The language chosen in General (nil: the system language), and the one this process uses.
     @Published private(set) var appLanguage = AppLanguage.chosen
     let launchLanguage = AppLanguage.chosen

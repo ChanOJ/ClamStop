@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import ClamStopAppCore
 import ClamStopShared
@@ -59,12 +60,61 @@ extension AppModel {
     // MARK: Menu actions
 
     func sleepNow() {
-        update { try await $0.sleepNow() }
+        lockFirstIfAsked(reason: "Sleep Now") { [self] in update { try await $0.sleepNow() } }
     }
 
     func hibernateNow() {
-        update { try await $0.hibernateNow() }
+        lockFirstIfAsked(reason: "Hibernate Now") { [self] in update { try await $0.hibernateNow() } }
     }
+
+    /// "Lock the screen when your Mac sleeps" (full edition): for Sleep Now and Hibernate Now the
+    /// lock screen shows for a second first, so the Mac is seen locked before it sleeps (other
+    /// sleeps lock in `SleepLock`, just before them).
+    private func lockFirstIfAsked(reason: String, then sleep: @escaping @MainActor () -> Void) {
+        guard Edition.current == .full, UserDefaults.standard.bool(forKey: DefaultsKey.lockBeforeSleep) else {
+            sleep()
+            return
+        }
+        ScreenLocker.lock(reason: reason)
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.lockBeforeSleepDelay) {
+            MainActor.assumeIsolated { sleep() }
+        }
+    }
+
+    static let lockBeforeSleepDelay: TimeInterval = 1
+
+    /// "Hibernate Now" from the menu or ⇧⌃⌘S: hibernation blacks out the screen and the Mac does
+    /// not answer for a while, so say it first. Hibernates after 5 s unless cancelled.
+    func confirmHibernateNow() {
+        guard !hibernateConfirmationShown else { return }  // the shortcut pressed again
+        hibernateConfirmationShown = true
+        defer { hibernateConfirmationShown = false }
+        let alert = NSAlert()
+        alert.messageText = String(localized: "Hibernate now?")
+        alert.informativeText = String(localized: "Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment.")
+        var secondsLeft = Self.hibernateCountdown
+        let hibernate = alert.addButton(withTitle: String(localized: "Hibernate (\(secondsLeft))"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        let timer = Timer(timeInterval: 1, repeats: true) { timer in
+            MainActor.assumeIsolated {
+                secondsLeft -= 1
+                if secondsLeft > 0 {
+                    hibernate.title = String(localized: "Hibernate (\(secondsLeft))")
+                } else {
+                    timer.invalidate()
+                    NSApp.stopModal(withCode: .alertFirstButtonReturn)
+                }
+            }
+        }
+        RunLoop.main.add(timer, forMode: .modalPanel)
+        NSApp.activate()
+        let response = alert.runModal()
+        timer.invalidate()
+        guard response == .alertFirstButtonReturn else { return }
+        hibernateNow()
+    }
+
+    static let hibernateCountdown = 5
 
     /// "Stay awake" (spec C1): `minutes` nil = until turned off.
     func startSession(minutes: Int?) {
