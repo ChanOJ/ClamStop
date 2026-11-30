@@ -20,6 +20,11 @@
 | App Store upload for review | yes, plus Apple's validation | — | Lite | Lite, on a sandboxed build |
 | Daemon or `ClamStopShared` change | yes | core | — | lid, sleep, staying awake, updates |
 
+Coverage of the plans was checked on 2026-11-30 against every settings control, menu item,
+notification and feature of CLAUDE.md: each maps to a UT, UAT or MT check. Redo it when a feature is
+added. The manual plans have a short core run (every release candidate or upload) and extra modules
+run only when their area changed.
+
 GitHub's macOS arm64 runners are sometimes saturated: a job that gets no runner within 15 minutes
 is cancelled ("not acquired by Runner of type hosted", seen 2026-11-30). Run it again later; it is
 not a test failure.
