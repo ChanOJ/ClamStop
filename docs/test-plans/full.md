@@ -1,0 +1,263 @@
+# UI test plan: ClamStop (Developer ID edition)
+
+How to run and report: [README.md](README.md). Capture:
+
+```bash
+scripts/ui-test.sh full tmp/ui-test/full
+```
+
+Each section names its shot. The image is `<folder>/<lang>/<shot>-<appearance>.png`; one shot
+alone is captured with:
+
+```bash
+scripts/screenshots.sh --app dist/ClamStop.app --all tmp/ui-test/full --lang en --appearance light --shots general
+```
+
+The flags under each shot are what `scripts/screenshots.sh` passes to the app (with
+`--appearance` and `--snapshot <png>`). Check IDs start with `F-`.
+
+## Global checks (every image, every language)
+
+- **F-G-1** Window titles and texts name the app "ClamStop", never "ClamStop Lite".
+- **F-G-2** No text cut short: no label, value, button or note ending in "…" where the English
+  text has none, no text clipped at a window or card edge. Buttons that open a dialog end in "…"
+  by design ("Add Rule…", "Install Hooks…").
+- **F-G-3** Nothing overlaps: texts, switches, pop-up buttons and icons each keep their own space.
+- **F-G-4** In de, es, fr, ja and zh-Hans every interface text is translated. English stays only
+  in names: ClamStop, Claude Code, Codex, Cursor, HandBrake, ffmpeg, Music, Safari, caffeinate,
+  GitHub, macOS, MacBook, MIT License, the "©" line.
+- **F-G-5** Dark images (English): every text readable on its background, no white card left on a
+  dark window, links and accents visible.
+
+## General tab
+
+### F-GEN: `general` (on battery)
+
+Flags: `--preview-settings --on-battery --tab general`
+
+- **F-GEN-1** MUST: title "ClamStop Settings"; seven tabs: General, Stay Awake, Rules, Safety,
+  Diagnostics, App, About.
+- **F-GEN-2** MUST: summary card says that on battery the lid puts the Mac to sleep even with a
+  screen, that it hibernates after 15 minutes asleep, and that it stays awake while AI agents or
+  chosen apps work.
+- **F-GEN-3** MUST: "When I close the lid" with a pop-up button and an ⓘ button; "Hibernate on
+  power adapter" set to "After 1 hour" with its note on hibernation.
+- **F-GEN-4** MUST: "On battery" section: "Different settings on battery" (on; its note mentions
+  the hibernation delay), "On battery, when I close the lid", "Hibernate on battery" set to
+  "After 15 minutes".
+- **F-GEN-5** MUST: "Menu bar" section: "Show in the menu bar" (Recommended), "Menu bar icon"
+  showing the icon and "ClamStop", "Show the time left of Stay Awake", "Animate the icon while
+  staying awake".
+- **F-GEN-6** MUST NOT: the Lite sentence "Stay Awake and rules keep it awake with the lid closed
+  only with the power adapter and an external screen plugged in".
+
+### F-GENA: `general-adapter` (on power adapter, external screen)
+
+Flags: `--preview-settings --tab general`
+
+- **F-GENA-1** MUST: summary says a rule applies now and the Mac stays awake when the lid closes.
+- **F-GENA-2** MUST NOT: the Lite lid-closed limit sentence.
+
+### F-LID: `lid-help` (ⓘ popover next to "When I close the lid")
+
+Flags: `--preview-settings --tab general --show-help`
+
+- **F-LID-1** MUST: window title "ClamStop"; heading "Why ClamStop?"; three paragraphs: clamshell
+  mode since macOS 26 Tahoe, ClamStop always sleeps the Mac, and hibernation after the chosen
+  delay.
+
+### F-APR: `approval` (service waiting for approval)
+
+Flags: `--preview-approval`
+
+- **F-APR-1** MUST: General tab with the summary "Waiting for approval in System Settings"; the
+  lid and hibernation pop-up buttons greyed out.
+
+## Stay Awake tab
+
+### F-SES: `sessions`
+
+Flags: `--preview-settings --tab sessions`
+
+- **F-SES-1** MUST: "Screens while staying awake" with "Let them sleep".
+- **F-SES-2** MUST: "Stay awake while AI agents work" with an ⓘ button and a switch (on).
+- **F-SES-3** MUST: "AI agent hooks" with "Remove Hooks" and "Install Hooks…"; a "Claude Code" row
+  with its icon and "Working now".
+- **F-SES-4** MUST: footnote on heat and the Safety tab.
+- **F-SES-5** MUST: "Stay awake while these apps work" with "Add App…"; rows "HandBrake"
+  ("Working now", remove button) and "ffmpeg" ("Not running", remove button); footnote on when an
+  app works.
+- **F-SES-6** MUST NOT: the Lite footnote "your Mac can stay awake only with the power adapter and
+  an external screen plugged in".
+
+### F-AGT: `agent-help` (ⓘ next to "Stay awake while AI agents work")
+
+Flags: `--preview-settings --tab sessions --show-help agent`
+
+- **F-AGT-1** MUST: heading "About AI agents"; supported agents listed (Claude Code, Codex, Gemini
+  CLI, Antigravity, Cursor, GitHub Copilot CLI); the hook paragraph; Aider note; Safety guards
+  paragraph; clamshut credit and the link "github.com/IshaanChamoli/clamshut".
+
+### F-UNT: `until` (menu > Stay Awake > Until…)
+
+Flags: `--preview-settings --until`
+
+- **F-UNT-1** MUST: title "Stay Awake"; "Keep your Mac awake until:"; a time field with stepper;
+  "Now" link; "Today" or "Tomorrow"; "Cancel" and "Stay Awake" (default) buttons.
+
+## Rules tab
+
+### F-RUL: `rules`
+
+Flags: `--preview-settings --tab rules`
+
+- **F-RUL-1** MUST: intro card on rules; "Rules" with "The first rule that matches applies." and
+  "Add Rule…".
+- **F-RUL-2** MUST: rule 1 "With an external screen · On power adapter", "Stay awake", "Applies
+  now"; rule 2 "Every day 11:00 PM–7:00 AM" (local time format in other languages), "Sleep and
+  hibernate immediately". Each row: switch, up and down arrows, "Edit…", delete.
+- **F-RUL-3** MUST: footnote "When no rule matches, the settings of the General tab apply."
+
+### F-RED: `rule-editor` (new rule, "Stay awake", on battery, 22:00 to 07:00)
+
+Flags: `--preview-settings --tab rules --edit-rule`
+
+- **F-RED-1** MUST: window title "ClamStop"; "New Rule"; "When all of these are true" with Power
+  "Battery", External screen "Does not matter", Time "Between two times", From, To, the seven day
+  buttons all selected, and the "Ends the next day" note. Power and External screen are enabled
+  (not greyed).
+- **F-RED-2** MUST: "Then": "When I close the lid" set to "Stay awake"; the note "Your Mac stays
+  awake with the lid closed. Do not put it in a bag…"; the orange warning that without both a
+  screen and the power adapter the Mac does not sleep by itself and to use Sleep Now in the
+  ClamStop menu.
+- **F-RED-3** MUST: "Cancel" and "Save" (default) buttons.
+- **F-RED-4** MUST NOT: the Lite note "your Mac stays awake only with the power adapter and an
+  external screen plugged in".
+
+## Safety tab
+
+### F-SAF: `safety`
+
+Flags: `--preview-settings --tab safety`
+
+- **F-SAF-1** MUST: "These settings apply when the lid is closed"; "Sleep when the Mac gets hot"
+  (Recommended, on); "Sleep when the power adapter is unplugged"; "Longest time to stay awake"
+  ("No limit").
+- **F-SAF-2** MUST: "Sleep when the battery falls below" (Recommended, "20%"); "Hibernate when the
+  battery is low" with "10%" and a switch (on).
+- **F-SAF-3** MUST: "Screen lock" section: "Lock the screen when your Mac sleeps", "Lock the screen
+  when the lid closes", each with its note.
+
+## Diagnostics tab
+
+### F-DIA: `diagnostics`
+
+Flags: `--preview-settings --tab diagnostics`
+
+- **F-DIA-1** MUST: "Health check" with "Check Again"; green rows "ClamStop is in the Applications
+  folder", "Background service running", "No leftover setting blocks sleep", "Hibernation mode as
+  expected", "No leftover wake-up", "Notifications allowed", "ClamStop opens at login", "Menu bar
+  icon shown"; an orange row "AI agents without ClamStop's hook" naming Cursor, with "Install
+  Hooks…".
+- **F-DIA-2** MUST: "What keeps my Mac awake?" with "Show…"; "Sleep journal" (note mentions
+  hibernation) with "Show…"; "Sleep report" with a switch.
+- **F-DIA-3** MUST: "Report a problem" (note mentions watched apps and commands), "GitHub needs an
+  account, and its issues are public.", buttons "Report on GitHub…", "Report by Email…", "Copy
+  Diagnostics".
+- **F-DIA-4** MUST: "Reset settings" with "Reset…".
+
+### F-JRN: `journal` (Diagnostics > Sleep journal > Show…)
+
+Flags: `--preview-settings --journal`
+
+- **F-JRN-1** MUST: title "Sleep Journal"; columns Time, Activity, Battery; groups "Today" and
+  "Yesterday"; footer "Kept for 30 days, on this Mac only."
+- **F-JRN-2** MUST: entries "Hibernated", a "Woke up" line with "hibernated" in its details,
+  "Staying awake with the lid closed" with "AI agents working", "Mac hot", "Stopped staying awake"
+  with "Battery too low · Mac hot".
+
+### F-AWK: `awake` (Diagnostics > What keeps my Mac awake? > Show…)
+
+Flags: `--preview-settings --awake`
+
+- **F-AWK-1** MUST: title "What Keeps My Mac Awake?"; intro naming "your ClamStop settings";
+  section "ClamStop" with "Stay Awake from the menu" and "AI agents working" (Claude Code); section
+  "Apps" with Music, Safari, caffeinate and their durations; a collapsed "macOS (2)" row.
+
+## App tab
+
+### F-APP: `app`
+
+Flags: `--preview-settings --tab app`
+
+- **F-APP-1** MUST: "App": "Open at login" (Recommended), "Language" ("System Language"),
+  "Keyboard shortcuts" whose note lists Sleep Now and Hibernate Now.
+- **F-APP-2** MUST: "Updates": "Automatically check for updates" (Recommended), "Version x.y.z (n)",
+  "Check for Updates…", footnote that ClamStop checks GitHub once a day.
+- **F-APP-3** MUST: "Background service running" (green) and "Uninstall ClamStop…".
+- **F-APP-4** MUST: donation footnote and the "Buy me a coffee" link.
+
+## About tab
+
+### F-ABT: `about`
+
+Flags: `--preview-settings --tab about`
+
+- **F-ABT-1** MUST: app icon; "ClamStop"; "Version x.y.z (n)"; tagline ending with "or leave long
+  tasks running".
+- **F-ABT-2** MUST: links "Website", "Source code", "Vote for features"; donation text with "Buy me
+  a coffee"; clamshut credit; "© 2026 ChanOJ · MIT License".
+- **F-ABT-3** MUST NOT: "Help" and "Privacy Policy" links (Lite only).
+
+## First-run assistant
+
+### F-WEL1: `welcome-1` (lid choice, AI agents selected)
+
+Flags: `--preview-settings --welcome 1 agents`
+
+- **F-WEL1-1** MUST: title "Welcome to ClamStop"; "Step 1 of 2" (the preview's service already
+  runs, so the approval step is skipped); "What should happen when you close the lid?".
+- **F-WEL1-2** MUST: three choices: "Sleep, even when a screen is plugged in", "Stay awake when a
+  screen is plugged in", "Stay awake while AI agents work, then sleep" (selected, with the hook
+  note and the orange heat warning); "Continue".
+
+### F-WEL2: `welcome-2` (background service approval)
+
+Flags: `--preview-approval --welcome 2`
+
+- **F-WEL2-1** MUST: "Step 2 of 3"; "Allow ClamStop in System Settings"; the two numbered steps;
+  the drawn "Background App Activity" row with the ClamStop icon and a switch circled in orange;
+  "Open System Settings" and "Waiting for you to turn it on…"; "Back" and a greyed "Continue".
+- **F-WEL2-2** MUST: in other languages the drawn row uses the System Settings wording of that
+  language.
+
+### F-WEL3: `welcome-3` (hibernation)
+
+Flags: `--preview-settings --welcome 3`
+
+- **F-WEL3-1** MUST: "Step 3 of 3"; the question on stopping battery use after a while asleep with
+  its hibernation explanation; choices "After 1 hour" (selected) and "Never"; note on choosing
+  another delay; "Back" and "Done".
+
+## Menu bar menu (text)
+
+An open menu cannot be captured without Screen Recording: `menu` and `menu-session` write
+`<lang>/menu-light.txt` and `menu-session-light.txt` (`--preview-settings [--preview-session]
+--dump-menu <file>`), one item per line: `[header]` lines, `---` separators, submenus indented,
+shortcuts in brackets, "(disabled)" when greyed. Read them like the images, in every language.
+The icon itself is drawn by `--export-icons` and checked by eye in the menu bar (manual-full.md).
+
+### F-MNU: `menu`, `menu-session`
+
+- **F-MNU-1** MUST: a bold header (sleep prevented, the working agent, the rule) then items in
+  this order: Stay Awake (submenu: Until I Turn It Off, durations from 5 minutes to 8 hours,
+  Until…), Sleep Now [⌃⌘S], Hibernate Now [⌃⇧⌘S], Donate…, Settings… [⌘,], Check for Updates…,
+  "Quit ClamStop" [⌘Q].
+- **F-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;
+  the header says until when it stays awake.
+- **F-MNU-3** MUST: every item translated (no English left in de, es, fr, ja, zh-Hans), no item
+  disabled with the service running.
+
+## Manual checklist (not covered by screenshots)
+
+See [manual-full.md](manual-full.md).

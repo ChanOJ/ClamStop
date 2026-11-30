@@ -1,0 +1,99 @@
+# Manual tests: ClamStop (full edition)
+
+What screenshots ([full.md](full.md)) and unit tests cannot check: the lid, sleep, hibernation,
+the background service, notifications, installs and updates. Built to take little of the
+tester's time: Claude does everything that needs no hands, and each physical step checks several
+things at once. Do one step at a time; after each, Claude reads the evidence and says pass or fail.
+
+- **Core run** (every release candidate, about 15 minutes of the tester's time): part A, then
+  part B steps 1 to 6.
+- **Extra modules** (part C): only when the area changed since the last run.
+
+Before starting, Claude installs the build (CLAUDE.md, "Installing a new build on this Mac") and,
+to keep waits short, sets the hibernation delay to "Immediately" for step 5 only, then restores
+the person's settings at the end.
+
+## Evidence Claude reads after each step
+
+```bash
+pmset -g log | grep -E "Entering Sleep|Wake from|DarkWake" | tail -4
+```
+
+```bash
+/usr/bin/log show --last 10m --predicate 'subsystem == "io.github.chanoj.clamstop"' --style compact
+```
+
+```bash
+pmset -g
+```
+
+```bash
+pmset -g sched
+```
+
+End of every run: `hibernatemode 3`, `SleepDisabled 0`, no ClamStop wake in `pmset -g sched`,
+the person's settings back.
+
+## A. Claude alone (no hands)
+
+- Signed build: `spctl -a -vv` says "Notarized Developer ID"; `codesign --verify --strict --deep`.
+- `launchctl print system/io.github.chanoj.clamstop.daemon`: running; the log has the app
+  connected and the daemon's version equal to the app's.
+- Diagnostics report (`--export-diagnostics`, installed copy): every health line OK or explained.
+- Agent hooks: the hook command is in the settings file of each installed agent
+  (`AgentHookTarget.all`), symbolic links kept, no backup left after a removal.
+- Watchdog: during step 3, `kill -STOP` the app; the daemon requests sleep within about 30 s; then
+  `kill -CONT`.
+
+## B. Core run (the tester's hands)
+
+Start with the power adapter and the external screen plugged in, "Sleep, even with a screen
+plugged in" chosen, and some audio playing (Music).
+
+1. **Lid with screen and adapter.** Close the lid 30 s, then open it.
+   Checks: sleep requested and taken, audio paused before sleep, screen locked on wake ("Lock the
+   screen when your Mac sleeps" on), one wake, no second sleep, journal lines.
+2. **Stay Awake.** Menu > Stay Awake > For 15 minutes; close the lid 30 s, then open it; then
+   menu > Turn Off Stay Awake.
+   Checks: stays awake, built-in screen dark with the lid closed and its brightness back on open,
+   session ended, menu header and icon follow.
+3. **Unplug everything.** Unplug the screen and the adapter. Ask Claude Code for a task of a few
+   minutes; close the lid while it works for 60 s, then open it.
+   Checks: stays awake on battery for the agent (`disablesleep 1` set before the lid closed),
+   watchdog (part A), sleeps about 90 s after the task ends.
+4. **Keyboard.** From another app: ⌃⌘S (Sleep Now), wake with a key; then ⇧⌃⌘S (Hibernate Now,
+   confirm).
+   Checks: both shortcuts, the confirmation, "Wake from Hibernate", `hibernatemode 3` afterwards.
+5. **Lid hibernation.** With the delay set to "Immediately" by Claude: close the lid 60 s, open.
+   Checks: hibernates (not only sleeps), no scheduled wake left.
+6. **Notifications and menu bar.** Claude starts a 1-minute Stay Awake session; when the reminder
+   arrives, click "+30 min". Look at the menu bar icon in light and dark mode.
+   Checks: reminder and "+30 min" (a new session), icon drawn correctly (`screencapture` from a
+   shell is black, so this one is by eye).
+
+## C. Extra modules (only when the area changed)
+
+- **Install and approval** (daemon changed, ad-hoc builds): the switch in System Settings >
+  General > Login Items & Extensions; icon not crossed out within about 5 s. Settings >
+  Diagnostics > Reinstall Background Service (shown when the service needs it): same.
+- **Update** (Sparkle or daemon takeover changed): install the previous signed release, menu >
+  Check for Updates…, install; the old daemon exits ("a new daemon build is installed") and the
+  new one starts without a switch. Verified v0.1.0 → v1.0.0 on 2026-11-30 (v0.1.0 has no takeover:
+  restart needed).
+- **Safety guards** (policy or guards changed): Claude sets "Longest time" low and "Sleep when the
+  power adapter is unplugged"; one lid-closed session on the adapter, then unplug: ends and
+  sleeps. Battery warning near the floor: "Don't Sleep" keeps the Mac awake.
+- **Rules** (rules changed): an external-screen rule applies about 5 s after plugging the screen
+  ("Applies now"); turning the rule off stops it.
+- **Watched apps** (changed): a busy app keeps the Mac awake, an idle one lets it sleep after 90 s.
+- **Accounts** (XPC callers changed): a second account (fast user switching) reads the status but
+  cannot change settings.
+- **Menu bar icon hidden** (changed): turn "Show in the menu bar" off, open the app again from
+  Applications: the settings open.
+- **Open at login and language** (changed): restart the Mac; change the language in the App tab,
+  then "Restart ClamStop".
+- **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall ClamStop…; Claude
+  checks `hibernatemode 3`, no scheduled wake, `disablesleep 0`, hooks removed, service gone;
+  then reinstalls.
+- **VoiceOver** (layout changed): `--dump-accessibility` (CLAUDE.md) read by Claude; by ear only if
+  the dump looks wrong.

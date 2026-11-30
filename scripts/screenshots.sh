@@ -19,8 +19,8 @@ LANGUAGES="en de es fr ja zh-Hans"
 APPEARANCES="light dark"
 APP="$DIST/$APP_NAME.app"
 ALL=""
-SHOTS="general sessions rules rule-editor safety diagnostics about lid-help agent-help
-    welcome-1 welcome-2 welcome-3 approval until journal awake illustration"
+SHOTS="general general-adapter sessions rules rule-editor safety diagnostics app about lid-help
+    agent-help welcome welcome-1 welcome-2 welcome-3 approval until journal awake illustration"
 while [ $# -gt 0 ]; do
     [ $# -ge 2 ] || die "$1 needs a value"
     case $1 in
@@ -96,11 +96,25 @@ shot() {
             cp "$WORK/shot.png" "$target"
             return
             ;;
+        menu | menu-session)
+            # The menu bar menu as text (an open menu cannot be captured without Screen Recording):
+            # <name>-<appearance>.txt next to the images.
+            flags="--preview-settings"
+            [ "$name" = menu ] || flags="$flags --preview-session"
+            rm -f "$WORK/menu.txt"
+            # shellcheck disable=SC2086 # the flags are separate words
+            run_app "$language" $flags --appearance "$appearance" --dump-menu "$WORK/menu.txt"
+            wait_for "$WORK/menu.txt"
+            cp "$WORK/menu.txt" "${target%.png}.txt"
+            return
+            ;;
         general) flags="--preview-settings --on-battery --tab general" ;;
-        sessions | rules | safety | diagnostics | about) flags="--preview-settings --tab $name" ;;
+        general-adapter) flags="--preview-settings --tab general" ;;
+        sessions | rules | safety | diagnostics | app | about) flags="--preview-settings --tab $name" ;;
         rule-editor) flags="--preview-settings --tab rules --edit-rule" ;;
         lid-help) flags="--preview-settings --tab general --show-help" ;;
         agent-help) flags="--preview-settings --tab sessions --show-help agent" ;;
+        welcome) flags="--preview-settings --welcome 1" ;;
         welcome-1) flags="--preview-settings --welcome 1 agents" ;;
         welcome-2) flags="--preview-approval --welcome 2" ;;
         welcome-3) flags="--preview-settings --welcome 3" ;;

@@ -18,7 +18,10 @@ extension AppModel {
                                             WatchedApp(name: "ffmpeg", executables: ["ffmpeg"]),
                                         ])
         let onBattery = CommandLine.arguments.contains("--on-battery")
-        let status = DaemonStatus(
+        // `--preview-session`: a Stay Awake session of 30 minutes running (menu, header).
+        let session = CommandLine.arguments.contains("--preview-session")
+            ? StayAwakeSession(started: Date() - 600, until: Date() + 1800) : nil
+        var status = DaemonStatus(
             version: ClamStopVersion.current, settings: settings, phase: .idle, pendingWake: nil, lidClosed: false,
             sleepDisabled: true, hibernateMode: 3, sleepDisabledByClamStop: true,
             agents: [AgentSessionInfo(agent: .claude, since: Date(), finishing: false, subagents: 0)],
@@ -27,6 +30,7 @@ extension AppModel {
             apps: zip(settings.watchedApps, [WatchedAppActivity.State.working, .notRunning]).map {
                 WatchedAppActivity(id: $0.id, name: $0.name, state: $1)
             })
+        status.session = session
         #if APPSTORE
         var shown = status
         shown.settings = settings.limitedToStoreEdition

@@ -10,7 +10,7 @@ import ClamStopShared
 @MainActor
 final class StatusMenuController: NSObject, NSMenuDelegate {
     private let model: AppModel
-    private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+    private let statusItem: NSStatusItem
     private let menu = NSMenu()
     var openSettings: () -> Void = {}
     var openUntil: () -> Void = {}
@@ -19,6 +19,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
     init(model: AppModel) {
         self.model = model
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         super.init()
         menu.delegate = self
         menu.autoenablesItems = false
@@ -60,6 +61,42 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     // MARK: Menu
 
     func menuNeedsUpdate(_ menu: NSMenu) {
+        Self.fill(menu, model: model, openSettings: { [weak self] in self?.openSettings() },
+                  openUntil: { [weak self] in self?.openUntil() })
+    }
+
+    /// `--dump-menu`: the menu as text, one item per line (title, shortcut, disabled, submenu
+    /// indented), for the screenshot test plans. Builds it without a menu bar item.
+    static func dump(model: AppModel) -> String {
+        let menu = NSMenu()
+        menu.autoenablesItems = false
+        fill(menu, model: model, openSettings: {}, openUntil: {})
+        return describe(menu, indent: "")
+    }
+
+    private static func describe(_ menu: NSMenu, indent: String) -> String {
+        menu.items.map { item in
+            if item.isSeparatorItem { return indent + "---" }
+            if let header = item.view as? NSHostingView<MenuHeaderView> {
+                let view = header.rootView
+                return ([indent + "[header] " + view.title] + view.lines.map { indent + "[header] " + $0 })
+                    .joined(separator: "\n")
+            }
+            var line = indent + item.title
+            if !item.keyEquivalent.isEmpty {
+                let mask = item.keyEquivalentModifierMask
+                let mods = (mask.contains(.control) ? "⌃" : "") + (mask.contains(.shift) ? "⇧" : "")
+                    + (mask.contains(.option) ? "⌥" : "") + (mask.contains(.command) ? "⌘" : "")
+                line += "  [" + mods + item.keyEquivalent.uppercased() + "]"
+            }
+            if !item.isEnabled { line += "  (disabled)" }
+            if let submenu = item.submenu { line += "\n" + describe(submenu, indent: indent + "    ") }
+            return line
+        }.joined(separator: "\n")
+    }
+
+    private static func fill(_ menu: NSMenu, model: AppModel, openSettings: @escaping () -> Void,
+                             openUntil: @escaping () -> Void) {
         menu.removeAllItems()
         // Header: while ClamStop holds sleep off, "Sleep prevented for 12 min", then the session,
         // the agents or apps and the lid line (left out when they override it); otherwise the
@@ -94,7 +131,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
                 })
             }
             submenu.addItem(.separator())
-            submenu.addItem(ActionMenuItem(String(localized: "Until…")) { [weak self] in self?.openUntil() })
+            submenu.addItem(ActionMenuItem(String(localized: "Until…")) { openUntil() })
             stayAwake.submenu = submenu
             menu.addItem(stayAwake)
         }
@@ -134,8 +171,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             })
         }
         menu.addItem(.separator())
-        menu.addItem(ActionMenuItem(String(localized: "Settings…"), symbol: "gearshape", key: ",") { [weak self] in
-            self?.openSettings()
+        menu.addItem(ActionMenuItem(String(localized: "Settings…"), symbol: "gearshape", key: ",") {
+            openSettings()
         })
         let updater = UpdaterModel.shared
         if updater.isAvailable {
@@ -149,11 +186,11 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         })
     }
 
-    private func symbol(_ name: String) -> NSImage? {
+    private static func symbol(_ name: String) -> NSImage? {
         NSImage(systemSymbolName: name, accessibilityDescription: nil)
     }
 
-    private func ActionMenuItem(_ title: String, symbol name: String? = nil, key: String = "",
+    private static func ActionMenuItem(_ title: String, symbol name: String? = nil, key: String = "",
                                 handler: @escaping () -> Void) -> NSMenuItem {
         let action = MenuAction(handler)
         let item = NSMenuItem(title: title, action: #selector(MenuAction.run), keyEquivalent: key)

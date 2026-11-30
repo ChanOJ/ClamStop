@@ -163,6 +163,11 @@ branch from `origin/main`.
 - Release time, before the tag: check the site's texts against the app, `scripts/build-app.sh`,
   `scripts/screenshots.sh` (site screenshots and Open Graph images in every language, README
   illustration), `python3 site/src/build.py`, then merge: the release publishes the site.
+- UI test plans (2026-11-30): `docs/test-plans/full.md` and `lite.md`, screenshots from
+  `scripts/ui-test.sh full|lite <folder>` (builds, then every shot of the plan; English light and
+  dark, other languages light). A Sonnet session reviews the images on request (prompt and report
+  format in `docs/test-plans/README.md`). A UI or text change that alters what an edition shows
+  updates the plan in the same pull request; a new window gets a shot in `screenshots.sh`.
 - DMG window (2026-11-29): `scripts/make-dmg.sh` runs pinned `dmgbuild` (`scripts/dmg-settings.py`,
   background from `swift scripts/make-dmg-background.swift`, committed in `Resources/DMG/`).
   Window 560 x 380 with the title bar: Finder may show the person's path and status bars over the
@@ -170,7 +175,8 @@ branch from `origin/main`.
 
 - Menu bar menu: AppKit `NSStatusItem` (`StatusMenuController`, `StatusMenu.swift`, adapted from
   DigUp, MIT), rebuilt on each opening; the header is a SwiftUI view (bold title, grey lines,
-  not an action). `--export-menu-header <png>` renders it.
+  not an action). `--export-menu-header <png>` renders it. `--preview-settings [--preview-session] --dump-menu <txt>` writes the
+  whole menu as text (test plans).
 - Menu bar icon: template images only (`MenuBarIconStyle` in `Sources/ClamStop/MenuBarIcon.swift`;
   default `appIcon`, the app icon's drawing, since 2026-11-30),
   so macOS tints them for light, dark, tinted and opaque ("Reduce transparency") menu bars. The
