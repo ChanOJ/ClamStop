@@ -66,7 +66,7 @@ results.
 
 One `strings/<code>.json` per language of the app (`en`, `de`, `es`, `fr`, `ja`, `zh-Hans`): a home,
 a help and a privacy page in `site/<code>/` (English at the root), with the language switcher,
-`hreflang` links and sitemap entries. Keys ending in `_html` hold markup. The build fails on a missing or unused key.
+`hreflang` links and sitemap entries. Keys ending in `_html` hold markup. The build makes every link that leaves the site open in a new tab: write none of those attributes by hand. The build fails on a missing or unused key.
 The 404 page stays in English. UI names quoted in the texts are those of the app's translations
 (`Sources/ClamStop/Localization`).
 

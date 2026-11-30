@@ -41,6 +41,8 @@ SUBPAGES = ("help", "privacy")
 # Pixel size of the PNG to extract -> icns entry that holds it.
 ICONS = {64: b"ic12", 256: b"ic08"}
 
+# The opening tag of a link that leaves the site.
+EXTERNAL_LINK = re.compile(rf'<a\b(?=[^>]*\shref="https?://(?!{re.escape(BASE_URL.split("://")[1])}))[^>]*')
 PLACEHOLDER = re.compile(r"\{\{\s*([\w.@-]+)\s*\}\}")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
@@ -198,6 +200,12 @@ def render(template, strings, variables, used):
     return PLACEHOLDER.sub(replace, template)
 
 
+def open_external_links_apart(page):
+    """Links that leave the site open in a new tab, whether they come from a template or from a
+    translated string."""
+    return EXTERNAL_LINK.sub(r'\g<0> target="_blank" rel="noopener noreferrer"', page)
+
+
 def check_local_files(page, folder):
     for target in re.findall(r'(?:src|href|srcset)="([^"#:]+)"', page):
         path = SITE / target[len(BASE_PATH):] if target.startswith(BASE_PATH) else folder / target
@@ -302,9 +310,11 @@ def main():
         folder = SITE / page_path(lang)
         folder.mkdir(exist_ok=True)
         for name, content in pages.items():
+            content = open_external_links_apart(content)
             written.append((content, folder))
             (folder / name).write_text(content, encoding="utf-8")
         for name, content in sub_rendered.items():
+            content = open_external_links_apart(content)
             subfolder = folder / name
             subfolder.mkdir(exist_ok=True)
             written.append((content, subfolder))
