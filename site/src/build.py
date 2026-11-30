@@ -231,6 +231,12 @@ def open_external_links_apart(page):
     return EXTERNAL_LINK.sub(r'\g<0> target="_blank" rel="noopener noreferrer"', page)
 
 
+def check_markup(page, folder):
+    """A value holding markup (the contact address) put inside an attribute would show as text."""
+    if broken := re.search(r'="[^"<>]*<', page):
+        fail(f"markup inside an attribute in a page of {folder}: {page[broken.start():][:80]}")
+
+
 def check_local_files(page, folder):
     for target in re.findall(r'(?:src|href|srcset)="([^"#:]+)"', page):
         path = SITE / target[len(BASE_PATH):] if target.startswith(BASE_PATH) else folder / target
@@ -360,6 +366,7 @@ def main():
     )
     # Checked last: pages link to each other.
     for content, folder in written:
+        check_markup(content, folder)
         check_local_files(content, folder)
 
 

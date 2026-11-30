@@ -147,7 +147,7 @@
   "help.uninstall.title": "卸载",
   "help.uninstall.text": "从菜单中退出 ClamStop Lite，然后将它从“应用程序”文件夹移到废纸篓。",
   "help.contact.title": "联系方式",
-  "help.contact.text_html": "请发送邮件至 <a href=\"mailto:{{@contact}}\">{{@contact}}</a>。ClamStop Lite 由 MACH 73 发行。",
+  "help.contact.text_html": "请发送邮件至 {{@contact}}。ClamStop Lite 由 MACH 73 发行。",
 
   "privacy.meta.title": "ClamStop Lite 隐私政策",
   "privacy.meta.description": "ClamStop Lite 不收集数据：哪些信息保留在你的 Mac 上、问题报告和联系方式。",
@@ -161,5 +161,5 @@
   "privacy.store.text": "Apple 按其自身的隐私政策分发本 App。如果你在 macOS 中同意与 App 开发者共享分析数据，Apple 可能向 MACH 73 提供无法识别你身份的崩溃报告和使用统计。",
   "privacy.site.title": "本网站",
   "privacy.rights.title": "你的权利与联系方式",
-  "privacy.rights.text_html": "MACH 73（法国）是你所发送邮件的数据负责方。如需查阅或删除，请发送邮件至 <a href=\"mailto:{{@contact}}\">{{@contact}}</a>。你也可以向所在地的数据保护机构投诉（法国为 CNIL）。"
+  "privacy.rights.text_html": "MACH 73（法国）是你所发送邮件的数据负责方。如需查阅或删除，请发送邮件至 {{@contact}}。你也可以向所在地的数据保护机构投诉（法国为 CNIL）。"
 }

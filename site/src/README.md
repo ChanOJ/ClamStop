@@ -34,7 +34,8 @@ Lite button leads to the App Store's home until it is on sale: then set `APP_STO
   pointer; no rotation with reduced motion (no pause button, a deliberate choice). `hero.title` is the page's heading: it comes first and stays the
   one in the page title and the Open Graph image.
 - It assembles the contact address of the help and privacy pages: never write that address as such
-  in a template or a string.
+  in a template or a string. Write `{{@contact}}` alone in a string: it becomes the whole element,
+  which `site.js` turns into a link.
 
 `help/` and `privacy/` are the pages behind **Help** and **Privacy Policy** in ClamStop Lite (the
 Mac App Store edition), and its App Store support and privacy URLs: no download or donation link

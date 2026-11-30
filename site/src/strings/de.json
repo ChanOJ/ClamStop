@@ -147,7 +147,7 @@
   "help.uninstall.title": "Deinstallieren",
   "help.uninstall.text": "Beende ClamStop Lite über sein Menü und bewege es dann aus dem Ordner „Programme“ in den Papierkorb.",
   "help.contact.title": "Kontakt",
-  "help.contact.text_html": "Schreib an <a href=\"mailto:{{@contact}}\">{{@contact}}</a>. ClamStop Lite wird von MACH 73 herausgegeben.",
+  "help.contact.text_html": "Schreib an {{@contact}}. ClamStop Lite wird von MACH 73 herausgegeben.",
 
   "privacy.meta.title": "Datenschutzerklärung von ClamStop Lite",
   "privacy.meta.description": "ClamStop Lite sammelt keine Daten: was auf deinem Mac bleibt, Problemberichte und Kontakt.",
@@ -161,5 +161,5 @@
   "privacy.store.text": "Apple vertreibt die App nach seiner eigenen Datenschutzrichtlinie. Wenn du in macOS zugestimmt hast, Analysedaten mit App-Entwicklungsteams zu teilen, kann Apple MACH 73 Absturzberichte und Nutzungsstatistiken geben, die dich nicht identifizieren.",
   "privacy.site.title": "Diese Website",
   "privacy.rights.title": "Deine Rechte und Kontakt",
-  "privacy.rights.text_html": "MACH 73 (Frankreich) ist für die Nachrichten verantwortlich, die du sendest. Um sie einzusehen oder löschen zu lassen, schreib an <a href=\"mailto:{{@contact}}\">{{@contact}}</a>. Du kannst dich auch bei deiner Datenschutzbehörde beschweren (in Frankreich: CNIL)."
+  "privacy.rights.text_html": "MACH 73 (Frankreich) ist für die Nachrichten verantwortlich, die du sendest. Um sie einzusehen oder löschen zu lassen, schreib an {{@contact}}. Du kannst dich auch bei deiner Datenschutzbehörde beschweren (in Frankreich: CNIL)."
 }

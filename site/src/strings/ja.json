@@ -147,7 +147,7 @@
   "help.uninstall.title": "アンインストール",
   "help.uninstall.text": "メニューからClamStop Liteを終了し、“アプリケーション”フォルダからゴミ箱に入れます。",
   "help.contact.title": "お問い合わせ",
-  "help.contact.text_html": "<a href=\"mailto:{{@contact}}\">{{@contact}}</a>までご連絡ください。ClamStop Liteの発行元はMACH 73です。",
+  "help.contact.text_html": "{{@contact}}までご連絡ください。ClamStop Liteの発行元はMACH 73です。",
 
   "privacy.meta.title": "ClamStop Liteプライバシーポリシー",
   "privacy.meta.description": "ClamStop Liteはデータを収集しません。Macに残る情報、問題レポート、お問い合わせについて。",
@@ -161,5 +161,5 @@
   "privacy.store.text": "アプリはAppleが自社のプライバシーポリシーに基づいて配信します。macOSでアプリ開発者との解析データの共有に同意した場合、Appleは個人を特定しないクラッシュレポートと利用統計をMACH 73に提供することがあります。",
   "privacy.site.title": "このWebサイト",
   "privacy.rights.title": "お客様の権利とお問い合わせ",
-  "privacy.rights.text_html": "お送りいただいたメッセージの管理者はMACH 73（フランス）です。開示や削除をご希望の場合は<a href=\"mailto:{{@contact}}\">{{@contact}}</a>までご連絡ください。お住まいの国のデータ保護機関（フランスではCNIL）に申し立てることもできます。"
+  "privacy.rights.text_html": "お送りいただいたメッセージの管理者はMACH 73（フランス）です。開示や削除をご希望の場合は{{@contact}}までご連絡ください。お住まいの国のデータ保護機関（フランスではCNIL）に申し立てることもできます。"
 }
