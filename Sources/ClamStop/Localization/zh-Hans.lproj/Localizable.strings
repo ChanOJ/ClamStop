@@ -229,7 +229,6 @@
 "Open at login" = "登录时打开";
 "Open at login could not be changed: %@" = "无法更改“登录时打开”：%@";
 "Other App…" = "其他 App…";
-"Other choices for a screen, the power source or a time of day. The first rule that matches applies." = "按显示器、电源或时间段设定其他行为。采用第一条匹配的规则。";
 "Paste the diagnostics below this line (⌘V):" = "请将诊断信息粘贴到此行下方（⌘V）：";
 "Plugged in" = "已连接";
 "Power" = "电源";
@@ -489,7 +488,9 @@
 "System Language" = "系统语言";
 "ClamStop uses this language after a restart." = "ClamStop 重新启动后将使用此语言。";
 "Restart ClamStop" = "重新启动 ClamStop";
-"App" = "App";
+"App" = "应用";
 "Hibernate now?" = "立即休眠？";
 "Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment." = "你的 Mac 会将内存存储到磁盘，然后关闭。完成之前屏幕会变黑，Mac 也不会响应，这可能需要一点时间。";
 "Hibernate (%lld)" = "休眠（%lld）";
+"Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "规则决定在特定情况下合上机盖时会发生什么：接入显示器时、使用电池时或一天中的某些时段。";
+"The first rule that matches applies." = "应用第一条匹配的规则。";

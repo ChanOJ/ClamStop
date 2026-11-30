@@ -229,7 +229,6 @@
 "Open at login" = "ログイン時に開く";
 "Open at login could not be changed: %@" = "“ログイン時に開く”を変更できませんでした: %@";
 "Other App…" = "その他のアプリ…";
-"Other choices for a screen, the power source or a time of day. The first rule that matches applies." = "ディスプレイ、電源、時間帯に応じた別の動作です。最初に一致したルールが適用されます。";
 "Paste the diagnostics below this line (⌘V):" = "この行の下に診断情報をペーストしてください（⌘V）:";
 "Plugged in" = "接続中";
 "Power" = "電源";
@@ -493,3 +492,5 @@
 "Hibernate now?" = "今すぐハイバネーションしますか?";
 "Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment." = "Macはメモリの内容をディスクに保存してから電源を切ります。完了するまで画面は黒くなり、Macは応答しません。少し時間がかかることがあります。";
 "Hibernate (%lld)" = "ハイバネーション(%lld)";
+"Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "ルールでは、特定の状況で蓋を閉じたときの動作を選べます。たとえば、ディスプレイ接続時、バッテリー使用時、特定の時間帯などです。";
+"The first rule that matches applies." = "最初に一致したルールが適用されます。";

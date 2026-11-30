@@ -229,7 +229,6 @@
 "Open at login" = "Bei der Anmeldung öffnen";
 "Open at login could not be changed: %@" = "„Bei der Anmeldung öffnen“ konnte nicht geändert werden: %@";
 "Other App…" = "Andere App …";
-"Other choices for a screen, the power source or a time of day. The first rule that matches applies." = "Andere Optionen je nach Bildschirm, Stromquelle oder Uhrzeit. Die erste passende Regel gilt.";
 "Paste the diagnostics below this line (⌘V):" = "Setze die Diagnosedaten unter dieser Zeile ein (⌘V):";
 "Plugged in" = "Angeschlossen";
 "Power" = "Stromquelle";
@@ -493,3 +492,5 @@
 "Hibernate now?" = "Jetzt in den Tiefschlaf?";
 "Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment." = "Dein Mac sichert seinen Arbeitsspeicher auf der Festplatte und schaltet sich dann aus. Der Bildschirm wird schwarz und der Mac reagiert erst wieder, wenn das erledigt ist. Das kann einen Moment dauern.";
 "Hibernate (%lld)" = "Tiefschlaf (%lld)";
+"Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "Regeln legen fest, was beim Zuklappen in einer bestimmten Situation passiert: mit angeschlossenem Bildschirm, im Batteriebetrieb oder zu bestimmten Tageszeiten.";
+"The first rule that matches applies." = "Es gilt die erste passende Regel.";
