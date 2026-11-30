@@ -241,20 +241,4 @@ Flags: `--preview-settings --welcome 3`
 
 ## Manual checklist (not covered by screenshots)
 
-Run by hand on a real Mac, with the build to test installed (see CLAUDE.md, "Installing a new build
-on this Mac"):
-
-- [ ] Lid close with nothing connected: sleeps; with an external screen and "Sleep, even with a
-      screen plugged in": sleeps.
-- [ ] Hibernation after the delay ("Wake from Hibernate" in `pmset -g log`), `hibernatemode 3`
-      afterwards, no stray wake in `pmset -g sched`.
-- [ ] "Stay awake" rule and Stay Awake from the menu with the lid closed: stays awake on battery
-      too; the Safety guards end it (battery floor, adapter unplugged, longest time).
-- [ ] An AI agent task with the lid closed: stays awake, sleeps about 90 s after it ends.
-- [ ] Notifications: approval reminder, session end reminder with "+30 min", sleep report.
-- [ ] Menu bar menu: header lines, Stay Awake submenu, Sleep Now, Hibernate Now, Donate…; icon
-      in light, dark and tinted menu bars (by eye: `screencapture` from a shell is black).
-- [ ] Open at login after a restart; Language change then "Restart ClamStop".
-- [ ] Keyboard shortcuts ⌃⌘S and ⇧⌃⌘S from another app.
-- [ ] Check for Updates… reaches the feed; Uninstall ClamStop… restores the defaults.
-- [ ] VoiceOver reads the settings in order (`--dump-accessibility`, CLAUDE.md).
+See [manual-full.md](manual-full.md).

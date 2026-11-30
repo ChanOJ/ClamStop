@@ -100,39 +100,10 @@ tried). `notarytool` is not used: the Store does not notarize.
 
 ### Testing a release candidate (local build)
 
-Version 1.0.0 is tested on the local sandboxed build, without TestFlight (decided 2026-11-29).
-Run these on the candidate, including what already passed on an earlier build.
-
-1. Quit ClamStop (full edition) and any running ClamStop Lite: both editions would act on the lid.
-2. Build with the candidate's `VERSION` (see [Build](#build)), then:
-
-   ```bash
-   open "dist/appstore/ClamStop Lite.app"
-   ```
-
-3. Choose "Sleep, even with a screen plugged in" and allow notifications.
-
-| Test | Expected |
-|---|---|
-| External screen and power adapter plugged in, close the lid for 30 s | "Software Sleep" with the app's process ID; wakes on lid open, no second sleep |
-| Same on battery, without the screen | The Mac sleeps and wakes normally |
-| After those cycles | Sleep journal lists lid, sleep and wake; notices arrive |
-| Sleep report turned on (Diagnostics tab, off by default), then a sleep of 4 h or more | Sleep report on wake |
-| Stay Awake, lid open, then lid closed with screen and adapter | No sleep while the session runs |
-| Stay Awake, lid closed on battery | The Mac sleeps: this edition cannot prevent it |
-| A rule (external screen or time window) | Applied when its condition changes |
-| A night idle, then close the lid | Still sleeps the Mac (App Nap) |
-| Open at login, then log out and in | The app starts; turn the setting off afterwards |
-| Diagnostics | Report says ClamStop Lite; the e-mail opens prefilled |
-
-After a lid test:
-
-```bash
-pmset -g log | grep -E "Entering Sleep" | tail -3
-```
-
-When done, quit ClamStop Lite and reopen ClamStop. A local build does not check the distribution
-signature, the provisioning profile, installation from the Store or Apple's upload checks.
+Version 1.0.0 is tested on the local sandboxed build, without TestFlight (decided 2026-11-29). The
+steps are in [test-plans/manual-lite.md](test-plans/manual-lite.md) (passed on 2026-11-30, build
+79, without an external screen that day), and the screenshot checks in
+[test-plans/lite.md](test-plans/lite.md).
 
 ## Name
 

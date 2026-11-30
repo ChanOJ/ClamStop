@@ -1,4 +1,30 @@
-# UI test plans
+# Test plans
+
+## When each test runs
+
+| Kind | What | Where |
+|---|---|---|
+| UT, unit tests | 271 tests (2026-11-30): sleep policy, rules, journal, hooks, reports, settings decoding. Line coverage: `ClamStopShared` 93 %, `ClamStopAppCore` 96 %; the SwiftUI app and the daemon are not built by the tests (UAT and MT cover them) | `Tests/`, `scripts/test.sh` |
+| Automatic checks | both editions build, translations (`scripts/localization.py`), Lite bundle (`verify-appstore.sh`), full bundle and DMG (`verify-app.sh`) | `ci.yml` |
+| Code scanning | CodeQL: Actions and Python always; Swift "core" (daemon, shared code, app logic) or "full" | `codeql.yml`, `release.yml` |
+| UAT, screenshots | every window, both editions, six languages; reviewed by a Sonnet session | [full.md](full.md), [lite.md](lite.md), `scripts/ui-test.sh` |
+| MT, manual | lid, sleep, hibernation, service, notifications, installs, updates (hardware) | [manual-full.md](manual-full.md), [manual-lite.md](manual-lite.md) |
+
+| Trigger | UT and checks | CodeQL Swift | UAT | MT |
+|---|---|---|---|---|
+| Pull request | yes | no (about 15 min) | when it changes the UI, texts or what an edition shows | — |
+| Push to `main` | yes | core | — | — |
+| Weekly | — | full | — | — |
+| Release candidate tag (`v*-rc.*`) | yes (signed build) | — | both editions, before the tag | full edition, on the signed rc |
+| Final release tag | yes | full (findings read before approving `release`) | if anything changed since the last rc | changed areas only |
+| App Store upload for review | yes, plus Apple's validation | — | Lite | Lite, on a sandboxed build |
+| Daemon or `ClamStopShared` change | yes | core | — | lid, sleep, staying awake, updates |
+
+GitHub's macOS arm64 runners are sometimes saturated: a job that gets no runner within 15 minutes
+is cancelled ("not acquired by Runner of type hosted", seen 2026-11-30). Run it again later; it is
+not a test failure.
+
+## UI test plans
 
 Screenshot-based checks of every window, one plan per edition:
 
@@ -10,7 +36,7 @@ touches what one edition shows (`Edition.current`, `#if APPSTORE`). They catch t
 match an edition's behavior, controls shown in the wrong edition, missing translations and
 truncated or overlapping text. They cannot check behavior: see "Manual checklist" in each plan.
 
-## How to run
+### How to run
 
 1. Capture the screenshots (builds the edition, about 5 minutes for the build and 5 for the
    images; nothing shows on screen, no permission is needed):
@@ -47,7 +73,7 @@ truncated or overlapping text. They cannot check behavior: see "Manual checklist
    an expectation itself looks wrong (the app changed on purpose), report it as "plan outdated"
    rather than FAIL; the plan is then updated in the same pull request as the change.
 
-## Writing checks
+### Writing checks
 
 - The screenshots come from the development flags (`--preview-settings` and others, see
   `scripts/screenshots.sh` and `Sources/ClamStop/AppDelegate+Development.swift`): sample settings,

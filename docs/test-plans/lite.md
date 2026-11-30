@@ -203,18 +203,4 @@ Flags: `--preview-settings --welcome 1`
 
 ## Manual checklist (not covered by screenshots)
 
-Run by hand on a real Mac with a sandboxed build (`scripts/build-appstore.sh`, not the screenshot
-build), or TestFlight:
-
-- [ ] Lid close with nothing connected, and with an external screen: sleeps.
-- [ ] "Stay awake" rule or Stay Awake from the menu, lid closed, adapter and screen plugged in:
-      stays awake. On battery or without a screen: sleeps, and the journal shows "Could not stay
-      awake with the lid closed".
-- [ ] Sleep Now (menu and ⌃⌘S from another app).
-- [ ] Notifications: session end reminder with "+30 min", sleep report.
-- [ ] Menu bar menu: no Hibernate Now, no Donate…, no Check for Updates…; icon in light, dark and
-      tinted menu bars (by eye).
-- [ ] Open at login after a restart (off by default in Lite until turned on).
-- [ ] Help and Privacy Policy links open the website pages.
-- [ ] Report by Email… opens the mail app with the report.
-- [ ] VoiceOver reads the settings in order.
+See [manual-lite.md](manual-lite.md).
