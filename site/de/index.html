@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>ClamStop: Deckel zu, und dein MacBook ruht</title>
+  <title>ClamStop: Deckel zu, MacBook im Ruhezustand</title>
   <meta name="description" content="Open-Source-App für die macOS-Menüleiste: Beim Zuklappen wechselt dein MacBook in den Ruhezustand, auch mit externem Bildschirm, und nach einer Weile in den Tiefschlaf.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
@@ -23,12 +23,12 @@
   <meta property="og:site_name" content="ClamStop">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://chanoj.github.io/ClamStop/de/">
-  <meta property="og:title" content="ClamStop: Deckel zu, und dein MacBook ruht">
+  <meta property="og:title" content="ClamStop: Deckel zu, MacBook im Ruhezustand">
   <meta property="og:description" content="Open-Source-App für die macOS-Menüleiste: Beim Zuklappen wechselt dein MacBook in den Ruhezustand, auch mit externem Bildschirm, und nach einer Weile in den Tiefschlaf.">
   <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-de.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ClamStop: Deckel zu, und dein Mac ruht.">
+  <meta property="og:image:alt" content="ClamStop: Deckel zu, Mac im Ruhezustand.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="64x64" href="../img/icon-64.png">
   <link rel="apple-touch-icon" href="../img/icon-256.png">
@@ -91,11 +91,11 @@
         <li><h3>Ruhezustand, auch mit Bildschirm</h3><p>Beim Zuklappen wechselt der Mac in den Ruhezustand, egal was angeschlossen ist, auch wenn Audio läuft oder eine App ihn wach halten will. Keine App wird zwangsweise beendet.</p></li>
         <li><h3>Verzögerter Tiefschlaf</h3><p>Nach 5 Minuten bis 4 Stunden Ruhezustand, sofort oder nie, auf Wunsch mit eigener Wahl im Batteriebetrieb. Bei niedrigem Batteriestand kann ClamStop auch sofort in den Tiefschlaf wechseln.</p></li>
         <li><h3>Wach bleiben, wenn du es brauchst</h3><p>Aus der Menüleiste: 5 Minuten bis 8 Stunden, bis zu einer Uhrzeit oder bis du es ausschaltest, auch bei geschlossenem Deckel. Vor dem Ende bietet eine Erinnerung 30 Minuten mehr an.</p></li>
-        <li><h3>KI-Agenten und arbeitende Apps</h3><p>Der Mac kann wach bleiben, solange KI-Agenten, ausgewählte Apps oder Befehle arbeiten, und danach ruhen. Hooks gibt es für Claude Code, Codex, Gemini CLI, Antigravity, Cursor und GitHub Copilot CLI; bisher wurde nur Claude Code getestet.</p></li>
-        <li><h3>Regeln</h3><p>Ruhezustand, wach bleiben oder wie macOS verfahren: Lege fürs Zuklappen fest, was je nach Netzteil, externem Bildschirm, Uhrzeit und Wochentag passiert.</p></li>
-        <li><h3>Schutzfunktionen</h3><p>Bei geschlossenem Deckel beendet ein sehr heißer Mac oder ein niedriger Batteriestand (standardmäßig unter 20 %) das Wachbleiben. Du kannst auch das Netzteil voraussetzen, eine längste Wachzeit festlegen oder den Bildschirm sperren.</p></li>
-        <li><h3>Wissen, was passiert ist</h3><p>Das Ruheprotokoll zeigt, wann der Mac geruht hat, wann und warum er aufgewacht ist und wie viel Batterie er verbraucht hat; nach langem Ruhezustand kann ein Bericht folgen. Sieh, was ihn wach hält und was ClamStop am Funktionieren hindern könnte.</p></li>
-        <li><h3>Schnell zur Hand</h3><p>„Jetzt in den Ruhezustand“ und „Jetzt in den Tiefschlaf“ im Menü oder in jeder App mit ⌃⌘S und ⇧⌃⌘S. Wähle das Menüleistensymbol oder blende es aus. Auf Deutsch, Englisch, Spanisch, Französisch, Japanisch und vereinfachtem Chinesisch.</p></li>
+        <li><h3>KI-Agenten und arbeitende Apps</h3><p>Der Mac kann wach bleiben, solange KI-Agenten, ausgewählte Apps oder Befehle arbeiten, und danach in den Ruhezustand wechseln. Hooks gibt es für Claude Code, Codex, Gemini CLI, Antigravity, Cursor und GitHub Copilot CLI; bisher wurde nur Claude Code getestet.</p></li>
+        <li><h3>Regeln</h3><p>Ruhezustand, wach bleiben oder wie macOS: Lege fürs Zuklappen fest, was je nach Netzteil, externem Bildschirm, Uhrzeit und Wochentag passiert.</p></li>
+        <li><h3>Schutzfunktionen</h3><p>Bei geschlossenem Deckel beendet ein sehr heißer Mac oder ein niedriger Batteriestand (standardmäßig unter 20 %) das Wachbleiben. Du kannst auch das Netzteil voraussetzen, eine längste Wachzeit festlegen oder den Bildschirm sperren, wenn der Deckel schließt oder der Mac in den Ruhezustand wechselt.</p></li>
+        <li><h3>Wissen, was passiert ist</h3><p>Das Ruheprotokoll zeigt, wann der Mac im Ruhezustand war, wann und warum er aufgewacht ist und wie viel Batterie er verbraucht hat; nach langem Ruhezustand kann ein Bericht folgen. Sieh, was ihn wach hält und was ClamStop am Funktionieren hindern könnte.</p></li>
+        <li><h3>Schnell zur Hand</h3><p>„Jetzt in den Ruhezustand“ und „Jetzt in den Tiefschlaf“ (mit Rückfrage) im Menü oder in jeder App mit ⌃⌘S und ⇧⌃⌘S. Wähle das Menüleistensymbol oder blende es aus. Auf Deutsch, Englisch, Spanisch, Französisch, Japanisch und vereinfachtem Chinesisch.</p></li>
         <li><h3>Privat und offen</h3><p>Kein Account, kein Tracking, keine Datensammlung: ClamStop geht nur online, um auf GitHub nach Updates zu suchen. Der gesamte Quellcode ist öffentlich, unter der MIT-Lizenz.</p></li>
       </ul>
     </section>
@@ -172,20 +172,20 @@
       <h2 id="faq-title">Fragen und Antworten</h2>
       <details>
         <summary>Und wenn ich mit geschlossenem Deckel arbeiten will?</summary>
-        <p>Wähle im ClamStop-Menü „Wach bleiben“ so lange wie nötig, füge eine Regel für deinen Schreibtisch hinzu (der Einrichtungsassistent bietet „Wach bleiben, wenn ein Bildschirm angeschlossen ist“ an) oder stelle in den Einstellungen „Beim Schließen des Deckels“ auf „Wie macOS verfahren“.</p>
+        <p>Wähle im ClamStop-Menü „Wach bleiben“ so lange wie nötig, füge eine Regel für deinen Schreibtisch hinzu (der Einrichtungsassistent bietet „Wach bleiben, wenn ein Bildschirm angeschlossen ist“ an) oder stelle in den Einstellungen „Beim Schließen des Deckels“ auf „Wie macOS“.</p>
       </details>
       <details>
         <summary>Wie wecke ich den Mac auf?</summary>
         <p>Öffne den Deckel oder drücke eine Taste. Nach dem Tiefschlaf dauert das Aufwachen einige Sekunden länger, weil der Arbeitsspeicher vom Datenträger gelesen wird.</p>
       </details>
       <details>
-        <summary>Warum ruht mein Mac nicht oder zu früh?</summary>
-        <p><strong>Was hält meinen Mac wach?</strong> im Tab <strong>Diagnose</strong> zeigt, was den Mac vom automatischen Ruhezustand abhält. Das Ruheprotokoll im selben Tab zeigt, wann er geruht hat, wann und warum er aufgewacht ist. ClamStop funktioniert nur, solange die App läuft.</p>
+        <summary>Warum geht mein Mac nicht oder zu früh in den Ruhezustand?</summary>
+        <p><strong>Was hält meinen Mac wach?</strong> im Tab <strong>Diagnose</strong> zeigt, was den Mac vom automatischen Ruhezustand abhält. Das Ruheprotokoll im selben Tab zeigt, wann er im Ruhezustand war, wann und warum er aufgewacht ist. ClamStop funktioniert nur, solange die App läuft.</p>
       </details>
       <details>
         <summary>Warum braucht ClamStop einen Hintergrunddienst?</summary>
         <p>Den Mac in den Tiefschlaf zu versetzen oder bei geschlossenem Deckel wach zu halten, erfordert Administratorrechte. Diesen Teil übernimmt ein kleiner Hintergrunddienst, den macOS dich genehmigen lässt. Bei der Deinstallation von ClamStop stellt er die Standardeinstellungen für den Ruhezustand wieder her.</p>
-        <p>Ist der Schalter aktiviert und ClamStop wartet trotzdem, klicke in den Einstellungen auf <strong>Hintergrunddienst neu installieren</strong> und aktiviere den Schalter dann einmal, falls macOS danach fragt.</p>
+        <p>Ist der Schalter aktiviert und ClamStop wartet trotzdem, klicke in den Einstellungen im Tab <strong>App</strong> auf <strong>Hintergrunddienst neu installieren</strong> und aktiviere den Schalter dann einmal, falls macOS danach fragt.</p>
       </details>
       <details>
         <summary>Sammelt ClamStop Daten?</summary>
@@ -203,7 +203,7 @@
       <details>
         <summary>Wie deinstalliere ich ClamStop?</summary>
         <ol>
-          <li>Öffne die ClamStop-Einstellungen (Menüleistensymbol &gt; <strong>Einstellungen …</strong>, oder öffne die App erneut aus dem Ordner „Programme“).</li>
+          <li>Öffne in den ClamStop-Einstellungen den Tab <strong>App</strong> (Menüleistensymbol &gt; <strong>Einstellungen …</strong>, oder öffne die App erneut aus dem Ordner „Programme“).</li>
           <li>Klicke auf <strong>ClamStop deinstallieren …</strong> und dann auf <strong>Deinstallieren</strong>. Die Standardeinstellungen für den Ruhezustand werden wiederhergestellt und der Hintergrunddienst entfernt.</li>
           <li>Bewege ClamStop aus dem Ordner „Programme“ in den Papierkorb.</li>
         </ol>
