@@ -4,14 +4,14 @@ Texts for App Store Connect ([app-store-edition.md](app-store-edition.md), step 
 and subtitle 30 characters, promotional text 170, keywords 100 bytes, description 4000. The name
 is `ClamStop Lite` in every language. Say nothing about the full edition, donations, source code or
 other platforms, and put no Apple trademark in the keywords. To be read by someone who speaks each
-language before submission. Subtitle and promotional text follow the app's About tagline (ClamStop
-Lite version), so the store page and the app say the same thing.
+language before submission. Subtitle and promotional text say what the app does in a few words, without repeating each
+other (the subtitle shows under the name, the promotional text above the description).
 
 ## English (U.S.)
 
 Subtitle: `Fine-tune how your Mac sleeps`
 
-Promotional text: `Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen.`
+Promotional text: `Choose what your MacBook does when you close the lid or plug in an external screen.`
 
 Keywords: `lid,sleep,clamshell,display,monitor,screen,awake,battery,menu bar,dock,rules`
 
@@ -30,7 +30,7 @@ STAY AWAKE WHEN YOU CHOOSE
 
 SAFETY GUARDS
 • Sleep when the Mac gets very hot
-• A longest time to stay awake
+• A time limit for staying awake
 
 UNDERSTAND WHAT HAPPENS
 • What keeps my Mac awake, and since when
@@ -47,7 +47,7 @@ ClamStop Lite works while it runs: turn on "Open at login" to keep it ready. Req
 
 Subtitle: `Réglez la veille de votre Mac`
 
-Promotional text: `Réglez finement la mise en veille de votre MacBook quand vous fermez le capot ou branchez un écran externe.`
+Promotional text: `Choisissez ce que fait votre MacBook quand vous fermez le capot ou branchez un écran externe.`
 
 Keywords: `capot,veille,clamshell,écran,moniteur,éveil,batterie,barre des menus,dock,règles`
 
@@ -83,7 +83,7 @@ ClamStop Lite agit tant qu’il est ouvert : activez l’ouverture à la connexi
 
 Subtitle: `Ruhezustand fein einstellen`
 
-Promotional text: `Lege genau fest, wie dein MacBook in den Ruhezustand wechselt, wenn du den Deckel schließt oder einen externen Bildschirm anschließt.`
+Promotional text: `Lege fest, was dein MacBook tut, wenn du den Deckel schließt oder einen externen Bildschirm anschließt.`
 
 Keywords: `deckel,ruhezustand,clamshell,display,monitor,bildschirm,wach,batterie,menüleiste,dock,regeln`
 
@@ -119,7 +119,7 @@ ClamStop Lite wirkt, solange es läuft: Aktiviere das Öffnen bei der Anmeldung,
 
 Subtitle: `Ajusta el reposo de tu Mac`
 
-Promotional text: `Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa o conectar una pantalla externa.`
+Promotional text: `Elige qué hace tu MacBook al cerrar la tapa o conectar una pantalla externa.`
 
 Keywords: `tapa,reposo,clamshell,pantalla,monitor,activo,batería,barra de menús,dock,reglas`
 
@@ -155,7 +155,7 @@ ClamStop Lite actúa mientras está abierto: activa la apertura al iniciar sesi�
 
 Subtitle: `Macのスリープを細かく調整`
 
-Promotional text: `ふたを閉じたときや外部ディスプレイを接続したときのMacBookのスリープ動作を細かく設定できます。`
+Promotional text: `ふたを閉じたときや外部ディスプレイを接続したときのMacBookの動作を選べます。`
 
 Keywords: `ふた,スリープ,クラムシェル,ディスプレイ,バッテリー,ルール`
 
@@ -191,7 +191,7 @@ ClamStop Liteは起動中に動作します。「ログイン時に開く」を�
 
 Subtitle: `精细调整 Mac 的睡眠方式`
 
-Promotional text: `精细调整 MacBook 在合盖或连接外部显示器时的睡眠方式。`
+Promotional text: `选择合盖或连接外接显示器时 MacBook 的行为。`
 
 Keywords: `合盖,睡眠,合盖模式,显示器,唤醒,电池,菜单栏,规则`
 
