@@ -276,7 +276,8 @@ for language in languages {
 
 // MARK: Screenshots
 
-func upload(_ file: URL, to setID: String) {
+@discardableResult
+func upload(_ file: URL, to setID: String) -> String {
     guard let bytes = try? Data(contentsOf: file) else { fail("cannot read \(file.path)") }
     let created = request("POST", "/v1/appScreenshots", resource("appScreenshots", nil,
         ["fileName": file.lastPathComponent, "fileSize": bytes.count],
@@ -306,6 +307,14 @@ func upload(_ file: URL, to setID: String) {
     let checksum = Insecure.MD5.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
     request("PATCH", "/v1/appScreenshots/\(id(screenshot))", resource("appScreenshots", id(screenshot),
         ["uploaded": true, "sourceFileChecksum": checksum]))
+    return id(screenshot)
+}
+
+/// App Store Connect shows the screenshots in the order they finish processing unless the set's
+/// order is given.
+func order(_ setID: String, _ screenshotIDs: [String]) {
+    request("PATCH", "/v1/appScreenshotSets/\(setID)/relationships/appScreenshots",
+            ["data": screenshotIDs.map { ["type": "appScreenshots", "id": $0] }])
 }
 
 if let folder = options["screenshots"] {
@@ -325,8 +334,25 @@ if let folder = options["screenshots"] {
                 relation("appStoreVersionLocalization", "appStoreVersionLocalizations", localizationID)))
             setID = id(created["data"] as? JSON ?? [:])
         }
-        for file in files { upload(file, to: setID) }
-        log("\(language.locale): \(files.count) screenshots")
+        order(setID, files.map { upload($0, to: setID) })
+        log("\(language.locale): \(files.count) screenshots, in page order")
+    }
+}
+
+// Without new screenshots, put the ones already uploaded in page order (by file name).
+if options["screenshots"] == nil {
+    for language in languages {
+        guard let localizationID = versionLocalizationIDs[language.locale] else { continue }
+        let sets = data(request("GET", "/v1/appStoreVersionLocalizations/\(localizationID)/appScreenshotSets"))
+        guard let set = sets.first(where: { attributes($0)["screenshotDisplayType"] as? String == "APP_DESKTOP" })
+        else { continue }
+        let shots = data(request("GET", "/v1/appScreenshotSets/\(id(set))/appScreenshots"))
+        func rank(_ shot: JSON) -> Int {
+            let name = attributes(shot)["fileName"] as? String ?? ""
+            return screenshotOrder.firstIndex { name.hasPrefix($0 + "-") } ?? screenshotOrder.count
+        }
+        order(id(set), shots.sorted { rank($0) < rank($1) }.map(id))
+        log("\(language.locale): \(shots.count) screenshots put in page order")
     }
 }
 
