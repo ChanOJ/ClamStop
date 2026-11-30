@@ -253,31 +253,20 @@ To check the uploaded build as installed by Apple's tools:
 
 ## Review notes
 
-Paste into "Notes" (under 4000 bytes):
+Paste into "Notes" (under 4000 bytes; one line per paragraph, App Store Connect keeps line breaks):
 
 ```text
 ClamStop Lite is a menu bar app (no Dock icon). Its icon appears at the top right of the screen.
 
-Purpose: a MacBook connected to an external display stays awake after its lid is closed
-("clamshell mode"). People who close the lid expecting sleep find it awake, warm, with a drained
-battery. ClamStop Lite puts the Mac to sleep when the lid closes.
+Purpose: a MacBook connected to an external display stays awake after its lid is closed ("clamshell mode"). People who close the lid expecting sleep find it awake, warm, with a drained battery. ClamStop Lite puts the Mac to sleep when the lid closes.
 
-User consent: at first launch the user chooses "Sleep, even when a screen is plugged in" or "Do
-what macOS does". Nothing is done before that choice, and it can be changed at any time in
-Settings. Quitting the app ends its effect.
+User consent: at first launch the user chooses "Sleep, even when a screen is plugged in" or "Do what macOS does". Nothing is done before that choice, and it can be changed at any time in Settings. Quitting the app ends its effect.
 
-How to test (a Mac laptop with an external display and power adapter): open ClamStop Lite, choose
-"Sleep", close the lid. The Mac goes to sleep within a few seconds. Open the lid or press a key to
-wake it. "Stay Awake" in the menu keeps the Mac from sleeping on its own, for a chosen time.
+How to test (a Mac laptop with an external display and power adapter): open ClamStop Lite, choose "Sleep", close the lid. The Mac goes to sleep within a few seconds. Open the lid or press a key to wake it. "Stay Awake" in the menu keeps the Mac from sleeping on its own, for a chosen time. With the lid closed, it can keep the Mac awake only with the power adapter and an external display plugged in; otherwise macOS puts the Mac to sleep, and the sleep journal says so.
 
-APIs: public IOKit only. Lid state: IOServiceAddInterestNotification on IOPMrootDomain
-(kIOPMMessageClamshellStateChange). Sleep: IOPMSleepSystem. Staying awake: IOPMAssertion. "What
-Keeps My Mac Awake" reads IOPMCopyAssertionsByProcess.
+APIs: public IOKit only. Lid state: IOServiceAddInterestNotification on IOPMrootDomain (kIOPMMessageClamshellStateChange). Sleep: IOPMSleepSystem. Staying awake: IOPMAssertion. "What Keeps My Mac Awake" reads IOPMCopyAssertionsByProcess.
 
-The app is sandboxed with no other entitlement, runs as the logged-in user, installs no helper,
-daemon or extension, and never asks for administrator rights. It does not hibernate the Mac or
-change power management settings. "Open at login" is off until the user turns it on
-(SMAppService). It has no network access, collects no data and needs no account.
+The app is sandboxed with no other entitlement, runs as the logged-in user, installs no helper, daemon or extension, and never asks for administrator rights. It does not hibernate the Mac or change power management settings. "Open at login" is off until the user turns it on (SMAppService). It has no network access, collects no data and needs no account.
 ```
 
 ## App Review risks
