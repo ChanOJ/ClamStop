@@ -1,8 +1,8 @@
 import ClamStopShared
 import Foundation
 
-/// The JSON side of installing ClamStop's hook in an agent's settings. Pure functions, tested;
-/// the app does the file reading and writing.
+/// The JSON side of installing ClamStop's hook in an agent's settings (`AgentHookBlock` for TOML).
+/// Pure functions, tested; the app does the file reading and writing.
 public enum AgentHookSettings {
     public enum State: Equatable, Sendable {
         /// The agent is not installed (no settings folder).
@@ -25,6 +25,9 @@ public enum AgentHookSettings {
         /// A hook named "clamstop" at the top level: event > [{type, command, timeout}]
         /// (Antigravity).
         case named
+        /// Not JSON: a block of `[[hooks]]` tables in a TOML file (Mistral Vibe), handled by
+        /// `AgentHookBlock`.
+        case toml
     }
 
     public static let hookName = "clamstop"
@@ -51,7 +54,7 @@ public enum AgentHookSettings {
         for event in events {
             let entry: [String: Any] = switch layout {
             case .grouped: ["matcher": "", "hooks": [["type": "command", "command": command(event)]]]
-            case .flat, .named: ["command": command(event)]
+            case .flat, .named, .toml: ["command": command(event)]
             case .ownFile: ["type": "command", "bash": command(event), "timeoutSec": timeoutSeconds]
             }
             hooks[event] = (hooks[event] as? [[String: Any]] ?? []) + [entry]
@@ -129,6 +132,8 @@ public struct AgentHookTarget: Sendable {
     public let events: [String]
     /// The event name goes on the command line: the agent does not always write it on standard input.
     public var passesEvent = false
+    /// What an event's hook is limited to (TOML layout only).
+    public var matches: [String: String] = [:]
 
     public func command(executable: String, event: String) -> String {
         // The shell reads these four even between double quotes.
@@ -137,6 +142,11 @@ public struct AgentHookTarget: Sendable {
             result.append(character)
         }
         return "\"\(quoted)\" --agent-hook \(agent.rawValue)" + (passesEvent ? " \(event)" : "")
+    }
+
+    /// The block of a TOML target.
+    public func block(executable: String) -> String {
+        AgentHookBlock.block(events: events, matches: matches) { command(executable: executable, event: $0) }
     }
 
     /// Whether this copy of the app may repoint hooks on its own: only an installed one, not one
@@ -174,5 +184,10 @@ public struct AgentHookTarget: Sendable {
                         events: ["beforeSubmitPrompt", "stop", "sessionEnd"]),
         AgentHookTarget(agent: .copilot, file: ".copilot/hooks/clamstop.json", markers: [".copilot"],
                         layout: .ownFile, events: ["userPromptSubmitted", "agentStop", "sessionEnd"], passesEvent: true),
+        // `pre_llm` comes before each model call: a sign of work during long turns. Subagents have
+        // their own session. Nothing is sent when a turn is interrupted.
+        AgentHookTarget(agent: .vibe, file: ".vibe/hooks.toml", markers: [".vibe"], layout: .toml,
+                        events: ["pre_agent", "pre_llm", "post_agent", "notification", "session_end"],
+                        matches: ["notification": "turn_failed"]),
     ]
 }

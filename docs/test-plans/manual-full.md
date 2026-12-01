@@ -101,6 +101,20 @@ plugged in" chosen, and some audio playing (Music).
 
   Seen on 2026-12-01 (ChatGPT 26.1120) with a test hook: untrusted hooks skipped, trust, and the
   events of steps 4 to 6. Not yet run with ClamStop's own hook; no subagent could be started.
+- **Mistral Vibe hooks** (Vibe hooks, agent tracking or process matching changed; Vibe 3.1.3 or
+  later, free plan, on an empty test folder). Claude reads the log lines `agent vibe session …`.
+  1. Settings > Stay Awake: Install Hooks…. `~/.vibe/hooks.toml` ends with ClamStop's block; Vibe
+     starts without a hook warning.
+  2. Ask `Run the shell command "sleep 30", then answer only: done`: "turn started", "turn ended,
+     grace period", then "done" about 90 s later. Claude checks that the daemon found the process
+     (`disablesleep 1` while it runs, no "process gone").
+  3. Delegate the same command to a subagent: a second session starts and ends.
+  4. Same with `sleep 60`, Esc after 15 s: no line; the session stays until the idle timeout.
+  5. `/exit`: "session ended" (or "process gone" for a session left by Esc).
+  6. Remove Hooks: the block is gone, the rest of the file unchanged, no backup left.
+
+  Seen on 2026-12-01 (Vibe 3.1.5) with a test hook: the events of steps 2 to 5. Not yet run with
+  ClamStop's own hook.
 - **Accounts** (XPC callers changed): a second account (fast user switching) reads the status but
   cannot change settings.
 - **Menu bar icon hidden** (changed): turn "Show in the menu bar" off, open the app again from

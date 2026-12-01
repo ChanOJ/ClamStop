@@ -41,7 +41,7 @@
   "features.awake.title": "Stay Awake when you need it",
   "features.awake.text": "From the menu bar, for 5 minutes to 8 hours, until a time of day or until you turn it off, even with the lid closed. A reminder offers 30 more minutes before the end.",
   "features.agents.title": "AI agents and apps that work",
-  "features.agents.text": "The Mac can stay awake while AI agents, chosen apps or commands work, then sleep when they are done. Hooks exist for Claude Code, Codex, Gemini CLI, Antigravity, Cursor and GitHub Copilot CLI; only Claude Code has been tested so far.",
+  "features.agents.text": "The Mac can stay awake while AI agents, chosen apps or commands work, then sleep when they are done. Hooks exist for Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI and Mistral Vibe; only Claude Code has been tested so far.",
   "features.rules.title": "Rules",
   "features.rules.text": "Sleep, stay awake or do what macOS does when the lid closes, depending on the power adapter, an external screen, the time and the day of the week.",
   "features.safety.title": "Safety guards",

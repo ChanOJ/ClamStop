@@ -87,8 +87,8 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   exists the daemon probes every 15 s (libproc: process alive, process tree CPU; transcript dates)
   and holds `disablesleep 1`.
 - Process anchor: the nearest ancestor named `claude` or `codex`, never the outermost. Agents run
-  by node are found by their script. The Cursor and Antigravity apps are not anchors (always
-  busy).
+  by node are found by their script; Vibe's server (`vibe-app-server`, Python) rewrites its
+  arguments with its own name. The Cursor and Antigravity apps are not anchors (always busy).
 - `AgentHookTarget.all` lists each agent's file, layout and events;
   `AgentHookMessage.fromHookInput` and `hookReply` translate their names to Claude Code's. Codex
   reports an interrupted turn with `Interrupt` (translated to `Stop`) and skips a new or changed
@@ -102,6 +102,15 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   `subagentStart` is not hooked (a wrong reply blocks the subagent). Aider: a watched command.
   OpenCode: not yet, its plugin event names were not found. A scheduled task checks the agents'
   documentation monthly.
+- Mistral Vibe (seen on 2026-12-01 with a test hook, 3.1.5, free plan): its `hooks.toml` has no
+  parser here, so ClamStop appends one block between two comments and removes it as a whole
+  (`AgentHookBlock`; a file where that would break TOML is refused). `pre_agent` and `pre_llm`
+  (before each model call, the sign of work of a long turn) start or refresh the lease;
+  `post_agent`, a `turn_failed` notification and `session_end` end it. Each subagent has its own
+  `session_id`, followed as a session of its own: no counter that an interrupted turn could leave
+  up. No hook at all on Esc: the idle timeout applies. `transcript_path` is a folder written mostly
+  at tool and turn boundaries: ignored. Not seen: `turn_failed`, `/clear`, Vibe Desktop; ClamStop's
+  own hook not tried.
 - `AgentHookFile` writes through symbolic links and deletes its backup when the hook is removed.
   Only a copy in an Applications folder repoints outdated hooks on its own.
 - Test without hooks: `ClamStopDaemon --foreground --simulate-agent SECONDS`.

@@ -41,7 +41,7 @@
   "features.awake.title": "需要时保持唤醒",
   "features.awake.text": "在菜单栏中让 Mac 保持唤醒，合盖时也可以：持续 5 分钟到 8 小时、直到指定时间，或直到你将其关闭。结束前会发出提醒，可延长 30 分钟。",
   "features.agents.title": "AI 代理和 App 工作时",
-  "features.agents.text": "AI 代理、所选 App 或命令工作时，Mac 可保持唤醒，完成后进入睡眠。提供适用于 Claude Code、Codex、Gemini CLI、Antigravity、Cursor 和 GitHub Copilot CLI 的钩子；目前仅测试过 Claude Code。",
+  "features.agents.text": "AI 代理、所选 App 或命令工作时，Mac 可保持唤醒，完成后进入睡眠。提供适用于 Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI 和 Mistral Vibe 的钩子；目前仅测试过 Claude Code。",
   "features.rules.title": "规则",
   "features.rules.text": "根据电源适配器、外接显示器、时间和星期，决定合盖时睡眠、保持唤醒还是按 macOS 默认行为处理。",
   "features.safety.title": "保护措施",
