@@ -32,7 +32,9 @@ wherever it offers to stay awake.
   by design ("Add Rule…", "Report by Email…").
 - **L-G-3** Nothing overlaps: texts, switches, pop-up buttons and icons each keep their own space.
 - **L-G-4** In de, es, fr, ja and zh-Hans every interface text is translated. English stays only
-  in names: ClamStop Lite, Music, Safari, caffeinate, macOS, MacBook, MIT License, the "©" line.
+  in names: ClamStop Lite, ChanOJ, Music, Safari, Time Machine, Handoff, caffeinate, macOS, MacBook,
+  MIT License, the "©" line, and the sample sleep reasons ("Playing audio", "Video playing",
+  "caffeinate command-line tool").
 - **L-G-5** Dark images (English): every text readable on its background, no white card left on a
   dark window, links and accents visible.
 - **L-G-6** MUST NOT anywhere: hibernation or "Hibernate" (including "Hibernate Now" and

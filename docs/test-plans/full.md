@@ -24,8 +24,11 @@ The flags under each shot are what `scripts/screenshots.sh` passes to the app (w
   by design ("Add Rule…", "Install Hooks…").
 - **F-G-3** Nothing overlaps: texts, switches, pop-up buttons and icons each keep their own space.
 - **F-G-4** In de, es, fr, ja and zh-Hans every interface text is translated. English stays only
-  in names: ClamStop, Claude Code, Codex, Cursor, HandBrake, ffmpeg, Music, Safari, caffeinate,
-  GitHub, macOS, MacBook, MIT License, the "©" line.
+  in names: ClamStop, ChanOJ, the agents (Claude Code, Codex, Gemini CLI, Antigravity, Cursor,
+  GitHub Copilot CLI, Mistral Vibe, Kiro CLI), Aider, ChatGPT, HandBrake, ffmpeg, Music, Safari,
+  Time Machine, Handoff, caffeinate, GitHub, macOS, MacBook, MIT License, clamshut and its author,
+  the "©" line, "Settings > Hooks" and "/hooks" (Codex help), and the sample sleep reasons
+  ("Playing audio", "Video playing", "caffeinate command-line tool").
 - **F-G-5** Dark images (English): every text readable on its background, no white card left on a
   dark window, links and accents visible.
 

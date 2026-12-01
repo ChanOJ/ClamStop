@@ -440,7 +440,7 @@
 "battery %lld %% → %lld %%" = "电池 %lld%% → %lld%%";
 "battery %lld %% → %lld %% (−%lld %%)" = "电池 %lld%% → %lld%%（−%lld%%）";
 "battery too low" = "电量过低";
-"battery −%lld %%" = "电池 −%lld%%";
+"battery −%lld%%" = "电池 −%lld%%";
 "for %@" = "已持续 %@";
 "hibernated" = "已休眠";
 "just now" = "刚刚";
