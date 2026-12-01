@@ -1,13 +1,9 @@
 # CodeQL code scanning (advanced setup, replaces GitHub's default setup).
-# Actions workflows and Python run on pull requests that change them: under a minute.
-# Swift needs a traced build on a macOS runner (about 15 minutes even for a few targets), so it
-# never runs on pull requests, where it would only make people wait:
-# - scope "core" (pushes to main that change Swift code): the root daemon, the shared code and the
-#   app's non-UI logic (ClamStopDaemon, ClamStopShared, ClamStopAppCore), without the SwiftUI app;
-# - scope "full" (weekly run, "Run workflow", and final releases >= 1.0 through release.yml):
-#   the whole package.
-# The two scopes upload under different categories, so a core run never closes an alert that
-# only the full run can see. CodeQL is not a required check: merges never wait for it.
+# Actions workflows and Python: on pull requests and pushes to main that change them, under a
+# minute. Swift needs a traced build of the whole package on a macOS runner (about 15 minutes),
+# so it runs only weekly, on "Run workflow" and before final releases >= 1.0 (release.yml), never
+# on pull requests or merges: its first 38 runs, mostly after merges, took about 9 h 40 of macOS
+# runners without a single alert (decided 2026-12-01). CodeQL is not a required check.
 name: CodeQL
 
 on:
@@ -20,17 +16,7 @@ on:
   schedule:
     - cron: "27 4 * * 1" # Mondays 04:27 UTC
   workflow_dispatch:
-    inputs:
-      swift-scope:
-        description: Swift scope (core or full)
-        type: choice
-        options: [full, core]
-        default: full
   workflow_call:
-    inputs:
-      swift-scope:
-        type: string
-        default: full
 
 permissions:
   contents: read
@@ -40,8 +26,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # On pushes to main, each analysis runs only when its files changed: a docs-only merge took a
-  # macOS runner for 15 minutes, and the next pull request waited for a free one. Scheduled,
+  # On pushes to main, Actions and Python are analyzed only when their files changed. Scheduled,
   # manual and release runs analyze everything.
   changes:
     name: What changed
@@ -49,7 +34,6 @@ jobs:
     timeout-minutes: 5
     outputs:
       light: ${{ steps.diff.outputs.light }}
-      swift: ${{ steps.diff.outputs.swift }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -69,12 +53,11 @@ jobs:
           fi
           if [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ] ||
              ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
-            printf 'light=true\nswift=true\n' >>"$GITHUB_OUTPUT"
+            echo "light=true" >>"$GITHUB_OUTPUT"
             exit 0
           fi
           files=$(git diff --name-only "$BASE...HEAD")
           if grep -q -E '^\.github/|\.py$' <<<"$files"; then echo "light=true" >>"$GITHUB_OUTPUT"; fi
-          if grep -q -E '^(Sources/|Package\.)' <<<"$files"; then echo "swift=true" >>"$GITHUB_OUTPUT"; fi
           printf 'Changed files:\n%s\n' "$files"
 
   analyze-light:
@@ -104,15 +87,13 @@ jobs:
 
   analyze-swift:
     name: Analyze (swift)
-    needs: changes
-    if: github.event_name != 'pull_request' && needs.changes.outputs.swift == 'true'
+    # Weekly, "Run workflow", or called by release.yml for a tag.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
     runs-on: macos-26
     timeout-minutes: 45
     permissions:
       contents: read
       security-events: write
-    env:
-      SCOPE: ${{ inputs.swift-scope || (github.event_name == 'schedule' && 'full') || 'core' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -121,22 +102,16 @@ jobs:
         with:
           languages: swift
           build-mode: manual
-      # Debug builds of the full edition; no tests, no release build.
-      - name: Build (${{ env.SCOPE }})
+      # Debug build of the full edition; no tests, no release build.
+      - name: Build
         run: |
           swift package --force-resolved-versions resolve
-          case "$SCOPE" in
-            full) swift build ;;
-            core)
-              swift build --target ClamStopDaemon
-              swift build --target ClamStopAppCore
-              ;;
-            *) echo "::error::Unknown Swift scope: $SCOPE"; exit 1 ;;
-          esac
+          swift build
       - id: analyze
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
-          category: /language:swift-${{ env.SCOPE }}
+          # Same category as before the "core" scope was dropped, to keep the alert history.
+          category: /language:swift-full
           output: sarif-results
       # Listed for whoever approves a release (the release job waits for that approval); the
       # Security tab only shows the default branch. Not a failure: dismissed false positives
@@ -145,7 +120,7 @@ jobs:
         if: always() && steps.analyze.outcome == 'success'
         run: |
           {
-            echo "### CodeQL Swift ($SCOPE)"
+            echo "### CodeQL Swift"
             n=$(jq -s '[.[].runs[].results[]] | length' sarif-results/*.sarif)
             echo "$n finding(s)."
             jq -r '.runs[].results[] | "- `\(.ruleId)` \(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)"' sarif-results/*.sarif

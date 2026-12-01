@@ -27,7 +27,7 @@ concurrency:
 jobs:
   # Final releases (v1.0.0 and later, no "-rc" or other suffix) get a full CodeQL Swift analysis
   # first; the findings are in that job's summary before the release job asks for approval.
-  # 0.x versions and release candidates rely on the "core" scope run on every push to main.
+  # 0.x versions and release candidates rely on the weekly run.
   codeql:
     name: CodeQL (full)
     if: >-
@@ -38,8 +38,6 @@ jobs:
       contents: read
       security-events: write
     uses: ./.github/workflows/codeql.yml
-    with:
-      swift-scope: full
 
   # Builds, signs and notarizes with the release secrets, but cannot write to the repository:
   # the `publish` job, which has no secret, creates the GitHub Release from its artifact.
