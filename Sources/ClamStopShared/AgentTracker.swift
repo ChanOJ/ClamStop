@@ -14,6 +14,7 @@ public enum AgentKind: String, Codable, Sendable, CaseIterable {
     case antigravity
     case cursor
     case copilot
+    case vibe
 
     public var displayName: String {
         switch self {
@@ -23,6 +24,7 @@ public enum AgentKind: String, Codable, Sendable, CaseIterable {
         case .antigravity: "Antigravity"
         case .cursor: "Cursor"
         case .copilot: "GitHub Copilot CLI"
+        case .vibe: "Mistral Vibe"
         }
     }
 }
@@ -62,18 +64,25 @@ public struct AgentHookMessage: Codable, Equatable, Sendable {
         }
         // Cursor's `conversation_id` is on every event, `session_id` only on some.
         guard let session = text("conversation_id", "session_id", "sessionId", "conversationId") else { return nil }
+        // Vibe also notifies that it waits for an answer or finished: only a failure ends a turn here.
+        if agent == .vibe, name == "notification", object["notification_type"] as? String != "turn_failed" {
+            return nil
+        }
         // Antigravity's loop ended while background work goes on: not the end of the task.
         if agent == .antigravity, name == "Stop", object["fullyIdle"] as? Bool == false { return nil }
+        // Vibe's `transcript_path` is a folder, written too rarely to show that work goes on.
+        let transcript = agent == .vibe ? nil : text("transcript_path", "transcriptPath")
         return AgentHookMessage(agent: agent, event: commonEventName(name), sessionID: session,
-                                transcriptPath: text("transcript_path", "transcriptPath"))
+                                transcriptPath: transcript)
     }
 
     static func commonEventName(_ name: String) -> String {
         switch name {
-        case "BeforeAgent", "beforeSubmitPrompt", "userPromptSubmitted", "PreInvocation": "UserPromptSubmit"
+        case "BeforeAgent", "beforeSubmitPrompt", "userPromptSubmitted", "PreInvocation",
+             "pre_agent", "pre_llm": "UserPromptSubmit"
         // Codex reports a turn the person interrupted with `Interrupt` instead of `Stop`.
-        case "AfterAgent", "stop", "agentStop", "Interrupt": "Stop"
-        case "sessionEnd": "SessionEnd"
+        case "AfterAgent", "stop", "agentStop", "Interrupt", "post_agent", "notification": "Stop"
+        case "sessionEnd", "session_end": "SessionEnd"
         default: name
         }
     }
@@ -89,7 +98,7 @@ public struct AgentHookMessage: Codable, Equatable, Sendable {
     /// nil = nothing (Claude Code would add it to the conversation).
     public static func hookReply(agent: AgentKind, event: String?) -> String? {
         switch agent {
-        case .claude, .codex: nil
+        case .claude, .codex, .vibe: nil
         case .gemini, .copilot: "{}"
         case .cursor: #"{"continue":true}"#  // `beforeSubmitPrompt` can block a prompt
         // `Stop` requires a decision; any value but "continue" lets the agent stop.

@@ -41,7 +41,7 @@
   "features.awake.title": "必要なときはスリープ防止",
   "features.awake.text": "メニューバーから、5分〜8時間、指定の時刻まで、またはオフにするまで、ふたを閉じた状態でもスリープを防げます。終了前の通知で30分延長できます。",
   "features.agents.title": "AIエージェントと作業中のアプリ",
-  "features.agents.text": "AIエージェントや、選んだアプリ・コマンドの作業中はスリープせず、終わったらスリープできます。Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI向けのフックがあります。現時点で動作確認済みなのはClaude Codeのみです。",
+  "features.agents.text": "AIエージェントや、選んだアプリ・コマンドの作業中はスリープせず、終わったらスリープできます。Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI、Mistral Vibe向けのフックがあります。現時点で動作確認済みなのはClaude Codeのみです。",
   "features.rules.title": "ルール",
   "features.rules.text": "ふたを閉じたときの動作（スリープする、スリープしない、macOSの動作に従う）を、電源アダプタ、外部ディスプレイ、時刻、曜日に応じて指定できます。",
   "features.safety.title": "保護機能",

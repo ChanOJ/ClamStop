@@ -41,7 +41,7 @@
   "features.awake.title": "Wach bleiben, wenn du es brauchst",
   "features.awake.text": "Über die Menüleiste hältst du den Mac wach, auch bei geschlossenem Deckel: 5 Minuten bis 8 Stunden lang, bis zu einer Uhrzeit oder bis du es ausschaltest. Vor dem Ende bietet dir eine Erinnerung 30 weitere Minuten an.",
   "features.agents.title": "Während KI-Agenten und Apps arbeiten",
-  "features.agents.text": "Der Mac kann wach bleiben, solange KI-Agenten, ausgewählte Apps oder Befehle arbeiten, und danach in den Ruhezustand wechseln. Hooks gibt es für Claude Code, Codex, Gemini CLI, Antigravity, Cursor und GitHub Copilot CLI; bisher wurde nur Claude Code getestet.",
+  "features.agents.text": "Der Mac kann wach bleiben, solange KI-Agenten, ausgewählte Apps oder Befehle arbeiten, und danach in den Ruhezustand wechseln. Hooks gibt es für Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI und Mistral Vibe; bisher wurde nur Claude Code getestet.",
   "features.rules.title": "Regeln",
   "features.rules.text": "Lege fest, ob der Mac beim Zuklappen in den Ruhezustand geht, wach bleibt oder sich wie von macOS vorgesehen verhält, abhängig von Netzteil, externem Bildschirm, Uhrzeit und Wochentag.",
   "features.safety.title": "Schutzfunktionen",

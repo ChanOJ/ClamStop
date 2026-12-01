@@ -41,7 +41,7 @@
   "features.awake.title": "En éveil quand vous en avez besoin",
   "features.awake.text": "Depuis la barre des menus, gardez le Mac en éveil, même capot fermé : de 5 minutes à 8 heures, jusqu'à une heure précise ou jusqu'à ce que vous l'arrêtiez. Un rappel avant la fin propose 30 minutes de plus.",
   "features.agents.title": "Agents IA et apps en activité",
-  "features.agents.text": "Le Mac peut rester en éveil pendant que des agents IA, des apps ou des commandes choisies travaillent, puis se mettre en veille quand tout est terminé. Des hooks existent pour Claude Code, Codex, Gemini CLI, Antigravity, Cursor et GitHub Copilot CLI ; seul Claude Code a été testé pour l'instant.",
+  "features.agents.text": "Le Mac peut rester en éveil pendant que des agents IA, des apps ou des commandes choisies travaillent, puis se mettre en veille quand tout est terminé. Des hooks existent pour Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI et Mistral Vibe ; seul Claude Code a été testé pour l'instant.",
   "features.rules.title": "Règles",
   "features.rules.text": "Décidez ce que fait le Mac à la fermeture du capot (veille, maintien en éveil ou comportement habituel de macOS) selon l'adaptateur secteur, la présence d'un écran externe, l'heure et le jour de la semaine.",
   "features.safety.title": "Protections",

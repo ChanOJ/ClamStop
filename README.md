@@ -108,14 +108,18 @@ hook and that backup. An agent installed later gets it with **Install Hooks**.
 | Antigravity (command line and app) | `~/.gemini/config/hooks.json` |
 | Cursor | `~/.cursor/hooks.json` |
 | GitHub Copilot CLI | `~/.copilot/hooks/clamstop.json` (a file of ClamStop's own) |
+| Mistral Vibe (3.1.3 or later) | `~/.vibe/hooks.toml` (a block between two ClamStop comments) |
 
 Aider has no hook for the start of a task: add it under *Stay awake while these apps work*. OpenCode
 is not supported yet.
 
 Codex runs a new or changed hook only once you trust it: in the ChatGPT app, open
 *Settings > Hooks* and trust the ClamStop hooks; on the command line, type `/hooks`. Until then,
-ClamStop does not hear from Codex: its row in the Stay Awake tab shows a warning sign that says so, until a first Codex task is
-reported.
+ClamStop does not hear from Codex: its row in the Stay Awake tab shows a warning sign that says so,
+until a first Codex task is reported.
+
+Mistral Vibe says nothing when a task is interrupted (Esc): ClamStop then lets go after 30 minutes
+without any sign of work.
 
 How it works:
 
@@ -288,7 +292,8 @@ sudo /Applications/ClamStop.app/Contents/MacOS/ClamStopDaemon --restore-defaults
    ```
 
    Then remove the ClamStop entries (commands containing `ClamStop` and `--agent-hook`) from the
-   files listed in [AI agents](#ai-agents), and delete the `.clamstop-backup` files next to them.
+   files listed in [AI agents](#ai-agents) (in Vibe's file, the whole block between the two ClamStop
+   comments), and delete the `.clamstop-backup` files next to them.
 
 4. Delete the files of the background service:
 

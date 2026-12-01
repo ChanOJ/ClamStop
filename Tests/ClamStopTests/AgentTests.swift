@@ -46,9 +46,30 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         #expect(parse(#"{"conversationId":"a","fullyIdle":true}"#, .antigravity, event: "Stop")?.event == "Stop")
     }
 
+    @Test func vibeTurns() {
+        func event(_ name: String, extra: String = "") -> String? {
+            parse(#"{"hook_event_name":"\#(name)","session_id":"v","parent_session_id":null\#(extra)}"#, .vibe)?.event
+        }
+        #expect(event("pre_agent") == "UserPromptSubmit")
+        #expect(event("pre_llm") == "UserPromptSubmit")
+        #expect(event("post_agent") == "Stop")
+        #expect(event("session_end", extra: #","reason":"exit""#) == "SessionEnd")
+        #expect(event("notification", extra: #","notification_type":"turn_failed""#) == "Stop")
+        #expect(event("notification", extra: #","notification_type":"approval_requested""#) == nil)
+        #expect(event("notification") == nil)
+    }
+
+    @Test func vibeSubagentsAreSessionsOfTheirOwn() {
+        let child = parse(#"{"hook_event_name":"pre_agent","session_id":"child-1","parent_session_id":"v","transcript_path":"/s/child-1"}"#,
+                          .vibe)
+        #expect(child?.sessionID == "child-1")
+        #expect(child?.transcriptPath == nil)
+    }
+
     @Test func repliesLetEachAgentCarryOn() {
         #expect(AgentHookMessage.hookReply(agent: .claude, event: nil) == nil)
         #expect(AgentHookMessage.hookReply(agent: .codex, event: nil) == nil)
+        #expect(AgentHookMessage.hookReply(agent: .vibe, event: nil) == nil)
         #expect(AgentHookMessage.hookReply(agent: .gemini, event: nil) == "{}")
         #expect(AgentHookMessage.hookReply(agent: .copilot, event: "agentStop") == "{}")
         #expect(AgentHookMessage.hookReply(agent: .cursor, event: nil) == #"{"continue":true}"#)
@@ -81,7 +102,10 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
             == AgentKind.allCases.sorted { $0.rawValue < $1.rawValue })
     }
 
-    @Test(arguments: AgentKind.allCases) func installIsIdempotentAndRemovable(agent: AgentKind) {
+    /// The agents with JSON settings (Vibe's TOML file: `AgentHookBlockTests`).
+    static let jsonAgents = AgentKind.allCases.filter { $0 != .vibe }
+
+    @Test(arguments: jsonAgents) func installIsIdempotentAndRemovable(agent: AgentKind) {
         let target = target(agent)
         let once = merged(target, into: [:])
         let twice = merged(target, into: once)
@@ -92,7 +116,7 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         #expect(AgentHookSettings.isEmpty(removed))
     }
 
-    @Test(arguments: AgentKind.allCases) func anotherCopyIsOutdated(agent: AgentKind) {
+    @Test(arguments: jsonAgents) func anotherCopyIsOutdated(agent: AgentKind) {
         let target = target(agent)
         let old = merged(target, into: [:], path: "/tmp/ClamStop.app/Contents/MacOS/ClamStop")
         #expect(state(target, old) == .outdated)
@@ -138,6 +162,8 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         #expect(ProcessTable.agentKind(ofExecutable: "/x/node",
                                        script: "/Users/a/.local/share/cursor-agent/versions/1/index.js") == .cursor)
         #expect(ProcessTable.agentKind(ofExecutable: "/x/node", script: "/x/server.js") == nil)
+        #expect(ProcessTable.agentKind(ofExecutable: "/x/bin/python3.14", script: "vibe-app-server") == .vibe)
+        #expect(ProcessTable.agentKind(ofExecutable: "/x/bin/python3.14", script: "vibe-background") == nil)
         // The desktop apps are not anchors.
         #expect(ProcessTable.agentKind(ofExecutable: "/Applications/Cursor.app/Contents/MacOS/Cursor") == nil)
     }
@@ -148,6 +174,8 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         #expect(ProcessTable.script(inArguments: ["python3", "-m", "aider"]) == "aider")
         #expect(ProcessTable.script(inArguments: ["python3", "-c", "print(1)"]) == nil)
         #expect(ProcessTable.script(inArguments: ["node"]) == nil)
+        // Vibe's server rewrites its arguments with its own name.
+        #expect(ProcessTable.script(inArguments: ["vibe-app-server", ""]) == "vibe-app-server")
     }
 
     @Test func argumentsOfARealProcess() throws {

@@ -19,10 +19,7 @@ enum AgentHookInstaller {
 
     static func state(_ target: AgentHookTarget) -> State {
         guard target.isFound(exists: { FileManager.default.fileExists(atPath: url($0).path) }) else { return .notFound }
-        guard let settings = AgentHookFile.read(url(target.file)) else { return .notInstalled }
-        return AgentHookSettings.state(of: settings, layout: target.layout, events: target.events) {
-            target.command(executable: executable, event: $0)
-        }
+        return AgentHookFile.state(target, at: url(target.file), executable: executable)
     }
 
     static func install(_ target: AgentHookTarget) throws {

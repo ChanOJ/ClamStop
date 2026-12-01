@@ -59,6 +59,8 @@ public enum ProcessTable {
         case "agy": .antigravity
         case "cursor-agent": .cursor
         case "copilot": .copilot
+        // Vibe's hooks run under its server; its IDE entry point is `vibe-acp`.
+        case "vibe-app-server", "vibe-acp": .vibe
         default: nil
         }
     }
@@ -68,9 +70,16 @@ public enum ProcessTable {
         return ["node", "bun", "deno"].contains(name) || name.hasPrefix("python")
     }
 
+    /// Programs that replace their interpreter and script by their own name (seen 2026-12-01).
+    private static let processTitles: Set<String> = ["vibe-app-server"]
+
     /// The script (or Python module) in an interpreter's arguments, the first one being the
-    /// interpreter itself; nil for inline code or an interactive session.
+    /// interpreter itself, or the title it gave itself; nil for inline code or an interactive
+    /// session.
     public static func script(inArguments arguments: [String]) -> String? {
+        if let title = arguments.first?.trimmingCharacters(in: .whitespaces), processTitles.contains(title) {
+            return title
+        }
         var rest = arguments.dropFirst()
         while let argument = rest.popFirst() {
             switch argument {
