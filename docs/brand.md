@@ -4,10 +4,10 @@ Validated on 2026-12-01. The single source for every public text about ClamStop:
 first, then every surface that uses it (section 10). English is the source; French is the
 reference translation. Other languages follow [localization.md](localization.md).
 
-Not applied everywhere yet (2026-12-01). Aligned: the website, the README, the app's texts, the
-GitHub description and topics, the Homebrew tap, and the App Store subtitle and promotional text.
-To do: mach73.eu, and the App Store description and keywords (with 1.0.1). Remove this paragraph once every
-surface of section 10 is aligned.
+Not applied everywhere yet (2026-12-01). Aligned: the website's sources (published with 1.0.1),
+the README, the app's texts, the GitHub description and topics, the Homebrew tap, mach73.eu, and
+the App Store subtitle and promotional text. To do: the App Store description and keywords, with
+1.0.1. Remove this paragraph once every surface of section 10 is aligned.
 
 ## 0. Positioning
 
