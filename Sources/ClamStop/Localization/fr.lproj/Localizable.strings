@@ -93,8 +93,8 @@
 "ClamStop does not open at login" = "ClamStop ne s’ouvre pas avec la session";
 "ClamStop does nothing until it does. Quit ClamStop, then open it again." = "D’ici là, ClamStop ne fait rien. Quittez ClamStop, puis rouvrez-le.";
 "ClamStop does nothing when you close the lid." = "ClamStop ne fait rien quand vous fermez le capot.";
-"ClamStop is free and open source. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop est gratuit et open source. Vous pouvez aider à financer le compte de développement, et me remercier du temps passé à le créer.";
-"ClamStop is free. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop est gratuit. Vous pouvez aider à financer le compte de développement, et me remercier du temps passé à le créer.";
+"ClamStop is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "ClamStop est gratuit et open source. Vous pouvez aider à financer les comptes Apple Developer et les comptes d'IA, et me remercier du temps passé à le créer.";
+"ClamStop is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "ClamStop est gratuit. Vous pouvez aider à financer les comptes Apple Developer et les comptes d'IA, et me remercier du temps passé à le créer.";
 "ClamStop is in the Applications folder" = "ClamStop est dans le dossier Applications";
 "ClamStop is not in the Applications folder" = "ClamStop n’est pas dans le dossier Applications";
 "ClamStop needs your approval" = "ClamStop a besoin de votre autorisation";

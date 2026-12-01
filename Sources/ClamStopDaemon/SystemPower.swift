@@ -134,8 +134,8 @@ final class SystemPower: PowerEffects {
     private var idleAssertion: IOPMAssertionID?
     private var displayAssertion: IOPMAssertionID?
 
-    func setIdleSleepPrevented(_ prevented: Bool) {
-        Self.hold(&idleAssertion, prevented, type: kIOPMAssertPreventUserIdleSystemSleep, name: "idle sleep")
+    func setIdleSleepPrevented(_ reason: IdleSleepReason?) {
+        Self.hold(&idleAssertion, reason, type: kIOPMAssertPreventUserIdleSystemSleep, name: "idle sleep")
     }
 
     func userIdleTime() -> TimeInterval? {
@@ -177,21 +177,26 @@ final class SystemPower: PowerEffects {
     }
 
     func setDisplaySleepPrevented(_ prevented: Bool) {
-        Self.hold(&displayAssertion, prevented, type: kIOPMAssertPreventUserIdleDisplaySleep, name: "display sleep")
+        Self.hold(&displayAssertion, prevented ? .session : nil, type: kIOPMAssertPreventUserIdleDisplaySleep,
+                  name: "display sleep")
     }
 
-    private static func hold(_ assertion: inout IOPMAssertionID?, _ prevented: Bool, type: String, name: String) {
-        if prevented, assertion == nil {
+    private static func hold(_ assertion: inout IOPMAssertionID?, _ reason: IdleSleepReason?, type: String,
+                             name: String) {
+        let title = reason.map { "ClamStop: \($0.rawValue)" as CFString }
+        if let title, let id = assertion {
+            IOPMAssertionSetProperty(id, kIOPMAssertionNameKey as CFString, title)
+        } else if let title {
             var id = IOPMAssertionID(0)
             let result = IOPMAssertionCreateWithName(type as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                                                     "ClamStop: Stay awake session" as CFString, &id)
+                                                     title, &id)
             if result == kIOReturnSuccess {
                 assertion = id
                 Log.info("\(name) assertion created")
             } else {
                 Log.error("cannot create the \(name) assertion: \(result)")
             }
-        } else if !prevented, let id = assertion {
+        } else if let id = assertion {
             IOPMAssertionRelease(id)
             assertion = nil
             Log.info("\(name) assertion released")

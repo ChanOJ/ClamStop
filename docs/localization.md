@@ -95,7 +95,7 @@ every language are in `CLAUDE.md` ("Localization").
 | App | App | 应用 |
 | Copy / Save / OK | 拷贝 / 存储 / 好 | 复制 / 保存 |
 | Screen plugged in | 连接了显示器 | 接有显示器, 接入显示器 |
-| External display | 外接显示器 | 外部显示器 (still in the About taglines: to align) |
+| External display | 外接显示器 | 外部显示器 |
 | Lid closed | 合盖 | 合上机盖 |
 | Clamshell mode | 合盖模式 | |
 | Days (weekdays) | 星期 | 日期 (calendar dates) |
@@ -107,5 +107,4 @@ every language are in `CLAUDE.md` ("Localization").
 
 - fr: Apple menu item "Suspendre d'activité" against the app's "Suspendre l'activité".
 - es: "Aceptar" for Done; macOS may say "OK" or "Listo".
-- zh-Hans: 外部显示器 left in the About taglines (also the site's lead).
 - No native-speaker reading yet for de, es, ja and zh-Hans.

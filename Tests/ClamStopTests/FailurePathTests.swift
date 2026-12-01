@@ -20,7 +20,7 @@ private final class NoWakeEffects: PowerEffects {
     func powerContext() -> PowerContext { base.powerContext() }
     func isSleepDisabled() -> Bool { base.isSleepDisabled() }
     func setSleepDisabled(_ disabled: Bool) -> Bool { base.setSleepDisabled(disabled) }
-    func setIdleSleepPrevented(_ prevented: Bool) { base.setIdleSleepPrevented(prevented) }
+    func setIdleSleepPrevented(_ reason: IdleSleepReason?) { base.setIdleSleepPrevented(reason) }
     func setDisplaySleepPrevented(_ prevented: Bool) { base.setDisplaySleepPrevented(prevented) }
     func userIdleTime() -> TimeInterval? { base.userIdleTime() }
     func systemIdleSleepDelay() -> TimeInterval? { base.systemIdleSleepDelay() }

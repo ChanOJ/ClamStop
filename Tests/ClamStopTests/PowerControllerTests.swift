@@ -44,8 +44,9 @@ final class FakeEffects: PowerEffects {
         sleepDisabled = disabled
         return true
     }
-    var idleSleepPrevented = false
-    func setIdleSleepPrevented(_ prevented: Bool) { idleSleepPrevented = prevented }
+    var idleSleepReason: IdleSleepReason?
+    var idleSleepPrevented: Bool { idleSleepReason != nil }
+    func setIdleSleepPrevented(_ reason: IdleSleepReason?) { idleSleepReason = reason }
     var displaySleepPrevented = false
     func setDisplaySleepPrevented(_ prevented: Bool) { displaySleepPrevented = prevented }
 
