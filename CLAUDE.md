@@ -198,8 +198,10 @@ Everything is free (no Pro tier, no license). Keep in mind when changing them:
 
 - Only settings with real behavior are shown; others arrive with their feature.
 - Keep new XPC methods behind `XPCServer.control`.
-- The agent hook prints nothing and always exits 0 (its output reaches Claude's context).
-- Process anchor of an agent: the nearest ancestor named `claude`/`codex`, never the outermost.
+- The agent hook always exits 0 and prints only what the agent expects (`hookReply`): nothing for
+  Claude Code and Kiro, whose context gets its output.
+- Process anchor of an agent: the nearest ancestor recognized as it (`ProcessTable.agentKind`),
+  never the outermost.
 - Reports name apps, never power assertions (they can hold titles or file names).
 - Sleep on heat from "very hot" only (user's choice, 2026-11-28).
 - A crossed-out menu bar icon means a service problem only (user's choice, 2026-11-29).

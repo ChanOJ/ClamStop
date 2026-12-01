@@ -3,8 +3,9 @@
 import Foundation
 import Testing
 
-/// The agents beyond Claude Code and Codex. Hook inputs follow each agent's documentation
-/// (read 2026-12-01); none of these agents has been tried for real yet.
+/// The agents beyond Claude Code. Hook inputs follow each agent's documentation (read
+/// 2026-12-01) and, for Codex, Mistral Vibe and Kiro CLI, what a test hook received that day;
+/// ClamStop itself has not been tried with any of them.
 private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> AgentHookMessage? {
     AgentHookMessage.fromHookInput(Data(json.utf8), agent: agent, event: event)
 }
