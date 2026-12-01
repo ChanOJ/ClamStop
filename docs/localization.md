@@ -1,0 +1,111 @@
+# Localization glossary
+
+Terms chosen for the app (`Sources/ClamStop/Localization/<lang>.lproj`) and the website
+(`site/src/strings/<lang>.json`). Use them for every new string; change a term only everywhere at
+once. Reasons for single entries live as `/* … */` comments above them in the `.strings` files
+(JSON has none: the reasons for the site are summed up here).
+
+From the translation reviews of 2026-11-30 (app: 57 fixes; site: 147 fixes). Rules that apply to
+every language are in `CLAUDE.md` ("Localization").
+
+## Every language
+
+- Agent and app states (Idle, Working now, Finishing, Not running) are shared by AI agents and
+  apps, and the watched list also holds commands: use invariable wording, no gender agreement.
+- Journal events are dated events: noun phrases or a past form, the same within one language.
+- Quotes around interface names: one style per language, never mixed.
+- The maintainer is never named or gendered ("Buy me a coffee", thanks).
+- Local second opinions (Ollama) often contradict macOS's own wording: macOS's term wins.
+
+## French (vous)
+
+| Concept | Use | Avoid |
+|---|---|---|
+| Sleep | Veille, mettre en veille | |
+| Sleep Now | Suspendre l'activité | Mettre en veille (to check against the Apple menu: "Suspendre d'activité"?) |
+| Hibernate | Hibernation | |
+| Stay awake | Rester / maintenir en éveil | éveillé (agrees in gender) |
+| Lid | Capot | |
+| On power adapter | Sur secteur | |
+| Login Items & Extensions | Ouverture et extensions | Éléments de démarrage |
+| Working now / Idle / Finishing | En activité / En attente / Se termine | Au travail, travaille |
+| Not running | À l'arrêt | Non ouverte |
+| Thermal levels | Mac tiède, chaud, très chaud, trop chaud | |
+| Buy me a coffee | Offrir un café | |
+| Hooks | Hooks (English term) | |
+| Time in the menu bar | %lld h %lld ("1 h 30") | |
+
+## German (du)
+
+| Concept | Use | Avoid |
+|---|---|---|
+| Sleep | Ruhezustand | ruhen, ruhte (literary) |
+| Hibernate | Tiefschlaf | Ruhezustand (collides with Sleep) |
+| Sleep journal | Ruheprotokoll | Schlafprotokoll |
+| Battery | Batterie, Batteriebetrieb | Akku |
+| Disk | Datenträger | Festplatte |
+| Save | Sichern | |
+| Do what macOS does | Wie macOS | Wie macOS verfahren |
+| Open at Login | Bei der Anmeldung öffnen | Bei Anmeldung öffnen |
+| Applications folder | „Programme" | |
+| Working now / Idle / Finishing | Aktiv / Inaktiv / Wird abgeschlossen | Schließt ab |
+| Minutes | min | m (reads as metres) |
+| Buy me a coffee | Spendier mir einen Kaffee | |
+| Developer account | Developer-Account | Entwickler (generic masculine) |
+| Subject of a label | der Mac | er (no antecedent in a label) |
+
+## Spanish (tú)
+
+| Concept | Use | Avoid |
+|---|---|---|
+| Sleep | Reposo, entrar en reposo | No reposar (reads as an order) |
+| Stay Awake | Mantener activo | Mantener despierto |
+| Wake | Reactivar, reactivación | encendido (the Mac is not off) |
+| Sleep journal | Registro de reposo | diario |
+| Working now / Idle / Finishing | En actividad / Sin actividad / Terminando | En reposo (means asleep) |
+| Not running | No se ejecuta | No está abierta |
+| Keyboard shortcuts | Funciones rápidas de teclado | Atajos de teclado |
+| Login Items & Extensions | Ítems de inicio y extensiones | Elementos de inicio |
+| About | Acerca de | Información |
+| Welcome | Te damos la bienvenida | Bienvenido |
+| Done | Aceptar (to check against macOS: "OK" or "Listo"?) | |
+| Quotes | “ ” | « » |
+
+## Japanese
+
+| Concept | Use | Avoid |
+|---|---|---|
+| Sleep | スリープ | |
+| Hibernate | ハイバネーション | 休止状態 |
+| Stay Awake | スリープ防止 | 起きたまま |
+| Wake | 復帰 | スリープ解除 |
+| Lid | ふた | 蓋 |
+| App | アプリ | App |
+| Login Items & Extensions | ログイン項目と機能拡張 | 拡張機能 |
+| Working now / Idle / Finishing | 作業中 / 待機中 / まもなく完了 | 処理中 |
+| Note (Diagnostics level) | 情報 | メモ |
+| Journal events | plain past た form (ふたを閉じた) | |
+| Punctuation | full-width ？ and （ ）; quotes “ ” | 「 」 mixed with “ ” |
+
+## Simplified Chinese (你)
+
+| Concept | Use | Avoid |
+|---|---|---|
+| Sleep / Hibernate | 睡眠 / 休眠 | |
+| App | App | 应用 |
+| Copy / Save / OK | 拷贝 / 存储 / 好 | 复制 / 保存 |
+| Screen plugged in | 连接了显示器 | 接有显示器, 接入显示器 |
+| External display | 外接显示器 | 外部显示器 (still in the About taglines: to align) |
+| Lid closed | 合盖 | 合上机盖 |
+| Clamshell mode | 合盖模式 | |
+| Days (weekdays) | 星期 | 日期 (calendar dates) |
+| Working now / Idle / Finishing | 工作中 / 空闲 / 即将结束 | 活动中 |
+| Note (Diagnostics level) | 提示 | 注意 (means caution) |
+| Time Machine | 时间机器 | |
+
+## Open points
+
+- fr: Apple menu item "Suspendre d'activité" against the app's "Suspendre l'activité".
+- es: "Aceptar" for Done; macOS may say "OK" or "Listo".
+- zh-Hans: 外部显示器 left in the About taglines (also the site's lead).
+- No native-speaker reading yet for de, es, ja and zh-Hans.
