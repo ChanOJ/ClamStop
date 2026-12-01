@@ -4,7 +4,7 @@
   "mail.at": "at",
   "mail.dot": "Punkt",
   "meta.title": "ClamStop: dein MacBook wach oder im Ruhezustand, wie du willst",
-  "meta.description": "Kostenlose Open-Source-App: Dein MacBook bleibt bei Arbeit wach, kann beim Zuklappen in den Ruhezustand wechseln und im Tiefschlaf die Batterie schonen.",
+  "meta.description": "Kostenlose Open-Source-App für die Menüleiste: MacBook wach bei Arbeit, Ruhezustand beim Zuklappen, Tiefschlaf für die Batterie, wie du willst.",
   "meta.og_locale": "de_DE",
   "meta.og_alt": "ClamStop: wach, solange es Arbeit gibt, Ruhezustand, wenn sie erledigt ist.",
   "og.tagline": "Wach, solange es Arbeit gibt. Ruhezustand, wenn sie erledigt ist.",
@@ -28,7 +28,7 @@
 
   "why.title": "Warum ClamStop?",
   "why.awake": "Halte deinen Mac wach, solange es etwas zu tun gibt: aus der Menüleiste, für eine bestimmte Dauer oder bis zu einer Uhrzeit, oder solange KI-Agenten, ausgewählte Apps oder Befehle arbeiten. Bei geschlossenem Deckel wechselt er in den Ruhezustand, sobald alles erledigt ist.",
-  "why.sleep": "Wenn nichts abzuwarten ist, kann das Schließen des Deckels den Mac in den Ruhezustand versetzen, auch mit angeschlossenem externem Bildschirm. Regeln können anders entscheiden, je nach Netzteil, Bildschirm und Uhrzeit.",
+  "why.sleep": "Wenn nichts abzuwarten ist, kann der Mac beim Zuklappen in den Ruhezustand gehen, auch mit angeschlossenem externem Bildschirm. Regeln können anders entscheiden, je nach Netzteil, Bildschirm und Uhrzeit.",
   "why.battery": "Nach der gewählten Zeit kann ein Mac im Ruhezustand in den Tiefschlaf wechseln und verbraucht dann keinen Strom mehr, was die Batterie schont. Bei geschlossenem Deckel achten Schutzfunktionen auf Hitze, Netzteil und Batterie.",
 
   "shot.settings.alt": "Einstellungsfenster von ClamStop, Tab „Allgemein“: Im Batteriebetrieb geht der Mac beim Zuklappen in den Ruhezustand, auch mit angeschlossenem Bildschirm, und nach 15 Minuten in den Tiefschlaf; darunter Einstellungen zur Menüleiste.",
@@ -101,7 +101,7 @@
 
   "faq.title": "Fragen und Antworten",
   "faq.lid.q": "Warum bleibt mein MacBook bei geschlossenem Deckel wach?",
-  "faq.lid.a": "Ist ein MacBook mit dem Netzteil und einem externen Bildschirm verbunden, hält macOS es nach dem Zuklappen wach (Clamshell-Modus). In den Systemeinstellungen gibt es keine Option, um das abzuschalten. ClamStop kann den Mac beim Schließen des Deckels in den Ruhezustand versetzen.",
+  "faq.lid.a": "Ist ein MacBook mit dem Netzteil und einem externen Bildschirm verbunden, hält macOS es nach dem Zuklappen wach (Clamshell-Modus). In den Systemeinstellungen gibt es keine Option, um das abzuschalten. Mit ClamStop kann der Mac beim Zuklappen in den Ruhezustand gehen.",
   "faq.clamshell.q": "Und wenn ich mit geschlossenem Deckel arbeiten will?",
   "faq.clamshell.a": "Wähle im ClamStop-Menü „Wach bleiben“ und die gewünschte Dauer, lege eine Regel für deinen Schreibtisch an (der Einrichtungsassistent bietet „Wach bleiben, wenn ein Bildschirm angeschlossen ist“ an) oder stelle in den Einstellungen „Beim Schließen des Deckels“ auf „Wie macOS“.",
   "faq.wake.q": "Wie wecke ich den Mac auf?",

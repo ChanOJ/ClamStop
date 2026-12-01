@@ -387,7 +387,7 @@
 "What keeps my Mac awake?" = "Macのスリープを妨げているもの";
 "What should happen when you close the lid?" = "ふたを閉じたとき、どうしますか？";
 "When I close the lid" = "ふたを閉じたら";
-"When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "MacBookを電源と外部ディスプレイに接続していると、macOSはふたを閉じてもスリープしません（クラムシェルモード）。システム設定には、これをオフにする項目はありません。";
+"When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "MacBookを電源と外部ディスプレイに接続していると、ふたを閉じてもmacOSはMacをスリープさせません（クラムシェルモード）。システム設定には、これをオフにする項目はありません。";
 "When all of these are true" = "次のすべてを満たす場合";
 "When no rule matches, the settings of the General tab apply." = "一致するルールがないときは、“一般”タブの設定が適用されます。";
 "When the lid closed and opened, when your Mac slept and woke, and the battery used. Kept for 30 days, on this Mac only." = "ふたの開閉、Macのスリープと復帰の時刻と、使ったバッテリー。30日間、このMacにのみ保存されます。";

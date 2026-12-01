@@ -43,7 +43,7 @@
 "After 1 hour asleep, it stops using the battery completely (hibernation)." = "Nach 1 Stunde im Ruhezustand verbraucht er gar keine Batterie mehr (Tiefschlaf).";
 "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used." = "Nach mindestens 4 Stunden Ruhezustand zeigt eine Mitteilung, wie lange er gedauert hat und wie viel Batterie er verbraucht hat.";
 "After that, your Mac can sleep again." = "Danach kann dein Mac wieder in den Ruhezustand wechseln.";
-"After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Nach der gewählten Zeit kann der Mac in den Tiefschlaf wechseln: Der Arbeitsspeicher wird auf dem Datenträger gesichert und der Mac verbraucht keinen Strom mehr, was die Batterie schont. Das Aufwachen dauert dann einige Sekunden länger.";
+"After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Nach der gewählten Zeit kann der Mac in den Tiefschlaf wechseln: Der Inhalt des Arbeitsspeichers wird auf dem Datenträger gesichert und der Mac verbraucht keinen Strom mehr, was die Batterie schont. Das Aufwachen dauert dann einige Sekunden länger.";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "Nach dieser Zeit im Ruhezustand sichert dein Mac seinen Arbeitsspeicher auf dem Datenträger und verbraucht gar keine Batterie mehr (Tiefschlaf).";
 "Allow ClamStop in System Settings" = "ClamStop in den Systemeinstellungen erlauben";
 "Allow ClamStop in System Settings > General > Login Items & Extensions: turn the ClamStop switch on." = "Erlaube ClamStop unter „Systemeinstellungen“ > „Allgemein“ > „Anmeldeobjekte & Erweiterungen“: Aktiviere den Schalter bei ClamStop.";
@@ -416,7 +416,7 @@
 "While your chosen apps work, it stays awake." = "Solange deine ausgewählten Apps arbeiten, bleibt er wach.";
 "Why ClamStop?" = "Warum ClamStop?";
 "Widgets and app extensions" = "Widgets und App-Erweiterungen";
-"ClamStop can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it." = "ClamStop kann den Mac beim Schließen des Deckels in den Ruhezustand versetzen, so wie ohne angeschlossene Geräte. Zum Aufwecken den Deckel öffnen oder eine Taste drücken.";
+"ClamStop can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it." = "Mit ClamStop kann der Mac beim Zuklappen in den Ruhezustand gehen, so als wäre nichts angeschlossen. Zum Aufwecken öffnest du den Deckel oder drückst eine Taste.";
 "With an external screen" = "Mit externem Bildschirm";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "Bei geschlossenem Deckel wechselt ein sehr heißer Mac zum Abkühlen in den Ruhezustand.";
 "With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "Bei geschlossenem Deckel gelten die Schutzfunktionen im Tab „Sicherheit“: niedriger Batteriestand, Hitze, getrenntes Netzteil, längste Wachzeit.";
