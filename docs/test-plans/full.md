@@ -82,7 +82,8 @@ Flags: `--preview-settings --tab sessions`
 - **F-SES-1** MUST: "Screens while staying awake" with "Let them sleep".
 - **F-SES-2** MUST: "Stay awake while AI agents work" with an ⓘ button and a switch (on).
 - **F-SES-3** MUST: "AI agent hooks" with "Remove Hooks" and "Install Hooks…"; a "Claude Code" row
-  with its icon and "Working now".
+  with its icon and "Working now"; a "Codex" row with an orange warning sign after its name and
+  "Idle".
 - **F-SES-4** MUST: footnote on heat and the Safety tab.
 - **F-SES-5** MUST: "Stay awake while these apps work" with "Add App…"; rows "HandBrake"
   ("Working now", remove button) and "ffmpeg" ("Not running", remove button); footnote on when an
@@ -95,8 +96,15 @@ Flags: `--preview-settings --tab sessions`
 Flags: `--preview-settings --tab sessions --show-help agent`
 
 - **F-AGT-1** MUST: heading "About AI agents"; supported agents listed (Claude Code, Codex, Gemini
-  CLI, Antigravity, Cursor, GitHub Copilot CLI); the hook paragraph; Aider note; Safety guards
-  paragraph; clamshut credit and the link "github.com/IshaanChamoli/clamshut".
+  CLI, Antigravity, Cursor, GitHub Copilot CLI); the hook paragraph; Aider
+  note; Safety guards paragraph; clamshut credit and the link "github.com/IshaanChamoli/clamshut".
+
+### F-CDX: `codex-help` (warning sign on the Codex row)
+
+Flags: `--preview-settings --tab sessions --show-help codex`
+
+- **F-CDX-1** MUST: heading "About the Codex hook"; "ClamStop has not heard from Codex yet. This
+  warning goes away at the first Codex task."; the trust note naming "Settings > Hooks" and "/hooks".
 
 ### F-UNT: `until` (menu > Stay Awake > Until…)
 

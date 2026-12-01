@@ -50,7 +50,8 @@ extension AppModel {
             }
         }
         if Edition.current.hasBackgroundService {
-            agentHookStates = [.claude: .installed, .cursor: .notInstalled]
+            agentHookStates = [.claude: .installed, .codex: .installed, .cursor: .notInstalled]
+            heardFromCodex = false  // not the installed app's: the Codex row shows its warning
         }
         let now = Date()
         func event(_ ago: TimeInterval, _ kind: SleepEvent.Kind, _ battery: Int, _ detail: String? = nil,

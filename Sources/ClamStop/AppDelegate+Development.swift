@@ -86,7 +86,7 @@ extension AppDelegate {
     }
 
     /// Development aid: `ClamStop --snapshot /path/to/file.png [--tab name]
-    /// [--show-help [agent]] [--welcome step] [--until] [--journal] [--awake] [--edit-rule]` renders
+    /// [--show-help [agent|codex]] [--welcome step] [--until] [--journal] [--awake] [--edit-rule]` renders
     /// a window to a PNG file and quits (no Screen Recording permission needed), for docs and
     /// reviews. Nothing shows on screen (`OffScreenWindow`). A development run
     /// without `--snapshot` has nothing to do and quits too.
@@ -116,8 +116,9 @@ extension AppDelegate {
         // A popover or a sheet would be placed on screen: its content gets a window of its own.
         var contentWindow: FittedWindow?
         if args.contains("--show-help") {
-            contentWindow = FittedWindow(title: Edition.current.appName, model: model, rootView: args.contains("agent")
-                                         ? AnyView(AgentHelpView()) : AnyView(LidHelpView()))
+            let help = args.contains("codex") ? AnyView(CodexHookHelpView(heard: false))
+                : args.contains("agent") ? AnyView(AgentHelpView()) : AnyView(LidHelpView())
+            contentWindow = FittedWindow(title: Edition.current.appName, model: model, rootView: help)
         } else if args.contains("--edit-rule") {
             contentWindow = FittedWindow(title: Edition.current.appName, model: model,
                                          rootView: RuleEditor(model: model))

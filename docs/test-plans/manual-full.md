@@ -86,6 +86,21 @@ plugged in" chosen, and some audio playing (Music).
 - **Rules** (rules changed): an external-screen rule applies about 5 s after plugging the screen
   ("Applies now"); turning the rule off stops it.
 - **Watched apps** (changed): a busy app keeps the Mac awake, an idle one lets it sleep after 90 s.
+- **Codex hooks** (Codex hooks, agent tracking or the Codex row changed; the ChatGPT app, free
+  plan, in its Codex section, on an empty test folder). Claude reads the log lines
+  `agent codex session …` after each step.
+  1. Settings > Stay Awake: Remove Hooks, then Install Hooks…. The Codex row shows the Codex icon
+     and an orange warning sign.
+  2. Ask `Answer only: done`: no `agent codex` line, the sign stays (untrusted hooks are skipped).
+  3. ChatGPT > Settings > Hooks: **Trust** each hook whose command contains `ClamStop`.
+  4. Ask `Run the shell command "sleep 30", then answer only: done`: "turn started", "turn ended,
+     grace period", then "done" about 90 s later; the sign is gone.
+  5. Same with `sleep 60`, and click the stop button after 15 s: "turn ended, grace period" at
+     once (`Interrupt`).
+  6. Within 90 s, quit ChatGPT completely (⌘Q can leave it in the background): "session ended".
+
+  Seen on 2026-12-01 (ChatGPT 26.1120) with a test hook: untrusted hooks skipped, trust, and the
+  events of steps 4 to 6. Not yet run with ClamStop's own hook; no subagent could be started.
 - **Accounts** (XPC callers changed): a second account (fast user switching) reads the status but
   cannot change settings.
 - **Menu bar icon hidden** (changed): turn "Show in the menu bar" off, open the app again from

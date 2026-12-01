@@ -26,6 +26,7 @@
 "AI agents working" = "AIエージェントが作業中";
 "About" = "情報";
 "About AI agents" = "AIエージェントについて";
+"About the Codex hook" = "Codexのフックについて";
 "Activity" = "アクティビティ";
 "Add" = "追加";
 "Add 30 Minutes" = "30分追加";
@@ -78,6 +79,8 @@
 "Clam" = "二枚貝";
 "ClamStop" = "ClamStop";
 "ClamStop Settings" = "ClamStop設定";
+"ClamStop has not heard from Codex yet." = "ClamStopはまだCodexから通知を受け取っていません。";
+"ClamStop has not heard from Codex yet. This warning goes away at the first Codex task." = "ClamStopはまだCodexから通知を受け取っていません。この警告は、Codexの最初のタスクで消えます。";
 "ClamStop adds a small hook to the agents’ settings so they can tell it when they work." = "ClamStopはエージェントの設定に小さなフックを追加し、作業中であることを知らせてもらいます。";
 "ClamStop adds its hook to %@, so the agents tell it when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "ClamStopは%@にフックを追加して、タスクの開始と終了をエージェントから知らせてもらいます。ほかの設定はそのままで、既存の各ファイルの隣にバックアップが保存されます。";
 "ClamStop cannot know when these work: %@." = "ClamStopは次のエージェントの作業状況を把握できません: %@。";
@@ -139,6 +142,7 @@
 "For %lld Hours" = "%lld時間";
 "For %lld Minutes" = "%lld分間";
 "For 1 Hour" = "1時間";
+"Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the ClamStop hooks; on the command line, type /hooks." = "Codexは、信頼されていない新しいフックを実行しません。ChatGPTアプリでは“Settings > Hooks”を開いてClamStopのフックを信頼し、コマンドラインでは/hooksと入力してください。";
 "For Aider, add it under “Stay awake while these apps work”." = "Aiderは“これらのアプリの作業中はスリープしない”に追加してください。";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "Claude Code、Codex、Cursorなど向け。ふたを閉じてもMacは作業を続け、終わるとスリープします。";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "メニューの“スリープ防止”に適用されます。ふたを閉じると、内蔵ディスプレイは常にオフになります。";

@@ -484,10 +484,14 @@ enum VoiceOver {
 struct HelpButton<Content: View>: View {
     let title: LocalizedStringKey
     @Binding var isPresented: Bool
+    /// An orange warning sign instead of ⓘ: something may need doing.
+    let warning: Bool
     @ViewBuilder let content: () -> Content
 
-    init(_ title: LocalizedStringKey, isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) {
+    init(_ title: LocalizedStringKey, isPresented: Binding<Bool>, warning: Bool = false,
+         @ViewBuilder content: @escaping () -> Content) {
         self.title = title
+        self.warning = warning
         _isPresented = isPresented
         self.content = content
     }
@@ -496,8 +500,8 @@ struct HelpButton<Content: View>: View {
         Button {
             isPresented.toggle()
         } label: {
-            Image(systemName: "info.circle")
-                .foregroundStyle(.secondary)
+            Image(systemName: warning ? "exclamationmark.triangle.fill" : "info.circle")
+                .foregroundStyle(warning ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
         }
         .buttonStyle(.borderless)
         .help(title)

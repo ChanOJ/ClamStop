@@ -26,6 +26,7 @@
 "AI agents working" = "AI 代理正在工作";
 "About" = "关于";
 "About AI agents" = "关于 AI 代理";
+"About the Codex hook" = "关于 Codex 钩子";
 "Activity" = "活动";
 "Add" = "添加";
 "Add 30 Minutes" = "增加 30 分钟";
@@ -77,6 +78,8 @@
 "Clam" = "蛤蜊";
 "ClamStop" = "ClamStop";
 "ClamStop Settings" = "ClamStop 设置";
+"ClamStop has not heard from Codex yet." = "ClamStop 尚未收到 Codex 的任何消息。";
+"ClamStop has not heard from Codex yet. This warning goes away at the first Codex task." = "ClamStop 尚未收到 Codex 的任何消息。首个 Codex 任务开始后，此警告会消失。";
 "ClamStop adds a small hook to the agents’ settings so they can tell it when they work." = "ClamStop 会在代理的设置中添加一个小钩子，让它们告知自己何时在工作。";
 "ClamStop adds its hook to %@, so the agents tell it when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "ClamStop 会将钩子添加到 %@，让代理告知任务何时开始和结束。你的其他设置保持不变，每个现有文件旁会保留一份备份。";
 "ClamStop cannot know when these work: %@." = "ClamStop 无法得知这些代理何时在工作：%@。";
@@ -138,6 +141,7 @@
 "For %lld Hours" = "持续 %lld 小时";
 "For %lld Minutes" = "持续 %lld 分钟";
 "For 1 Hour" = "持续 1 小时";
+"Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the ClamStop hooks; on the command line, type /hooks." = "只有在你信任新钩子后，Codex 才会运行它：在 ChatGPT App 中打开“Settings > Hooks”并信任 ClamStop 的钩子，在命令行中输入 /hooks。";
 "For Aider, add it under “Stay awake while these apps work”." = "如需使用 Aider，请在“这些 App 工作时保持唤醒”中添加。";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "适用于 Claude Code、Codex、Cursor 等：你的 Mac 会继续工作，即使合盖也是如此，任务完成后进入睡眠。";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "用于菜单中的“保持唤醒”。合盖时，内建显示器始终关闭。";
