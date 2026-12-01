@@ -99,8 +99,12 @@ plugged in" chosen, and some audio playing (Music).
      once (`Interrupt`).
   6. Within 90 s, quit ChatGPT completely (⌘Q can leave it in the background): "session ended".
 
-  Seen on 2026-12-01 (ChatGPT 26.1120) with a test hook: untrusted hooks skipped, trust, and the
-  events of steps 4 to 6. Not yet run with ClamStop's own hook; no subagent could be started.
+  7. Once, when updating from 1.0.0 with the hooks installed: the app adds `Interrupt` to
+     `hooks.json` by itself, the sign appears, and Codex asks to trust the new hook.
+
+  **Due at the next release candidate.** Seen on 2026-12-01 (ChatGPT 26.1120) with a test hook:
+  untrusted hooks skipped, trust, and the events of steps 4 to 6. Never run with ClamStop's own
+  hook; no subagent could be started.
 - **Mistral Vibe hooks** (Vibe hooks, agent tracking or process matching changed; Vibe 3.1.3 or
   later, free plan, on an empty test folder). Claude reads the log lines `agent vibe session …`.
   1. Settings > Stay Awake: Install Hooks…. `~/.vibe/hooks.toml` ends with ClamStop's block; Vibe
@@ -113,8 +117,9 @@ plugged in" chosen, and some audio playing (Music).
   5. `/exit`: "session ended" (or "process gone" for a session left by Esc).
   6. Remove Hooks: the block is gone, the rest of the file unchanged, no backup left.
 
-  Seen on 2026-12-01 (Vibe 3.1.5) with a test hook: the events of steps 2 to 5. Not yet run with
-  ClamStop's own hook.
+  **Due at the next release candidate.** Seen on 2026-12-01 (Vibe 3.1.5) with a test hook: the
+  events of steps 2 to 5; Vibe's own loader accepts ClamStop's block. Never run with ClamStop's
+  installed hook.
 - **Accounts** (XPC callers changed): a second account (fast user switching) reads the status but
   cannot change settings.
 - **Menu bar icon hidden** (changed): turn "Show in the menu bar" off, open the app again from
