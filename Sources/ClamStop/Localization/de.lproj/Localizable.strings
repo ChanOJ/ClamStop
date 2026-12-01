@@ -448,7 +448,7 @@
 "battery %lld %% → %lld %%" = "Batterie %lld %% → %lld %%";
 "battery %lld %% → %lld %% (−%lld %%)" = "Batterie %lld %% → %lld %% (−%lld %%)";
 "battery too low" = "Batterie zu schwach";
-"battery −%lld %%" = "Batterie −%lld %%";
+"battery −%lld%%" = "Batterie −%lld %%";
 "for %@" = "seit %@";
 "hibernated" = "im Tiefschlaf";
 "just now" = "gerade eben";

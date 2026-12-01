@@ -172,7 +172,7 @@ private struct JournalRow: View {
         if let heat { parts.append(heat) }
         if let session = entry.asleep, let end = session.end {
             parts.append(String(localized: "asleep \(duration(from: session.start, to: end))"))
-            if let used = session.batteryUsed, used > 0 { parts.append(String(localized: "battery −\(used) %")) }
+            if let used = session.batteryUsed, used > 0 { parts.append(String(localized: "battery −\(used)%")) }
             if session.hibernated { parts.append(String(localized: "hibernated")) }
         }
         guard let first = parts.first else { return nil }
