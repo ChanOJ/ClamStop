@@ -14,6 +14,7 @@ Two editions: ClamStop (Developer ID, root daemon) and ClamStop Lite (Mac App St
 | UI test plans and manual tests | `docs/test-plans/` |
 | Signing, notarization, releases | `docs/signing.md` |
 | Sparkle updates, daemon takeover | `docs/updates.md` |
+| Brand messaging: positioning, voice, taglines, descriptions, keywords | `docs/brand.md` |
 | Mac App Store edition | `docs/app-store-edition.md`, `docs/app-store-metadata.md` |
 | Translations glossary | `docs/localization.md` |
 | Product spec (spec IDs such as C1) | `docs/functional-spec.md` |
@@ -25,6 +26,9 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 ## Texts that must stay in step
 
 - Public text (README, code comments, UI strings) uses neutral, inclusive wording.
+- `docs/brand.md` is the source of every public text about ClamStop (website, README, app,
+  App Store, GitHub, Homebrew tap, mach73.eu, directories): read it before writing one, and change
+  it first when the message changes. Surfaces not aligned yet are noted at its top.
 - The ⓘ help popover (`LidHelpView` in `Sources/ClamStop/SettingsView.swift`) and the opening
   paragraphs of `README.md` carry the same text: change both together (`HelpTextSyncTests`).
 - The About tagline (`WelcomeView.swift`, full and Lite variants, every language) is also the lead
