@@ -111,6 +111,15 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   up. No hook at all on Esc: the idle timeout applies. `transcript_path` is a folder written mostly
   at tool and turn boundaries: ignored. Not seen: `turn_failed`, `/clear`, Vibe Desktop; ClamStop's
   own hook not tried.
+- Kiro CLI (seen on 2026-12-01 with a test hook, 3.8.0, V3 engine, free plan): a file of ClamStop's
+  own in `~/.kiro/hooks/`, run with the default agent. `UserPromptSubmit` starts the lease,
+  `PostToolUse` refreshes it, `Stop` and `SessionEnd` end it; a subagent shares the session's
+  `session_id` (no start event). The command ends with `|| true`: by Kiro's documentation a failing
+  hook blocks the prompt (and the tool for `PreToolUse`, left out), so a deleted app must not break
+  Kiro (its code runs the command through a shell; not tried in a session). The hook prints
+  nothing: Kiro adds its output to the conversation. No hook on Esc. Process anchor: the Node.js
+  server (`kiro-cli/kas/`), never `kiro-cli`, whose interface uses the processor while idle. Not
+  seen: the V2 engine, Kiro IDE; ClamStop's own hook not tried.
 - `AgentHookFile` writes through symbolic links and deletes its backup when the hook is removed.
   Only a copy in an Applications folder repoints outdated hooks on its own.
 - Test without hooks: `ClamStopDaemon --foreground --simulate-agent SECONDS`.

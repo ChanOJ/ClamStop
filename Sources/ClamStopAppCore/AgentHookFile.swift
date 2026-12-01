@@ -76,7 +76,7 @@ public enum AgentHookFile {
         guard let settings = read(real) else { return }
         let cleaned = AgentHookSettings.removing(from: settings, layout: target.layout)
         if !NSDictionary(dictionary: cleaned).isEqual(to: settings) {
-            if target.layout == .ownFile, AgentHookSettings.isEmpty(cleaned) {
+            if target.layout == .ownFile || target.layout == .list, AgentHookSettings.isEmpty(cleaned) {
                 try FileManager.default.removeItem(at: file)
             } else {
                 try write(cleaned, to: real)

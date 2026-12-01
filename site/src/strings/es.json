@@ -41,7 +41,7 @@
   "features.awake.title": "Activo cuando lo necesites",
   "features.awake.text": "Desde la barra de menús, mantén activo el Mac, incluso con la tapa cerrada: de 5 minutos a 8 horas, hasta una hora concreta o hasta que lo desactives. Antes del final, un aviso te ofrece 30 minutos más.",
   "features.agents.title": "Agentes de IA y apps en actividad",
-  "features.agents.text": "El Mac puede mantenerse activo mientras trabajan agentes de IA, las apps o los comandos elegidos, y entrar en reposo cuando terminen. Hay hooks para Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI y Mistral Vibe; por ahora solo se ha probado Claude Code.",
+  "features.agents.text": "El Mac puede mantenerse activo mientras trabajan agentes de IA, las apps o los comandos elegidos, y entrar en reposo cuando terminen. Hay hooks para Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe y Kiro CLI; por ahora solo se ha probado Claude Code.",
   "features.rules.title": "Reglas",
   "features.rules.text": "Decide qué pasa al cerrar la tapa (reposo, mantener activo o como macOS) según el adaptador de corriente, una pantalla externa, la hora y el día de la semana.",
   "features.safety.title": "Protecciones",

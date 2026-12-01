@@ -28,6 +28,9 @@ public enum AgentHookSettings {
         /// Not JSON: a block of `[[hooks]]` tables in a TOML file (Mistral Vibe), handled by
         /// `AgentHookBlock`.
         case toml
+        /// A file of ClamStop's own: `version` "v1", `hooks` > [{name, trigger, action:
+        /// {type, command}, timeout}] (Kiro CLI).
+        case list
     }
 
     public static let hookName = "clamstop"
@@ -42,6 +45,15 @@ public enum AgentHookSettings {
     public static func merging(into settings: [String: Any], layout: Layout = .grouped, events: [String],
                                command: (String) -> String) -> [String: Any] {
         var next = removing(from: settings, layout: layout)  // replaces a hook pointing to another copy
+        if layout == .list {
+            let added: [[String: Any]] = events.map { event in
+                ["name": "\(hookName)-\(event)", "trigger": event, "timeout": timeoutSeconds,
+                 "action": ["type": "command", "command": command(event)]]
+            }
+            next["hooks"] = (next["hooks"] as? [[String: Any]] ?? []) + added
+            next["version"] = "v1"
+            return next
+        }
         if layout == .named {
             var hook: [String: Any] = [:]
             for event in events {
@@ -54,7 +66,7 @@ public enum AgentHookSettings {
         for event in events {
             let entry: [String: Any] = switch layout {
             case .grouped: ["matcher": "", "hooks": [["type": "command", "command": command(event)]]]
-            case .flat, .named, .toml: ["command": command(event)]
+            case .flat, .named, .toml, .list: ["command": command(event)]
             case .ownFile: ["type": "command", "bash": command(event), "timeoutSec": timeoutSeconds]
             }
             hooks[event] = (hooks[event] as? [[String: Any]] ?? []) + [entry]
@@ -72,6 +84,12 @@ public enum AgentHookSettings {
             }) {
                 next[hookName] = nil
             }
+            return next
+        }
+        if layout == .list {
+            guard let entries = next["hooks"] as? [[String: Any]] else { return next }
+            let kept = entries.filter { !isOurs(($0["action"] as? [String: Any])?["command"]) }
+            next["hooks"] = kept.isEmpty ? nil : kept
             return next
         }
         guard var hooks = next["hooks"] as? [String: Any] else { return next }
@@ -114,6 +132,11 @@ public enum AgentHookSettings {
 
     /// Every command the settings run for an event.
     static func commands(in settings: [String: Any], layout: Layout, event: String) -> [String] {
+        if layout == .list {
+            let entries = settings["hooks"] as? [[String: Any]] ?? []
+            return entries.filter { $0["trigger"] as? String == event }
+                .compactMap { ($0["action"] as? [String: Any])?["command"] as? String }
+        }
         let parent = settings[layout == .named ? hookName : "hooks"] as? [String: Any] ?? [:]
         var entries = parent[event] as? [[String: Any]] ?? []
         if layout == .grouped { entries = entries.flatMap { $0["hooks"] as? [[String: Any]] ?? [] } }
@@ -134,6 +157,9 @@ public struct AgentHookTarget: Sendable {
     public var passesEvent = false
     /// What an event's hook is limited to (TOML layout only).
     public var matches: [String: String] = [:]
+    /// The command succeeds even without the app: for an agent that blocks the prompt when a hook
+    /// fails.
+    public var neverFails = false
 
     public func command(executable: String, event: String) -> String {
         // The shell reads these four even between double quotes.
@@ -142,6 +168,7 @@ public struct AgentHookTarget: Sendable {
             result.append(character)
         }
         return "\"\(quoted)\" --agent-hook \(agent.rawValue)" + (passesEvent ? " \(event)" : "")
+            + (neverFails ? " || true" : "")
     }
 
     /// The block of a TOML target.
@@ -189,5 +216,9 @@ public struct AgentHookTarget: Sendable {
         AgentHookTarget(agent: .vibe, file: ".vibe/hooks.toml", markers: [".vibe"], layout: .toml,
                         events: ["pre_agent", "pre_llm", "post_agent", "notification", "session_end"],
                         matches: ["notification": "turn_failed"]),
+        // V3 engine only. `PostToolUse` is the sign of work during long turns; `PreToolUse` is
+        // left out, as a failing one blocks the tool. Nothing is sent when a turn is interrupted.
+        AgentHookTarget(agent: .kiro, file: ".kiro/hooks/clamstop.json", markers: [".kiro"], layout: .list,
+                        events: ["UserPromptSubmit", "PostToolUse", "Stop", "SessionEnd"], neverFails: true),
     ]
 }

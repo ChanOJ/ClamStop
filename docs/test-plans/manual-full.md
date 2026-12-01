@@ -120,6 +120,20 @@ plugged in" chosen, and some audio playing (Music).
   **Due at the next release candidate.** Seen on 2026-12-01 (Vibe 3.1.5) with a test hook: the
   events of steps 2 to 5; Vibe's own loader accepts ClamStop's block. Never run with ClamStop's
   installed hook.
+- **Kiro CLI hooks** (Kiro hooks, agent tracking or process matching changed; Kiro CLI 3, free
+  plan, `kiro-cli --v3` in an empty test folder). Claude reads the log lines `agent kiro session …`.
+  1. Settings > Stay Awake: Install Hooks…: `~/.kiro/hooks/clamstop.json` exists.
+  2. Ask `Run the shell command "sleep 30", then answer only: done`: "turn started", "turn ended,
+     grace period", then "done" about 90 s later; `disablesleep 1` while it runs, no "process gone".
+  3. Delegate the same command to a subagent: one session only.
+  4. Same with `sleep 60`, Esc after 15 s: no line; the session stays until the idle timeout.
+  5. `/quit`: "session ended".
+  6. Rename `/Applications/ClamStop.app` while Kiro runs: a prompt still goes through (the hook
+     fails silently). Rename it back.
+  7. Remove Hooks: the file is gone.
+
+  **Due at the next release candidate.** Seen on 2026-12-01 (Kiro CLI 3.8.0) with a test hook: the
+  events of steps 2 to 5. Never run with ClamStop's own hook; step 6 never run.
 - **Accounts** (XPC callers changed): a second account (fast user switching) reads the status but
   cannot change settings.
 - **Menu bar icon hidden** (changed): turn "Show in the menu bar" off, open the app again from
