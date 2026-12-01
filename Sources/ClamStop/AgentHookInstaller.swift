@@ -29,4 +29,23 @@ enum AgentHookInstaller {
     static func uninstall(_ target: AgentHookTarget) throws {
         try AgentHookFile.uninstall(target, at: url(target.file))
     }
+
+    // MARK: Around a removal of the app (`AgentHookSuspension`)
+
+    /// False when a settings file could not be changed (named on standard error).
+    static func suspend() -> Bool {
+        let failed = AgentHookSuspension.suspend(home: FileManager.default.homeDirectoryForCurrentUser,
+                                                 executable: executable, defaults: .standard)
+        // The process ends at once: have the list written before that.
+        UserDefaults.standard.synchronize()
+        for file in failed {
+            FileHandle.standardError.write(Data("ClamStop could not remove its hook from ~/\(file)\n".utf8))
+        }
+        return failed.isEmpty
+    }
+
+    static func restoreSuspended() -> Set<AgentKind> {
+        AgentHookSuspension.restore(home: FileManager.default.homeDirectoryForCurrentUser,
+                                    executable: executable, defaults: .standard)
+    }
 }

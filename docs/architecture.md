@@ -125,6 +125,16 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   seen: the V2 engine, Kiro IDE; ClamStop's own hook not tried.
 - `AgentHookFile` writes through symbolic links and deletes its backup when the hook is removed.
   Only a copy in an Applications folder repoints outdated hooks on its own.
+- `ClamStop --suspend-agent-hooks` (full edition, after 1.0.0) removes ClamStop's hooks from
+  every file of `AgentHookTarget.all`, keeps the list of agents in the app's preferences
+  (`AgentHookSuspension`) and exits without starting the app; non-zero when a file could not be
+  changed. The next launch from an Applications folder puts them back, and Codex shows its warning
+  again. For the Homebrew cask, which runs it on uninstall and on every upgrade (Homebrew cannot
+  tell them apart): a plain uninstall leaves no hook behind, a reinstall brings them back.
+  **Install Hooks**, **Remove Hooks** and **Uninstall ClamStop…** forget the list. Earlier
+  versions take the option for a normal launch: never run it on them. Removal tried on
+  2026-12-01 on an ad-hoc copy with a test bundle id and a temporary home folder
+  (`CFFIXED_USER_HOME`); putting back only in unit tests.
 - Test without hooks: `ClamStopDaemon --foreground --simulate-agent SECONDS`.
 
 ### Watched apps (spec C5)

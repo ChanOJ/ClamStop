@@ -46,6 +46,8 @@ enum DefaultsKey {
     static let lockBeforeSleep = "lockBeforeSleep"
     /// A Codex session was reported since its hook was installed: Codex trusts it.
     static let heardFromCodex = "heardFromCodex"
+    /// Hooks to put back at the next launch (`--suspend-agent-hooks`).
+    static let suspendedAgentHooks = AgentHookSuspension.defaultsKey
     /// ⌃⌘S and ⇧⌃⌘S from any app (on by default).
     static let keyboardShortcuts = "sleepKeyboardShortcuts"
 
@@ -53,7 +55,7 @@ enum DefaultsKey {
     static let all = [showMenuBarIcon, hasLaunchedBefore, pauseAudio, menuBarIconStyle, lastNoticeDate,
                       skipQuitConfirmation, showTimeLeft, animateBadge, savedScreenBrightness, sleepReport,
                       lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep, keyboardShortcuts,
-                      heardFromCodex, AppLanguage.key]
+                      heardFromCodex, suspendedAgentHooks, AppLanguage.key]
     /// The user's choices, removed by "Reset Settings" (the other keys are state, not settings).
     static let preferences = [showMenuBarIcon, menuBarIconStyle, skipQuitConfirmation, showTimeLeft,
                               animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep,
@@ -177,6 +179,9 @@ final class AppModel: ObservableObject {
         } else {
             registerDaemonIfNeeded()
         }
+        #if !APPSTORE
+        restoreSuspendedAgentHooks()
+        #endif
         updateOutdatedAgentHooks()
         refresh()
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification,
