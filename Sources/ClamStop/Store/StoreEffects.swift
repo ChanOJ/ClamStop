@@ -70,9 +70,10 @@ final class StoreEffects: PowerEffects {
                   name: "ClamStop Lite: Stay awake")
     }
 
-    func setIdleSleepPrevented(_ prevented: Bool) {
-        Self.hold(&idleAssertion, prevented, type: kIOPMAssertPreventUserIdleSystemSleep,
-                  name: "ClamStop Lite: Stay awake session")
+    /// Lite has sessions only (no agents or watched apps), so the name never changes while held.
+    func setIdleSleepPrevented(_ reason: IdleSleepReason?) {
+        Self.hold(&idleAssertion, reason != nil, type: kIOPMAssertPreventUserIdleSystemSleep,
+                  name: "ClamStop Lite: \(reason?.rawValue ?? "")")
     }
 
     func setDisplaySleepPrevented(_ prevented: Bool) {

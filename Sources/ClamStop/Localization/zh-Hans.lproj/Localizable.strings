@@ -87,8 +87,8 @@
 "ClamStop does not open at login" = "ClamStop 未设为登录时打开";
 "ClamStop does nothing until it does. Quit ClamStop, then open it again." = "在此之前，ClamStop 不会执行任何操作。请退出 ClamStop 后重新打开。";
 "ClamStop does nothing when you close the lid." = "合盖时，ClamStop 不执行任何操作。";
-"ClamStop is free and open source. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop 免费且开源。你可以帮助支付开发者账户费用，并感谢我为开发投入的时间。";
-"ClamStop is free. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop 免费。你可以帮助支付开发者账户费用，并感谢我为开发投入的时间。";
+"ClamStop is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "ClamStop 免费且开源。你可以帮助支付 Apple 开发者账户和 AI 账户费用，并感谢我为开发投入的时间。";
+"ClamStop is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "ClamStop 免费。你可以帮助支付 Apple 开发者账户和 AI 账户费用，并感谢我为开发投入的时间。";
 "ClamStop is in the Applications folder" = "ClamStop 位于“应用程序”文件夹中";
 "ClamStop is not in the Applications folder" = "ClamStop 不在“应用程序”文件夹中";
 "ClamStop needs your approval" = "ClamStop 需要你的批准";
@@ -517,8 +517,8 @@
 "Lock the screen when your Mac sleeps" = "Mac 睡眠时锁定屏幕";
 "Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "无论是 ClamStop 还是 macOS 让它睡眠，唤醒时都会要求输入密码。使用“立即睡眠”和“立即休眠”时，会先显示锁定屏幕一秒钟。";
 /* “合盖” and “连接” as everywhere else in the app. */
-"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "精细调整 MacBook 在合盖、连接外部显示器或让耗时任务持续运行时的睡眠方式。";
-"Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "精细调整 MacBook 在合盖或连接外部显示器时的睡眠方式。";
+"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "精细调整 MacBook 在合盖、连接外接显示器或让耗时任务持续运行时的睡眠方式。";
+"Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "精细调整 MacBook 在合盖或连接外接显示器时的睡眠方式。";
 "Now" = "现在";
 
 /* Mac App Store edition only. */

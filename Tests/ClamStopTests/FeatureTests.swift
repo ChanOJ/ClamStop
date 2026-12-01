@@ -118,6 +118,19 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
         #expect(!e.idleSleepPrevented)
     }
 
+    @Test func idleSleepAssertionIsNamedAfterItsReason() {
+        let (c, e, _) = controller()
+        c.agentsChanged(working: true)
+        #expect(e.idleSleepReason == .agents)
+        c.startSession(until: nil)
+        #expect(e.idleSleepReason == .session)
+        c.stopSession()
+        #expect(e.idleSleepReason == .agents)
+        c.agentsChanged(working: false)
+        c.appsChanged(working: true)
+        #expect(e.idleSleepReason == .apps)
+    }
+
     @Test func agentKeepAwakeOffHoldsNothing() {
         var settings = ClamStopSettings(hibernateDelayMinutes: 10)
         settings.keepAwakeForAgents = false

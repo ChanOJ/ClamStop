@@ -92,8 +92,8 @@
 "ClamStop does nothing until it does. Quit ClamStop, then open it again." = "Solange das so ist, tut ClamStop nichts. Beende ClamStop und öffne es erneut.";
 "ClamStop does nothing when you close the lid." = "ClamStop tut nichts, wenn du den Deckel schließt.";
 /* Avoids “Entwickler”, a generic masculine. */
-"ClamStop is free and open source. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop ist kostenlos und Open Source. Du kannst helfen, den Developer-Account zu bezahlen, und mir für die Zeit danken, die in die Entwicklung geflossen ist.";
-"ClamStop is free. You can help pay for the developer account, and thank me for the time spent building it." = "ClamStop ist kostenlos. Du kannst helfen, den Developer-Account zu bezahlen, und mir für die Zeit danken, die in die Entwicklung geflossen ist.";
+"ClamStop is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "ClamStop ist kostenlos und Open Source. Du kannst helfen, den Apple-Developer-Account und die KI-Accounts zu bezahlen, und mir für die Zeit danken, die in die Entwicklung geflossen ist.";
+"ClamStop is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "ClamStop ist kostenlos. Du kannst helfen, den Apple-Developer-Account und die KI-Accounts zu bezahlen, und mir für die Zeit danken, die in die Entwicklung geflossen ist.";
 /* “Programme” is the Applications folder’s name in German macOS. */
 "ClamStop is in the Applications folder" = "ClamStop liegt im Ordner „Programme“";
 "ClamStop is not in the Applications folder" = "ClamStop liegt nicht im Ordner „Programme“";

@@ -23,8 +23,9 @@ public protocol PowerEffects: AnyObject {
     /// `pmset -a disablesleep 0|1`: the only switch that also stops the lid-close (clamshell)
     /// sleep of a Mac without external display.
     @discardableResult func setSleepDisabled(_ disabled: Bool) -> Bool
-    /// Hold or release a "prevent idle sleep" power assertion (lid open, during a session).
-    func setIdleSleepPrevented(_ prevented: Bool)
+    /// Hold a "prevent idle sleep" power assertion named after the reason (lid open, or during a
+    /// session), or release it (nil).
+    func setIdleSleepPrevented(_ reason: IdleSleepReason?)
     /// Hold or release a "prevent display sleep" assertion (session with the screens kept on).
     func setDisplaySleepPrevented(_ prevented: Bool)
     /// Seconds since the last keyboard, mouse or trackpad event; nil when unknown.
@@ -40,6 +41,13 @@ public extension PowerEffects {
     func userIdleTime() -> TimeInterval? { nil }
     func systemIdleSleepDelay() -> TimeInterval? { nil }
     func othersPreventIdleSleep() -> Bool { false }
+}
+
+/// Why an idle-sleep assertion is held; the raw value ends its name in `pmset -g assertions`.
+public enum IdleSleepReason: String, Sendable {
+    case session = "Stay awake session"
+    case agents = "AI agents at work"
+    case apps = "Watched apps at work"
 }
 
 public protocol StateStore: AnyObject {
@@ -223,7 +231,7 @@ public final class PowerController {
         restoreHibernateMode()
         releaseSleepPrevention()
         idleSleepPrevented = false
-        effects.setIdleSleepPrevented(false)
+        effects.setIdleSleepPrevented(nil)
         effects.setDisplaySleepPrevented(false)
         update(phase: .idle, pendingWake: nil)
         scheduleRuleClock()
@@ -569,15 +577,17 @@ public final class PowerController {
     }
 
     private func updateIdleSleepPrevention() {
-        let work = appRunning && settings.enabled
-            && ((settings.keepAwakeForAgents && agentsWorking) || appsWorking)
-        let prevent = session != nil || (work && awake && !effects.isLidClosed())
+        let agents = settings.keepAwakeForAgents && agentsWorking
+        let work = appRunning && settings.enabled && (agents || appsWorking)
+        let reason: IdleSleepReason? = session != nil ? .session
+            : work && awake && !effects.isLidClosed() ? (agents ? .agents : .apps) : nil
+        let prevent = reason != nil
         if prevent != idleSleepPrevented {
             log(prevent ? "idle sleep prevented (\(session != nil ? "session" : "work with the lid open"))"
                 : "idle sleep allowed")
         }
         idleSleepPrevented = prevent
-        effects.setIdleSleepPrevented(prevent)
+        effects.setIdleSleepPrevented(reason)
     }
 
     private func preventSleep() {

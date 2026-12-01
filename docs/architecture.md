@@ -65,7 +65,8 @@ everything:
 
 ### Stay Awake sessions (spec C1, C2, C4)
 
-`PowerController.startSession(until:)`: an idle-sleep assertion while it runs; with the lid closed,
+`PowerController.startSession(until:)`: an idle-sleep assertion while it runs, named after what
+holds it (`IdleSleepReason`: session, AI agents, watched apps); with the lid closed,
 `disablesleep` within the guards (same path as agents, `LidDecision.keepAwake`). Any sleep, Sleep
 Now or the battery floor ends it. The session-end reminder (`SessionEnd`, app) is posted from the
 status poll; "+30 min" starts a new session through XPC. macOS asks the app to reopen when a
