@@ -63,7 +63,7 @@ on a macOS runner: pinned dependencies, build, unit tests, translations
 an artifact.
 
 The job "What changed" skips it when a change touches only `docs/`, `site/`, `spike/`, `.claude/`,
-`CLAUDE.md`, `README.md`, `SECURITY.md`, `LICENSE`, `.gitignore`, `.github/dependabot.yml` or a
+`CLAUDE.md`, `CONTRIBUTING.md`, `README.md`, `SECURITY.md`, `LICENSE`, `.gitignore`, `.github/dependabot.yml` or a
 workflow other than `ci.yml`. A skipped required check counts as passing.
 
 GitHub's macOS arm64 runners are sometimes saturated: a job that gets no runner within 15 minutes

@@ -19,8 +19,9 @@ id_rsa*
 id_ed25519*
 *private-key*
 
-# Build output
+# Build output and local SwiftPM / Xcode state
 .build/
+.swiftpm/
 build/
 dist/
 tmp/
@@ -30,4 +31,3 @@ spike/probe
 
 # Personal Claude Code settings
 .claude/settings.local.json
-/spike/store-sandbox/build/

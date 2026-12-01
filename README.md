@@ -341,7 +341,8 @@ scripts/test.sh
   `scripts/dmg-settings.py`; its background is drawn by `swift scripts/make-dmg-background.swift`,
   which writes `Resources/DMG/background.png` and `background@2x.png` (committed).
 
-How the code is organized: [docs/architecture.md](docs/architecture.md). Tests and CI:
+To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). How the code is organized:
+[docs/architecture.md](docs/architecture.md). Tests and CI:
 [docs/testing.md](docs/testing.md). Releases are signed, notarized and published by pushing a `v*`
 tag ([docs/signing.md](docs/signing.md)), and installed copies update through Sparkle
 ([docs/updates.md](docs/updates.md)).
