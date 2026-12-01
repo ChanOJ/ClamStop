@@ -2,6 +2,8 @@ import Foundation
 import ClamStopShared
 
 /// JSON files in a root-owned folder: settings and the state needed to clean up after a restart.
+/// Only root reads them: the journal tells when the Mac was used, the settings name the watched
+/// apps, and other accounts on the Mac have no business there.
 final class FileStore: StateStore {
     static let defaultDirectory = URL(fileURLWithPath: "/Library/Application Support/ClamStop", isDirectory: true)
 
@@ -15,8 +17,18 @@ final class FileStore: StateStore {
 
     init(directory: URL = FileStore.defaultDirectory) {
         self.directory = directory
+        makeDirectory()
+        // Versions up to 1.0.0 left the folder and its files readable by every account.
+        chmod(directory.path, Self.directoryMode)
+        for url in [stateURL, settingsURL, sleepLogURL] { chmod(url.path, Self.fileMode) }
+    }
+
+    private static let directoryMode: mode_t = 0o700
+    private static let fileMode: mode_t = 0o600
+
+    private func makeDirectory() {
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
-                                                 attributes: [.posixPermissions: 0o755])
+                                                 attributes: [.posixPermissions: Self.directoryMode])
     }
 
     func load() -> PersistedState {
@@ -68,8 +80,9 @@ final class FileStore: StateStore {
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             encoder.dateEncodingStrategy = .iso8601
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            makeDirectory()
             try encoder.encode(value).write(to: url, options: .atomic)
+            chmod(url.path, Self.fileMode)
         } catch {
             Log.error("cannot write \(url.path): \(error)")
         }
