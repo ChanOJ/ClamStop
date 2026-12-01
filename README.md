@@ -18,6 +18,13 @@ Requires macOS 14 Sonoma or later (Apple silicon or Intel). Free, with every fea
 
 Website: <https://chanoj.github.io/ClamStop/>.
 
+<!-- The screenshots of the website, refreshed by scripts/screenshots.sh. -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/img/settings-en-dark.png">
+  <img src="site/img/settings-en-light.png" width="480"
+       alt="ClamStop settings, General tab: the Mac sleeps when the lid closes, even with a screen plugged in, then hibernates after a delay set for power adapter and for battery">
+</picture>
+
 - [Install](#install) · [Features](#features) · [Uninstall](#uninstall) ·
   [Build from source](#build-from-source) · [Vote for features](#vote-for-features) ·
   [Support](#support) · [License](#license)
