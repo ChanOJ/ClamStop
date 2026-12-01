@@ -21,6 +21,16 @@ Only the [latest release](https://github.com/ChanOJ/ClamStop/releases/latest) re
 
 ## In scope
 
-- The root service and who can talk to it (XPC), including the AI agent hooks.
+- The root service and who can talk to it (XPC), including the AI agent hooks and the changes
+  they make to the agents' settings files.
 - Software updates (Sparkle), code signing and notarization.
+- What the diagnostics and problem reports contain.
+- ClamStop Lite, the Mac App Store edition (sandboxed, no root service, no updater).
 - The build and release workflows of this repository.
+
+## Out of scope
+
+- Attacks that already need root, or the account of the person at the screen: that account
+  controls ClamStop by design (sleep, sessions, settings).
+- Builds you made yourself or the ad-hoc builds of pull requests, which are not notarized.
+- Keeping a Mac awake or putting it to sleep when that is what the settings ask for.
