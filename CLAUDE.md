@@ -159,6 +159,8 @@ branch from `origin/main`.
   Strings in code compiled only for the Store edition (`#if APPSTORE`) are not seen either.
 - Terms follow macOS in each language (System Settings names from its `.loctable` files). German,
   Spanish and Chinese use the informal "you", French "vous". Inclusive wording everywhere.
+- `docs/localization.md` is the glossary of chosen terms per language (app and site): follow it
+  for new strings and update it in the same pull request when a term changes.
 - `DiagnosticsReport` and the GitHub issue stay English (read by the maintainer).
 - Check the fit with `scripts/screenshots.sh --all <folder>` (every window and language).
 
