@@ -1,0 +1,207 @@
+# Architecture
+
+How ClamStop is built, for contributors. What users see is in the [README](../README.md); the
+design goals in [functional-spec.md](functional-spec.md) (spec IDs such as C1 below); what macOS
+was seen doing in [macos-behavior.md](macos-behavior.md).
+
+## Targets
+
+SwiftPM package, no Xcode project.
+
+| Target | Role |
+|---|---|
+| `ClamStop` | Menu bar app (SwiftUI, AppKit menu) |
+| `ClamStopDaemon` | Root LaunchDaemon, registered with `SMAppService` |
+| `ClamStopShared` | What the daemon needs: XPC protocol, identifiers, settings model, power logic |
+| `ClamStopAppCore` | App-only logic, testable without the UI: health check, reports, journal, hooks, screen dimming |
+| `ClamStopTests` | Unit tests ([testing.md](testing.md)) |
+
+The daemon does not link `ClamStopAppCore`: app-only code goes there, so that changing it leaves
+the daemon unchanged (a new daemon needs the user's approval again on ad-hoc builds).
+
+The Mac App Store edition (ClamStop Lite) is the same package built with
+`CLAMSTOP_EDITION=appstore`: no daemon, no Sparkle ([app-store-edition.md](app-store-edition.md)).
+
+## Decisions: `SleepPolicy` and `PowerController`
+
+The daemon decides through the pure `SleepPolicy.decide`: `ClamStopSettings.lidPlan` (first
+matching rule, else the power-source profile), low battery hibernation, then agents, sessions and
+"stay awake" rules within the Safety guards (time limit, heat, power adapter only, battery floor).
+`PowerController` (`ClamStopShared`) applies the decision through `PowerEffects` (real in the
+daemon, fake in the tests) and persists its state, so that a restart or an uninstall can undo
+everything:
+
+- **Delayed hibernation**: on a lid-close sleep, a wake is scheduled after the delay; on that
+  wake, `hibernatemode 25` and sleep again; `hibernatemode 3` comes back on a user wake or after
+  hibernation.
+- **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
+  recorded in `PersistedState.sleepDisabledByClamStop`.
+- **Inactive without the app**: the app's status poll is the XPC call `appStatus`; the daemon
+  watches that process (`DaemonService.appConnected`, `DispatchSource` exit), and
+  `PowerController.appRunning` makes `decide` return `leaveAlone` while no app runs (also after a
+  daemon start, until the app connects; not with `--foreground`). The agent hook never calls
+  `appStatus`.
+- **Watchdog** (spec E4): the app calls `appHeartbeat` every 5 s from a common-modes timer, and
+  holds off App Nap while sleep is held off. After 6 silent checks while awake the daemon acts as
+  if the app quit, until it reports again: with the lid closed it requests sleep unless there is
+  a screen and the power adapter. Test by freezing the app (`kill -STOP <pid>`, then
+  `kill -CONT <pid>`).
+- **Menu actions**: Sleep Now and Hibernate Now go through XPC (`sleepNow`, `hibernateNow`).
+
+## XPC and who may call
+
+- The system checks the caller's signature (`ClientRequirement`): Developer ID and the daemon's
+  Team ID, read once at start; ad-hoc builds: the exact cdhash.
+- `CallerPolicy` then lets only root, the console user or the followed app's user change anything;
+  other accounts read the status, and get an empty sleep journal (`getSleepLog`). New XPC methods
+  go behind `XPCServer.control`.
+- The daemon keeps its settings, state and journal as JSON files (`FileStore`) in
+  `/Library/Application Support/ClamStop`: folder 0700, files 0600, root only (after 1.0.0;
+  earlier versions left them readable by every account, fixed at the next daemon start).
+- Limits: settings and agent message sizes, `AgentTracker.maxLeases`, only the sender's files count
+  as transcript activity, and decoded settings are clamped in their `init(from:)`.
+
+## Features
+
+### Stay Awake sessions (spec C1, C2, C4)
+
+`PowerController.startSession(until:)`: an idle-sleep assertion while it runs; with the lid closed,
+`disablesleep` within the guards (same path as agents, `LidDecision.keepAwake`). Any sleep, Sleep
+Now or the battery floor ends it. The session-end reminder (`SessionEnd`, app) is posted from the
+status poll; "+30 min" starts a new session through XPC. macOS asks the app to reopen when a
+notification is clicked: ignored for 2 s after a click.
+
+### AI agents (spec C7)
+
+Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice in
+`THIRD_PARTY_NOTICES.md`, copied into the app; never reuse its Noto Emoji logo).
+
+- The app writes a hook into each agent's settings:
+  `ClamStop.app/Contents/MacOS/ClamStop --agent-hook <agent> [event]` (entry point
+  `Sources/ClamStop/Main.swift`). The hook sends the event to the daemon over XPC: same binary, so
+  it passes the cdhash requirement.
+- Hook output is added to Claude's context on `UserPromptSubmit`: the hook prints nothing and
+  always exits 0.
+- `AgentTracker` keeps one lease per session. Lid open: an idle-sleep assertion whatever the
+  Safety guards, which are for a closed lid (`DaemonStatus.idleSleepPrevented`). While a lease
+  exists the daemon probes every 15 s (libproc: process alive, process tree CPU; transcript dates)
+  and holds `disablesleep 1`.
+- Process anchor: the nearest ancestor named `claude` or `codex`, never the outermost. Agents run
+  by node are found by their script. The Cursor and Antigravity apps are not anchors (always
+  busy).
+- `AgentHookTarget.all` lists each agent's file, layout and events;
+  `AgentHookMessage.fromHookInput` and `hookReply` translate their names to Claude Code's.
+  Gemini CLI, Antigravity, Cursor and Copilot CLI follow their documentation only (none tried).
+  Cursor `subagentStart` is not hooked (a wrong reply blocks the subagent). Aider: a watched
+  command. OpenCode: not yet, its plugin event names were not found. A scheduled task checks the
+  agents' documentation monthly.
+- `AgentHookFile` writes through symbolic links and deletes its backup when the hook is removed.
+  Only a copy in an Applications folder repoints outdated hooks on its own.
+- Test without hooks: `ClamStopDaemon --foreground --simulate-agent SECONDS`.
+
+### Watched apps (spec C5)
+
+`WatchedApps.swift`, `AppMonitor.swift`, `WatchedAppsView.swift`. Busy = a power assertion
+(`IOPMCopyAssertionsByProcess`, "AssertionTrueType", the on-behalf PID for audio) or over 5 % of a
+core for the app's process tree. Probed every 15 s only while the list is not empty; 90 s grace.
+Same keep-awake path and guards as agents.
+
+### Rules (spec D1)
+
+`Rules.swift`, `RulesTab.swift`. Conditions: power, external screen, time window. The app reports
+the external screen in `appStatus` (CoreGraphics: the root daemon has no window server); the daemon
+hears power changes through `notify` and checks time windows each minute.
+`PowerController.conditionsChanged` waits 5 s (a screen can drop for a moment). A rule alone takes
+`disablesleep` only without screen and adapter, and never during a dark wake.
+
+### Screens (spec C3, G2)
+
+`keepScreensOn` adds a display-sleep assertion during menu sessions. With the lid closed macOS
+leaves the built-in panel lit under `disablesleep`, so the app (`ScreenDimmer`,
+`BuiltInScreen.swift`: private DisplayServices, user session only) sets it to 0 while the daemon
+keeps the Mac awake, saves the level in the app's defaults and restores it on lid open, quit,
+uninstall or next launch.
+
+### Locking (spec F2)
+
+`LidLock` (lock on lid close) and `SleepLock` (lock when the Mac sleeps, `IORegisterForSystemPower`:
+locks before every sleep and holds it 0.5 s; Sleep Now and Hibernate Now lock 1 s before asking).
+`ScreenLocker` calls the private `SACLockScreenImmediate` (`login.framework`, full edition only;
+falls back to `pmset displaysleepnow`). Audio pause before a planned hibernation is automatic
+(spec F1, `AudioPauser`, private MediaRemote).
+
+### Heat (`ThermalLevel`)
+
+The warmer of macOS's pressure level and `ProcessInfo.thermalState`. Sleep from "very hot"
+(trapping, or `serious`) only: heavy is the plateau of long jobs (user's choice, 2026-11-28). Each
+journal event holds the level; the daemon logs every change, journals those while it stays awake
+with the lid closed, and the heat guard looks again after the 5 s settle delay.
+
+### Sleep journal and report (spec H3, B5)
+
+- The daemon journals its events (full wakes only), shown by day in `JournalView`, a resizable
+  window. Wake reasons come from `IOPMrootDomain` "Wake Reason" / "Wake Type" (`WakeReason`,
+  matched on strings seen on this Mac); entries written by earlier versions have no reason.
+- Sleep report (app only): on `didWakeNotification` and on lid open, 5 s and 30 s later,
+  `SleepReport.latest` reads the journal (newest sleep of 4 h or more, ended less than 1 h ago,
+  once). Try it with a 2-minute minimum, then delete the key:
+
+  ```bash
+  defaults write io.github.chanoj.clamstop sleepReportMinimumMinutes -int 2
+  ```
+
+### What keeps my Mac awake (spec H2)
+
+The app alone reads `IOPMCopyAssertionsByProcess` (`AssertionReader`, no root). `AwakeList` groups
+by outermost app bundle, follows "on behalf of" and sets macOS services apart. Reports name the
+apps, never the assertions (they can hold titles or file names). Not verified in a sandboxed
+build.
+
+### Diagnostics and problem reports (spec H4)
+
+Checks in `HealthCheck`, report text in `DiagnosticsReport` (home folder as `~`, at most 60 000
+characters for a GitHub issue), prefilled issue and e-mail in `ProblemReport`. The app sends
+nothing itself and holds no secret (no SMTP, no GitHub token). E-mail reports go to
+`Links.reportEmail`, an alias for ClamStop alone. A browser as mail app gets a short `mailto:`.
+`DiagnosticsReport` and the GitHub issue stay in English (read by the maintainer).
+`--export-diagnostics <file>` writes the real report without telling the daemon that the app runs
+(installed copy only: another build gets no XPC answer).
+
+### Notifications (spec H5)
+
+The root daemon cannot post them: `PowerController.notify` keeps the last `Notice`s in
+`DaemonStatus.notices`, and the app's `Notifier` posts the new ones (`DefaultsKey.lastNoticeDate`).
+The approval notice comes from the app's own view of the service.
+
+### Waiting for the service (`ServiceWait`)
+
+The app looks every second, posts the approval notification again after
+`ServiceWait.reminderDelay` (5 min) if the switch is still off, and after twice the delay looks
+every 5 s (every second again after "Open Login Items Settings…").
+
+### First run
+
+`WelcomeView` opens at first launch; its choices reach the daemon once the service answers
+(`AppModel.applyPendingFirstRun`).
+
+## App and UI
+
+- Settings window: seven tabs (`SettingsTab`, `SettingsRootView` in `SettingsView.swift`, the
+  other tabs in `SettingsTabs.swift` and `DiagnosticsTab.swift`; rows and cards in
+  `Components.swift`). Only settings with real behavior are shown.
+- Menu bar menu: AppKit `NSStatusItem` (`StatusMenuController`, `StatusMenu.swift`, adapted from
+  DigUp, MIT), rebuilt on each opening; the header is a SwiftUI view.
+- Menu bar icon: template images only (`MenuBarIconStyle`, `MenuBarIcon.swift`; default `appIcon`
+  since 2026-11-30), so macOS tints them for every menu bar. The clam is drawn in code
+  (`ClamGlyph`, isometric line art). Crossed-out variants mean a service problem only; "Do what
+  macOS does" keeps the plain icon (user's choice, 2026-11-29).
+- No screenshots of System Settings in the app: `ApprovalIllustration` draws the row to turn on,
+  in the current appearance and language.
+- Windows are sized with `NSHostingController.sizeThatFits` (`FittedWindow`).
+- Everything is free. Full edition: "Buy me a coffee" (`Links.donation`) in the About tab and at
+  the bottom of the App tab, "Donate…" in the menu; `Edition.current` turns it off in the Store
+  edition.
+
+## Updates
+
+Sparkle 2 and the daemon takeover after an update: [updates.md](updates.md).

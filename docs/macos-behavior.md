@@ -1,0 +1,86 @@
+# macOS behavior seen on real Macs
+
+What ClamStop relies on, as observed. Unless stated otherwise: MacBook Pro M5 Pro, macOS 27.2.1.
+The probes are in [`spike/`](../spike/README.md). Facts about one feature's design are in
+[architecture.md](architecture.md); about the Mac App Store edition in
+[app-store-edition.md](app-store-edition.md).
+
+## Lid, sleep and hibernation (2026-11-26, `spike/probe.swift`)
+
+1. **Lid detection without polling**: `IOServiceAddInterestNotification` on `IOPMrootDomain`,
+   message `kIOPMMessageClamshellStateChange` = `0xE0034100`, argument bit 0 = closed, bit 1 =
+   clamshell causes sleep. It fires at once on close; a wake brings two "open" messages and no
+   spurious close: react only to the open -> closed transition. The IOKit `iokit_common_msg`
+   macros are not imported into Swift: define the constants by hand.
+2. **`pmset sleepnow`**, even as a normal user, puts the Mac to sleep in clamshell mode despite
+   `caffeinate -i`, audio and Electron assertions ("Software Sleep" in `pmset -g log`). No need to
+   kill or release assertions. No re-sleep loop after the wake.
+3. **`standbydelayhigh` / `standbydelaylow` do nothing on Apple silicon**: `pmset` accepts them
+   silently, they never show in `pmset -g`, and `HibernateStats` keeps both at 0. The Mac slept
+   566 s with a 120 s delay and never hibernated.
+4. **`hibernatemode 25` works**: "Wake from Hibernate" after a lid-close sleep. So the daemon does
+   delayed hibernation itself: on sleep, it schedules a wake after the delay
+   (`IOPMSchedulePowerEvent`, root); on that scheduled dark wake it sets `hibernatemode 25` and
+   sleeps again; on a user wake or after hibernation it restores `hibernatemode 3`.
+   Not verified: the scheduled wake with the lid closed, and whether the re-sleep happens before
+   the display wakes.
+5. **Sandboxed app, no root** (2026-11-26, `spike/store-sandbox/`): the lid notification and
+   `IOPMSleepSystem` work with only `com.apple.security.app-sandbox` (lid test passed in clamshell
+   mode); `IOPMSchedulePowerEvent` and `hibernatemode` need root, so no hibernation.
+
+macOS does not lock the screen on sleep by default (seen 2026-11-30).
+
+## Staying awake with the lid closed
+
+- `pmset -a disablesleep 1` is the only setting that also stops the lid-close sleep of a Mac
+  without external display. It must be set before the lid closes: a Mac without display sleeps at
+  once otherwise.
+- Under `disablesleep`, with the lid closed, macOS leaves the built-in panel lit (2026-11-28):
+  ClamStop sets its brightness to 0 itself.
+
+## Thermal levels (2026-11-28)
+
+- macOS publishes pressure levels through the notify key `com.apple.system.thermalpressurelevel`
+  (0 nominal to 4 sleeping, public header `libkern/OSThermalNotification.h`).
+  `ProcessInfo.thermalState` says "fair" for both moderate and heavy.
+- Lid closed in the open, CPU and GPU loaded: heavy after about 70 s, steady for over 5 minutes,
+  never trapping. Heavy is the plateau of long jobs.
+- No temperature in degrees without private interfaces.
+- Not verified: sleep on a very hot Mac (level never reached).
+
+## Processes and power assertions
+
+- `IOPMCopyAssertionsByProcess` needs no root. Assertion names can hold window titles or file
+  names.
+- About 5 ms per watched-app probe on real processes (Transmission, VLC, a busy command,
+  2026-11-27).
+- Agents run by node are found by their script (`KERN_PROCARGS2`). The Claude desktop app
+  ("Claude") hosts Code sessions and is always busy, like the Cursor and Antigravity apps.
+
+## Background service (`SMAppService`)
+
+- An ad-hoc build needs the switch in Login Items again whenever the daemon binary changes; the
+  status turns green about 4 s after the switch (2026-11-28).
+- Waiting for approval while checking every second costs about 2 % of a core more than running,
+  mostly in macOS's `backgroundtaskmanagementd` (2026-11-28).
+- `sfltool dumpbtm` asks for an administrator password at every call.
+
+## Displays
+
+- External display names (Apple silicon): IOKit `IOMobileFramebufferShim` > `DisplayAttributes` >
+  `ProductAttributes` > `ProductName` ("DELL S2719DM" here, the same name as in System Settings).
+- Wi-Fi SSID: `<redacted>` without Location Services permission (checked with
+  `ipconfig getsummary en0`, macOS 27.2), so there is no Wi-Fi rule condition.
+
+## Windows and tools
+
+- `NSHostingController.view.fittingSize` stays zero on macOS 27.2: windows are sized with
+  `sizeThatFits` (`FittedWindow`).
+- `screencapture` from a shell started by Claude returns a black image: the menu bar is checked by
+  eye.
+- A SwiftUI `List` blocked VoiceOver, and section headers were read last (2026-11-28).
+  Keyboard shortcuts on digits must use key codes (French layout).
+- Gmail answers "400" to a long `mailto:` link (2026-11-28).
+- Finder keeps dark icon labels on the DMG's light background in dark mode.
+- With the Command Line Tools only, the SwiftUI `@State` macro is unavailable, SwiftPM does not
+  pass the Swift Testing macro plugin path, and String Catalogs cannot be compiled.
