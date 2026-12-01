@@ -142,7 +142,7 @@
 "For %lld Hours" = "%lld時間";
 "For %lld Minutes" = "%lld分間";
 "For 1 Hour" = "1時間";
-"Codex runs a new hook only once you trust it: in the Codex app, open Settings > Hooks; on the command line, type /hooks." = "Codexは、信頼されていない新しいフックを実行しません。Codexアプリでは“Settings > Hooks”を開き、コマンドラインでは/hooksと入力してください。";
+"Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the ClamStop hooks; on the command line, type /hooks." = "Codexは、信頼されていない新しいフックを実行しません。ChatGPTアプリでは“Settings > Hooks”を開いてClamStopのフックを信頼し、コマンドラインでは/hooksと入力してください。";
 "For Aider, add it under “Stay awake while these apps work”." = "Aiderは“これらのアプリの作業中はスリープしない”に追加してください。";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "Claude Code、Codex、Cursorなど向け。ふたを閉じてもMacは作業を続け、終わるとスリープします。";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "メニューの“スリープ防止”に適用されます。ふたを閉じると、内蔵ディスプレイは常にオフになります。";

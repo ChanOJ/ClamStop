@@ -141,7 +141,7 @@
 "For %lld Hours" = "持续 %lld 小时";
 "For %lld Minutes" = "持续 %lld 分钟";
 "For 1 Hour" = "持续 1 小时";
-"Codex runs a new hook only once you trust it: in the Codex app, open Settings > Hooks; on the command line, type /hooks." = "只有在你信任新钩子后，Codex 才会运行它：在 Codex App 中打开“Settings > Hooks”，在命令行中输入 /hooks。";
+"Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the ClamStop hooks; on the command line, type /hooks." = "只有在你信任新钩子后，Codex 才会运行它：在 ChatGPT App 中打开“Settings > Hooks”并信任 ClamStop 的钩子，在命令行中输入 /hooks。";
 "For Aider, add it under “Stay awake while these apps work”." = "如需使用 Aider，请在“这些 App 工作时保持唤醒”中添加。";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "适用于 Claude Code、Codex、Cursor 等：你的 Mac 会继续工作，即使合盖也是如此，任务完成后进入睡眠。";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "用于菜单中的“保持唤醒”。合盖时，内建显示器始终关闭。";

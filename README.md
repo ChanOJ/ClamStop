@@ -112,9 +112,9 @@ hook and that backup. An agent installed later gets it with **Install Hooks**.
 Aider has no hook for the start of a task: add it under *Stay awake while these apps work*. OpenCode
 is not supported yet.
 
-Codex runs a new or changed hook only once you trust it: in the Codex app, open
-*Settings > Hooks*; on the command line, type `/hooks`. Until then, ClamStop does not hear from
-Codex: its row in the Stay Awake tab shows a warning sign that says so, until a first Codex task is
+Codex runs a new or changed hook only once you trust it: in the ChatGPT app, open
+*Settings > Hooks* and trust the ClamStop hooks; on the command line, type `/hooks`. Until then,
+ClamStop does not hear from Codex: its row in the Stay Awake tab shows a warning sign that says so, until a first Codex task is
 reported.
 
 How it works:

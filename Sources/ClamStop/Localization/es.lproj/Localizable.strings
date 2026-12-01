@@ -145,7 +145,7 @@
 "For %lld Hours" = "Durante %lld horas";
 "For %lld Minutes" = "Durante %lld minutos";
 "For 1 Hour" = "Durante 1 hora";
-"Codex runs a new hook only once you trust it: in the Codex app, open Settings > Hooks; on the command line, type /hooks." = "Codex solo ejecuta un hook nuevo cuando confías en él: en la app Codex, abre Settings > Hooks; en la línea de comandos, escribe /hooks.";
+"Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the ClamStop hooks; on the command line, type /hooks." = "Codex solo ejecuta un hook nuevo cuando confías en él: en la app ChatGPT, abre Settings > Hooks y confía en los hooks de ClamStop; en la línea de comandos, escribe /hooks.";
 "For Aider, add it under “Stay awake while these apps work”." = "Para Aider, añádelo en “Mantener activo mientras trabajan estas apps”.";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "Para Claude Code, Codex, Cursor y otros: tu Mac sigue trabajando, incluso con la tapa cerrada, y entra en reposo cuando terminan.";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "Para “Mantener activo” desde el menú. Con la tapa cerrada, la pantalla integrada se apaga siempre.";

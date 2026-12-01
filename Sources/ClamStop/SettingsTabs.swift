@@ -261,7 +261,7 @@ struct CodexHookHelpView: View {
             if !heard {
                 Text("ClamStop has not heard from Codex yet. This warning goes away at the first Codex task.")
             }
-            Text("Codex runs a new hook only once you trust it: in the Codex app, open Settings > Hooks; on the command line, type /hooks.")
+            Text("Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the ClamStop hooks; on the command line, type /hooks.")
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(width: 320, alignment: .leading)
