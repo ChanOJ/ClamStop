@@ -53,7 +53,11 @@ everything:
 - The system checks the caller's signature (`ClientRequirement`): Developer ID and the daemon's
   Team ID, read once at start; ad-hoc builds: the exact cdhash.
 - `CallerPolicy` then lets only root, the console user or the followed app's user change anything;
-  other accounts read the status. New XPC methods go behind `XPCServer.control`.
+  other accounts read the status, and get an empty sleep journal (`getSleepLog`). New XPC methods
+  go behind `XPCServer.control`.
+- The daemon keeps its settings, state and journal as JSON files (`FileStore`) in
+  `/Library/Application Support/ClamStop`: folder 0700, files 0600, root only (after 1.0.0;
+  earlier versions left them readable by every account, fixed at the next daemon start).
 - Limits: settings and agent message sizes, `AgentTracker.maxLeases`, only the sender's files count
   as transcript activity, and decoded settings are clamped in their `init(from:)`.
 
