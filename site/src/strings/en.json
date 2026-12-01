@@ -93,6 +93,7 @@
   "install.copy_html": "Open it and drag <strong>ClamStop</strong> onto <strong>Applications</strong>, then eject it.",
   "install.open": "Open ClamStop from the Applications folder.",
   "install.service_html": "Allow the background service: in <strong>System Settings &gt; General &gt; Login Items &amp; Extensions</strong> (<strong>Login Items</strong> on macOS 14), turn the <strong>ClamStop</strong> switch on and authenticate.",
+  "install.homebrew_html": "Or install it with <a href=\"https://brew.sh\">Homebrew</a>, then follow the last two steps:",
   "install.all_releases": "All releases and checksums",
   "install.signed": "Releases are signed with an Apple Developer ID and notarized by Apple.",
   "install.updates": "ClamStop checks for updates once a day, which you can turn off; the menu also offers “Check for Updates…”.",

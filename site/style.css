@@ -62,6 +62,14 @@ ul, ol { padding-left: 1.2rem; }
 li { margin-bottom: 0.4rem; }
 
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+.command {
+  max-width: 46rem;
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
 .prose { max-width: 46rem; }
