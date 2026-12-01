@@ -124,7 +124,7 @@ branch from `origin/main`.
   this Mac over an ad-hoc build, from a browser download: no Gatekeeper warning; the old daemon,
   still in memory, accepted the new app until `--reinstall-service`; then one switch, "not
   responding" until the app registered the service again by itself (about 45 s in all), and the
-  new daemon requires the Team ID. Not verified: a Sparkle update between two signed releases.
+  new daemon requires the Team ID.
 - Website online since 2026-11-28: <https://chanoj.github.io/ClamStop/> (variable
   `PUBLISH_SITE`). Deployed after each final release (`release.yml`) or by hand (Pages > Run
   workflow on `main`); merging `site/` changes alone publishes nothing.
@@ -135,7 +135,8 @@ branch from `origin/main`.
   on each new app process, a Developer ID daemon exits (state restored) when a valid build of its
   team with another cdhash is on disk; launchd starts the new one. Ad-hoc daemons never do. The
   health check warns when the daemon's version differs from the app's (v0.1.0 has no takeover:
-  restart needed). Not verified between two signed builds.
+  restart needed). Verified between two
+  signed builds on 2026-11-29 (rc.2 -> rc.3: the new daemon started by itself, no switch).
 - Sparkle 2 (exact pin in `Package.swift`, full edition only; `CLAMSTOP_EDITION=appstore swift build`
   drops it and defines `APPSTORE`). `build-app.sh` embeds `Sparkle.framework` in
   `Contents/Frameworks` (adds the rpath) and signs its helpers inside out. Feed: `appcast.xml` asset
