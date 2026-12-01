@@ -93,6 +93,7 @@
   "install.copy_html": "ファイルを開き、<strong>ClamStop</strong>を<strong>アプリケーション</strong>にドラッグしてから、ディスクイメージを取り出します。",
   "install.open": "“アプリケーション”フォルダからClamStopを開きます。",
   "install.service_html": "バックグラウンドサービスを許可します。<strong>システム設定 &gt; 一般 &gt; ログイン項目と機能拡張</strong>（macOS 14では<strong>ログイン項目</strong>）で<strong>ClamStop</strong>のスイッチをオンにして認証します。",
+  "install.homebrew_html": "<a href=\"https://brew.sh\">Homebrew</a>でインストールすることもできます。その後、最後の2つの手順を行います。",
   "install.all_releases": "すべてのリリースとチェックサム",
   "install.signed": "リリースはAppleのDeveloper IDで署名され、Appleの公証を受けています。",
   "install.updates": "ClamStopは1日1回アップデートを確認します（オフにできます）。メニューの“アップデートを確認…”からも確認できます。",

@@ -93,6 +93,7 @@
   "install.copy_html": "Ouvrez-le, faites glisser <strong>ClamStop</strong> sur <strong>Applications</strong>, puis éjectez l'image disque.",
   "install.open": "Ouvrez ClamStop depuis le dossier Applications.",
   "install.service_html": "Autorisez le service en arrière-plan : dans <strong>Réglages Système &gt; Général &gt; Ouverture et extensions</strong> (<strong>Ouverture</strong> sous macOS 14), activez le bouton <strong>ClamStop</strong> et authentifiez-vous.",
+  "install.homebrew_html": "Ou installez-le avec <a href=\"https://brew.sh\">Homebrew</a>, puis suivez les deux dernières étapes :",
   "install.all_releases": "Toutes les versions et sommes de contrôle",
   "install.signed": "Les versions sont signées avec un identifiant Developer ID d'Apple et notarisées par Apple.",
   "install.updates": "Une fois par jour, ClamStop cherche des mises à jour (vous pouvez désactiver cette recherche) ; le menu propose aussi « Rechercher les mises à jour… ».",

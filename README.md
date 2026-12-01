@@ -31,6 +31,14 @@ Website: <https://chanoj.github.io/ClamStop/>.
 
 ## Install
 
+With [Homebrew](https://brew.sh), from the [ClamStop tap](https://github.com/ChanOJ/homebrew-tap):
+
+```bash
+brew install --cask chanoj/tap/clamstop
+```
+
+Then continue from step 4. Or install by hand:
+
 1. Download `ClamStop-<version>.dmg` from the
    [latest release](https://github.com/ChanOJ/ClamStop/releases/latest).
 2. Optional: download the `.sha256` file next to it and check the download:
@@ -272,6 +280,12 @@ written `~`. ClamStop sends nothing by itself: you read the report and send it.
    ```bash
    defaults delete io.github.chanoj.clamstop
    ```
+
+Installed with Homebrew: after step 2, run this instead of steps 3 and 4.
+
+```bash
+brew uninstall --zap --cask clamstop
+```
 
 If the background service was not responding during step 2, run this before step 3. It sets the
 default hibernation mode again, cancels the wakes scheduled by ClamStop and deletes the files of

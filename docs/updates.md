@@ -32,6 +32,27 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
   "Check for Updates…", also in the menu. Background checks never pop up a window: the menu shows
   "Update Available…" instead (Sparkle's gentle reminders). Sparkle sends no system profile.
 
+## Homebrew
+
+The cask `clamstop` of [ChanOJ/homebrew-tap](https://github.com/ChanOJ/homebrew-tap) installs the
+release DMG. After each final release, run `scripts/bump.sh` in the tap and merge its pull request
+(the tap's README). Until then, a new Homebrew install gets the previous version, which updates
+itself with Sparkle. `brew upgrade` upgrades an installed copy older than the cask; the cask then
+stops the daemon and, after 1.0.0, suspends the agent hooks ([architecture.md](architecture.md),
+AI agents).
+
+Seen on 2026-12-01 (Homebrew 7.0.18, macOS 27.2, ClamStop 1.0.0 from the public tap):
+
+- `brew install --cask chanoj/tap/clamstop`, the app removed beforehand, installs it.
+- `brew reinstall --cask clamstop` asks for the administrator password and stops the daemon, which
+  restores sleep. macOS says that the terminal "was prevented from modifying apps": Homebrew
+  tries to write into the app, then removes and copies the whole app instead. No permission to
+  grant.
+- The app is not reopened. Opened by hand, it finds the service silent, registers it again after
+  20 s (`ServiceWait`) and gets a new daemon about 2 s later, with no approval asked and the
+  settings kept.
+- Not seen: `brew upgrade`, `brew uninstall`, the agent hooks suspended and put back.
+
 ## Requirements
 
 - **Developer ID signing.** An ad-hoc signature's requirement is the exact hash of that build, so
