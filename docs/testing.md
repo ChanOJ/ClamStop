@@ -18,12 +18,12 @@ checks has changed, so that merges do not wait for nothing.
 |---|---|---|---|---|
 | Pull request changing the app | yes | no (about 15 min) | when it changes the UI, texts or what an edition shows | — |
 | Pull request changing only docs, notes, website, spikes or other workflows | skipped (reported as passing) | no | — | — |
-| Push to `main` | yes, when the app changed | "core", when `Sources/` or `Package.*` changed | — | — |
-| Weekly (Monday) | — | full | — | — |
+| Push to `main` | yes, when the app changed | no | — | — |
+| Weekly (Monday) | — | yes | — | — |
 | Release candidate tag (`v*-rc.*`) | yes (signed build) | — | both editions, before the tag | full edition, core run on the signed build |
-| Final release tag | yes | full (findings read before approving the release) | if anything changed since the last candidate | changed areas only |
+| Final release tag | yes | yes (findings read before approving the release) | if anything changed since the last candidate | changed areas only |
 | App Store upload | yes, plus Apple's validation | — | Lite | Lite, on a sandboxed build |
-| Daemon or `ClamStopShared` change | yes | core | — | lid, sleep, staying awake, updates |
+| Daemon or `ClamStopShared` change | yes | next weekly run | — | lid, sleep, staying awake, updates |
 
 The plans were checked on 2026-11-30 against every settings control, menu item, notification and
 feature: each maps to a unit test, a UI check or a manual step. Check again when a feature is added.
@@ -74,15 +74,13 @@ not a test failure.
 
 - Actions workflows and Python: on pull requests that change them, on pushes to `main` that
   change them, weekly. Under a minute.
-- Swift needs a traced build on macOS (about 15 minutes), so never on pull requests:
-  - "core" (the daemon, `ClamStopShared`, `ClamStopAppCore`, not the SwiftUI app): pushes to
-    `main` that change `Sources/` or `Package.*`;
-  - "full" (the whole package): weekly, **Run workflow**, and final releases 1.0 and later, before
-    the release asks for approval (`release.yml`; 0.x and candidates skip it). The findings are in
-    the job summary.
+- Swift needs a traced build of the whole package on macOS (about 15 minutes), so never on pull
+  requests or merges: weekly, **Run workflow**, and final releases 1.0 and later, before the
+  release asks for approval (`release.yml`; 0.x and candidates skip it). The findings are in the
+  job summary. Until 2026-12-01 a smaller "core" scope also ran after merges: the first 38 Swift
+  runs, mostly those, took about 9 h 40 of macOS runners without a single alert.
 
-CodeQL is not a required check. The two Swift scopes upload under different categories, so a
-"core" run never closes an alert only "full" can see.
+CodeQL is not a required check.
 
 ## Workflow security
 
