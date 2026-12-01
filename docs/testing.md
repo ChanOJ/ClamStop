@@ -98,8 +98,8 @@ CodeQL is not a required check. The two Swift scopes upload under different cate
 
 ## GitHub settings (2026-12-01)
 
-- Ruleset `main`: pull request required, check **Build, test, package** required, no force push
-  or deletion, no bypass. Ruleset "release tags": `v*` tags cannot be moved or deleted. Releases
+- Ruleset `main`: pull request required (squash merge only, also in the repository settings),
+  check **Build, test, package** required, no force push or deletion, no bypass. Ruleset "release tags": `v*` tags cannot be moved or deleted. Releases
   are immutable.
 - Secret scanning with push protection, Dependabot alerts and security updates, private
   vulnerability reporting ([SECURITY.md](../SECURITY.md)), CodeQL advanced setup.
