@@ -178,12 +178,23 @@ extension AppModel {
         if states != agentHookStates { agentHookStates = states }
     }
 
+    /// Only an installed copy changes the agents' hooks on its own.
+    private var mayChangeAgentHooksAlone: Bool {
+        let bundle = Bundle.main.bundleURL
+        return bundle.pathExtension == "app"
+            && AgentHookTarget.mayRepointHooks(toAppAt: bundle.path, home: NSHomeDirectory())
+    }
+
+    /// At launch: hooks taken out while the app's file was replaced (`--suspend-agent-hooks`).
+    func restoreSuspendedAgentHooks() {
+        guard mayChangeAgentHooksAlone else { return }
+        if AgentHookInstaller.restoreSuspended().contains(.codex) { setHeardFromCodex(false) }
+    }
+
     /// Hooks pointing to another copy of ClamStop (the app moved or was replaced): fix them,
     /// from an installed copy only. Elsewhere, the settings window still offers to install.
     func updateOutdatedAgentHooks() {
-        let bundle = Bundle.main.bundleURL
-        guard bundle.pathExtension == "app",
-              AgentHookTarget.mayRepointHooks(toAppAt: bundle.path, home: NSHomeDirectory()) else { return }
+        guard mayChangeAgentHooksAlone else { return }
         for target in AgentHookTarget.all where AgentHookInstaller.state(target) == .outdated {
             try? AgentHookInstaller.install(target)
             if target.agent == .codex { setHeardFromCodex(false) }
@@ -223,6 +234,7 @@ extension AppModel {
     /// Add ClamStop's hook to every agent found on this Mac, or remove it from every agent.
     func setAgentHooks(installed: Bool) {
         guard !Self.previewSettings else { return }
+        AgentHookSuspension.forget(in: .standard)
         var failure: Error?
         // One agent's unreadable settings do not stop the others.
         for target in AgentHookTarget.all {

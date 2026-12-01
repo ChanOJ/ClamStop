@@ -134,6 +134,17 @@ plugged in" chosen, and some audio playing (Music).
 
   **Due at the next release candidate.** Seen on 2026-12-01 (Kiro CLI 3.8.0) with a test hook: the
   events of steps 2 to 5. Never run with ClamStop's own hook; step 6 never run.
+- **Hooks around a Homebrew removal** (`AgentHookSuspension`, `Main.swift` or the cask changed;
+  installed copy, hooks of at least one agent). Claude does it all; the app restarts, which ends a
+  Stay Awake session.
+  1. Quit ClamStop, then run `/Applications/ClamStop.app/Contents/MacOS/ClamStop
+     --suspend-agent-hooks`: it ends at once with status 0, shows nothing, no hook command left in
+     the agents' files, no backup left, other settings unchanged.
+  2. Open ClamStop: the hooks are back, the Codex row shows its warning, the menu bar icon is there.
+  3. With the cask: `brew reinstall --cask clamstop` leaves the hooks installed once the app runs;
+     `brew uninstall --cask clamstop` leaves none.
+
+  **Due at the next release candidate.** Never run on a real installation.
 - **Accounts** (XPC callers changed): a second account (fast user switching) reads the status but
   cannot change settings.
 - **Menu bar icon hidden** (changed): turn "Show in the menu bar" off, open the app again from

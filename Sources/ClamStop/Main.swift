@@ -3,7 +3,7 @@ import ClamStopShared
 
 /// Entry point. `ClamStop --agent-hook <agent> [event]` is the command written into the AI
 /// agents' hook settings: it forwards the hook event to the daemon and exits, without starting
-/// the app.
+/// the app. `--suspend-agent-hooks` takes those hooks out (`AgentHookSuspension`) and exits too.
 @main
 enum Main {
     static func main() {
@@ -13,6 +13,10 @@ enum Main {
             let agent = i + 1 < args.count ? AgentKind(rawValue: args[i + 1]) : nil
             AgentHook.run(agent: agent ?? .claude, event: i + 2 < args.count ? args[i + 2] : nil)
             exit(0)  // never fail or block the agent
+        }
+        // Run by the Homebrew cask before it removes or replaces the app: no window, no menu bar.
+        if args.contains("--suspend-agent-hooks") {
+            exit(AgentHookInstaller.suspend() ? 0 : 1)
         }
         #endif
         guard isDevelopmentRun else {
