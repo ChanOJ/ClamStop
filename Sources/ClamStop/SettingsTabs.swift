@@ -318,17 +318,20 @@ struct SessionUntilView: View {
 }
 
 /// The icon of the agent's app when it is installed (Claude, Cursor, Codex, Antigravity), read
-/// from the app itself; a terminal for command-line agents.
+/// from the app itself; a terminal for command-line agents. Codex is part of the ChatGPT app,
+/// which ships a Codex icon next to its own (seen in 26.1120, 2026-12-01).
 private struct AgentIcon: View {
     let agent: AgentKind
 
     private static let appNames: [AgentKind: String] = [
-        .claude: "Claude", .cursor: "Cursor", .codex: "Codex", .antigravity: "Antigravity",
+        .claude: "Claude", .cursor: "Cursor", .antigravity: "Antigravity",
     ]
+    /// Found by identifier: the app that holds Codex is not named after it.
+    private static let codexBundleID = "com.openai.codex"
 
     var body: some View {
-        if let path = Self.appPath(agent) {
-            Image(nsImage: NSWorkspace.shared.icon(forFile: path))
+        if let image = Self.image(agent) {
+            Image(nsImage: image)
                 .resizable()
         } else {
             Image(systemName: "terminal")
@@ -336,7 +339,18 @@ private struct AgentIcon: View {
         }
     }
 
+    private static func image(_ agent: AgentKind) -> NSImage? {
+        guard let path = appPath(agent) else { return nil }
+        if agent == .codex, let icon = NSImage(contentsOfFile: path + "/Contents/Resources/icon-codex-light.png") {
+            return icon
+        }
+        return NSWorkspace.shared.icon(forFile: path)
+    }
+
     private static func appPath(_ agent: AgentKind) -> String? {
+        if agent == .codex {
+            return NSWorkspace.shared.urlForApplication(withBundleIdentifier: codexBundleID)?.path
+        }
         guard let name = appNames[agent] else { return nil }
         let roots = ["/Applications", NSHomeDirectory() + "/Applications"]
         return roots.map { "\($0)/\(name).app" }.first { FileManager.default.fileExists(atPath: $0) }
