@@ -5,6 +5,9 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
 
 ## How it works
 
+- `scripts/build-app.sh` embeds `Sparkle.framework` in `Contents/Frameworks` (and adds the rpath)
+  and signs its helpers from the inside out.
+
 - Each `v*` tag runs `release.yml`. After notarization, `scripts/make-appcast.sh` signs the DMG
   with the EdDSA private key (secret `SPARKLE_ED_PRIVATE_KEY`), writes `appcast.xml` and signs
   that file too; it is uploaded with the DMG to the GitHub Release. Do not edit it afterwards.

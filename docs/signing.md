@@ -175,6 +175,13 @@ or deleted, nor a published release be changed: after a mistake, release the nex
    spctl --assess --type execute --verbose=2 /Applications/ClamStop.app
    ```
 
+Verified on 2026-11-28 with the first signed release: `spctl` and `stapler` accept the downloaded
+DMG and app, every executable has the hardened runtime, and the appcast's EdDSA signature matches
+the public key. Installed from a browser download over an ad-hoc build: no Gatekeeper warning;
+the old daemon, still in memory, accepted the new app until `--reinstall-service`; then one
+switch, "not responding" until the app registered the service again by itself (about 45 s in
+all), and the new daemon requires the Team ID.
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |
