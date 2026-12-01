@@ -4,9 +4,9 @@ Validated on 2026-12-01. The single source for every public text about ClamStop:
 first, then every surface that uses it (section 10). English is the source; French is the
 reference translation. Other languages follow [localization.md](localization.md).
 
-Not applied everywhere yet (2026-12-01). Aligned: the website, the README, the app's texts, and
-the App Store subtitle and promotional text. To do: GitHub description and topics, Homebrew tap,
-mach73.eu, the App Store description and keywords (with 1.0.1). Remove this paragraph once every
+Not applied everywhere yet (2026-12-01). Aligned: the website, the README, the app's texts, the
+GitHub description and topics, the Homebrew tap, and the App Store subtitle and promotional text.
+To do: mach73.eu, and the App Store description and keywords (with 1.0.1). Remove this paragraph once every
 surface of section 10 is aligned.
 
 ## 0. Positioning
@@ -58,10 +58,11 @@ closes, 3. spare the battery and stay safe.
 
 ## 4. Short descriptions
 
-**One line** (80 characters at most: Homebrew, directories, lists):
+**One line** (80 characters at most: Homebrew, directories, lists; "MacBook", as Homebrew
+refuses "Mac" in a cask description):
 
-- EN: `Keep a Mac awake while work runs, and put it to sleep afterwards`
-- FR: `Garde un Mac allumé pendant le travail, puis le met en veille`
+- EN: `Keep a MacBook awake while work runs, and put it to sleep afterwards`
+- FR: `Garde un MacBook allumé pendant le travail, puis le met en veille`
 
 **Two lines** (160 characters at most: meta description, GitHub description, link previews):
 
