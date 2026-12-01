@@ -92,10 +92,15 @@ ClamStop wake (`pmset -g`, `pmset -g sched`). Quitting the app to install ends a
 
 `main` takes pull requests only, with the check "Build, test, package" required (ruleset without
 bypass); changes that cannot affect the app skip it (reported as skipped, which passes). Which
-check runs when, and the GitHub settings: `docs/testing.md`. Auto-merge is disabled and desktop
-sessions must not poll CI: after opening a pull request, read its status once, then merge (squash)
-when the user asks again and the check is green; sync `~/Code/ClamStop` (`git pull --ff-only`) and
-start the next branch from `origin/main`.
+check runs when, and the GitHub settings: `docs/testing.md`. Squash merge only; auto-merge is
+allowed (since 2026-12-01). Desktop sessions never poll or watch CI:
+
+- "Pousse": push, open the pull request, give its link; no auto-merge.
+- "Pousse et merge": also `gh pr merge <n> --auto --squash`, read its status once, and once it is
+  merged sync `~/Code/ClamStop` (`git pull --ff-only`).
+- Stacked pull requests: auto-merge one at a time, in order, each after rebasing it on `main`.
+
+Start the next branch from `origin/main`.
 
 ## Releases
 
