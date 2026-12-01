@@ -14,18 +14,17 @@ connected. Open the lid or press a key to wake it.
 After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it
 stops drawing power, which spares the battery. Waking up then takes a few seconds longer.
 
-Work in progress. Requires macOS 14 Sonoma or later (Apple silicon or Intel).
+Requires macOS 14 Sonoma or later (Apple silicon or Intel).
 
 Website: <https://chanoj.github.io/ClamStop/>.
 
 ## Settings
 
-Everything is free. The settings window has six tabs (⌘ with the keys 1 to 6 of the top row, on any keyboard layout):
+Everything is free. The settings window has seven tabs (⌘ with the keys 1 to 7 of the top row, on any keyboard layout):
 
 - **General**: what happens when you close the lid (sleep, or do what macOS does), the
   hibernation delay (immediately, after 5 minutes to 4 hours, or never), different settings on
-  battery (sleep or not, and another delay), the menu bar icon,
-  opening at login, and the background service.
+  battery (sleep or not, and another delay), and the menu bar icon.
 - **Stay Awake**: whether the screens sleep during Stay Awake; stay awake, even with the lid
   closed, while AI agents work (install or remove the AI agent hooks, see [AI agents](#ai-agents)), or
   while chosen apps and commands work, see [Apps that work](#apps-that-work).
@@ -37,11 +36,13 @@ Everything is free. The settings window has six tabs (⌘ with the keys 1 to 6 o
 - **Safety**: guards that end staying awake with the lid closed: heat, power adapter unplugged
   (on by default), longest time (no limit by default), battery below a level (20 % by default, can
   be disabled; it also ends Stay Awake from the menu with the lid open). With the lid open, AI
-  agents and watched apps keep the Mac awake whatever these guards say. Also: lock the screen when the lid closes (off by default). An option hibernates at once on battery below a level, when the lid closes or while
+  agents and watched apps keep the Mac awake whatever these guards say. Also: lock the screen when the Mac sleeps, or when the lid closes (both off by default). An option hibernates at once on battery below a level, when the lid closes or while
   the Mac stays awake with the lid closed.
 - **Diagnostics**: the [health check](#health-check-and-problem-reports),
   [what keeps the Mac awake](#what-keeps-my-mac-awake), the [sleep journal](#sleep-journal) and
   problem reports.
+- **App**: opening at login, the language, the keyboard shortcuts, updates and the background
+  service.
 - **About**: version, links and credits.
 
 ### Screens
@@ -97,7 +98,7 @@ Turn on **Open at login** so that it starts with your Mac.
 ClamStop sends a notification when a Stay Awake session ends on its own, when a Safety guard
 puts the Mac to sleep (shown when it wakes), and when the background service needs your
 approval; turn them off in System Settings > Notifications. The menu
-also has **Sleep Now** and **Hibernate Now**, also from any app with ⌃⌘S and ⇧⌃⌘S (General:
+also has **Sleep Now** and **Hibernate Now**, also from any app with ⌃⌘S and ⇧⌃⌘S (App tab:
 Keyboard shortcuts, on by default). While the Mac sleeps with
 hibernation planned, ClamStop pauses audio and video and resumes them on wake, so the short
 wake before hibernation stays silent.

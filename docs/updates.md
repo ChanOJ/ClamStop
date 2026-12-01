@@ -23,8 +23,8 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
   differs makes it restore normal sleep and exit, and launchd (`KeepAlive`) starts the new one.
   Ad-hoc builds keep the old daemon (see the README, "Updating an unsigned build"). The v0.1.0
   daemon has no takeover: after that update the health check shows "The background service is
-  from another version of ClamStop" until the Mac restarts. Not yet verified between two signed
-  builds.
+  from another version of ClamStop" until the Mac restarts. The takeover was
+  verified between two signed builds on 2026-11-29 (rc.2 -> rc.3).
 - Settings: "Automatically check for updates" (Sparkle asks once, at the second launch) and
   "Check for Updates…", also in the menu. Background checks never pop up a window: the menu shows
   "Update Available…" instead (Sparkle's gentle reminders). Sparkle sends no system profile.

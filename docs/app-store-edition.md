@@ -61,7 +61,7 @@ edition's release workflow, which waits for approval.
 
 | Step | Command Line Tools alone? |
 |---|---|
-| Build, sign, package (`swift`, `codesign`, `productbuild`) | Yes (checked 2026-11-29, ad-hoc; not yet with the distribution certificates) |
+| Build, sign, package (`swift`, `codesign`, `productbuild`) | Yes (checked 2026-11-29 ad-hoc; 2026-11-30 with the distribution certificates, in CI) |
 | Upload from a Mac | `altool` is **not** in the Command Line Tools (checked). Apple's Transporter app (free, Mac App Store) uploads a `.pkg` without Xcode |
 | Upload from CI | `altool`, with the Xcode of the GitHub runner |
 
@@ -130,8 +130,8 @@ in Proton Pass; commit none.
 
 ### 0. Before App Store Connect
 
-1. Web pages (in `site/` since 2026-11-30, PR 82; online once the site is published, by the
-   release or by hand): `https://chanoj.github.io/ClamStop/privacy/` (privacy policy, the app
+1. Web pages (in `site/`, online since 2026-11-30; published at each final release or by
+   hand): `https://chanoj.github.io/ClamStop/privacy/` (privacy policy, the app
    links to it: no data collected, no network use, e-mail reports sent by the user only) and
    `https://chanoj.github.io/ClamStop/help/` (ClamStop Lite help with a contact address: the
    support URL). Neither links to a download or donation page. Check that both answer before
@@ -250,6 +250,17 @@ To check the uploaded build as installed by Apple's tools:
 3. By hand in App Store Connect: **App Review Information** (contact, **Sign-in required** off,
    the notes below), a last look at every language, then **Add for Review** and **Submit for
    Review**. Marketing URL stays empty (the home page offers the full edition and donations).
+
+### 7. After approval
+
+1. App Store Connect: release the version (manual release).
+2. Set `APP_STORE_URL` in `site/src/build.py` to the product page (a placeholder leading to the
+   App Store's home until then), run `python3 site/src/build.py`, merge, then **Actions > Pages >
+   Run workflow** on `main`.
+3. Mention ClamStop Lite and its link on the publisher's site (repository `ChanOJ/mach73.eu`).
+
+A refusal is answered in **App Review** (see [App Review risks](#app-review-risks)); then upload a
+new build and run **App Store page** with its number.
 
 ## Review notes
 
