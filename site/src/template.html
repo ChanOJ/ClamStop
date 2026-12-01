@@ -61,6 +61,7 @@
           <h1 class="title current">{{hero.title}}</h1>
           <p class="title" aria-hidden="true">{{hero.title.agents}}</p>
           <p class="title" aria-hidden="true">{{hero.title.video}}</p>
+          <p class="title" aria-hidden="true">{{hero.title.lid}}</p>
           <p class="title" aria-hidden="true">{{hero.title.battery}}</p>
         </div>
         <p class="lead">{{hero.lead}}</p>
@@ -76,9 +77,9 @@
     <section id="why" class="why wrap" aria-labelledby="why-title">
       <div class="text">
         <h2 id="why-title">{{why.title}}</h2>
-        <p>{{why.problem}}</p>
-        <p>{{why.solution}}</p>
-        <p>{{why.hibernation}}</p>
+        <p>{{why.awake}}</p>
+        <p>{{why.sleep}}</p>
+        <p>{{why.battery}}</p>
       </div>
       {{@shot_settings}}
     </section>
@@ -86,11 +87,11 @@
     <section id="features" class="wrap" aria-labelledby="features-title">
       <h2 id="features-title">{{features.title}}</h2>
       <ul class="cards">
-        <li><h3>{{features.clamshell.title}}</h3><p>{{features.clamshell.text}}</p></li>
-        <li><h3>{{features.hibernate.title}}</h3><p>{{features.hibernate.text}}</p></li>
         <li><h3>{{features.awake.title}}</h3><p>{{features.awake.text}}</p></li>
         <li><h3>{{features.agents.title}}</h3><p>{{features.agents.text}}</p></li>
+        <li><h3>{{features.clamshell.title}}</h3><p>{{features.clamshell.text}}</p></li>
         <li><h3>{{features.rules.title}}</h3><p>{{features.rules.text}}</p></li>
+        <li><h3>{{features.hibernate.title}}</h3><p>{{features.hibernate.text}}</p></li>
         <li><h3>{{features.safety.title}}</h3><p>{{features.safety.text}}</p></li>
         <li><h3>{{features.journal.title}}</h3><p>{{features.journal.text}}</p></li>
         <li><h3>{{features.menu.title}}</h3><p>{{features.menu.text}}</p></li>
@@ -106,10 +107,10 @@
           <h3>ClamStop</h3>
           <p>{{editions.full.text}}</p>
           <ul>
-            <li>{{editions.sleep}}</li>
-            <li>{{editions.full.hibernation}}</li>
             <li>{{editions.full.awake}}</li>
             <li>{{editions.full.agents}}</li>
+            <li>{{editions.sleep}}</li>
+            <li>{{editions.full.hibernation}}</li>
             <li>{{editions.full.source}}</li>
           </ul>
           <p class="actions"><a class="button primary" href="{{@download}}">{{hero.download}}</a></p>
@@ -118,9 +119,9 @@
           <h3>ClamStop Lite</h3>
           <p>{{editions.lite.text}}</p>
           <ul>
-            <li>{{editions.sleep}}</li>
             <li>{{editions.lite.features}}</li>
             <li>{{editions.lite.awake}}</li>
+            <li>{{editions.sleep}}</li>
             <li>{{editions.lite.without}}</li>
             <li>{{editions.lite.store}}</li>
           </ul>
@@ -170,6 +171,10 @@
 
     <section id="faq" class="wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">{{faq.title}}</h2>
+      <details>
+        <summary>{{faq.lid.q}}</summary>
+        <p>{{faq.lid.a}}</p>
+      </details>
       <details>
         <summary>{{faq.clamshell.q}}</summary>
         <p>{{faq.clamshell.a}}</p>

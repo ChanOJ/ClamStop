@@ -71,8 +71,8 @@ Flags: `--preview-settings --tab general`
 Flags: `--preview-settings --tab general --show-help`
 
 - **L-LID-1** MUST: window title "ClamStop Lite"; heading "Why ClamStop Lite?"; two paragraphs:
-  clamshell mode since macOS 26 Tahoe, and ClamStop Lite always sleeps the Mac.
-- **L-LID-2** MUST NOT: the hibernation paragraph.
+  clamshell mode with no option in System Settings, and ClamStop Lite can put the Mac to sleep.
+- **L-LID-2** MUST NOT: the hibernation paragraph; a mention of a macOS version.
 
 ## Stay Awake tab
 

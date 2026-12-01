@@ -1,18 +1,20 @@
 # ClamStop
 
-macOS menu bar app that puts a MacBook to sleep when its lid closes, even in clamshell mode,
-then hibernates it after a configurable delay.
+<!-- The lead and the summary of docs/brand.md (sections 3 and 5): change them there first. -->
+Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave
+long tasks running.
 
-<!-- Keep the next three paragraphs identical to the in-app help (LidHelpView in
-     Sources/ClamStop/SettingsView.swift). -->
-When a MacBook is connected to an external display, macOS keeps it awake after the lid closes
-(clamshell mode). Since macOS 26 Tahoe, there is no longer a setting to turn this off.
+Keep your Mac awake while there is work to do: from the menu bar, for a set time or until a time
+of day, or while AI agents, chosen apps or commands work. With the lid closed, it goes to sleep
+once they are done.
 
-With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is
-connected. Open the lid or press a key to wake it.
+With nothing to wait for, closing the lid can put the Mac to sleep, even with an external
+display plugged in. Rules can decide otherwise, according to the power adapter, the screen and
+the time.
 
-After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it
-stops drawing power, which spares the battery. Waking up then takes a few seconds longer.
+After the delay you choose, a sleeping Mac can hibernate and stop drawing power, which spares
+the battery. With the lid closed, safety guards watch the heat, the power adapter and the
+battery.
 
 Requires macOS 14 Sonoma or later (Apple silicon or Intel). Free, with every feature.
 
@@ -154,11 +156,10 @@ How it works:
   power adapter, and sleeps when it gets hot. On battery (guard turned off), it sleeps below 20 %.
   With the lid open, agents keep it from sleeping when idle, on battery too.
 
-Only Claude Code has been tested with ClamStop. The other agents follow the hook formats they
-document (read on 2026-12-01); Codex, Mistral Vibe and Kiro CLI were also observed with a test
-hook. Cursor became Grok Build on 2026-11-30: by its documentation the app still reads
-`~/.cursor/hooks.json`; its new `grok` terminal app is not supported. Whether the Cursor command
-line tool (`cursor-agent`) runs the same hooks as the app is not documented.
+The hooks follow the formats each agent documents (read on 2026-12-01). Cursor became Grok Build
+on 2026-11-30: by its documentation the app still reads `~/.cursor/hooks.json`; its new `grok`
+terminal app is not supported. Whether the Cursor command line tool (`cursor-agent`) runs the same
+hooks as the app is not documented.
 
 ### Apps that work
 

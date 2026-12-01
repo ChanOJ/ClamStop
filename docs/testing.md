@@ -50,10 +50,6 @@ scripts/test.sh --enable-code-coverage
 xcrun llvm-cov report .build/debug/ClamStopTests.xctest/Contents/MacOS/ClamStopTests -instr-profile .build/debug/codecov/default.profdata -ignore-filename-regex='Tests/|\.build/'
 ```
 
-`HelpTextSyncTests` checks that the opening of `README.md` matches the in-app help (`LidHelpView`).
-A pull request that changes only `README.md` skips the tests, so `ci.yml` runs the same check in
-Python (`.github/readme-help-sync.py`).
-
 ## CI build (`ci.yml`)
 
 The required check **Build, test, package** (do not rename it: the `main` ruleset names it) runs

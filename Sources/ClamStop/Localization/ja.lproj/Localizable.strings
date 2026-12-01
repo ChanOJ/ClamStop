@@ -41,7 +41,7 @@
 "After 1 hour asleep, it stops using the battery completely (hibernation)." = "スリープから1時間後、バッテリーをまったく使わなくなります（ハイバネーション）。";
 "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used." = "4時間以上スリープすると、スリープした時間と使ったバッテリーを通知でお知らせします。";
 "After that, your Mac can sleep again." = "このあと、Macは再びスリープできるようになります。";
-"After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "選んだ時間が過ぎると、Macはハイバネーションに入ります。メモリの内容がディスクに保存され、電力を消費しなくなるため、バッテリーを節約できます。そのぶん、復帰には数秒長くかかります。";
+"After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "選んだ時間が過ぎると、Macをハイバネーションに移行させることができます。メモリの内容がディスクに保存され、電力を消費しなくなるため、バッテリーを節約できます。そのぶん、復帰には数秒長くかかります。";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "この時間スリープすると、Macはメモリの内容をディスクに保存し、バッテリーをまったく使わなくなります（ハイバネーション）。";
 "Allow ClamStop in System Settings" = "システム設定でClamStopを許可";
 /* System Settings pane name in Japanese (機能拡張, not 拡張機能). */
@@ -387,7 +387,7 @@
 "What keeps my Mac awake?" = "Macのスリープを妨げているもの";
 "What should happen when you close the lid?" = "ふたを閉じたとき、どうしますか？";
 "When I close the lid" = "ふたを閉じたら";
-"When a MacBook is connected to an external display, macOS keeps it awake after the lid closes (clamshell mode). Since macOS 26 Tahoe, there is no longer a setting to turn this off." = "MacBookに外部ディスプレイを接続していると、macOSはふたを閉じてもスリープしません（クラムシェルモード）。macOS 26 Tahoe以降、これをオフにする設定はなくなりました。";
+"When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "MacBookを電源と外部ディスプレイに接続していると、macOSはふたを閉じてもスリープしません（クラムシェルモード）。システム設定には、これをオフにする項目はありません。";
 "When all of these are true" = "次のすべてを満たす場合";
 "When no rule matches, the settings of the General tab apply." = "一致するルールがないときは、“一般”タブの設定が適用されます。";
 "When the lid closed and opened, when your Mac slept and woke, and the battery used. Kept for 30 days, on this Mac only." = "ふたの開閉、Macのスリープと復帰の時刻と、使ったバッテリー。30日間、このMacにのみ保存されます。";
@@ -407,7 +407,7 @@
 "While your chosen apps work, it stays awake." = "選んだアプリの作業中は、スリープしません。";
 "Why ClamStop?" = "ClamStopを使う理由";
 "Widgets and app extensions" = "ウィジェットとアプリの機能拡張";
-"With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it." = "ClamStopを使うと、何も接続していないときと同じように、ふたを閉じれば必ずMacがスリープします。復帰するには、ふたを開けるかキーを押します。";
+"ClamStop can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it." = "ClamStopを使うと、何も接続していないときと同じように、ふたを閉じたらMacをスリープさせることができます。復帰するには、ふたを開けるかキーを押します。";
 "With an external screen" = "外部ディスプレイあり";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "ふたを閉じた状態でMacが非常に熱くなると、冷ますためにスリープします。";
 "With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "ふたを閉じている場合は、“安全”タブの保護機能が適用されます: バッテリー残量低下、高温、電源アダプタの取り外し、最長時間。";

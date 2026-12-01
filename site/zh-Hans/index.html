@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>ClamStop：合上盖子，MacBook 即进入睡眠</title>
-  <meta name="description" content="免费开源的 macOS 菜单栏 App：合上盖子，MacBook 即进入睡眠，连接外接显示器使用合盖模式（clamshell）时也一样，之后还会休眠。">
+  <title>ClamStop：MacBook 保持唤醒还是进入睡眠，由你决定</title>
+  <meta name="description" content="免费开源的 Mac 菜单栏 App：有工作时让 MacBook 保持唤醒，合盖时可让它进入睡眠，还可休眠以节省电池。">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1222">
@@ -23,19 +23,19 @@
   <meta property="og:site_name" content="ClamStop">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://chanoj.github.io/ClamStop/zh-Hans/">
-  <meta property="og:title" content="ClamStop：合上盖子，MacBook 即进入睡眠">
-  <meta property="og:description" content="免费开源的 macOS 菜单栏 App：合上盖子，MacBook 即进入睡眠，连接外接显示器使用合盖模式（clamshell）时也一样，之后还会休眠。">
+  <meta property="og:title" content="ClamStop：MacBook 保持唤醒还是进入睡眠，由你决定">
+  <meta property="og:description" content="免费开源的 Mac 菜单栏 App：有工作时让 MacBook 保持唤醒，合盖时可让它进入睡眠，还可休眠以节省电池。">
   <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-zh-Hans.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ClamStop：合上盖子，Mac 即进入睡眠。">
+  <meta property="og:image:alt" content="ClamStop：有工作时保持唤醒，完成后进入睡眠。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png">
   <link rel="apple-touch-icon" href="../img/icon-256.png">
   <link rel="stylesheet" href="../style.css">
   <script src="../site.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "免费开源的 macOS 菜单栏 App：合上盖子，MacBook 即进入睡眠，连接外接显示器使用合盖模式（clamshell）时也一样，之后还会休眠。", "url": "https://chanoj.github.io/ClamStop/zh-Hans/", "inLanguage": "zh-Hans", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-zh-Hans-light.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "免费开源的 Mac 菜单栏 App：有工作时让 MacBook 保持唤醒，合盖时可让它进入睡眠，还可休眠以节省电池。", "url": "https://chanoj.github.io/ClamStop/zh-Hans/", "inLanguage": "zh-Hans", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-zh-Hans-light.png"}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -64,9 +64,10 @@
       <div>
         <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
         <div class="rotator">
-          <h1 class="title current">合上盖子，Mac 即进入睡眠。</h1>
+          <h1 class="title current">有工作时保持唤醒，完成后进入睡眠。</h1>
           <p class="title" aria-hidden="true">合上盖子，AI 代理继续工作。</p>
           <p class="title" aria-hidden="true">导出视频，完成后 Mac 自动睡眠。</p>
+          <p class="title" aria-hidden="true">合上盖子，Mac 即进入睡眠。</p>
           <p class="title" aria-hidden="true">收起来放几天，电量依然充足。</p>
         </div>
         <p class="lead">精细调整 MacBook 在合盖、连接外部显示器或让耗时任务持续运行时的睡眠方式。</p>
@@ -82,9 +83,9 @@
     <section id="why" class="why wrap" aria-labelledby="why-title">
       <div class="text">
         <h2 id="why-title">为什么用 ClamStop？</h2>
-        <p>MacBook 连接外接显示器时，合盖后 macOS 仍让它保持唤醒（合盖模式）。自 macOS 26 Tahoe 起，已没有设置可以关闭此行为。</p>
-        <p>使用 ClamStop 后，合盖总会让 Mac 进入睡眠，就像未连接任何设备时一样。开盖或按任意键即可唤醒。</p>
-        <p>超过所选时间后，Mac 会进入休眠：内存内容存储到磁盘，不再耗电，从而节省电池。唤醒时会多花几秒钟。</p>
+        <p>有工作要做时，让 Mac 保持唤醒：从菜单栏设定时长或截止时间，或在 AI 代理、所选 App 或命令工作时保持唤醒。合盖状态下，全部完成后 Mac 进入睡眠。</p>
+        <p>没有要等待的任务时，合盖即可让 Mac 进入睡眠，即使连接着外接显示器。也可以通过规则，按电源适配器、显示器和时间选择其他行为。</p>
+        <p>超过所选时间后，睡眠中的 Mac 可进入休眠，不再耗电，从而节省电池。合盖时，保护措施会监控发热、电源适配器和电池。</p>
       </div>
       <figure class="shot shot-settings">
   <picture>
@@ -98,11 +99,11 @@
     <section id="features" class="wrap" aria-labelledby="features-title">
       <h2 id="features-title">功能示例</h2>
       <ul class="cards">
-        <li><h3>连接显示器也能睡眠</h3><p>无论连接了什么设备，即使正在播放音频或某个 App 要求保持唤醒，合盖都会让 Mac 进入睡眠。不会强制退出任何 App。</p></li>
-        <li><h3>延时休眠</h3><p>何时休眠由你决定：立即、睡眠 5 分钟到 4 小时后，或从不休眠；使用电池时还可单独设置。电量低时，ClamStop 也可以让 Mac 立即休眠。</p></li>
         <li><h3>需要时保持唤醒</h3><p>在菜单栏中让 Mac 保持唤醒，合盖时也可以：持续 5 分钟到 8 小时、直到指定时间，或直到你将其关闭。结束前会发出提醒，可延长 30 分钟。</p></li>
-        <li><h3>AI 代理和 App 工作时</h3><p>AI 代理、所选 App 或命令工作时，Mac 可保持唤醒，完成后进入睡眠。提供适用于 Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI、Mistral Vibe 和 Kiro CLI 的钩子；目前仅测试过 Claude Code。</p></li>
+        <li><h3>AI 代理和 App 工作时</h3><p>AI 代理、所选 App 或命令工作时，Mac 可保持唤醒，完成后进入睡眠。提供适用于 Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI、Mistral Vibe 和 Kiro CLI 的钩子。</p></li>
+        <li><h3>连接显示器也能睡眠</h3><p>无论连接了什么设备，即使正在播放音频或某个 App 要求保持唤醒，合盖都可以让 Mac 进入睡眠。不会强制退出任何 App。</p></li>
         <li><h3>规则</h3><p>根据电源适配器、外接显示器、时间和星期，决定合盖时睡眠、保持唤醒还是按 macOS 默认行为处理。</p></li>
+        <li><h3>延时休眠</h3><p>何时休眠由你决定：立即、睡眠 5 分钟到 4 小时后，或从不休眠；使用电池时还可单独设置。电量低时，ClamStop 也可以让 Mac 立即休眠。</p></li>
         <li><h3>保护措施</h3><p>合盖时，如果 Mac 温度很高或电量不足（默认低于 20%），就会停止保持唤醒。你还可以要求连接电源适配器、设定最长时间，或在合盖或 Mac 睡眠时锁定屏幕。</p></li>
         <li><h3>了解发生了什么</h3><p>睡眠日志显示 Mac 何时睡眠、何时以及为何唤醒、用了多少电量；长时间睡眠后还可收到睡眠报告。还能查看是什么在阻止 Mac 睡眠，以及哪些问题可能导致 ClamStop 无法工作。</p></li>
         <li><h3>随手可用</h3><p>在菜单中选择“立即睡眠”和“立即休眠”（会先确认），或在任何 App 中按 ⌃⌘S 和 ⇧⌃⌘S。可选择菜单栏图标或将其隐藏。支持简体中文、英语、德语、西班牙语、法语和日语。</p></li>
@@ -118,10 +119,10 @@
           <h3>ClamStop</h3>
           <p>完整版 App，从 GitHub 下载。</p>
           <ul>
-            <li>合盖即睡眠，包括合盖模式</li>
-            <li>延时休眠，节省电池</li>
             <li>合盖保持唤醒，使用电池时也可以</li>
             <li>AI 代理和所选 App 工作时保持唤醒</li>
+            <li>合盖即睡眠，包括合盖模式</li>
+            <li>延时休眠，节省电池</li>
             <li>开源（MIT），内置更新功能</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">下载 ClamStop</a></p>
@@ -130,9 +131,9 @@
           <h3>ClamStop Lite</h3>
           <p>核心功能，从 Mac App Store 获取。</p>
           <ul>
-            <li>合盖即睡眠，包括合盖模式</li>
             <li>保持唤醒、规则、保护措施和睡眠日志</li>
             <li>合盖时仅在连接电源适配器和外接显示器的情况下保持唤醒</li>
+            <li>合盖即睡眠，包括合盖模式</li>
             <li>无休眠、AI 代理和 App 监视功能</li>
             <li>通过 App Store 安装和更新</li>
           </ul>
@@ -182,6 +183,10 @@
 
     <section id="faq" class="wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">常见问题</h2>
+      <details>
+        <summary>为什么合盖后我的 MacBook 仍保持唤醒？</summary>
+        <p>MacBook 连接电源和外接显示器时，合盖后 macOS 仍让它保持唤醒（合盖模式）。系统设置中没有关闭此行为的选项。ClamStop 可以让 Mac 在合盖时进入睡眠。</p>
+      </details>
       <details>
         <summary>如果我想合盖工作怎么办？</summary>
         <p>在 ClamStop 菜单中选择“保持唤醒”并设定所需时长；也可以针对办公桌上的使用场景添加规则（首次启动助理提供“连接显示器时保持唤醒”选项），或在设置中将“合盖时”设为“按 macOS 默认行为”。</p>

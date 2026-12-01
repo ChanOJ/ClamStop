@@ -24,7 +24,7 @@ every language are in `CLAUDE.md` ("Localization").
 | Sleep | Veille, mettre en veille | |
 | Sleep Now | Suspendre l'activité | Mettre en veille (to check against the Apple menu: "Suspendre d'activité"?) |
 | Hibernate | Hibernation | |
-| Stay awake | Rester / maintenir en éveil | éveillé (agrees in gender) |
+| Stay awake | Rester / maintenir en éveil in the app's interface; allumé in marketing texts (`brand.md`) | éveillé (agrees in gender) |
 | Lid | Capot | |
 | On power adapter | Sur secteur | |
 | Login Items & Extensions | Ouverture et extensions | Éléments de démarrage |
