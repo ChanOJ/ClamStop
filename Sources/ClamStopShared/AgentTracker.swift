@@ -15,6 +15,7 @@ public enum AgentKind: String, Codable, Sendable, CaseIterable {
     case cursor
     case copilot
     case vibe
+    case kiro
 
     public var displayName: String {
         switch self {
@@ -25,6 +26,7 @@ public enum AgentKind: String, Codable, Sendable, CaseIterable {
         case .cursor: "Cursor"
         case .copilot: "GitHub Copilot CLI"
         case .vibe: "Mistral Vibe"
+        case .kiro: "Kiro CLI"
         }
     }
 }
@@ -70,9 +72,11 @@ public struct AgentHookMessage: Codable, Equatable, Sendable {
         }
         // Antigravity's loop ended while background work goes on: not the end of the task.
         if agent == .antigravity, name == "Stop", object["fullyIdle"] as? Bool == false { return nil }
+        // Kiro reports no model call: a tool that finished shows that the turn goes on.
+        let common = agent == .kiro && name == "PostToolUse" ? "UserPromptSubmit" : commonEventName(name)
         // Vibe's `transcript_path` is a folder, written too rarely to show that work goes on.
         let transcript = agent == .vibe ? nil : text("transcript_path", "transcriptPath")
-        return AgentHookMessage(agent: agent, event: commonEventName(name), sessionID: session,
+        return AgentHookMessage(agent: agent, event: common, sessionID: session,
                                 transcriptPath: transcript)
     }
 
@@ -98,7 +102,7 @@ public struct AgentHookMessage: Codable, Equatable, Sendable {
     /// nil = nothing (Claude Code would add it to the conversation).
     public static func hookReply(agent: AgentKind, event: String?) -> String? {
         switch agent {
-        case .claude, .codex, .vibe: nil
+        case .claude, .codex, .vibe, .kiro: nil  // Kiro adds a hook's output to the conversation
         case .gemini, .copilot: "{}"
         case .cursor: #"{"continue":true}"#  // `beforeSubmitPrompt` can block a prompt
         // `Stop` requires a decision; any value but "continue" lets the agent stop.

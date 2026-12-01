@@ -116,6 +116,7 @@ hook and that backup. An agent installed later gets it with **Install Hooks**.
 | Cursor | `~/.cursor/hooks.json` |
 | GitHub Copilot CLI | `~/.copilot/hooks/clamstop.json` (a file of ClamStop's own) |
 | Mistral Vibe (3.1.3 or later) | `~/.vibe/hooks.toml` (a block between two ClamStop comments) |
+| Kiro CLI (3.0 or later, V3 engine) | `~/.kiro/hooks/clamstop.json` (a file of ClamStop's own) |
 
 Aider has no hook for the start of a task: add it under *Stay awake while these apps work*. OpenCode
 is not supported yet.
@@ -125,8 +126,9 @@ Codex runs a new or changed hook only once you trust it: in the ChatGPT app, ope
 ClamStop does not hear from Codex: its row in the Stay Awake tab shows a warning sign that says so,
 until a first Codex task is reported.
 
-Mistral Vibe says nothing when a task is interrupted (Esc): ClamStop then lets go after 30 minutes
-without any sign of work.
+Mistral Vibe and Kiro CLI say nothing when a task is interrupted (Esc): ClamStop then lets go after
+30 minutes without any sign of work. Kiro's V2 engine, which headless runs (`--no-interactive`) use
+by default, is not supported.
 
 How it works:
 

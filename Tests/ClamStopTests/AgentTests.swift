@@ -66,10 +66,23 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         #expect(child?.transcriptPath == nil)
     }
 
+    @Test func kiroTurns() {
+        func event(_ name: String, _ agent: AgentKind = .kiro) -> String? {
+            parse(#"{"hook_event_name":"\#(name)","session_id":"sess_k"}"#, agent)?.event
+        }
+        #expect(event("UserPromptSubmit") == "UserPromptSubmit")
+        #expect(event("PostToolUse") == "UserPromptSubmit")
+        #expect(event("Stop") == "Stop")
+        #expect(event("SessionEnd") == "SessionEnd")
+        // Elsewhere, a tool's end is not a turn's start.
+        #expect(event("PostToolUse", .claude) == "PostToolUse")
+    }
+
     @Test func repliesLetEachAgentCarryOn() {
         #expect(AgentHookMessage.hookReply(agent: .claude, event: nil) == nil)
         #expect(AgentHookMessage.hookReply(agent: .codex, event: nil) == nil)
         #expect(AgentHookMessage.hookReply(agent: .vibe, event: nil) == nil)
+        #expect(AgentHookMessage.hookReply(agent: .kiro, event: nil) == nil)
         #expect(AgentHookMessage.hookReply(agent: .gemini, event: nil) == "{}")
         #expect(AgentHookMessage.hookReply(agent: .copilot, event: "agentStop") == "{}")
         #expect(AgentHookMessage.hookReply(agent: .cursor, event: nil) == #"{"continue":true}"#)
@@ -142,6 +155,34 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         #expect(target(.claude).command(executable: "/C", event: "Stop") == #""/C" --agent-hook claude"#)
     }
 
+    @Test func kiroFileIsItsOwn() throws {
+        let file = merged(target(.kiro), into: [:])
+        #expect(file["version"] as? String == "v1")
+        let hooks = try #require(file["hooks"] as? [[String: Any]])
+        #expect(hooks.map { $0["trigger"] as? String } == target(.kiro).events)
+        #expect(!target(.kiro).events.contains("PreToolUse"))
+        let other: [String: Any] = ["name": "mine", "trigger": "Stop", "action": ["type": "command", "command": "x"]]
+        let removed = AgentHookSettings.removing(
+            from: merged(target(.kiro), into: ["version": "v1", "hooks": [other]]), layout: .list)
+        #expect(NSDictionary(dictionary: removed).isEqual(to: ["version": "v1", "hooks": [other]]))
+    }
+
+    /// Kiro blocks a prompt whose hook fails: the command must succeed without the app.
+    @Test func kiroCommandSucceedsWithoutTheApp() throws {
+        let command = target(.kiro).command(executable: "/nowhere/ClamStop.app/x", event: "Stop")
+        #expect(command.hasSuffix(" --agent-hook kiro || true"))
+        let shell = Process()
+        shell.executableURL = URL(fileURLWithPath: "/bin/sh")
+        shell.arguments = ["-c", command]
+        let output = Pipe()
+        shell.standardOutput = output
+        shell.standardError = Pipe()
+        try shell.run()
+        shell.waitUntilExit()
+        #expect(shell.terminationStatus == 0)
+        #expect(output.fileHandleForReading.readDataToEndOfFile().isEmpty)
+    }
+
     @Test func geminiAndAntigravityShareAFolder() {
         func found(_ paths: Set<String>) -> [AgentKind] {
             AgentHookTarget.all.filter { $0.isFound(exists: paths.contains) }.map(\.agent)
@@ -164,6 +205,11 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         #expect(ProcessTable.agentKind(ofExecutable: "/x/node", script: "/x/server.js") == nil)
         #expect(ProcessTable.agentKind(ofExecutable: "/x/bin/python3.14", script: "vibe-app-server") == .vibe)
         #expect(ProcessTable.agentKind(ofExecutable: "/x/bin/python3.14", script: "vibe-background") == nil)
+        let kiro = "/Users/a/Library/Application Support/kiro-cli"
+        #expect(ProcessTable.agentKind(ofExecutable: "\(kiro)/node",
+                                       script: "\(kiro)/kas/3.8.0-a/node_modules/@kiro/agent/dist/server/acp-server.js") == .kiro)
+        #expect(ProcessTable.agentKind(ofExecutable: "\(kiro)/bun", script: "\(kiro)/tui/index.js") == nil)
+        #expect(ProcessTable.agentKind(ofExecutable: "/opt/homebrew/bin/kiro-cli") == nil)
         // The desktop apps are not anchors.
         #expect(ProcessTable.agentKind(ofExecutable: "/Applications/Cursor.app/Contents/MacOS/Cursor") == nil)
     }

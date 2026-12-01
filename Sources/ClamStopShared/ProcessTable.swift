@@ -45,6 +45,9 @@ public enum ProcessTable {
         let packages: [(String, AgentKind)] = [
             ("/@anthropic-ai/claude-code/", .claude), ("/@openai/codex/", .codex),
             ("/@google/gemini-cli/", .gemini), ("/@github/copilot/", .copilot), ("/cursor-agent/", .cursor),
+            // Kiro CLI's agent server, run by the Node.js it ships. `kiro-cli` itself is not an
+            // anchor: its interface, another child, uses the processor while it waits.
+            ("/kiro-cli/kas/", .kiro),
         ]
         return packages.first { script.contains($0.0) }?.1
     }
