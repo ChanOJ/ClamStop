@@ -228,6 +228,7 @@ struct AgentHelpView: View {
             Text("Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual.")
             Text("Supported: \(AgentKind.allCases.map(\.displayName).formatted(.list(type: .and))).")
             Text("With your agreement, ClamStop adds a small hook to each agent’s settings: the agent tells ClamStop when a task starts and ends. ClamStop also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
+            Text("Codex runs a new hook only once you trust it: in the Codex app, open Settings > Hooks; on the command line, type /hooks.")
             Text("For Aider, add it under “Stay awake while these apps work”.")
             Text("With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time.")
             Text("Based on ideas from clamshut by Ishaan Chamoli (MIT license).")

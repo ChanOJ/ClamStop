@@ -53,7 +53,7 @@ public struct AgentHookMessage: Codable, Equatable, Sendable {
     /// and field names: events are translated to Claude Code's (`UserPromptSubmit`, `Stop`,
     /// `SessionEnd`...), the ones `AgentTracker` understands.
     /// - Parameter event: the event name given on the command line, for the agents that do not
-    ///   write it in the JSON (Antigravity, GitHub Copilot CLI).
+    ///   always write it in the JSON (Antigravity, GitHub Copilot CLI).
     public static func fromHookInput(_ data: Data, agent: AgentKind, event: String? = nil) -> AgentHookMessage? {
         guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let name = event ?? object["hook_event_name"] as? String else { return nil }
@@ -71,7 +71,8 @@ public struct AgentHookMessage: Codable, Equatable, Sendable {
     static func commonEventName(_ name: String) -> String {
         switch name {
         case "BeforeAgent", "beforeSubmitPrompt", "userPromptSubmitted", "PreInvocation": "UserPromptSubmit"
-        case "AfterAgent", "stop", "agentStop": "Stop"
+        // Codex reports a turn the person interrupted with `Interrupt` instead of `Stop`.
+        case "AfterAgent", "stop", "agentStop", "Interrupt": "Stop"
         case "sessionEnd": "SessionEnd"
         default: name
         }

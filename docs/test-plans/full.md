@@ -95,8 +95,8 @@ Flags: `--preview-settings --tab sessions`
 Flags: `--preview-settings --tab sessions --show-help agent`
 
 - **F-AGT-1** MUST: heading "About AI agents"; supported agents listed (Claude Code, Codex, Gemini
-  CLI, Antigravity, Cursor, GitHub Copilot CLI); the hook paragraph; Aider note; Safety guards
-  paragraph; clamshut credit and the link "github.com/IshaanChamoli/clamshut".
+  CLI, Antigravity, Cursor, GitHub Copilot CLI); the hook paragraph; Codex trust note; Aider
+  note; Safety guards paragraph; clamshut credit and the link "github.com/IshaanChamoli/clamshut".
 
 ### F-UNT: `until` (menu > Stay Awake > Until…)
 

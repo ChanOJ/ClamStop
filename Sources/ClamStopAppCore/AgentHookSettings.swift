@@ -127,7 +127,7 @@ public struct AgentHookTarget: Sendable {
     public let markers: [String]
     public let layout: AgentHookSettings.Layout
     public let events: [String]
-    /// The agent does not write the event name on standard input: it goes on the command line.
+    /// The event name goes on the command line: the agent does not always write it on standard input.
     public var passesEvent = false
 
     public func command(executable: String, event: String) -> String {
@@ -159,12 +159,13 @@ public struct AgentHookTarget: Sendable {
         layout: .named, events: ["PreInvocation", "Stop"], passesEvent: true)
 
     /// - Claude Code: also used by the Claude desktop app's Code sessions.
+    /// - Codex: runs a new or changed hook only once the person trusts it (`/hooks`).
     /// - Antigravity: the command line tool and the app read the same file.
     public static let all: [AgentHookTarget] = [
         AgentHookTarget(agent: .claude, file: ".claude/settings.json", markers: [".claude"], layout: .grouped,
                         events: ["UserPromptSubmit", "Stop", "StopFailure", "SubagentStart", "SubagentStop", "SessionEnd"]),
         AgentHookTarget(agent: .codex, file: ".codex/hooks.json", markers: [".codex"], layout: .grouped,
-                        events: ["UserPromptSubmit", "Stop", "SubagentStart", "SubagentStop", "SessionEnd"]),
+                        events: ["UserPromptSubmit", "Stop", "Interrupt", "SubagentStart", "SubagentStop", "SessionEnd"]),
         AgentHookTarget(agent: .gemini, file: ".gemini/settings.json", markers: [".gemini/settings.json"],
                         layout: .grouped, events: ["BeforeAgent", "AfterAgent", "SessionEnd"]),
         antigravity,

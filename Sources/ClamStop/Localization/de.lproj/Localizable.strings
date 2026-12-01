@@ -144,6 +144,7 @@
 "For %lld Hours" = "Für %lld Stunden";
 "For %lld Minutes" = "Für %lld Minuten";
 "For 1 Hour" = "Für 1 Stunde";
+"Codex runs a new hook only once you trust it: in the Codex app, open Settings > Hooks; on the command line, type /hooks." = "Codex führt einen neuen Hook erst aus, wenn du ihm vertraust: Öffne in der Codex-App „Settings > Hooks“ oder gib in der Befehlszeile /hooks ein.";
 "For Aider, add it under “Stay awake while these apps work”." = "Aider fügst du unter „Wach bleiben, solange diese Apps arbeiten“ hinzu.";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "Für Claude Code, Codex, Cursor und weitere: Dein Mac arbeitet weiter, auch bei geschlossenem Deckel, und wechselt in den Ruhezustand, wenn sie fertig sind.";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "Für „Wach bleiben“ aus dem Menü. Bei geschlossenem Deckel geht der integrierte Bildschirm immer aus.";

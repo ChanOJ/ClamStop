@@ -112,6 +112,10 @@ hook and that backup. An agent installed later gets it with **Install Hooks**.
 Aider has no hook for the start of a task: add it under *Stay awake while these apps work*. OpenCode
 is not supported yet.
 
+Codex runs a new or changed hook only once you trust it: in the Codex app, open
+*Settings > Hooks*; on the command line, type `/hooks`. Until then, ClamStop does not hear from
+Codex.
+
 How it works:
 
 - The agent runs the hook when a task starts and ends; the hook passes the event to ClamStop's
@@ -129,7 +133,7 @@ How it works:
   With the lid open, agents keep it from sleeping when idle, on battery too.
 
 Only Claude Code has been tested for real. The other agents follow the hook formats they document
-(read on 2026-11-28). Whether the Cursor command line tool (`cursor-agent`) runs the same hooks as
+(read on 2026-12-01). Whether the Cursor command line tool (`cursor-agent`) runs the same hooks as
 the Cursor app is not documented.
 
 ### Apps that work

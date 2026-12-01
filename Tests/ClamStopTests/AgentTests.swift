@@ -4,7 +4,7 @@ import Foundation
 import Testing
 
 /// The agents beyond Claude Code and Codex. Hook inputs follow each agent's documentation
-/// (read 2026-11-28); none of these agents has been tried for real yet.
+/// (read 2026-12-01); none of these agents has been tried for real yet.
 private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> AgentHookMessage? {
     AgentHookMessage.fromHookInput(Data(json.utf8), agent: agent, event: event)
 }
@@ -33,6 +33,11 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         #expect(parse(json, .copilot, event: "agentStop")?.event == "Stop")
         #expect(parse(json, .copilot, event: "agentStop")?.transcriptPath == "/p.jsonl")
         #expect(parse(json, .copilot) == nil)
+    }
+
+    @Test func codexInterruptEndsTheTurn() {
+        #expect(parse(#"{"hook_event_name":"Interrupt","session_id":"x"}"#, .codex)?.event == "Stop")
+        #expect(AgentHookTarget.all.first { $0.agent == .codex }?.events.contains("Interrupt") == true)
     }
 
     @Test func antigravityStopsOnlyWhenIdle() {
