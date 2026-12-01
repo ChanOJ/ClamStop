@@ -104,3 +104,5 @@ CodeQL is not a required check. The two Swift scopes upload under different cate
 - Secret scanning with push protection, Dependabot alerts and security updates, private
   vulnerability reporting ([SECURITY.md](../SECURITY.md)), CodeQL advanced setup.
 - `github-pages` environment: `main` only.
+- Auto-merge allowed (since 2026-12-01): a pull request set to merge itself waits for the
+  required check.
