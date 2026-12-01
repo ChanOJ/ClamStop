@@ -511,16 +511,16 @@ struct HelpButton<Content: View>: View {
 }
 
 /// Help popover next to "Sleep when the lid closes".
-/// Keep this text identical to the opening paragraphs of README.md (see CLAUDE.md).
+/// The first paragraph is the lid explanation of docs/brand.md (section 9).
 struct LidHelpView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Why ClamStop?")
                 .font(.headline)
-            Text("When a MacBook is connected to an external display, macOS keeps it awake after the lid closes (clamshell mode). Since macOS 26 Tahoe, there is no longer a setting to turn this off.")
-            Text("With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it.")
+            Text("When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off.")
+            Text("ClamStop can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it.")
             if Edition.current.hasBackgroundService {
-                Text("After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer.")
+                Text("After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer.")
             }
         }
         .fixedSize(horizontal: false, vertical: true)

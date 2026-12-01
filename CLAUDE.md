@@ -29,8 +29,8 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 - `docs/brand.md` is the source of every public text about ClamStop (website, README, app,
   App Store, GitHub, Homebrew tap, mach73.eu, directories): read it before writing one, and change
   it first when the message changes. Surfaces not aligned yet are noted at its top.
-- The ⓘ help popover (`LidHelpView` in `Sources/ClamStop/SettingsView.swift`) and the opening
-  paragraphs of `README.md` carry the same text: change both together (`HelpTextSyncTests`).
+- `README.md` opens with the lead and the summary of `docs/brand.md`; the ⓘ help popover
+  (`LidHelpView` in `Sources/ClamStop/SettingsView.swift`) opens with its lid explanation.
 - The About tagline (`WelcomeView.swift`, full and Lite variants, every language) is also the lead
   of the website's home page and Lite help page. `site/src/build.py` reads it from the app: never
   copy it into `site/src/strings/`; after changing it, run `python3 site/src/build.py` and commit

@@ -41,7 +41,7 @@
 "After 1 hour asleep, it stops using the battery completely (hibernation)." = "睡眠 1 小时后，它将完全停止消耗电池电量（休眠）。";
 "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used." = "睡眠 4 小时或更久后，会有通知显示睡眠时长和耗电量。";
 "After that, your Mac can sleep again." = "之后，你的 Mac 可以再次进入睡眠。";
-"After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "超过所选时间后，Mac 会进入休眠：内存内容存储到磁盘，不再耗电，从而节省电池。唤醒时会多花几秒钟。";
+"After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "超过所选时间后，Mac 可进入休眠：内存内容存储到磁盘，不再耗电，从而节省电池。唤醒时会多花几秒钟。";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "睡眠超过这段时间后，你的 Mac 会将内存存储到磁盘，并完全停止消耗电池电量（休眠）。";
 "Allow ClamStop in System Settings" = "在系统设置中允许 ClamStop";
 "Allow ClamStop in System Settings > General > Login Items & Extensions: turn the ClamStop switch on." = "请在“系统设置”>“通用”>“登录项与扩展”中允许 ClamStop：打开 ClamStop 开关。";
@@ -389,7 +389,7 @@
 "What should happen when you close the lid?" = "合上盖子时应该怎么做？";
 "When I close the lid" = "合盖时";
 /* 合盖模式 is the usual Chinese name of clamshell mode. */
-"When a MacBook is connected to an external display, macOS keeps it awake after the lid closes (clamshell mode). Since macOS 26 Tahoe, there is no longer a setting to turn this off." = "MacBook 连接外接显示器时，合盖后 macOS 仍让它保持唤醒（合盖模式）。自 macOS 26 Tahoe 起，已没有设置可以关闭此行为。";
+"When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "MacBook 连接电源和外接显示器时，合盖后 macOS 仍让它保持唤醒（合盖模式）。系统设置中没有关闭此行为的选项。";
 "When all of these are true" = "当以下条件全部满足时";
 "When no rule matches, the settings of the General tab apply." = "没有匹配的规则时，采用“通用”标签页中的设置。";
 "When the lid closed and opened, when your Mac slept and woke, and the battery used. Kept for 30 days, on this Mac only." = "合盖和开盖的时间，Mac 睡眠和唤醒的时间，以及耗电量。保留 30 天，仅存储在这台 Mac 上。";
@@ -409,7 +409,7 @@
 "While your chosen apps work, it stays awake." = "所选 App 工作时，它保持唤醒。";
 "Why ClamStop?" = "为什么用 ClamStop？";
 "Widgets and app extensions" = "小组件和 App 扩展";
-"With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it." = "使用 ClamStop 后，合盖总会让 Mac 进入睡眠，就像未连接任何设备时一样。开盖或按任意键即可唤醒。";
+"ClamStop can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it." = "ClamStop 可以让 Mac 在合盖时进入睡眠，就像未连接任何设备时一样。开盖或按任意键即可唤醒。";
 "With an external screen" = "连接了外接显示器";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "合盖时，温度很高的 Mac 会进入睡眠以降温。";
 "With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "合盖时，“安全”标签页中的保护措施适用：电量低、过热、电源适配器断开、最长时间。";

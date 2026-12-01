@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>ClamStop: ふたを閉じればMacBookがスリープ</title>
-  <meta name="description" content="無料でオープンソースのmacOSメニューバーアプリ。クラムシェルモードで外部ディスプレイを使っていても、ふたを閉じるとMacBookがスリープし、その後ハイバネーションします。">
+  <title>ClamStop: MacBookのスリープ防止もスリープも、思いどおりに</title>
+  <meta name="description" content="無料でオープンソースのMacメニューバーアプリ。作業中はMacBookのスリープを防ぎ、ふたを閉じたときのスリープや、バッテリーを節約するハイバネーションも設定できます。">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1222">
@@ -23,19 +23,19 @@
   <meta property="og:site_name" content="ClamStop">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://chanoj.github.io/ClamStop/ja/">
-  <meta property="og:title" content="ClamStop: ふたを閉じればMacBookがスリープ">
-  <meta property="og:description" content="無料でオープンソースのmacOSメニューバーアプリ。クラムシェルモードで外部ディスプレイを使っていても、ふたを閉じるとMacBookがスリープし、その後ハイバネーションします。">
+  <meta property="og:title" content="ClamStop: MacBookのスリープ防止もスリープも、思いどおりに">
+  <meta property="og:description" content="無料でオープンソースのMacメニューバーアプリ。作業中はMacBookのスリープを防ぎ、ふたを閉じたときのスリープや、バッテリーを節約するハイバネーションも設定できます。">
   <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-ja.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ClamStop: ふたを閉じれば、Macはスリープ。">
+  <meta property="og:image:alt" content="ClamStop: 作業中はスリープせず、終わったらスリープ。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png">
   <link rel="apple-touch-icon" href="../img/icon-256.png">
   <link rel="stylesheet" href="../style.css">
   <script src="../site.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "無料でオープンソースのmacOSメニューバーアプリ。クラムシェルモードで外部ディスプレイを使っていても、ふたを閉じるとMacBookがスリープし、その後ハイバネーションします。", "url": "https://chanoj.github.io/ClamStop/ja/", "inLanguage": "ja", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-ja-light.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "無料でオープンソースのMacメニューバーアプリ。作業中はMacBookのスリープを防ぎ、ふたを閉じたときのスリープや、バッテリーを節約するハイバネーションも設定できます。", "url": "https://chanoj.github.io/ClamStop/ja/", "inLanguage": "ja", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-ja-light.png"}</script>
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
@@ -64,9 +64,10 @@
       <div>
         <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
         <div class="rotator">
-          <h1 class="title current">ふたを閉じれば、Macはスリープ。</h1>
+          <h1 class="title current">作業中はスリープせず、終わったらスリープ。</h1>
           <p class="title" aria-hidden="true">ふたを閉じても、AIエージェントは作業を継続。</p>
           <p class="title" aria-hidden="true">動画の書き出しが終われば、Macはスリープ。</p>
+          <p class="title" aria-hidden="true">ふたを閉じれば、Macはスリープ。</p>
           <p class="title" aria-hidden="true">数日しまっておいても、バッテリーはしっかり残る。</p>
         </div>
         <p class="lead">ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。</p>
@@ -82,9 +83,9 @@
     <section id="why" class="why wrap" aria-labelledby="why-title">
       <div class="text">
         <h2 id="why-title">ClamStopを使う理由</h2>
-        <p>MacBookに外部ディスプレイを接続していると、ふたを閉じてもmacOSはMacをスリープさせません（クラムシェルモード）。macOS 26 Tahoe以降、これをオフにする設定はなくなりました。</p>
-        <p>ClamStopを使うと、何も接続していないときと同じように、ふたを閉じれば必ずMacがスリープします。復帰するには、ふたを開けるかキーを押します。</p>
-        <p>選んだ時間が過ぎると、Macはハイバネーションに入ります。メモリの内容がディスクに保存され、電力を消費しなくなるため、バッテリーを節約できます。そのぶん、復帰には数秒長くかかります。</p>
+        <p>作業があるあいだは、Macのスリープを防止できます。メニューバーから時間や時刻を指定するほか、AIエージェントや選んだアプリ・コマンドの作業中も防止できます。ふたを閉じている場合は、作業がすべて終わるとスリープします。</p>
+        <p>待つ作業がなければ、外部ディスプレイを接続していても、ふたを閉じてMacをスリープさせることができます。電源アダプタ、ディスプレイ、時刻に応じて、ルールで別の動作を選ぶこともできます。</p>
+        <p>スリープ中のMacは、選んだ時間が過ぎたらハイバネーションに移行させることができます。電力を消費しなくなるため、バッテリーを節約できます。ふたを閉じているあいだは、保護機能が熱、電源アダプタ、バッテリーを監視します。</p>
       </div>
       <figure class="shot shot-settings">
   <picture>
@@ -98,11 +99,11 @@
     <section id="features" class="wrap" aria-labelledby="features-title">
       <h2 id="features-title">機能の例</h2>
       <ul class="cards">
-        <li><h3>ディスプレイを接続していてもスリープ</h3><p>何を接続していても、音声の再生中やアプリがスリープを妨げようとしているときでも、ふたを閉じればMacはスリープします。アプリが強制終了されることはありません。</p></li>
-        <li><h3>一定時間後にハイバネーション</h3><p>ハイバネーションするタイミングを選べます（すぐ、スリープの5分〜4時間後、またはしない）。バッテリー使用時は別の設定にもできます。バッテリー残量が少ないときに、すぐハイバネーションさせることもできます。</p></li>
         <li><h3>必要なときはスリープ防止</h3><p>メニューバーから、5分〜8時間、指定の時刻まで、またはオフにするまで、ふたを閉じた状態でもスリープを防げます。終了前の通知で30分延長できます。</p></li>
-        <li><h3>AIエージェントと作業中のアプリ</h3><p>AIエージェントや、選んだアプリ・コマンドの作業中はスリープせず、終わったらスリープできます。Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI、Mistral Vibe、Kiro CLI向けのフックがあります。現時点で動作確認済みなのはClaude Codeのみです。</p></li>
+        <li><h3>AIエージェントと作業中のアプリ</h3><p>AIエージェントや、選んだアプリ・コマンドの作業中はスリープせず、終わったらスリープできます。Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI、Mistral Vibe、Kiro CLI向けのフックがあります。</p></li>
+        <li><h3>ディスプレイを接続していてもスリープ</h3><p>何を接続していても、音声の再生中やアプリがスリープを妨げようとしているときでも、ふたを閉じたらMacをスリープさせることができます。アプリが強制終了されることはありません。</p></li>
         <li><h3>ルール</h3><p>ふたを閉じたときの動作（スリープする、スリープしない、macOSの動作に従う）を、電源アダプタ、外部ディスプレイ、時刻、曜日に応じて指定できます。</p></li>
+        <li><h3>一定時間後にハイバネーション</h3><p>ハイバネーションするタイミングを選べます（すぐ、スリープの5分〜4時間後、またはしない）。バッテリー使用時は別の設定にもできます。バッテリー残量が少ないときに、すぐハイバネーションさせることもできます。</p></li>
         <li><h3>保護機能</h3><p>ふたを閉じた状態では、Macが非常に熱くなるか、バッテリー残量が少なくなると（デフォルトは20%未満）、スリープ防止が終了します。電源アダプタを必須にする、最長時間を決める、ふたを閉じたときやMacがスリープするときに画面をロックすることもできます。</p></li>
         <li><h3>何が起きたかわかる</h3><p>スリープの履歴で、いつスリープし、いつ、なぜ復帰したのか、バッテリーをどれだけ消費したのかを確認できます。長いスリープのあとにスリープレポートを受け取ることもできます。スリープを妨げているものや、ClamStopの動作に支障が出そうな問題もわかります。</p></li>
         <li><h3>すぐに操作</h3><p>“今すぐスリープ”と“今すぐハイバネーション”（実行前に確認）は、メニューから、またはどのアプリからでも⌃⌘Sと⇧⌃⌘Sで実行できます。メニューバーのアイコンは選択も非表示もできます。日本語、英語、ドイツ語、スペイン語、フランス語、簡体字中国語に対応しています。</p></li>
@@ -118,10 +119,10 @@
           <h3>ClamStop</h3>
           <p>GitHubからダウンロードする完全版です。</p>
           <ul>
-            <li>ふたを閉じるとスリープ（クラムシェルモードを含む）</li>
-            <li>一定時間後のハイバネーションでバッテリーを節約</li>
             <li>バッテリー使用時も、ふたを閉じたままスリープを防止</li>
             <li>AIエージェントや選んだアプリの作業中はスリープしない</li>
+            <li>ふたを閉じるとスリープ（クラムシェルモードを含む）</li>
+            <li>一定時間後のハイバネーションでバッテリーを節約</li>
             <li>オープンソース（MIT）、自動アップデート対応</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">ClamStopをダウンロード</a></p>
@@ -130,9 +131,9 @@
           <h3>ClamStop Lite</h3>
           <p>基本機能を、Mac App Storeから。</p>
           <ul>
-            <li>ふたを閉じるとスリープ（クラムシェルモードを含む）</li>
             <li>スリープ防止、ルール、保護機能、スリープの履歴</li>
             <li>ふたを閉じた状態でスリープを防げるのは、電源アダプタと外部ディスプレイの接続時のみ</li>
+            <li>ふたを閉じるとスリープ（クラムシェルモードを含む）</li>
             <li>ハイバネーションと、AIエージェントやアプリの監視には非対応</li>
             <li>App Storeでインストールとアップデート</li>
           </ul>
@@ -182,6 +183,10 @@
 
     <section id="faq" class="wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">よくある質問</h2>
+      <details>
+        <summary>ふたを閉じてもMacBookがスリープしないのはなぜですか？</summary>
+        <p>MacBookを電源と外部ディスプレイに接続していると、ふたを閉じてもmacOSはMacをスリープさせません（クラムシェルモード）。システム設定には、これをオフにする項目はありません。ClamStopを使うと、ふたを閉じたらMacをスリープさせることができます。</p>
+      </details>
       <details>
         <summary>ふたを閉じて作業したいときは？</summary>
         <p>ClamStopメニューの“スリープ防止”で必要な時間を選ぶか、デスク環境向けのルールを追加するか（初回設定では“ディスプレイ接続時はスリープしない”も選べます）、設定で“ふたを閉じたら”を“macOSの動作に従う”にします。</p>

@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>ClamStop: close the lid and your MacBook sleeps</title>
-  <meta name="description" content="Free, open source macOS menu bar app: close the lid and your MacBook sleeps, even in clamshell mode with an external display, then hibernates.">
+  <title>ClamStop: your MacBook awake or asleep, on your terms</title>
+  <meta name="description" content="Free, open source Mac menu bar app: your MacBook stays awake while work runs, can sleep when you close the lid, and hibernate to spare the battery.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1222">
@@ -23,19 +23,19 @@
   <meta property="og:site_name" content="ClamStop">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://chanoj.github.io/ClamStop/">
-  <meta property="og:title" content="ClamStop: close the lid and your MacBook sleeps">
-  <meta property="og:description" content="Free, open source macOS menu bar app: close the lid and your MacBook sleeps, even in clamshell mode with an external display, then hibernates.">
+  <meta property="og:title" content="ClamStop: your MacBook awake or asleep, on your terms">
+  <meta property="og:description" content="Free, open source Mac menu bar app: your MacBook stays awake while work runs, can sleep when you close the lid, and hibernate to spare the battery.">
   <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ClamStop: close the lid, and your Mac sleeps.">
+  <meta property="og:image:alt" content="ClamStop: awake while there&#x27;s work, asleep when it&#x27;s done.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="img/icon-96.png">
   <link rel="apple-touch-icon" href="img/icon-256.png">
   <link rel="stylesheet" href="style.css">
   <script src="site.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "Free, open source macOS menu bar app: close the lid and your MacBook sleeps, even in clamshell mode with an external display, then hibernates.", "url": "https://chanoj.github.io/ClamStop/", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-en-light.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "Free, open source Mac menu bar app: your MacBook stays awake while work runs, can sleep when you close the lid, and hibernate to spare the battery.", "url": "https://chanoj.github.io/ClamStop/", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-en-light.png"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -64,9 +64,10 @@
       <div>
         <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
         <div class="rotator">
-          <h1 class="title current">Close the lid. Your Mac goes to sleep.</h1>
+          <h1 class="title current">Awake while there&#x27;s work. Asleep when it&#x27;s done.</h1>
           <p class="title" aria-hidden="true">Close the lid. Your AI agent keeps working.</p>
           <p class="title" aria-hidden="true">Export a video. Your Mac sleeps when it&#x27;s done.</p>
+          <p class="title" aria-hidden="true">Close the lid. Your Mac goes to sleep.</p>
           <p class="title" aria-hidden="true">Put it away for days. The battery stays charged.</p>
         </div>
         <p class="lead">Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running.</p>
@@ -82,9 +83,9 @@
     <section id="why" class="why wrap" aria-labelledby="why-title">
       <div class="text">
         <h2 id="why-title">Why ClamStop?</h2>
-        <p>When a MacBook is connected to an external display, macOS keeps it awake after the lid closes (clamshell mode). Since macOS 26 Tahoe, there is no longer a setting to turn this off.</p>
-        <p>With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it.</p>
-        <p>After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer.</p>
+        <p>Keep your Mac awake while there is work to do: from the menu bar, for a set time or until a time of day, or while AI agents, chosen apps or commands work. With the lid closed, it goes to sleep once they are done.</p>
+        <p>With nothing to wait for, closing the lid can put the Mac to sleep, even with an external display plugged in. Rules can decide otherwise, according to the power adapter, the screen and the time.</p>
+        <p>After the delay you choose, a sleeping Mac can hibernate and stop drawing power, which spares the battery. With the lid closed, safety guards watch the heat, the power adapter and the battery.</p>
       </div>
       <figure class="shot shot-settings">
   <picture>
@@ -98,11 +99,11 @@
     <section id="features" class="wrap" aria-labelledby="features-title">
       <h2 id="features-title">Feature examples</h2>
       <ul class="cards">
-        <li><h3>Sleep, even with a screen plugged in</h3><p>Closing the lid puts the Mac to sleep, whatever is connected, even while audio plays or an app asks it to stay awake. No app is force-quit.</p></li>
-        <li><h3>Delayed hibernation</h3><p>After 5 minutes to 4 hours of sleep, immediately, or never, with another choice on battery if you like. ClamStop can also hibernate at once when the battery is low.</p></li>
         <li><h3>Stay Awake when you need it</h3><p>From the menu bar, for 5 minutes to 8 hours, until a time of day or until you turn it off, even with the lid closed. A reminder offers 30 more minutes before the end.</p></li>
-        <li><h3>AI agents and apps that work</h3><p>The Mac can stay awake while AI agents, chosen apps or commands work, then sleep when they are done. Hooks exist for Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe and Kiro CLI; only Claude Code has been tested so far.</p></li>
+        <li><h3>AI agents and apps that work</h3><p>The Mac can stay awake while AI agents, chosen apps or commands work, then sleep when they are done. Hooks exist for Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe and Kiro CLI.</p></li>
+        <li><h3>Sleep, even with a screen plugged in</h3><p>Closing the lid can put the Mac to sleep, whatever is connected, even while audio plays or an app asks it to stay awake. No app is force-quit.</p></li>
         <li><h3>Rules</h3><p>Sleep, stay awake or do what macOS does when the lid closes, depending on the power adapter, an external screen, the time and the day of the week.</p></li>
+        <li><h3>Delayed hibernation</h3><p>After 5 minutes to 4 hours of sleep, immediately, or never, with another choice on battery if you like. ClamStop can also hibernate at once when the battery is low.</p></li>
         <li><h3>Safety guards</h3><p>With the lid closed, a very hot Mac or a low battery (below 20 % by default) ends staying awake. You can also require the power adapter, set a longest time, or lock the screen when the lid closes or the Mac sleeps.</p></li>
         <li><h3>Know what happened</h3><p>A sleep journal shows when the Mac slept, woke and why, and the battery used; a report can follow a long sleep. See what keeps the Mac awake and what could stop ClamStop from working.</p></li>
         <li><h3>At your fingertips</h3><p>Sleep Now and Hibernate Now (which asks first) from the menu, or from any app with ⌃⌘S and ⇧⌃⌘S. Choose the menu bar icon or hide it. In English, German, Spanish, French, Japanese and Simplified Chinese.</p></li>
@@ -118,10 +119,10 @@
           <h3>ClamStop</h3>
           <p>The complete app, downloaded from GitHub.</p>
           <ul>
-            <li>Sleep on lid close, clamshell mode included</li>
-            <li>Delayed hibernation to spare the battery</li>
             <li>Stay awake with the lid closed, on battery too</li>
             <li>AI agents and chosen apps keep it awake while they work</li>
+            <li>Sleep on lid close, clamshell mode included</li>
+            <li>Delayed hibernation to spare the battery</li>
             <li>Open source (MIT), updates itself</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">Download ClamStop</a></p>
@@ -130,9 +131,9 @@
           <h3>ClamStop Lite</h3>
           <p>The essentials, from the Mac App Store.</p>
           <ul>
-            <li>Sleep on lid close, clamshell mode included</li>
             <li>Stay Awake, rules, safety guards and sleep journal</li>
             <li>With the lid closed, stays awake only with the power adapter and an external screen</li>
+            <li>Sleep on lid close, clamshell mode included</li>
             <li>No hibernation, AI agents or watched apps</li>
             <li>Installed and updated by the App Store</li>
           </ul>
@@ -182,6 +183,10 @@
 
     <section id="faq" class="wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">Questions and answers</h2>
+      <details>
+        <summary>Why does my MacBook stay awake with the lid closed?</summary>
+        <p>When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off. ClamStop can put the Mac to sleep as soon as the lid closes.</p>
+      </details>
       <details>
         <summary>What if I want to work with the lid closed?</summary>
         <p>Choose “Stay Awake” in the ClamStop menu for as long as you need, add a rule for your desk setup (the first-run assistant offers “Stay awake when a screen is plugged in”), or set “When I close the lid” to “Do what macOS does” in the settings.</p>

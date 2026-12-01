@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>ClamStop: Deckel zu, MacBook im Ruhezustand</title>
-  <meta name="description" content="Kostenlose Open-Source-App für die macOS-Menüleiste: Deckel zu, und dein MacBook geht in den Ruhezustand, auch im Clamshell-Modus mit externem Bildschirm, und später in den Tiefschlaf.">
+  <title>ClamStop: dein MacBook wach oder im Ruhezustand, wie du willst</title>
+  <meta name="description" content="Kostenlose Open-Source-App für die Menüleiste: MacBook wach bei Arbeit, Ruhezustand beim Zuklappen, Tiefschlaf für die Batterie, wie du willst.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1222">
@@ -23,19 +23,19 @@
   <meta property="og:site_name" content="ClamStop">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://chanoj.github.io/ClamStop/de/">
-  <meta property="og:title" content="ClamStop: Deckel zu, MacBook im Ruhezustand">
-  <meta property="og:description" content="Kostenlose Open-Source-App für die macOS-Menüleiste: Deckel zu, und dein MacBook geht in den Ruhezustand, auch im Clamshell-Modus mit externem Bildschirm, und später in den Tiefschlaf.">
+  <meta property="og:title" content="ClamStop: dein MacBook wach oder im Ruhezustand, wie du willst">
+  <meta property="og:description" content="Kostenlose Open-Source-App für die Menüleiste: MacBook wach bei Arbeit, Ruhezustand beim Zuklappen, Tiefschlaf für die Batterie, wie du willst.">
   <meta property="og:image" content="https://chanoj.github.io/ClamStop/img/og-de.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ClamStop: Deckel zu, Mac im Ruhezustand.">
+  <meta property="og:image:alt" content="ClamStop: wach, solange es Arbeit gibt, Ruhezustand, wenn sie erledigt ist.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png">
   <link rel="apple-touch-icon" href="../img/icon-256.png">
   <link rel="stylesheet" href="../style.css">
   <script src="../site.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "Kostenlose Open-Source-App für die macOS-Menüleiste: Deckel zu, und dein MacBook geht in den Ruhezustand, auch im Clamshell-Modus mit externem Bildschirm, und später in den Tiefschlaf.", "url": "https://chanoj.github.io/ClamStop/de/", "inLanguage": "de", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-de-light.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClamStop", "description": "Kostenlose Open-Source-App für die Menüleiste: MacBook wach bei Arbeit, Ruhezustand beim Zuklappen, Tiefschlaf für die Batterie, wie du willst.", "url": "https://chanoj.github.io/ClamStop/de/", "inLanguage": "de", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/ChanOJ/ClamStop/releases/latest", "license": "https://github.com/ChanOJ/ClamStop/blob/main/LICENSE", "image": "https://chanoj.github.io/ClamStop/img/icon-256.png", "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "screenshot": "https://chanoj.github.io/ClamStop/img/settings-de-light.png"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -64,9 +64,10 @@
       <div>
         <!-- One heading for search engines and screen readers; site.js shows the others in turn. -->
         <div class="rotator">
-          <h1 class="title current">Deckel zu. Dein Mac geht in den Ruhezustand.</h1>
+          <h1 class="title current">Wach, solange es Arbeit gibt. Ruhezustand, wenn sie erledigt ist.</h1>
           <p class="title" aria-hidden="true">Deckel zu. Dein KI-Agent arbeitet weiter.</p>
           <p class="title" aria-hidden="true">Exportiere ein Video. Dein Mac geht danach in den Ruhezustand.</p>
+          <p class="title" aria-hidden="true">Deckel zu. Dein Mac geht in den Ruhezustand.</p>
           <p class="title" aria-hidden="true">Leg den Mac tagelang weg. Die Batterie bleibt geladen.</p>
         </div>
         <p class="lead">Lege genau fest, wie dein MacBook in den Ruhezustand wechselt, wenn du den Deckel schließt, einen externen Bildschirm anschließt oder lange Aufgaben laufen lässt.</p>
@@ -82,9 +83,9 @@
     <section id="why" class="why wrap" aria-labelledby="why-title">
       <div class="text">
         <h2 id="why-title">Warum ClamStop?</h2>
-        <p>Ist ein MacBook mit einem externen Bildschirm verbunden, hält macOS es nach dem Zuklappen wach (Clamshell-Modus). Seit macOS 26 Tahoe gibt es keine Einstellung mehr, um das abzuschalten.</p>
-        <p>Mit ClamStop geht der Mac beim Zuklappen immer in den Ruhezustand, so als wäre nichts angeschlossen. Zum Aufwecken öffnest du den Deckel oder drückst eine Taste.</p>
-        <p>Nach der gewählten Zeit wechselt der Mac in den Tiefschlaf: Der Inhalt des Arbeitsspeichers wird auf dem Datenträger gesichert und der Mac verbraucht keinen Strom mehr, was die Batterie schont. Das Aufwachen dauert dann einige Sekunden länger.</p>
+        <p>Halte deinen Mac wach, solange es etwas zu tun gibt: aus der Menüleiste, für eine bestimmte Dauer oder bis zu einer Uhrzeit, oder solange KI-Agenten, ausgewählte Apps oder Befehle arbeiten. Bei geschlossenem Deckel wechselt er in den Ruhezustand, sobald alles erledigt ist.</p>
+        <p>Wenn nichts abzuwarten ist, kann der Mac beim Zuklappen in den Ruhezustand gehen, auch mit angeschlossenem externem Bildschirm. Regeln können anders entscheiden, je nach Netzteil, Bildschirm und Uhrzeit.</p>
+        <p>Nach der gewählten Zeit kann ein Mac im Ruhezustand in den Tiefschlaf wechseln und verbraucht dann keinen Strom mehr, was die Batterie schont. Bei geschlossenem Deckel achten Schutzfunktionen auf Hitze, Netzteil und Batterie.</p>
       </div>
       <figure class="shot shot-settings">
   <picture>
@@ -98,11 +99,11 @@
     <section id="features" class="wrap" aria-labelledby="features-title">
       <h2 id="features-title">Ausgewählte Funktionen</h2>
       <ul class="cards">
-        <li><h3>Ruhezustand, auch mit Bildschirm</h3><p>Beim Zuklappen wechselt der Mac in den Ruhezustand, egal was angeschlossen ist, auch wenn Audio läuft oder eine App ihn wach halten will. Keine App wird zwangsweise beendet.</p></li>
-        <li><h3>Verzögerter Tiefschlaf</h3><p>Du legst fest, wann der Mac in den Tiefschlaf wechselt: sofort, nie oder nach 5 Minuten bis 4 Stunden Ruhezustand, auf Wunsch im Batteriebetrieb anders. Bei niedrigem Batteriestand kann ClamStop den Mac auch gleich in den Tiefschlaf versetzen.</p></li>
         <li><h3>Wach bleiben, wenn du es brauchst</h3><p>Über die Menüleiste hältst du den Mac wach, auch bei geschlossenem Deckel: 5 Minuten bis 8 Stunden lang, bis zu einer Uhrzeit oder bis du es ausschaltest. Vor dem Ende bietet dir eine Erinnerung 30 weitere Minuten an.</p></li>
-        <li><h3>Während KI-Agenten und Apps arbeiten</h3><p>Der Mac kann wach bleiben, solange KI-Agenten, ausgewählte Apps oder Befehle arbeiten, und danach in den Ruhezustand wechseln. Hooks gibt es für Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe und Kiro CLI; bisher wurde nur Claude Code getestet.</p></li>
+        <li><h3>Während KI-Agenten und Apps arbeiten</h3><p>Der Mac kann wach bleiben, solange KI-Agenten, ausgewählte Apps oder Befehle arbeiten, und danach in den Ruhezustand wechseln. Hooks gibt es für Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe und Kiro CLI.</p></li>
+        <li><h3>Ruhezustand, auch mit Bildschirm</h3><p>Beim Zuklappen kann der Mac in den Ruhezustand wechseln, egal was angeschlossen ist, auch wenn Audio läuft oder eine App ihn wach halten will. Keine App wird zwangsweise beendet.</p></li>
         <li><h3>Regeln</h3><p>Lege fest, ob der Mac beim Zuklappen in den Ruhezustand geht, wach bleibt oder sich wie von macOS vorgesehen verhält, abhängig von Netzteil, externem Bildschirm, Uhrzeit und Wochentag.</p></li>
+        <li><h3>Verzögerter Tiefschlaf</h3><p>Du legst fest, wann der Mac in den Tiefschlaf wechselt: sofort, nie oder nach 5 Minuten bis 4 Stunden Ruhezustand, auf Wunsch im Batteriebetrieb anders. Bei niedrigem Batteriestand kann ClamStop den Mac auch gleich in den Tiefschlaf versetzen.</p></li>
         <li><h3>Schutzfunktionen</h3><p>Bei geschlossenem Deckel endet das Wachbleiben, wenn der Mac sehr heiß wird oder der Batteriestand niedrig ist (standardmäßig unter 20 %). Du kannst es außerdem nur mit Netzteil erlauben, die Wachzeit begrenzen oder den Bildschirm sperren lassen, wenn du den Deckel schließt oder der Mac in den Ruhezustand wechselt.</p></li>
         <li><h3>Wissen, was passiert ist</h3><p>Das Ruheprotokoll zeigt, wann der Mac im Ruhezustand war, wann und warum er aufgewacht ist und wie viel Batterieladung er verbraucht hat. Nach langem Ruhezustand kannst du einen Ruhezustandsbericht erhalten. Außerdem siehst du, was den Mac wach hält und was ClamStop am Funktionieren hindern könnte.</p></li>
         <li><h3>Schnell zur Hand</h3><p>„Jetzt in den Ruhezustand“ und „Jetzt in den Tiefschlaf“ (mit Rückfrage) erreichst du im Menü oder in jeder App mit ⌃⌘S und ⇧⌃⌘S. Für die Menüleiste kannst du ein Symbol auswählen oder es ausblenden. Verfügbar auf Deutsch, Englisch, Spanisch, Französisch, Japanisch und in vereinfachtem Chinesisch.</p></li>
@@ -118,10 +119,10 @@
           <h3>ClamStop</h3>
           <p>Die vollständige App, von GitHub geladen.</p>
           <ul>
-            <li>Ruhezustand beim Zuklappen, auch im Clamshell-Modus</li>
-            <li>Verzögerter Tiefschlaf schont die Batterie</li>
             <li>Wach bleiben bei geschlossenem Deckel, auch im Batteriebetrieb</li>
             <li>KI-Agenten und ausgewählte Apps halten den Mac wach, solange sie arbeiten</li>
+            <li>Ruhezustand beim Zuklappen, auch im Clamshell-Modus</li>
+            <li>Verzögerter Tiefschlaf schont die Batterie</li>
             <li>Open Source (MIT), aktualisiert sich selbst</li>
           </ul>
           <p class="actions"><a class="button primary" href="https://github.com/ChanOJ/ClamStop/releases/latest" target="_blank" rel="noopener noreferrer">ClamStop herunterladen</a></p>
@@ -130,9 +131,9 @@
           <h3>ClamStop Lite</h3>
           <p>Das Wesentliche, aus dem Mac App Store.</p>
           <ul>
-            <li>Ruhezustand beim Zuklappen, auch im Clamshell-Modus</li>
             <li>Wach bleiben, Regeln, Schutzfunktionen und Ruheprotokoll</li>
             <li>Bei geschlossenem Deckel bleibt der Mac nur mit Netzteil und externem Bildschirm wach</li>
+            <li>Ruhezustand beim Zuklappen, auch im Clamshell-Modus</li>
             <li>Kein Tiefschlaf, keine KI-Agenten oder überwachten Apps</li>
             <li>Installation und Updates über den App Store</li>
           </ul>
@@ -182,6 +183,10 @@
 
     <section id="faq" class="wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">Fragen und Antworten</h2>
+      <details>
+        <summary>Warum bleibt mein MacBook bei geschlossenem Deckel wach?</summary>
+        <p>Ist ein MacBook mit dem Netzteil und einem externen Bildschirm verbunden, hält macOS es nach dem Zuklappen wach (Clamshell-Modus). In den Systemeinstellungen gibt es keine Option, um das abzuschalten. Mit ClamStop kann der Mac beim Zuklappen in den Ruhezustand gehen.</p>
+      </details>
       <details>
         <summary>Und wenn ich mit geschlossenem Deckel arbeiten will?</summary>
         <p>Wähle im ClamStop-Menü „Wach bleiben“ und die gewünschte Dauer, lege eine Regel für deinen Schreibtisch an (der Einrichtungsassistent bietet „Wach bleiben, wenn ein Bildschirm angeschlossen ist“ an) oder stelle in den Einstellungen „Beim Schließen des Deckels“ auf „Wie macOS“.</p>

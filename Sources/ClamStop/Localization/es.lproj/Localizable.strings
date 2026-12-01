@@ -43,7 +43,7 @@
 "After 1 hour asleep, it stops using the battery completely (hibernation)." = "Después de 1 hora en reposo, deja de gastar batería por completo (hibernación).";
 "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used." = "Tras un reposo de 4 horas o más, una notificación indica cuánto ha durado y la batería gastada.";
 "After that, your Mac can sleep again." = "Después, tu Mac podrá volver a entrar en reposo.";
-"After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Pasado el tiempo elegido, el Mac hiberna: el contenido de la memoria se guarda en el disco y deja de consumir energía, lo que ahorra batería. Al reactivarlo, tarda unos segundos más.";
+"After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Pasado el tiempo que elijas, el Mac puede hibernar: el contenido de la memoria se guarda en el disco y deja de consumir energía, lo que ahorra batería. Al reactivarlo, tarda unos segundos más.";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "Pasado este tiempo en reposo, tu Mac guarda la memoria en el disco y deja de gastar batería por completo (hibernación).";
 "Allow ClamStop in System Settings" = "Permite ClamStop en Ajustes del Sistema";
 /* System Settings pane name in Spanish. */
@@ -397,7 +397,7 @@
 "What keeps my Mac awake?" = "¿Qué mantiene activo mi Mac?";
 "What should happen when you close the lid?" = "¿Qué debe ocurrir cuando cierras la tapa?";
 "When I close the lid" = "Al cerrar la tapa";
-"When a MacBook is connected to an external display, macOS keeps it awake after the lid closes (clamshell mode). Since macOS 26 Tahoe, there is no longer a setting to turn this off." = "Cuando un MacBook está conectado a una pantalla externa, macOS lo mantiene activo al cerrar la tapa (modo clamshell). Desde macOS 26 Tahoe ya no hay ningún ajuste para desactivarlo.";
+"When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "Cuando un MacBook está conectado a la corriente y a una pantalla externa, macOS lo mantiene activo al cerrar la tapa (modo clamshell). Ajustes del Sistema no ofrece ninguna opción para desactivarlo.";
 "When all of these are true" = "Cuando se cumpla todo esto";
 "When no rule matches, the settings of the General tab apply." = "Si ninguna regla coincide, se aplican los ajustes de la pestaña General.";
 "When the lid closed and opened, when your Mac slept and woke, and the battery used. Kept for 30 days, on this Mac only." = "Cuándo se cerró y abrió la tapa, cuándo tu Mac entró en reposo y se reactivó, y la batería gastada. Se conserva 30 días, solo en este Mac.";
@@ -417,7 +417,7 @@
 "While your chosen apps work, it stays awake." = "Mientras trabajan las apps elegidas, se mantiene activo.";
 "Why ClamStop?" = "¿Por qué ClamStop?";
 "Widgets and app extensions" = "Widgets y extensiones de apps";
-"With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it." = "Con ClamStop, al cerrar la tapa el Mac siempre entra en reposo, como cuando no hay nada conectado. Abre la tapa o pulsa una tecla para reactivarlo.";
+"ClamStop can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it." = "ClamStop puede poner el Mac en reposo al cerrar la tapa, como cuando no hay nada conectado. Abre la tapa o pulsa una tecla para reactivarlo.";
 "With an external screen" = "Con una pantalla externa";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "Con la tapa cerrada, un Mac muy caliente entra en reposo para enfriarse.";
 "With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "Con la tapa cerrada, se aplican las protecciones de la pestaña Seguridad: batería baja, calor, adaptador desconectado y tiempo máximo.";

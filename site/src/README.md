@@ -31,8 +31,9 @@ Lite button leads to the App Store's home until it is on sale: then set `APP_STO
   language (`fr/`...) are shown as asked.
 - The language menu closes on a click elsewhere and on Escape.
 - The titles of the home page (`hero.title` and `hero.title.*`) show in turn and stop under the
-  pointer; no rotation with reduced motion (no pause button, a deliberate choice). `hero.title` is the page's heading: it comes first and stays the
-  one in the page title and the Open Graph image.
+  pointer; no rotation with reduced motion (no pause button, a deliberate choice). `hero.title` is
+  the page's heading, the slogan of `docs/brand.md`: it comes first, and the Open Graph image
+  (`og.tagline`) says the same.
 - It assembles the contact address of the help and privacy pages: never write that address as such
   in a template or a string. Write `{{@contact}}` alone in a string: it becomes the whole element,
   which `site.js` turns into a link.
@@ -57,6 +58,11 @@ Preview:
 ```bash
 python3 -m http.server 3417 --directory site
 ```
+
+## Texts
+
+Titles, descriptions, headlines and the order of the features come from `docs/brand.md`: change it
+first.
 
 ## Style
 

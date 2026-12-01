@@ -44,7 +44,7 @@
 "After 1 hour asleep, it stops using the battery completely (hibernation)." = "Après 1 heure de veille, il n’utilise plus du tout la batterie (hibernation).";
 "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used." = "Après une veille de 4 heures ou plus, une notification indique sa durée et la batterie utilisée.";
 "After that, your Mac can sleep again." = "Ensuite, votre Mac pourra de nouveau se mettre en veille.";
-"After the chosen delay, the Mac hibernates: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Après le délai choisi, le Mac passe en hibernation : le contenu de sa mémoire est enregistré sur le disque et il ne consomme plus rien, ce qui préserve la batterie. Le réveil prend alors quelques secondes de plus.";
+"After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Après le délai de votre choix, le Mac peut passer en hibernation : le contenu de sa mémoire est enregistré sur le disque et il ne consomme plus rien, ce qui préserve la batterie. Le réveil prend alors quelques secondes de plus.";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "Après ce temps de veille, votre Mac enregistre sa mémoire sur le disque et n’utilise plus du tout la batterie (hibernation).";
 "Allow ClamStop in System Settings" = "Autorisez ClamStop dans Réglages Système";
 /* “Ouverture et extensions” is the System Settings pane name in French. */
@@ -400,7 +400,7 @@
 "What keeps my Mac awake?" = "Qu’est-ce qui maintient mon Mac en éveil ?";
 "What should happen when you close the lid?" = "Que doit-il se passer quand vous fermez le capot ?";
 "When I close the lid" = "À la fermeture du capot";
-"When a MacBook is connected to an external display, macOS keeps it awake after the lid closes (clamshell mode). Since macOS 26 Tahoe, there is no longer a setting to turn this off." = "Quand un MacBook est relié à un écran externe, macOS le maintient en éveil après la fermeture du capot (mode clamshell). Depuis macOS 26 Tahoe, plus aucun réglage ne permet de désactiver ce comportement.";
+"When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "Quand un MacBook est branché sur secteur et relié à un écran externe, macOS le maintient allumé après la fermeture du capot (mode clamshell). Réglages Système ne propose aucune option pour désactiver ce comportement.";
 "When all of these are true" = "Quand tout ceci est vrai";
 "When no rule matches, the settings of the General tab apply." = "Quand aucune règle ne correspond, les réglages de l’onglet Général s’appliquent.";
 "When the lid closed and opened, when your Mac slept and woke, and the battery used. Kept for 30 days, on this Mac only." = "Les fermetures et ouvertures du capot, les veilles et réveils de votre Mac, et la batterie utilisée. Conservé 30 jours, sur ce Mac uniquement.";
@@ -420,7 +420,7 @@
 "While your chosen apps work, it stays awake." = "Pendant que les apps choisies travaillent, il reste en éveil.";
 "Why ClamStop?" = "Pourquoi ClamStop ?";
 "Widgets and app extensions" = "Widgets et extensions d’apps";
-"With ClamStop, closing the lid always puts the Mac to sleep, as it does when nothing is connected. Open the lid or press a key to wake it." = "Avec ClamStop, fermer le capot met toujours le Mac en veille, comme lorsque rien n’est branché. Ouvrez le capot ou appuyez sur une touche pour le réveiller.";
+"ClamStop can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it." = "ClamStop peut mettre le Mac en veille dès la fermeture du capot, comme lorsque rien n’est branché. Ouvrez le capot ou appuyez sur une touche pour le réveiller.";
 "With an external screen" = "Avec un écran externe";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "Capot fermé, un Mac très chaud se met en veille pour refroidir.";
 "With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "Capot fermé, les protections de l’onglet Sécurité s’appliquent : batterie faible, chaleur, adaptateur débranché, durée maximale.";

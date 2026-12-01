@@ -63,8 +63,9 @@ Flags: `--preview-settings --tab general`
 Flags: `--preview-settings --tab general --show-help`
 
 - **F-LID-1** MUST: window title "ClamStop"; heading "Why ClamStop?"; three paragraphs: clamshell
-  mode since macOS 26 Tahoe, ClamStop always sleeps the Mac, and hibernation after the chosen
-  delay.
+  mode with no option in System Settings, ClamStop can put the Mac to sleep, and hibernation after
+  the chosen delay.
+- **F-LID-2** MUST NOT: a mention of a macOS version.
 
 ### F-APR: `approval` (service waiting for approval)
 
