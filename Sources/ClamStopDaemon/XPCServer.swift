@@ -138,9 +138,11 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, ClamStopDaemonXPC {
     }
 
     func getSleepLog(reply: @escaping (Data) -> Void) {
+        let caller = Self.callerUID()
         DispatchQueue.main.async {
-            let encoder = JSONEncoder()
-            reply((try? encoder.encode(self.service.sleepLog)) ?? Data())
+            // The journal tells when the Mac was used: the app of another account gets an empty one.
+            let events = self.service.mayControl(caller) ? self.service.sleepLog : []
+            reply((try? JSONEncoder().encode(events)) ?? Data())
         }
     }
 
