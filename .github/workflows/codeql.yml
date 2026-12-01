@@ -1,8 +1,8 @@
 # CodeQL code scanning (advanced setup, replaces GitHub's default setup).
-# Actions workflows and the site's Python run on every pull request: they take under a minute.
+# Actions workflows and Python run on pull requests that change them: under a minute.
 # Swift needs a traced build on a macOS runner (about 15 minutes even for a few targets), so it
 # never runs on pull requests, where it would only make people wait:
-# - scope "core" (pushes to main, after the merge): the root daemon, the shared code and the
+# - scope "core" (pushes to main that change Swift code): the root daemon, the shared code and the
 #   app's non-UI logic (ClamStopDaemon, ClamStopShared, ClamStopAppCore), without the SwiftUI app;
 # - scope "full" (weekly run, "Run workflow", and final releases >= 1.0 through release.yml):
 #   the whole package.
@@ -12,6 +12,9 @@ name: CodeQL
 
 on:
   pull_request:
+    paths:
+      - .github/**
+      - "**.py"
   push:
     branches: [main]
   schedule:
@@ -37,8 +40,47 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # On pushes to main, each analysis runs only when its files changed: a docs-only merge took a
+  # macOS runner for 15 minutes, and the next pull request waited for a free one. Scheduled,
+  # manual and release runs analyze everything.
+  changes:
+    name: What changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      light: ${{ steps.diff.outputs.light }}
+      swift: ${{ steps.diff.outputs.swift }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Files to analyze?
+        id: diff
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
+        run: |
+          # Pull requests are already filtered by `paths`; schedule, manual and release runs and
+          # an unknown base analyze everything.
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            echo "light=true" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ] ||
+             ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            printf 'light=true\nswift=true\n' >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=$(git diff --name-only "$BASE...HEAD")
+          if grep -q -E '^\.github/|\.py$' <<<"$files"; then echo "light=true" >>"$GITHUB_OUTPUT"; fi
+          if grep -q -E '^(Sources/|Package\.)' <<<"$files"; then echo "swift=true" >>"$GITHUB_OUTPUT"; fi
+          printf 'Changed files:\n%s\n' "$files"
+
   analyze-light:
     name: Analyze (${{ matrix.language }})
+    needs: changes
+    if: needs.changes.outputs.light == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -62,7 +104,8 @@ jobs:
 
   analyze-swift:
     name: Analyze (swift)
-    if: github.event_name != 'pull_request'
+    needs: changes
+    if: github.event_name != 'pull_request' && needs.changes.outputs.swift == 'true'
     runs-on: macos-26
     timeout-minutes: 45
     permissions:

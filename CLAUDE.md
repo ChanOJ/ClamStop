@@ -97,8 +97,8 @@ install ends a running "Stay Awake" session and releases `disablesleep`.
 ## Pull requests
 
 `main` takes pull requests only, with the check "Build, test, package" required (ruleset without
-bypass); a change limited to `docs/`, `site/`, `.claude/`, `CLAUDE.md`, `README.md` or `SECURITY.md`
-skips it (reported as skipped, which passes; job "What changed" in `ci.yml`); `v*` tags cannot be moved or deleted, and published releases are immutable. Auto-merge is
+bypass); changes that cannot affect the app skip it (reported as skipped, which passes). Which
+check runs when, and the GitHub settings: `docs/testing.md`. Auto-merge is
 disabled and desktop sessions must not poll CI: after opening a pull request, read its status once, then merge (squash) when the user asks
 again and the check is green; sync `~/Code/ClamStop` (`git pull --ff-only`) and start the next
 branch from `origin/main`.
@@ -113,8 +113,8 @@ branch from `origin/main`.
   Pass (`docs/signing.md`, `docs/updates.md`): never print or commit them; the user enters them.
   A release run (tag or dry run, from `main` or a `v*` tag) waits for the user's approval:
   never approve it for them. A tag whose commit is not on `main` is refused.
-- GitHub (2026-11-28): Actions limited to GitHub's own, pinned by SHA; Dependabot alerts (version
-  updates for actions only, not Swift), CodeQL advanced setup (`.github/workflows/codeql.yml`, not a required check): Swift never on pull requests (about 15 min); "core" scope (daemon, shared code, app logic, no SwiftUI app) on pushes to `main`, "full" scope weekly and before final releases >= 1.0 (`release.yml`; 0.x and release candidates skip it), private vulnerability reporting. The certificate expires on 2027-12-28.
+- GitHub security settings and CodeQL scopes: `docs/testing.md`. Dependabot updates actions
+  only, not Swift (`.github/dependabot.yml` says why). The certificate expires on 2027-12-28.
 - Releases: `v0.1.0` (2026-11-28), release candidates `v1.0.0-rc.1` to `rc.5`, then `v1.0.0`
   (2026-11-30; CodeQL full: no alert). Verified 2026-11-30: a Sparkle update v0.1.0 -> v1.0.0 from
   the menu (v0.1.0's daemon has no takeover: restart after it). Release candidates are tested with
