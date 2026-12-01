@@ -138,7 +138,7 @@ How it works:
   lid-close sleep of a Mac without external display, and sets it back to `0` as soon as no task
   runs.
 - Every 15 seconds, only while a task runs, it checks that the agent process still exists and is
-  still busy: its transcript is written, or it or its child processes use the CPU (a long build).
+  still busy: its transcript is written, or the processes it started use the CPU (a long build).
   A task counts as finished 90 seconds after the agent's turn ends, or after 30 minutes without
   any sign of work. The Cursor and Antigravity apps are always busy: for them, only the hooks and
   the transcript count.
@@ -146,9 +146,11 @@ How it works:
   power adapter, and sleeps when it gets hot. On battery (guard turned off), it sleeps below 20 %.
   With the lid open, agents keep it from sleeping when idle, on battery too.
 
-Only Claude Code has been tested for real. The other agents follow the hook formats they document
-(read on 2026-12-01). Whether the Cursor command line tool (`cursor-agent`) runs the same hooks as
-the Cursor app is not documented.
+Only Claude Code has been tested with ClamStop. The other agents follow the hook formats they
+document (read on 2026-12-01); Codex, Mistral Vibe and Kiro CLI were also observed with a test
+hook. Cursor became Grok Build on 2026-11-30: by its documentation the app still reads
+`~/.cursor/hooks.json`; its new `grok` terminal app is not supported. Whether the Cursor command
+line tool (`cursor-agent`) runs the same hooks as the app is not documented.
 
 ### Apps that work
 

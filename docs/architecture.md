@@ -80,14 +80,15 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   `ClamStop.app/Contents/MacOS/ClamStop --agent-hook <agent> [event]` (entry point
   `Sources/ClamStop/Main.swift`). The hook sends the event to the daemon over XPC: same binary, so
   it passes the cdhash requirement.
-- Hook output is added to Claude's context on `UserPromptSubmit`: the hook prints nothing and
-  always exits 0.
+- The hook always exits 0 and prints only what the agent expects (`hookReply`): nothing for
+  Claude Code, which adds a `UserPromptSubmit` hook's output to the conversation.
 - `AgentTracker` keeps one lease per session. Lid open: an idle-sleep assertion whatever the
   Safety guards, which are for a closed lid (`DaemonStatus.idleSleepPrevented`). While a lease
   exists the daemon probes every 15 s (libproc: process alive, process tree CPU; transcript dates)
   and holds `disablesleep 1`.
-- Process anchor: the nearest ancestor named `claude` or `codex`, never the outermost. Agents run
-  by node are found by their script; Vibe's server (`vibe-app-server`, Python) rewrites its
+- Process anchor: the nearest ancestor recognized as the agent (`ProcessTable.agentKind`, by its
+  name such as `claude` or `codex`, or by its script), never the outermost. Agents run by node are
+  found by their script; Vibe's server (`vibe-app-server`, Python) rewrites its
   arguments with its own name. The Cursor and Antigravity apps are not anchors (always busy).
 - `AgentHookTarget.all` lists each agent's file, layout and events;
   `AgentHookMessage.fromHookInput` and `hookReply` translate their names to Claude Code's. Codex
@@ -100,8 +101,10 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   status (`heardFromCodex`, cleared when the hook is added, changed or removed). Gemini CLI,
   Antigravity, Cursor and Copilot CLI follow their documentation only (none tried). Cursor
   `subagentStart` is not hooked (a wrong reply blocks the subagent). Aider: a watched command.
-  OpenCode: not yet, its plugin event names were not found. A scheduled task checks the agents'
-  documentation monthly.
+  OpenCode: not yet, its plugin event names were not found. Grok Build, Cursor's name since
+  2026-11-30: its app reads `~/.cursor/hooks.json` by its documentation; its `grok` terminal app is
+  not supported. Qoder CLI: not supported (its test of 2026-12-01 stopped there, model requests
+  stayed queued). A scheduled task checks the agents' documentation monthly.
 - Mistral Vibe (seen on 2026-12-01 with a test hook, 3.1.5, free plan): its `hooks.toml` has no
   parser here, so ClamStop appends one block between two comments and removes it as a whole
   (`AgentHookBlock`; a file where that would break TOML is refused). `pre_agent` and `pre_llm`
