@@ -92,11 +92,12 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
 - `AgentHookTarget.all` lists each agent's file, layout and events;
   `AgentHookMessage.fromHookInput` and `hookReply` translate their names to Claude Code's. Codex
   reports an interrupted turn with `Interrupt` (translated to `Stop`) and skips a new or changed
-  hook until the person trusts it (said in the in-app help and the README; documentation read
-  2026-12-01, not tried). Gemini CLI, Antigravity, Cursor and Copilot CLI follow their
-  documentation only (none tried). Cursor `subagentStart` is not hooked (a wrong reply blocks the
-  subagent). Aider: a watched command. OpenCode: not yet, its plugin event names were not found. A
-  scheduled task checks the agents' documentation monthly.
+  hook until the person trusts it (documentation read 2026-12-01, not tried): the Codex row carries
+  a warning with the steps until the app sees a Codex session in the status (`heardFromCodex`,
+  cleared when the hook is added, changed or removed). Gemini CLI, Antigravity, Cursor and Copilot
+  CLI follow their documentation only (none tried). Cursor `subagentStart` is not hooked (a wrong
+  reply blocks the subagent). Aider: a watched command. OpenCode: not yet, its plugin event names
+  were not found. A scheduled task checks the agents' documentation monthly.
 - `AgentHookFile` writes through symbolic links and deletes its backup when the hook is removed.
   Only a copy in an Applications folder repoints outdated hooks on its own.
 - Test without hooks: `ClamStopDaemon --foreground --simulate-agent SECONDS`.

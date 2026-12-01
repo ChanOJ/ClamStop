@@ -186,7 +186,19 @@ extension AppModel {
               AgentHookTarget.mayRepointHooks(toAppAt: bundle.path, home: NSHomeDirectory()) else { return }
         for target in AgentHookTarget.all where AgentHookInstaller.state(target) == .outdated {
             try? AgentHookInstaller.install(target)
+            if target.agent == .codex { setHeardFromCodex(false) }
         }
+    }
+
+    /// A Codex session in the service's status shows that Codex runs the hook.
+    func noteCodexSessions(in status: DaemonStatus) {
+        let reported = (status.agents ?? []).contains { $0.agent == .codex }
+        if !heardFromCodex, reported { setHeardFromCodex(true) }
+    }
+
+    private func setHeardFromCodex(_ heard: Bool) {
+        heardFromCodex = heard
+        UserDefaults.standard.set(heard, forKey: DefaultsKey.heardFromCodex)
     }
 
     var agentHooksInstalled: Bool {
@@ -214,6 +226,10 @@ extension AppModel {
         var failure: Error?
         // One agent's unreadable settings do not stop the others.
         for target in AgentHookTarget.all {
+            // A hook added, changed or removed: Codex has to be trusted (again).
+            if target.agent == .codex, !installed || AgentHookInstaller.state(target) != .installed {
+                setHeardFromCodex(false)
+            }
             do {
                 if !installed {
                     try AgentHookInstaller.uninstall(target)

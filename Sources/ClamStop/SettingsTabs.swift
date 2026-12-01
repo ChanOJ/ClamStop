@@ -67,6 +67,12 @@ struct StayAwakeTab: View {
                                 .frame(width: 22, height: 22)
                                 .accessibilityHidden(true)
                             Text(verbatim: agent.displayName)
+                            if agent == .codex {
+                                HelpButton(model.heardFromCodex ? "About the Codex hook" : "ClamStop has not heard from Codex yet.",
+                                           isPresented: $model.showCodexHelp, warning: !model.heardFromCodex) {
+                                    CodexHookHelpView(heard: model.heardFromCodex)
+                                }
+                            }
                             Spacer(minLength: 8)
                             agentState(agent)
                         }
@@ -228,7 +234,6 @@ struct AgentHelpView: View {
             Text("Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual.")
             Text("Supported: \(AgentKind.allCases.map(\.displayName).formatted(.list(type: .and))).")
             Text("With your agreement, ClamStop adds a small hook to each agent’s settings: the agent tells ClamStop when a task starts and ends. ClamStop also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
-            Text("Codex runs a new hook only once you trust it: in the Codex app, open Settings > Hooks; on the command line, type /hooks.")
             Text("For Aider, add it under “Stay awake while these apps work”.")
             Text("With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time.")
             Text("Based on ideas from clamshut by Ishaan Chamoli (MIT license).")
@@ -238,6 +243,25 @@ struct AgentHelpView: View {
                 Text(verbatim: "github.com/IshaanChamoli/clamshut")
             }
             #endif
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(width: 320, alignment: .leading)
+        .padding(16)
+    }
+}
+
+/// Help popover on the Codex row: Codex skips a hook until the person trusts it.
+struct CodexHookHelpView: View {
+    let heard: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("About the Codex hook")
+                .font(.headline)
+            if !heard {
+                Text("ClamStop has not heard from Codex yet. This warning goes away at the first Codex task.")
+            }
+            Text("Codex runs a new hook only once you trust it: in the Codex app, open Settings > Hooks; on the command line, type /hooks.")
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(width: 320, alignment: .leading)

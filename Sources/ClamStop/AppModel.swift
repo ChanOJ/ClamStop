@@ -44,6 +44,8 @@ enum DefaultsKey {
     static let lockOnLidClose = "lockOnLidClose"
     /// "Lock the screen when your Mac sleeps" (every sleep; off by default).
     static let lockBeforeSleep = "lockBeforeSleep"
+    /// A Codex session was reported since its hook was installed: Codex trusts it.
+    static let heardFromCodex = "heardFromCodex"
     /// ⌃⌘S and ⇧⌃⌘S from any app (on by default).
     static let keyboardShortcuts = "sleepKeyboardShortcuts"
 
@@ -51,7 +53,7 @@ enum DefaultsKey {
     static let all = [showMenuBarIcon, hasLaunchedBefore, pauseAudio, menuBarIconStyle, lastNoticeDate,
                       skipQuitConfirmation, showTimeLeft, animateBadge, savedScreenBrightness, sleepReport,
                       lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep, keyboardShortcuts,
-                      AppLanguage.key]
+                      heardFromCodex, AppLanguage.key]
     /// The user's choices, removed by "Reset Settings" (the other keys are state, not settings).
     static let preferences = [showMenuBarIcon, menuBarIconStyle, skipQuitConfirmation, showTimeLeft,
                               animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep,
@@ -90,6 +92,9 @@ final class AppModel: ObservableObject {
     // Settings tabs, agents, journal (see AppModel+Settings.swift)
     @Published var settingsTab = SettingsTab.initial
     @Published var showAgentHelp = false
+    @Published var showCodexHelp = false
+    /// Until then, the Codex row warns that Codex runs a hook only once trusted.
+    @Published var heardFromCodex = UserDefaults.standard.bool(forKey: DefaultsKey.heardFromCodex)
     @Published var confirmAgentHooks = false
     @Published var agentHookStates: [AgentKind: AgentHookSettings.State] = [:]
     @Published var sleepLog: [SleepEvent] = []
@@ -296,6 +301,7 @@ final class AppModel: ObservableObject {
                 // Switched off or unregistered meanwhile: this reply says nothing any more.
                 guard daemonService.status == .enabled else { return }
                 self.status = answer
+                self.noteCodexSessions(in: answer)
                 self.serviceState = .running
                 self.awaitingFirstAnswer = false
                 self.updateServiceWait()

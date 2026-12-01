@@ -114,7 +114,8 @@ is not supported yet.
 
 Codex runs a new or changed hook only once you trust it: in the Codex app, open
 *Settings > Hooks*; on the command line, type `/hooks`. Until then, ClamStop does not hear from
-Codex.
+Codex: its row in the Stay Awake tab shows a warning sign that says so, until a first Codex task is
+reported.
 
 How it works:
 

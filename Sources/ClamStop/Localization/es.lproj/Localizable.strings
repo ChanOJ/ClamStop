@@ -28,6 +28,7 @@
 /* “Acerca de”, macOS’s Spanish for About. */
 "About" = "Acerca de";
 "About AI agents" = "Acerca de los agentes de IA";
+"About the Codex hook" = "Acerca del hook de Codex";
 "Activity" = "Actividad";
 "Add" = "Añadir";
 "Add 30 Minutes" = "Añadir 30 minutos";
@@ -81,6 +82,8 @@
 "Clam" = "Almeja";
 "ClamStop" = "ClamStop";
 "ClamStop Settings" = "Ajustes de ClamStop";
+"ClamStop has not heard from Codex yet." = "ClamStop aún no ha recibido ningún aviso de Codex.";
+"ClamStop has not heard from Codex yet. This warning goes away at the first Codex task." = "ClamStop aún no ha recibido ningún aviso de Codex. Esta advertencia desaparece con la primera tarea de Codex.";
 "ClamStop adds a small hook to the agents’ settings so they can tell it when they work." = "ClamStop añade un pequeño hook a los ajustes de los agentes para que le avisen cuando trabajan.";
 "ClamStop adds its hook to %@, so the agents tell it when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "ClamStop añade su hook a %@, para que los agentes le avisen cuando empieza y termina una tarea. El resto de tus ajustes no cambia, y se guarda una copia de seguridad junto a cada archivo existente.";
 "ClamStop cannot know when these work: %@." = "ClamStop no puede saber cuándo trabajan estos: %@.";

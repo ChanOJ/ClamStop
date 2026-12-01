@@ -28,6 +28,7 @@
 "AI agents working" = "KI-Agenten arbeiten";
 "About" = "Info";
 "About AI agents" = "Über KI-Agenten";
+"About the Codex hook" = "Über den Codex-Hook";
 "Activity" = "Aktivität";
 "Add" = "Hinzufügen";
 "Add 30 Minutes" = "30 Minuten hinzufügen";
@@ -81,6 +82,8 @@
 "Clam" = "Muschel";
 "ClamStop" = "ClamStop";
 "ClamStop Settings" = "ClamStop – Einstellungen";
+"ClamStop has not heard from Codex yet." = "ClamStop hat noch nichts von Codex gehört.";
+"ClamStop has not heard from Codex yet. This warning goes away at the first Codex task." = "ClamStop hat noch nichts von Codex gehört. Diese Warnung verschwindet bei der ersten Codex-Aufgabe.";
 "ClamStop adds a small hook to the agents’ settings so they can tell it when they work." = "ClamStop trägt einen kleinen Hook in die Einstellungen der Agenten ein, damit sie melden können, wann sie arbeiten.";
 "ClamStop adds its hook to %@, so the agents tell it when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "ClamStop trägt seinen Hook in %@ ein, damit die Agenten melden, wann eine Aufgabe beginnt und endet. Deine übrigen Einstellungen bleiben unverändert, und neben jeder vorhandenen Datei wird eine Sicherungskopie abgelegt.";
 "ClamStop cannot know when these work: %@." = "ClamStop kann nicht erkennen, wann diese arbeiten: %@.";
