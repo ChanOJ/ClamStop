@@ -259,24 +259,23 @@ enum ClamGlyph {
     }
 }
 
-/// Slow pulse of the menu bar badge while the Mac stays awake, done by Core Animation on a
-/// layer added to the status item button, so the window server animates it and the app does
+/// Slow pulse of the menu bar badge while the Mac stays awake, done by Core Animation on an
+/// image view added to the status item button, so the window server animates it and the app does
 /// nothing per frame. Swapping the icon image instead cost about 4.5 % of a core (measured
 /// 2026-11-27): each swap makes macOS redraw the status item for every menu bar. Same approach
-/// as RunCat Neo (runcat-dev/RunCatNeo, `RunnerLayer`). The layer only shows on the menu bar of
-/// the active display; the icon image keeps a dimmed badge for the others.
+/// as RunCat Neo (runcat-dev/RunCatNeo, `RunnerLayer`), but with a template image view: a layer of
+/// a fixed color stayed white on the menu bar of an unfocused display, which macOS greys
+/// (compared 2026-12-02). The icon image keeps a dimmed badge for the other displays.
 @MainActor
 final class BadgeAnimator {
-    /// Opacity of the badge in the icon image while the layer pulses on top of it.
+    /// Opacity of the badge in the icon image while the view pulses on top of it.
     static let dimmedOpacity: CGFloat = 0.35
     /// One step every 0.25 s: lights up quickly (0.5 s), fades slowly (1.25 s).
     static let opacitySteps: [Double] = [0, 0.5, 1, 0.8, 0.6, 0.4, 0.2]
     static let period: CFTimeInterval = 0.25 * Double(opacitySteps.count)
 
-    private let colorLayer = CALayer()
-    private let maskLayer = CALayer()
+    private let badgeView = PassthroughImageView()
     private weak var button: NSStatusBarButton?
-    private var appearanceObservation: NSKeyValueObservation?
     private var shown: (MenuBarIconStyle, AwakeReason)?
 
     /// Whether the badge pulses (and the icon image should carry a dimmed badge).
@@ -287,8 +286,9 @@ final class BadgeAnimator {
     }
 
     init() {
-        colorLayer.mask = maskLayer
-        maskLayer.contentsGravity = .resizeAspect
+        badgeView.imageScaling = .scaleProportionallyUpOrDown
+        badgeView.wantsLayer = true
+        badgeView.setAccessibilityElement(false)  // the button says why the Mac stays awake
     }
 
     func update(_ state: MenuBarIconState, style: MenuBarIconStyle) {
@@ -308,70 +308,47 @@ final class BadgeAnimator {
                       width: layout.iconSize.width, height: layout.iconSize.height)
         var frame = layout.badge.offsetBy(dx: imageRect.minX, dy: imageRect.minY)
         if button.isFlipped { frame.origin.y = imageRect.minY + layout.iconSize.height - layout.badge.maxY }
-        if let shown, shown == (style, reason), self.button === button, colorLayer.superlayer != nil {
-            if colorLayer.frame != frame {
-                CATransaction.begin()
-                CATransaction.setDisableActions(true)
-                colorLayer.frame = frame
-                CATransaction.commit()
-            }
+        if let shown, shown == (style, reason), self.button === button, badgeView.superview === button {
+            badgeView.frame = frame
+            pulse()  // AppKit may drop a layer's animations when it redraws the view
             return
         }
         self.button = button
-        button.wantsLayer = true
-        guard let host = button.layer else { return }
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        colorLayer.frame = frame
-        maskLayer.frame = CGRect(origin: .zero, size: frame.size)
-        let scale = button.window?.backingScaleFactor ?? 2
-        var rect = CGRect(origin: .zero, size: layout.symbol.size)
-        maskLayer.contents = layout.symbol.cgImage(forProposedRect: &rect, context: nil,
-                                                   hints: [.ctm: AffineTransform(scale: scale)])
-        maskLayer.contentsScale = scale
-        colorLayer.contentsScale = scale
-        updateColor()
-        if colorLayer.superlayer !== host { host.addSublayer(colorLayer) }
-        if colorLayer.animation(forKey: "pulse") == nil {
-            // Discrete steps, not a smooth animation: a continuous one made the window server
-            // recomposite the menu bar at the display refresh rate (+25 % of a core, measured
-            // 2026-11-27); 4 steps per second look like a fade.
-            let pulse = CAKeyframeAnimation(keyPath: "opacity")
-            pulse.values = Self.opacitySteps
-            pulse.calculationMode = .discrete
-            pulse.duration = Self.period
-            pulse.repeatCount = .infinity
-            pulse.isRemovedOnCompletion = false
-            colorLayer.add(pulse, forKey: "pulse")
-        }
-        CATransaction.commit()
-        appearanceObservation = button.observe(\.effectiveAppearance) { [weak self] _, _ in
-            DispatchQueue.main.async { self?.updateColor() }
-        }
+        let symbol = layout.symbol
+        symbol.isTemplate = true
+        badgeView.image = symbol
+        badgeView.frame = frame
+        if badgeView.superview !== button { button.addSubview(badgeView) }
+        pulse()
         shown = (style, reason)
-        badgeLogger.info("badge layer \(NSStringFromRect(frame), privacy: .public) in \(NSStringFromRect(bounds), privacy: .public), flipped \(button.isFlipped)")
+        badgeLogger.info("badge view \(NSStringFromRect(frame), privacy: .public) in \(NSStringFromRect(bounds), privacy: .public), flipped \(button.isFlipped)")
+    }
+
+    private func pulse() {
+        guard let layer = badgeView.layer, layer.animation(forKey: "pulse") == nil else { return }
+        // Discrete steps, not a smooth animation: a continuous one made the window server
+        // recomposite the menu bar at the display refresh rate (+25 % of a core, measured
+        // 2026-11-27); 4 steps per second look like a fade.
+        let pulse = CAKeyframeAnimation(keyPath: "opacity")
+        pulse.values = Self.opacitySteps
+        pulse.calculationMode = .discrete
+        pulse.duration = Self.period
+        pulse.repeatCount = .infinity
+        pulse.isRemovedOnCompletion = false
+        layer.add(pulse, forKey: "pulse")
     }
 
     private func hide() {
-        guard colorLayer.superlayer != nil else { return }
-        colorLayer.removeAllAnimations()
-        colorLayer.removeFromSuperlayer()
-        appearanceObservation = nil
+        guard badgeView.superview != nil else { return }
+        badgeView.layer?.removeAllAnimations()
+        badgeView.removeFromSuperview()
         shown = nil
     }
+}
 
-    /// The color macOS gives template images in this menu bar (light, dark, tinted).
-    private func updateColor() {
-        guard let button else { return }
-        var color = NSColor.labelColor.cgColor
-        button.effectiveAppearance.performAsCurrentDrawingAppearance {
-            color = NSColor.labelColor.cgColor
-        }
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        colorLayer.backgroundColor = color
-        CATransaction.commit()
-    }
+/// Clicks go through to the status item button.
+private final class PassthroughImageView: NSImageView {
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }
 
 extension NSApplication {
