@@ -43,9 +43,14 @@ struct SettingsRootView: View {
             Text(model.errorMessage ?? "")
         }
         .onAppear { model.refresh() }
-        // Read here too, for the badge of the Diagnostics tab.
+        // The health facts: for the badge of the Diagnostics tab and the warning signs next to the
+        // settings that need notifications.
         .task { await model.readHealthFacts() }
         .onChange(of: model.serviceState) { Task { await model.readHealthFacts() } }
+        // Back from System Settings.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            Task { await model.readHealthFacts() }
+        }
     }
 
     /// What is left of the screen below the title bar and the tab bar.

@@ -106,7 +106,6 @@
 "ClamStop stopped responding" = "ClamStop a cessé de répondre";
 "ClamStop works while it runs: look for its icon in the menu bar." = "ClamStop agit tant qu’il est ouvert : son icône se trouve dans la barre des menus.";
 "ClamStop’s background service is not responding." = "Le service en arrière-plan de ClamStop ne répond pas.";
-"ClamStop’s notifications are turned off." = "Les notifications de ClamStop sont désactivées.";
 "Claude Code, Codex, Cursor and others. Your Mac sleeps about %lld seconds after they are all done, in case one starts again." = "Claude Code, Codex, Cursor et d’autres. Votre Mac se met en veille environ %lld secondes après qu’ils ont tous terminé, au cas où l’un d’eux reprendrait.";
 "Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual." = "Fermez le capot pendant qu’un agent IA travaille : votre Mac reste en éveil jusqu’à la fin de la tâche, puis se met en veille comme d’habitude.";
 "Collecting the diagnostics" = "Collecte du diagnostic";
@@ -547,3 +546,5 @@
 "Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "Vos messages et les réponses de l’agent ne sont jamais envoyés ni lus, et rien ne quitte votre Mac.";
 "Already in place" = "Déjà en place";
 "Will be added" = "Sera ajouté";
+"ClamStop cannot show the sleep report until macOS allows its notifications." = "ClamStop ne peut pas afficher le rapport de veille tant que macOS n’autorise pas ses notifications.";
+"You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications." = "Tant que macOS n’autorise pas les notifications de ClamStop, aucune alerte ne précède la mise en veille due à la batterie, et vous ne pouvez pas la refuser.";

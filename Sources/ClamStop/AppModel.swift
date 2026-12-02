@@ -98,6 +98,7 @@ final class AppModel: ObservableObject {
     /// Until then, the Codex row warns that Codex runs a hook only once trusted.
     @Published var heardFromCodex = UserDefaults.standard.bool(forKey: DefaultsKey.heardFromCodex)
     @Published var confirmAgentHooks = false
+    @Published var notificationHelp: String?
     @Published var showHookPrivacy = false
     @Published var agentHookStates: [AgentKind: AgentHookSettings.State] = [:]
     @Published var sleepLog: [SleepEvent] = []

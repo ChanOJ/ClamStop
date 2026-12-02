@@ -51,7 +51,8 @@ extension AppModel {
     func readHealthFacts() async {
         if Self.previewSettings {
             systemState = SystemSleepState(sleepDisabled: Edition.current.hasBackgroundService, hibernateMode: HibernateMode.default)
-            notificationAccess = .allowed
+            // Development aid (`--notifications-denied`): the warning signs next to the settings.
+            notificationAccess = CommandLine.arguments.contains("--notifications-denied") ? .denied : .allowed
             launchAtLogin = true
             return
         }

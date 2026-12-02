@@ -98,7 +98,6 @@
 "ClamStop stopped responding" = "ClamStop 停止响应";
 "ClamStop works while it runs: look for its icon in the menu bar." = "ClamStop 仅在运行时起作用：它的图标位于菜单栏中。";
 "ClamStop’s background service is not responding." = "ClamStop 的后台服务无响应。";
-"ClamStop’s notifications are turned off." = "ClamStop 的通知已关闭。";
 "Claude Code, Codex, Cursor and others. Your Mac sleeps about %lld seconds after they are all done, in case one starts again." = "Claude Code、Codex、Cursor 等。所有任务完成约 %lld 秒后，你的 Mac 进入睡眠，以防有任务再次开始。";
 "Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual." = "AI 代理工作时合上盖子：你的 Mac 会保持唤醒直到任务结束，然后照常睡眠。";
 "Collecting the diagnostics" = "正在收集诊断信息";
@@ -537,3 +536,5 @@
 "Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "你的消息和代理的回答从不会被发送或读取，任何内容都不会离开你的 Mac。";
 "Already in place" = "已就位";
 "Will be added" = "将添加";
+"ClamStop cannot show the sleep report until macOS allows its notifications." = "在 macOS 允许 ClamStop 的通知之前，无法显示睡眠报告。";
+"You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications." = "在 macOS 允许 ClamStop 的通知之前，Mac 因电量进入睡眠前不会提醒你，你也无法选择不睡眠。";

@@ -101,7 +101,6 @@
 "ClamStop stopped responding" = "ClamStopが応答しなくなった";
 "ClamStop works while it runs: look for its icon in the menu bar." = "ClamStopは起動中にのみ機能します。アイコンはメニューバーにあります。";
 "ClamStop’s background service is not responding." = "ClamStopのバックグラウンドサービスが応答しません。";
-"ClamStop’s notifications are turned off." = "ClamStopの通知はオフです。";
 "Claude Code, Codex, Cursor and others. Your Mac sleeps about %lld seconds after they are all done, in case one starts again." = "Claude Code、Codex、Cursorなど。すべての作業が終わってから約%lld秒後にMacはスリープします（再開に備えるためです）。";
 "Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual." = "AIエージェントの作業中にふたを閉じても、タスクが終わるまでMacはスリープせず、終わると通常どおりスリープします。";
 "Collecting the diagnostics" = "診断情報を収集中";
@@ -539,3 +538,5 @@
 "Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "あなたのメッセージやエージェントの回答が送信されたり読まれたりすることはなく、何もMacの外に出ません。";
 "Already in place" = "設定済み";
 "Will be added" = "追加されます";
+"ClamStop cannot show the sleep report until macOS allows its notifications." = "macOSがClamStopの通知を許可するまで、スリープレポートは表示できません。";
+"You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications." = "macOSがClamStopの通知を許可するまで、バッテリーのためにMacがスリープする前の警告はなく、スリープを止めることもできません。";
