@@ -42,6 +42,12 @@ struct SettingsRootView: View {
             Text(model.errorMessage ?? "")
         }
         .onAppear { model.refresh() }
+        // The notification access: for the warning signs next to the settings that need it.
+        .task { await model.readHealthFacts() }
+        // Back from System Settings.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            Task { await model.readHealthFacts() }
+        }
     }
 
     /// What is left of the screen below the title bar and the tab bar.

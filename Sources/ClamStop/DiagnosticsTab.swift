@@ -67,23 +67,14 @@ private struct JournalSection: View {
                     .accessibilityLabel("Show the sleep journal")
                     .disabled(!model.serviceRunning)
             }
-            VStack(alignment: .leading, spacing: 6) {
-                ToggleRow(title: "Sleep report",
-                          note: "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used.",
-                          isOn: $sleepReport)
-                if sleepReport, model.notificationAccess == .denied {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundStyle(.orange)
-                                .accessibilityLabel("Warning")
-                            Text("ClamStop’s notifications are turned off.")
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                        .accessibilityElement(children: .combine)
-                        Button("Open Notification Settings…") { model.openNotificationSettings() }
-                    }
-                    .font(.footnote)
+            OptionRow(title: "Sleep report",
+                      note: "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used.") {
+                HStack(spacing: 6) {
+                    NotificationWarning(model: model, id: "sleepReport",
+                                        message: "ClamStop cannot show the sleep report until macOS allows its notifications.")
+                    Toggle("Sleep report", isOn: $sleepReport)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
                 }
             }
         }
