@@ -32,11 +32,7 @@ struct SettingsRootView: View {
         } message: {
             Text("ClamStop restores the default sleep settings, removes its background service and login item, then quits. To finish, move ClamStop from the Applications folder to the Trash.")
         }
-        .confirmationDialog("Install the AI agent hooks?", isPresented: $model.confirmAgentHooks) {
-            Button("Install Hooks") { model.setAgentHooks(installed: true) }
-        } message: {
-            Text("ClamStop adds its hook to \(model.agentHookFiles.formatted(.list(type: .and))), so the agents tell it when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file.")
-        }
+        .sheet(isPresented: $model.confirmAgentHooks) { HooksConfirmView(model: model) }
         .alert(Text(verbatim: Edition.current.appName), isPresented: Binding(
             get: { model.errorMessage != nil },
             set: { if !$0 { model.errorMessage = nil } }

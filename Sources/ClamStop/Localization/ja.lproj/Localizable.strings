@@ -82,7 +82,6 @@
 "ClamStop has not heard from Codex yet." = "ClamStopはまだCodexから通知を受け取っていません。";
 "ClamStop has not heard from Codex yet. This warning goes away at the first Codex task." = "ClamStopはまだCodexから通知を受け取っていません。この警告は、Codexの最初のタスクで消えます。";
 "ClamStop adds a small hook to the agents’ settings so they can tell it when they work." = "ClamStopはエージェントの設定に小さなフックを追加し、作業中であることを知らせてもらいます。";
-"ClamStop adds its hook to %@, so the agents tell it when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "ClamStopは%@にフックを追加して、タスクの開始と終了をエージェントから知らせてもらいます。ほかの設定はそのままで、既存の各ファイルの隣にバックアップが保存されます。";
 "ClamStop cannot know when these work: %@." = "ClamStopは次のエージェントの作業状況を把握できません: %@。";
 "ClamStop checks GitHub once a day. Nothing about this Mac is sent." = "ClamStopは1日1回GitHubを確認します。このMacの情報は送信されません。";
 "ClamStop does not open at login" = "ClamStopはログイン時に開きません";
@@ -534,3 +533,9 @@
 "In use by %@" = "%@が使用中";
 "In use" = "使用中";
 "About hibernation" = "ハイバネーションについて";
+"A small hook lets each agent tell ClamStop when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "小さなフックにより、各エージェントがタスクの開始と終了をClamStopに知らせます。ほかの設定は変わらず、既存の各ファイルの横にバックアップが保存されます。";
+"What do the hooks send?" = "フックは何を送信しますか？";
+"Only technical details reach ClamStop: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "ClamStopに届くのは技術的な情報だけです。イベント（タスクの開始、終了など）、セッション識別子、エージェントのプロセス番号、そして最後に書き込まれた時刻を確認するためのトランスクリプトファイルの場所です。";
+"Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "あなたのメッセージやエージェントの回答が送信されたり読まれたりすることはなく、何もMacの外に出ません。";
+"Already in place" = "設定済み";
+"Will be added" = "追加されます";

@@ -81,7 +81,6 @@
 "ClamStop has not heard from Codex yet." = "ClamStop 尚未收到 Codex 的任何消息。";
 "ClamStop has not heard from Codex yet. This warning goes away at the first Codex task." = "ClamStop 尚未收到 Codex 的任何消息。首个 Codex 任务开始后，此警告会消失。";
 "ClamStop adds a small hook to the agents’ settings so they can tell it when they work." = "ClamStop 会在代理的设置中添加一个小钩子，让它们告知自己何时在工作。";
-"ClamStop adds its hook to %@, so the agents tell it when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "ClamStop 会将钩子添加到 %@，让代理告知任务何时开始和结束。你的其他设置保持不变，每个现有文件旁会保留一份备份。";
 "ClamStop cannot know when these work: %@." = "ClamStop 无法得知这些代理何时在工作：%@。";
 "ClamStop checks GitHub once a day. Nothing about this Mac is sent." = "ClamStop 每天检查一次 GitHub。不会发送这台 Mac 的任何信息。";
 "ClamStop does not open at login" = "ClamStop 未设为登录时打开";
@@ -532,3 +531,9 @@
 "In use by %@" = "%@ 正在使用";
 "In use" = "正在使用";
 "About hibernation" = "关于休眠";
+"A small hook lets each agent tell ClamStop when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "一个小小的 hook 让每个代理在任务开始和结束时告知 ClamStop。你的其他设置保持不变，每个现有文件旁都会保留一份备份。";
+"What do the hooks send?" = "hook 会发送什么？";
+"Only technical details reach ClamStop: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "ClamStop 只会收到技术信息：事件（任务开始、结束等）、会话标识符、代理的进程号，以及其对话记录文件的位置（用于查看最后写入时间）。";
+"Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "你的消息和代理的回答从不会被发送或读取，任何内容都不会离开你的 Mac。";
+"Already in place" = "已就位";
+"Will be added" = "将添加";

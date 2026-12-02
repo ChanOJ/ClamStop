@@ -85,7 +85,6 @@
 "ClamStop has not heard from Codex yet." = "ClamStop aún no ha recibido ningún aviso de Codex.";
 "ClamStop has not heard from Codex yet. This warning goes away at the first Codex task." = "ClamStop aún no ha recibido ningún aviso de Codex. Esta advertencia desaparece con la primera tarea de Codex.";
 "ClamStop adds a small hook to the agents’ settings so they can tell it when they work." = "ClamStop añade un pequeño hook a los ajustes de los agentes para que le avisen cuando trabajan.";
-"ClamStop adds its hook to %@, so the agents tell it when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "ClamStop añade su hook a %@, para que los agentes le avisen cuando empieza y termina una tarea. El resto de tus ajustes no cambia, y se guarda una copia de seguridad junto a cada archivo existente.";
 "ClamStop cannot know when these work: %@." = "ClamStop no puede saber cuándo trabajan estos: %@.";
 "ClamStop checks GitHub once a day. Nothing about this Mac is sent." = "ClamStop consulta GitHub una vez al día. No se envía nada sobre este Mac.";
 "ClamStop does not open at login" = "ClamStop no se abre al iniciar sesión";
@@ -545,3 +544,9 @@
 "In use by %@" = "En uso por %@";
 "In use" = "En uso";
 "About hibernation" = "Acerca de la hibernación";
+"A small hook lets each agent tell ClamStop when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "Un pequeño hook permite que cada agente avise a ClamStop cuando empieza y termina una tarea. El resto de tus ajustes no cambia, y se guarda una copia de seguridad junto a cada archivo existente.";
+"What do the hooks send?" = "¿Qué envían los hooks?";
+"Only technical details reach ClamStop: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "A ClamStop solo le llegan datos técnicos: el evento (tarea iniciada, terminada…), un identificador de sesión, el número de proceso del agente y la ubicación de su archivo de transcripción, para ver cuándo se escribió por última vez.";
+"Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "Tus mensajes y las respuestas del agente nunca se envían ni se leen, y nada sale de tu Mac.";
+"Already in place" = "Ya instalado";
+"Will be added" = "Se añadirá";

@@ -130,6 +130,9 @@ extension AppDelegate {
             ])
             contentWindow = FittedWindow(title: Edition.current.appName, model: model,
                                          rootView: HibernateConfirmView(model: sample))
+        } else if args.contains("--hooks-confirm") {
+            contentWindow = FittedWindow(title: Edition.current.appName, model: model,
+                                         rootView: HooksConfirmView(model: model))
         } else if args.contains("--edit-rule") {
             contentWindow = FittedWindow(title: Edition.current.appName, model: model,
                                          rootView: RuleEditor(model: model))

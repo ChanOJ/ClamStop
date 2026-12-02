@@ -320,7 +320,7 @@ struct SessionUntilView: View {
 /// The icon of the agent's app when it is installed (Claude, Cursor, Codex, Antigravity), read
 /// from the app itself; a terminal for command-line agents. Codex is part of the ChatGPT app,
 /// which ships a Codex icon next to its own (seen in 26.1120, 2026-12-01).
-private struct AgentIcon: View {
+struct AgentIcon: View {
     let agent: AgentKind
 
     private static let appNames: [AgentKind: String] = [
