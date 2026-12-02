@@ -288,8 +288,8 @@ Installed with Homebrew: after step 2, run this instead of steps 3 and 4.
 brew uninstall --zap --cask clamstop
 ```
 
-If the background service was not responding during step 2, run this before step 3. It sets the
-default hibernation mode again, cancels the wakes scheduled by ClamStop and deletes the files of
+If the background service was not responding during step 2, run this before step 3. It puts back the
+hibernation mode ClamStop changed, cancels the wakes scheduled by ClamStop and deletes the files of
 the service (the command also helps whenever the sleep settings look wrong):
 
 ```bash
@@ -304,7 +304,8 @@ sudo /Applications/ClamStop.app/Contents/MacOS/ClamStopDaemon --restore-defaults
    sudo launchctl bootout system/io.github.chanoj.clamstop.daemon
    ```
 
-2. Restore the default hibernation mode of a MacBook:
+2. Only if `pmset -g` shows `hibernatemode 25` and you did not choose it, restore a MacBook's
+   default:
 
    ```bash
    sudo pmset -a hibernatemode 3

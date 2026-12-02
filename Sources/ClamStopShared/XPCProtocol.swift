@@ -7,7 +7,7 @@ import Foundation
     func setEnabled(_ enabled: Bool, reply: @escaping (Data) -> Void)
     /// Minutes before hibernating: 0 = immediately, -1 (`ClamStopSettings.never`) = never.
     func setHibernateDelay(minutes: Int, reply: @escaping (Data) -> Void)
-    /// For uninstall: `hibernatemode 3`, cancel every wake the daemon scheduled.
+    /// For uninstall: undo a changed `hibernatemode`, cancel every wake the daemon scheduled.
     func restoreDefaults(reply: @escaping (Data) -> Void)
     /// Replace every setting at once: JSON-encoded `ClamStopSettings`.
     func setSettings(_ settings: Data, reply: @escaping (Data) -> Void)

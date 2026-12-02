@@ -375,12 +375,21 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         #expect(s.state == PersistedState())
     }
 
-    @Test func restoreDefaultsForcesMode3() {
+    @Test func restoreDefaultsKeepsTheModeClamStopDidNotChange() {
         let (c, e, _) = makeController()
-        e.hibernateMode = 25
+        e.hibernateMode = 25  // the person's choice (seen on a Mac mini)
         c.restoreDefaults()
-        #expect(e.hibernateMode == 3)
+        #expect(e.hibernateMode == 25)
         #expect(e.scheduled.isEmpty)
+    }
+
+    @Test func restoreDefaultsPutsBackTheModeSavedBeforeHibernating() {
+        let (c, e, _) = makeController()
+        e.hibernateMode = 0  // a desktop Mac's default
+        c.hibernateNow()
+        #expect(e.hibernateMode == 25)
+        c.restoreDefaults()
+        #expect(e.hibernateMode == 0)
     }
 
     @Test func disablingWhileAwaitingDropsPlan() {
