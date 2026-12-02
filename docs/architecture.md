@@ -167,7 +167,8 @@ uninstall or next launch.
 locks before every sleep and holds it 0.5 s; Sleep Now and Hibernate Now lock 1 s before asking).
 `ScreenLocker` calls the private `SACLockScreenImmediate` (`login.framework`, full edition only;
 falls back to `pmset displaysleepnow`). Audio pause before a planned hibernation is automatic
-(spec F1, `AudioPauser`, private MediaRemote).
+(spec F1, `AudioPauser`, private MediaRemote): sent when the Mac goes to sleep with the lid
+closed, never at lid close alone (the Mac may stay awake); playback resumes at lid open.
 
 ### Heat (`ThermalLevel`)
 
