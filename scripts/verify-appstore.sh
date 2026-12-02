@@ -44,7 +44,7 @@ done
 # App Store Connect refuses files that only root can read once installed (error 90255).
 unreadable=$(find "$APP" ! -perm -o+r)
 [ -z "$unreadable" ] || die "not readable by everyone: $unreadable"
-for arch in arm64 x86_64; do
+for arch in "${ARCHS[@]}"; do
     lipo "$binary" -verify_arch "$arch" || die "missing $arch slice"
     minos=$(vtool -arch "$arch" -show-build "$binary" | awk '$1 == "minos" { print $2 }')
     [ "$minos" = "$MIN_MACOS" ] || die "$arch: deployment target '$minos', expected $MIN_MACOS"

@@ -15,6 +15,8 @@
 # without the sandbox (APPSTORE_SANDBOX=0): never submit it.
 
 set -euo pipefail
+# Screenshots need this Mac's architecture only (a universal build asks for Xcode on some Macs).
+export NATIVE_ARCH=1
 source "$(dirname "$0")/lib.sh"
 cd "$ROOT"
 
