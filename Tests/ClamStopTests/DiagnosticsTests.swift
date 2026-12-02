@@ -76,7 +76,7 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
                           missingHooks: ["Cursor"])
         #expect(level(.appLocation, state) == .warning)
         #expect(level(.appSeen, state) == .problem)
-        #expect(level(.notifications, state) == .warning)
+        #expect(level(.notifications, state) == .info)  // turned off: their choice
         #expect(level(.agentHooks, state) == .warning)
         let off = facts(status: status(settings: ClamStopSettings(keepAwakeForAgents: false)), missingHooks: ["Cursor"])
         #expect(level(.agentHooks, off) == nil)
@@ -191,5 +191,14 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         let url = try #require(odd.mailtoURL(address: "bugs@example.org", diagnostics: .toPaste))
         #expect(!url.absoluteString.contains("1+2"))
         #expect(query(url, "subject") == "ClamStop 1+2&3=4#5: problem report")
+    }
+
+    @Test func theTabIsFlaggedWithTheWorstRow() {
+        #expect(HealthCheck.worstLevel(of: [HealthCheck(.notifications, .ok)]) == nil)
+        #expect(HealthCheck.worstLevel(of: [HealthCheck(.notifications, .info)]) == .info)
+        #expect(HealthCheck.worstLevel(of: [HealthCheck(.notifications, .info), HealthCheck(.agentHooks, .warning)])
+            == .warning)
+        #expect(HealthCheck.worstLevel(of: [HealthCheck(.agentHooks, .warning), HealthCheck(.service, .problem)])
+            == .problem)
     }
 }

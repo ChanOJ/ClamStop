@@ -119,7 +119,6 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         // Always available, so a running session can be changed in two clicks.
         if model.serviceRunning {
             let stayAwake = NSMenuItem(title: String(localized: "Stay Awake"), action: nil, keyEquivalent: "")
-            stayAwake.image = symbol("cup.and.saucer")
             let submenu = NSMenu()
             submenu.addItem(ActionMenuItem(String(localized: "Until I Turn It Off")) { [model] in
                 model.startSession(minutes: nil)
@@ -136,17 +135,17 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             menu.addItem(stayAwake)
         }
         if model.sessionLine != nil {
-            menu.addItem(ActionMenuItem(String(localized: "Turn Off Stay Awake"), symbol: "cup.and.saucer.fill") { [model] in
+            menu.addItem(ActionMenuItem(String(localized: "Turn Off Stay Awake")) { [model] in
                 model.stopSession()
             })
             if model.status?.session?.until != nil {
-                menu.addItem(ActionMenuItem(String(localized: "Add 30 Minutes"), symbol: "plus.circle") { [model] in
+                menu.addItem(ActionMenuItem(String(localized: "Add 30 Minutes")) { [model] in
                     model.extendSession()
                 })
             }
         }
         let shortcuts = UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts)
-        let sleep = ActionMenuItem(String(localized: "Sleep Now"), symbol: "moon") { [model] in model.sleepNow() }
+        let sleep = ActionMenuItem(String(localized: "Sleep Now")) { [model] in model.sleepNow() }
         sleep.isEnabled = model.serviceRunning
         if shortcuts {
             sleep.keyEquivalent = "s"
@@ -154,7 +153,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }
         menu.addItem(sleep)
         if Edition.current.hasBackgroundService {
-            let hibernate = ActionMenuItem(String(localized: "Hibernate Now"), symbol: "snowflake") { [model] in
+            let hibernate = ActionMenuItem(String(localized: "Hibernate Now")) { [model] in
                 model.confirmHibernateNow()
             }
             hibernate.isEnabled = model.serviceRunning
@@ -166,37 +165,34 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }
         if Edition.current == .full {
             menu.addItem(.separator())
-            menu.addItem(ActionMenuItem(String(localized: "Donate…"), symbol: "heart") {
+            menu.addItem(ActionMenuItem(String(localized: "Donate…")) {
                 NSWorkspace.shared.open(Links.donation)
             })
         }
         menu.addItem(.separator())
-        menu.addItem(ActionMenuItem(String(localized: "Settings…"), symbol: "gearshape", key: ",") {
+        menu.addItem(ActionMenuItem(String(localized: "Settings…"), key: ",") {
             openSettings()
         })
         let updater = UpdaterModel.shared
         if updater.isAvailable {
             let title = updater.updateAvailable ? String(localized: "Update Available…") : String(localized: "Check for Updates…")
-            let item = ActionMenuItem(title, symbol: "arrow.triangle.2.circlepath") { updater.checkForUpdates() }
+            let item = ActionMenuItem(title) { updater.checkForUpdates() }
             item.isEnabled = updater.canCheckForUpdates
             menu.addItem(item)
         }
-        menu.addItem(ActionMenuItem(String(localized: "Quit ClamStop"), symbol: "door.left.hand.open", key: "q") { [model] in
+        menu.addItem(ActionMenuItem(String(localized: "Quit ClamStop"), key: "q") { [model] in
             model.quit()
         })
     }
 
-    private static func symbol(_ name: String) -> NSImage? {
-        NSImage(systemSymbolName: name, accessibilityDescription: nil)
-    }
-
-    private static func ActionMenuItem(_ title: String, symbol name: String? = nil, key: String = "",
+    /// No images in the menu, on any macOS: macOS 27 hides them by default, earlier versions
+    /// would show them.
+    private static func ActionMenuItem(_ title: String, key: String = "",
                                 handler: @escaping () -> Void) -> NSMenuItem {
         let action = MenuAction(handler)
         let item = NSMenuItem(title: title, action: #selector(MenuAction.run), keyEquivalent: key)
         item.target = action
         item.representedObject = action  // `target` is weak; this keeps the action alive
-        if let name { item.image = symbol(name) }
         return item
     }
 }

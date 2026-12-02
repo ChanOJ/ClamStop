@@ -94,6 +94,11 @@ public struct HealthCheck: Equatable, Sendable, Identifiable {
 
     public var failed: Bool { level == .warning || level == .problem }
 
+    /// The level to flag the whole list with; nil when everything is fine.
+    public static func worstLevel(of checks: [HealthCheck]) -> Level? {
+        [Level.problem, .warning, .info].first { level in checks.contains { $0.level == level } }
+    }
+
     /// The checks that can be made with these facts, in the order shown.
     public static func evaluate(_ facts: HealthFacts) -> [HealthCheck] {
         var checks: [HealthCheck] = []
@@ -134,7 +139,7 @@ public struct HealthCheck: Equatable, Sendable, Identifiable {
 
         switch facts.notifications {
         case .allowed: checks.append(HealthCheck(.notifications, .ok))
-        case .denied: checks.append(HealthCheck(.notifications, .warning))
+        case .denied: checks.append(HealthCheck(.notifications, .info))  // their choice
         case .notAsked: checks.append(HealthCheck(.notifications, .info))
         case .unknown: break
         }

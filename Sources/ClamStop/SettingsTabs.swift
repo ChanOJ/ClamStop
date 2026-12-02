@@ -196,12 +196,18 @@ private struct BatteryLevelSection: View {
             OptionRow(title: "Sleep when the battery falls below",
                       note: "Ends staying awake with the lid closed, to keep enough battery.",
                       recommended: true) {
-                Picker("Sleep when the battery falls below", selection: setting(model, \.batteryFloorPercent)) {
-                    Text("Disabled").tag(ClamStopSettings.noBatteryFloor)
-                    ForEach(ClamStopSettings.batteryFloorChoices, id: \.self) { Text(verbatim: $0.formatted(.percent)).tag($0) }
+                HStack(spacing: 6) {
+                    if model.settings.batteryFloorPercent != ClamStopSettings.noBatteryFloor {
+                        NotificationWarning(model: model, id: "batteryFloor",
+                                            message: "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications.")
+                    }
+                    Picker("Sleep when the battery falls below", selection: setting(model, \.batteryFloorPercent)) {
+                        Text("Disabled").tag(ClamStopSettings.noBatteryFloor)
+                        ForEach(ClamStopSettings.batteryFloorChoices, id: \.self) { Text(verbatim: $0.formatted(.percent)).tag($0) }
+                    }
+                    .labelsHidden()
+                    .fixedSize()
                 }
-                .labelsHidden()
-                .fixedSize()
             }
             .disabled(!model.serviceRunning)
             if Edition.current.hasBackgroundService {
