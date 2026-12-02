@@ -52,7 +52,8 @@ public enum AgentHookFile {
         let settings = read(real)
         if exists, settings == nil { throw unreadable(file) }
         if exists { try backUp(real, to: backup(of: file)) }
-        try write(AgentHookSettings.merging(into: settings ?? [:], layout: target.layout, events: target.events) {
+        try write(AgentHookSettings.merging(into: settings ?? [:], layout: target.layout, events: target.events,
+                                                  matches: target.matches) {
             target.command(executable: executable, event: $0)
         }, to: real)
     }

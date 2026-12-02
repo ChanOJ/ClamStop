@@ -83,6 +83,10 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   it passes the cdhash requirement.
 - The hook always exits 0 and prints only what the agent expects (`hookReply`): nothing for
   Claude Code, which adds a `UserPromptSubmit` hook's output to the conversation.
+- Claude Code waiting for the person (`AskUserQuestion`, `ExitPlanMode`): `PreToolUse` pauses
+  the turn like `Stop`, `PostToolUse` resumes it. Permission prompts do not pause: measured
+  2026-12-02, nothing fires between the approval and the end of the tool, so a long approved
+  command could let the Mac sleep (it stays awake up to the 30 min idle timeout instead).
 - `AgentTracker` keeps one lease per session. Lid open: an idle-sleep assertion whatever the
   Safety guards, which are for a closed lid (`DaemonStatus.idleSleepPrevented`). While a lease
   exists the daemon probes every 15 s (libproc: process alive, process tree CPU; transcript dates)

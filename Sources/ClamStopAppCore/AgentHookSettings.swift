@@ -41,9 +41,10 @@ public enum AgentHookSettings {
         return command.contains("ClamStop") && command.contains("--agent-hook")
     }
 
+    /// - Parameter matches: what an event's hook is limited to (grouped layout).
     /// - Parameter command: the command to run for an event.
     public static func merging(into settings: [String: Any], layout: Layout = .grouped, events: [String],
-                               command: (String) -> String) -> [String: Any] {
+                               matches: [String: String] = [:], command: (String) -> String) -> [String: Any] {
         var next = removing(from: settings, layout: layout)  // replaces a hook pointing to another copy
         if layout == .list {
             let added: [[String: Any]] = events.map { event in
@@ -65,7 +66,7 @@ public enum AgentHookSettings {
         var hooks = next["hooks"] as? [String: Any] ?? [:]
         for event in events {
             let entry: [String: Any] = switch layout {
-            case .grouped: ["matcher": "", "hooks": [["type": "command", "command": command(event)]]]
+            case .grouped: ["matcher": matches[event] ?? "", "hooks": [["type": "command", "command": command(event)]]]
             case .flat, .named, .toml, .list: ["command": command(event)]
             case .ownFile: ["type": "command", "bash": command(event), "timeoutSec": timeoutSeconds]
             }
@@ -155,7 +156,7 @@ public struct AgentHookTarget: Sendable {
     public let events: [String]
     /// The event name goes on the command line: the agent does not always write it on standard input.
     public var passesEvent = false
-    /// What an event's hook is limited to (TOML layout only).
+    /// What an event's hook is limited to (grouped and TOML layouts).
     public var matches: [String: String] = [:]
     /// The command succeeds even without the app: for an agent that blocks the prompt when a hook
     /// fails.
@@ -199,8 +200,13 @@ public struct AgentHookTarget: Sendable {
     /// - Codex: runs a new or changed hook only once the person trusts it (`/hooks`).
     /// - Antigravity: the command line tool and the app read the same file.
     public static let all: [AgentHookTarget] = [
+        // The three tool events only for the tools that wait for the person
+        // (`AgentHookMessage.waitingTools`): the others would run the hook at every tool call.
         AgentHookTarget(agent: .claude, file: ".claude/settings.json", markers: [".claude"], layout: .grouped,
-                        events: ["UserPromptSubmit", "Stop", "StopFailure", "SubagentStart", "SubagentStop", "SessionEnd"]),
+                        events: ["UserPromptSubmit", "Stop", "StopFailure", "SubagentStart", "SubagentStop", "SessionEnd",
+                                 "PreToolUse", "PostToolUse", "PostToolUseFailure"],
+                        matches: Dictionary(uniqueKeysWithValues: ["PreToolUse", "PostToolUse", "PostToolUseFailure"]
+                            .map { ($0, AgentHookMessage.waitingTools.joined(separator: "|")) })),
         AgentHookTarget(agent: .codex, file: ".codex/hooks.json", markers: [".codex"], layout: .grouped,
                         events: ["UserPromptSubmit", "Stop", "Interrupt", "SubagentStart", "SubagentStop", "SessionEnd"]),
         AgentHookTarget(agent: .gemini, file: ".gemini/settings.json", markers: [".gemini/settings.json"],

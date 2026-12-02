@@ -73,12 +73,21 @@ public struct AgentHookMessage: Codable, Equatable, Sendable {
         // Antigravity's loop ended while background work goes on: not the end of the task.
         if agent == .antigravity, name == "Stop", object["fullyIdle"] as? Bool == false { return nil }
         // Kiro reports no model call: a tool that finished shows that the turn goes on.
-        let common = agent == .kiro && name == "PostToolUse" ? "UserPromptSubmit" : commonEventName(name)
+        var common = agent == .kiro && name == "PostToolUse" ? "UserPromptSubmit" : commonEventName(name)
+        // Claude Code asks a question or for a plan's approval: the turn pauses until the answer.
+        // Not permission prompts: nothing says that one was granted until the tool has finished.
+        if agent == .claude, ["PreToolUse", "PostToolUse", "PostToolUseFailure"].contains(name),
+           let tool = object["tool_name"] as? String, waitingTools.contains(tool) {
+            common = name == "PreToolUse" ? "Stop" : "UserPromptSubmit"
+        }
         // Vibe's `transcript_path` is a folder, written too rarely to show that work goes on.
         let transcript = agent == .vibe ? nil : text("transcript_path", "transcriptPath")
         return AgentHookMessage(agent: agent, event: common, sessionID: session,
                                 transcriptPath: transcript)
     }
+
+    /// Claude Code's tools that wait for the person's answer.
+    public static let waitingTools = ["AskUserQuestion", "ExitPlanMode"]
 
     static func commonEventName(_ name: String) -> String {
         switch name {
