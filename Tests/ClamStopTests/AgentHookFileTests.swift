@@ -90,4 +90,19 @@ import Testing
         #expect(!may("/Users/someone/Downloads/ClamStop.app"))
         #expect(!may("/private/var/folders/x/AppTranslocation/y/d/ClamStop.app"))
     }
+
+    @Test func claudePausesOnlyForTheToolsThatWaitForAnAnswer() throws {
+        func event(_ name: String, tool: String) -> String? {
+            let json = #"{"session_id":"s","hook_event_name":"\#(name)","tool_name":"\#(tool)"}"#
+            return AgentHookMessage.fromHookInput(Data(json.utf8), agent: .claude)?.event
+        }
+        #expect(event("PreToolUse", tool: "AskUserQuestion") == "Stop")
+        #expect(event("PostToolUse", tool: "AskUserQuestion") == "UserPromptSubmit")
+        #expect(event("PostToolUseFailure", tool: "ExitPlanMode") == "UserPromptSubmit")
+        #expect(event("PreToolUse", tool: "Bash") == "PreToolUse")  // ignored by the tracker
+        let merged = AgentHookSettings.merging(into: [:], events: claude.events, matches: claude.matches) { $0 }
+        let hooks = try #require(merged["hooks"] as? [String: [[String: Any]]])
+        #expect(hooks["PreToolUse"]?.first?["matcher"] as? String == "AskUserQuestion|ExitPlanMode")
+        #expect(hooks["Stop"]?.first?["matcher"] as? String == "")
+    }
 }
