@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import ClamStopAppCore
 import ClamStopShared
 
 // Command-line development aids, for docs and reviews. Their flags are listed in
@@ -14,7 +15,7 @@ extension AppDelegate {
     ///   true then.
     func runDevelopmentCommands() -> Bool {
         switch Self.argument(after: "--appearance") {
-        case "light": NSApp.appearance = NSAppearance(named: .aqua)
+        case "light": NSApp.appearance = NSAppearance(named: .darkAqua)
         case "dark": NSApp.appearance = NSAppearance(named: .darkAqua)
         default: break
         }
@@ -119,6 +120,16 @@ extension AppDelegate {
             let help = args.contains("codex") ? AnyView(CodexHookHelpView(heard: false))
                 : args.contains("agent") ? AnyView(AgentHelpView()) : AnyView(LidHelpView())
             contentWindow = FittedWindow(title: Edition.current.appName, model: model, rootView: help)
+        } else if args.contains("--hibernate-confirm") {
+            // Sample external disks, never unmounted.
+            let icon = NSWorkspace.shared.icon(forFile: "/")
+            let sample = HibernateConfirmModel(rows: [
+                .init(id: "a", name: "Photos", icon: icon,
+                      state: .busy(["Capture One", "Finder", "HandBrake", "Photos"])),
+                .init(id: "b", name: "Backup", icon: icon, state: .unmounted),
+            ])
+            contentWindow = FittedWindow(title: Edition.current.appName, model: model,
+                                         rootView: HibernateConfirmView(model: sample))
         } else if args.contains("--edit-rule") {
             contentWindow = FittedWindow(title: Edition.current.appName, model: model,
                                          rootView: RuleEditor(model: model))

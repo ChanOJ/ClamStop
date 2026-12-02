@@ -538,3 +538,10 @@
 "Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "“Mantener activo” y las reglas solo lo mantienen activo con la tapa cerrada si el adaptador de corriente y una pantalla externa están conectados.";
 "Could not stay awake with the lid closed" = "No se pudo mantener activo con la tapa cerrada";
 "Needs an external screen and the power adapter" = "Requiere una pantalla externa y el adaptador de corriente";
+"macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first. macOS mounts them again when your Mac wakes." = "macOS corta la alimentación de los discos externos durante la hibernación, así que ClamStop los desactiva antes. macOS vuelve a activarlos al despertar el Mac.";
+"Quit the apps using them or eject the disks yourself: ClamStop keeps trying." = "Sal de las apps que los usan o expulsa tú los discos: ClamStop sigue intentándolo.";
+"Unmounted" = "Desactivado";
+"Unmounting…" = "Desactivando…";
+"In use by %@" = "En uso por %@";
+"In use" = "En uso";
+"About hibernation" = "Acerca de la hibernación";

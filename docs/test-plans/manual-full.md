@@ -74,6 +74,12 @@ plugged in" chosen, and some audio playing (Music).
 
 ## C. Extra modules (only when the area changed)
 
+- **External disks and Hibernate Now** (`ExternalDisks`, `HibernateConfirm` changed; an external
+  disk plugged in). Hibernate Now: the alert lists the disk, unmounted, then counts down; after
+  wake the disk is back and macOS shows no "Disk Not Ejected Properly". Again with a file of the
+  disk open in an app: the app is named, "Hibernate" stays off until it quits; Cancel mounts the
+  other disks again.
+
 - **Install and approval** (daemon changed, ad-hoc builds): the switch in System Settings >
   General > Login Items & Extensions; icon not crossed out within about 5 s. Settings >
   Diagnostics > Reinstall Background Service (shown when the service needs it): same.

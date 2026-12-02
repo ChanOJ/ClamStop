@@ -165,6 +165,13 @@ uninstall or next launch.
 
 `LidLock` (lock on lid close) and `SleepLock` (lock when the Mac sleeps, `IORegisterForSystemPower`:
 locks before every sleep and holds it 0.5 s; Sleep Now and Hibernate Now lock 1 s before asking).
+
+Hibernation cuts the ports' power, so an external disk comes back "not ejected properly" (seen
+2026-12-02). "Hibernate Now" unmounts external volumes first (`ExternalDisks`, DiskArbitration,
+from the app): `HibernateConfirm` lists them with their icons, names the apps holding a busy one (`lsof`),
+retries every 2 s and keeps "Hibernate" off until none is left; Cancel mounts them again, and
+macOS does at wake. Network shares and disk images are left alone. Automatic hibernations (lid,
+delay) do not unmount yet.
 `ScreenLocker` calls the private `SACLockScreenImmediate` (`login.framework`, full edition only;
 falls back to `pmset displaysleepnow`). Audio pause before a planned hibernation is automatic
 (spec F1, `AudioPauser`, private MediaRemote): sent when the Mac goes to sleep with the lid

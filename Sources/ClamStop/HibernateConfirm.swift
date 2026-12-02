@@ -1,0 +1,189 @@
+import AppKit
+import ClamStopAppCore
+import SwiftUI
+
+/// State of the "Hibernate now?" window (view state lives here: no `@State` with the Command
+/// Line Tools).
+@MainActor
+final class HibernateConfirmModel: ObservableObject {
+    struct Row: Identifiable {
+        let id: String  // BSD name
+        let name: String
+        let icon: NSImage
+        var state: VolumeState?
+    }
+
+    static let countdown = 5
+
+    @Published var rows: [Row]
+    @Published var secondsLeft = countdown
+    @Published var showHelp = false
+    /// True to hibernate.
+    var decide: (Bool) -> Void = { _ in }
+
+    init(rows: [Row]) {
+        self.rows = rows
+    }
+
+    /// A disk is still mounted: no countdown, and "Hibernate" stays off.
+    var waiting: Bool { rows.contains { $0.state != .unmounted } }
+    var blocked: Bool { rows.contains { if case .busy = $0.state { true } else { false } } }
+}
+
+/// Hibernation blacks out the screen and the Mac does not answer for a while, so say it first.
+struct HibernateConfirmView: View {
+    @ObservedObject var model: HibernateConfirmModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .frame(width: 64, height: 64)
+                .accessibilityHidden(true)
+            HStack(spacing: 6) {
+                Text("Hibernate now?")
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+                HelpButton("About hibernation", isPresented: $model.showHelp) {
+                    Text("Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment.")
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(width: 240, alignment: .leading)
+                        .padding(14)
+                }
+            }
+            .padding(.top, 14)
+            if !model.rows.isEmpty { disks }
+            HStack(spacing: 8) {
+                Button { model.decide(false) } label: { Text("Cancel").frame(maxWidth: .infinity) }
+                    .keyboardShortcut(.cancelAction)
+                Button { model.decide(true) } label: {
+                    (model.waiting ? Text("Hibernate") : Text("Hibernate (\(model.secondsLeft))"))
+                        .frame(maxWidth: .infinity)
+                }
+                .keyboardShortcut(.defaultAction)
+                .disabled(model.waiting)
+            }
+            .controlSize(.large)
+            .padding(.top, 18)
+        }
+        .padding(16)
+        .frame(width: 300, alignment: .leading)
+    }
+
+    @ViewBuilder private var disks: some View {
+        Text("macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first. macOS mounts them again when your Mac wakes.")
+            .font(.callout)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 8)
+        VStack(spacing: 0) {
+            ForEach(model.rows) { row in
+                if row.id != model.rows.first?.id { Divider().padding(.leading, 40) }
+                HibernateDiskRow(row: row)
+            }
+        }
+        .background(RoundedRectangle(cornerRadius: 10).fill(.quaternary.opacity(0.5)))
+        .padding(.top, 12)
+        if model.blocked {
+            Text("Quit the apps using them or eject the disks yourself: ClamStop keeps trying.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 14)
+        }
+    }
+}
+
+/// As in the Finder: the volume's own icon and name, with where it stands.
+private struct HibernateDiskRow: View {
+    let row: HibernateConfirmModel.Row
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(nsImage: row.icon)
+                .resizable()
+                .frame(width: 22, height: 22)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(verbatim: row.name)
+                status
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Group {
+                switch row.state {
+                case .busy: Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                case .unmounted: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                case .unmounting, nil: ProgressView().controlSize(.small)
+                }
+            }
+            .accessibilityHidden(true)  // the status says it
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var status: Text {
+        switch row.state {
+        case .unmounted: Text("Unmounted").foregroundStyle(.secondary)
+        case .busy(let apps) where !apps.isEmpty:
+            Text("In use by \(apps.formatted(.list(type: .and)))").foregroundStyle(.orange)
+        case .busy: Text("In use").foregroundStyle(.orange)
+        case .unmounting, nil: Text("Unmounting…").foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// Runs the window, modally. With external disks (full edition) they are unmounted meanwhile,
+/// and the countdown waits until none is left.
+@MainActor
+enum HibernateConfirm {
+    /// Seconds between two attempts on a busy disk.
+    private static let retryInterval = 2
+
+    /// True to go on and hibernate.
+    static func run(disks: ExternalDisks?) -> Bool {
+        // Icons are read now: an unmounted volume has none left.
+        let model = HibernateConfirmModel(rows: (disks?.volumes ?? []).map {
+            .init(id: $0.bsdName, name: $0.name, icon: NSWorkspace.shared.icon(forFile: $0.path))
+        })
+        model.decide = { NSApp.stopModal(withCode: $0 ? .OK : .cancel) }
+        let controller = NSHostingController(rootView: HibernateConfirmView(model: model))
+        controller.sizingOptions = [.preferredContentSize]
+        let panel = NSPanel(contentViewController: controller)
+        panel.styleMask = [.titled, .fullSizeContentView]
+        panel.titleVisibility = .hidden
+        panel.titlebarAppearsTransparent = true
+        panel.title = String(localized: "Hibernate now?")  // for VoiceOver
+        panel.isReleasedWhenClosed = false
+
+        disks?.onChange = { [weak disks] in
+            for index in model.rows.indices { model.rows[index].state = disks?.states[model.rows[index].id] }
+        }
+        disks?.unmount()
+        var ticks = 0
+        let timer = Timer(timeInterval: 1, repeats: true) { _ in
+            MainActor.assumeIsolated {
+                ticks += 1
+                if model.waiting {
+                    model.secondsLeft = HibernateConfirmModel.countdown
+                    if ticks % retryInterval == 0 { disks?.unmount() }
+                } else if model.secondsLeft > 1 {
+                    model.secondsLeft -= 1
+                } else {
+                    model.decide(true)
+                }
+            }
+        }
+        RunLoop.main.add(timer, forMode: .modalPanel)
+        NSApp.activate()
+        panel.center()
+        let confirmed = NSApp.runModal(for: panel) == .OK
+        timer.invalidate()
+        panel.orderOut(nil)
+        disks?.onChange = {}
+        if !confirmed { disks?.remount() }
+        return confirmed
+    }
+}
