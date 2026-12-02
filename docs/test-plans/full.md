@@ -111,6 +111,15 @@ Flags: `--preview-settings --tab sessions --show-help codex`
 - **F-CDX-1** MUST: heading "About the Codex hook"; "ClamStop has not heard from Codex yet. This
   warning goes away at the first Codex task."; the trust note naming "Settings > Hooks" and "/hooks".
 
+### F-HIB: `hibernate-confirm` (Hibernate Now with external disks)
+
+Flags: `--preview-settings --hibernate-confirm` (sample disks)
+
+- **F-HIB-1** MUST: "Hibernate now?" with an ⓘ button; the note that macOS cuts the power to
+  external disks; two rows with an icon: "Photos" in use by Capture One, Finder, HandBrake and
+  Photos (warning sign), "Backup" unmounted (check mark); the note to quit the apps or eject.
+- **F-HIB-2** MUST: "Cancel" and a greyed "Hibernate" button without a countdown.
+
 ### F-UNT: `until` (menu > Stay Awake > Until…)
 
 Flags: `--preview-settings --until`

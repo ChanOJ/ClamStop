@@ -88,38 +88,15 @@ extension AppModel {
 
     static let lockBeforeSleepDelay: TimeInterval = 1
 
-    /// "Hibernate Now" from the menu or ⇧⌃⌘S: hibernation blacks out the screen and the Mac does
-    /// not answer for a while, so say it first. Hibernates after 5 s unless cancelled.
+    /// "Hibernate Now" from the menu or ⇧⌃⌘S, after `HibernateConfirm`.
     func confirmHibernateNow() {
         guard !hibernateConfirmationShown else { return }  // the shortcut pressed again
         hibernateConfirmationShown = true
         defer { hibernateConfirmationShown = false }
-        let alert = NSAlert()
-        alert.messageText = String(localized: "Hibernate now?")
-        alert.informativeText = String(localized: "Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment.")
-        var secondsLeft = Self.hibernateCountdown
-        let hibernate = alert.addButton(withTitle: String(localized: "Hibernate (\(secondsLeft))"))
-        alert.addButton(withTitle: String(localized: "Cancel"))
-        let timer = Timer(timeInterval: 1, repeats: true) { timer in
-            MainActor.assumeIsolated {
-                secondsLeft -= 1
-                if secondsLeft > 0 {
-                    hibernate.title = String(localized: "Hibernate (\(secondsLeft))")
-                } else {
-                    timer.invalidate()
-                    NSApp.stopModal(withCode: .alertFirstButtonReturn)
-                }
-            }
-        }
-        RunLoop.main.add(timer, forMode: .modalPanel)
-        NSApp.activate()
-        let response = alert.runModal()
-        timer.invalidate()
-        guard response == .alertFirstButtonReturn else { return }
+        // The Store edition does not hibernate.
+        guard HibernateConfirm.run(disks: Edition.current == .full ? ExternalDisks() : nil) else { return }
         hibernateNow()
     }
-
-    static let hibernateCountdown = 5
 
     /// "Stay awake" (spec C1): `minutes` nil = until turned off.
     func startSession(minutes: Int?) {

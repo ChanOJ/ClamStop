@@ -525,3 +525,10 @@
 "Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "合盖时，只有连接电源适配器和外接显示器，“保持唤醒”和规则才能让它保持唤醒。";
 "Could not stay awake with the lid closed" = "合盖时无法保持唤醒";
 "Needs an external screen and the power adapter" = "需要连接外接显示器和电源适配器";
+"macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first. macOS mounts them again when your Mac wakes." = "休眠期间 macOS 会切断外接磁盘的供电，因此 ClamStop 需要先卸载它们。Mac 唤醒时 macOS 会重新装载它们。";
+"Quit the apps using them or eject the disks yourself: ClamStop keeps trying." = "请退出正在使用它们的 App，或自行推出磁盘：ClamStop 会继续尝试。";
+"Unmounted" = "已卸载";
+"Unmounting…" = "正在卸载…";
+"In use by %@" = "%@ 正在使用";
+"In use" = "正在使用";
+"About hibernation" = "关于休眠";
