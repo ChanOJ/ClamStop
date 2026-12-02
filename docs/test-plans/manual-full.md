@@ -164,3 +164,20 @@ plugged in" chosen, and some audio playing (Music).
   then reinstalls.
 - **VoiceOver** (layout changed): `--dump-accessibility` (CLAUDE.md) read by Claude; by ear only if
   the dump looks wrong.
+
+## D. Intel desktop Mac (before a final release with daemon or power changes)
+
+On the Mac mini 2018 (Intel, no lid, no battery, macOS 15.8.3), with an external disk plugged in.
+Never run there before. Note `pmset -g` first: a desktop's default `hibernatemode` may not be 3.
+
+1. Install the DMG, approve the background service; health check clean, `pmset -g` unchanged.
+2. Settings and menu: nothing broken without a lid or a battery; note the options that make no
+   sense there.
+3. Stay Awake for 15 minutes, then turn it off; the reminder plays a sound.
+4. Sleep Now (⌃⌘S): the Mac sleeps and wakes with a key; the screen is locked if asked.
+5. Hibernate Now (⇧⌃⌘S): the disk is unmounted, the Mac hibernates and wakes, the disk is back
+   with no alert, `hibernatemode` as before.
+6. One AI agent with its hook, or `--simulate-agent`: no idle sleep while it works.
+7. Uninstall ClamStop…: `pmset -g` as noted before the install (not only `hibernatemode 3`), no
+   scheduled wake, service gone.
+
