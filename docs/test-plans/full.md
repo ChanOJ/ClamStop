@@ -111,6 +111,14 @@ Flags: `--preview-settings --tab sessions --show-help codex`
 - **F-CDX-1** MUST: heading "About the Codex hook"; "ClamStop has not heard from Codex yet. This
   warning goes away at the first Codex task."; the trust note naming "Settings > Hooks" and "/hooks".
 
+### F-HKS: `hooks-confirm` ("Install Hooks…")
+
+Flags: `--preview-settings --tab sessions --hooks-confirm` (sample states)
+
+- **F-HKS-1** MUST: "Install the AI agent hooks?", the short note, the "What do the hooks send?"
+  link; rows Claude Code, Codex (green check marks) and Cursor (grey check mark), each with its
+  settings file; the legend "Already in place" / "Will be added"; "Cancel" and "Install Hooks".
+
 ### F-HIB: `hibernate-confirm` (Hibernate Now with external disks)
 
 Flags: `--preview-settings --hibernate-confirm` (sample disks)

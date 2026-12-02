@@ -87,7 +87,6 @@
 "ClamStop has not heard from Codex yet." = "ClamStop n’a pas encore eu de nouvelles de Codex.";
 "ClamStop has not heard from Codex yet. This warning goes away at the first Codex task." = "ClamStop n’a pas encore eu de nouvelles de Codex. Cet avertissement disparaît à la première tâche Codex.";
 "ClamStop adds a small hook to the agents’ settings so they can tell it when they work." = "ClamStop ajoute un petit hook aux réglages des agents pour qu’ils lui signalent quand ils travaillent.";
-"ClamStop adds its hook to %@, so the agents tell it when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "ClamStop ajoute son hook à %@, pour que les agents lui signalent le début et la fin de chaque tâche. Vos autres réglages restent tels quels, et une copie de sauvegarde est conservée à côté de chaque fichier existant.";
 "ClamStop cannot know when these work: %@." = "ClamStop ne peut pas savoir quand ceux-ci travaillent : %@.";
 "ClamStop checks GitHub once a day. Nothing about this Mac is sent." = "ClamStop consulte GitHub une fois par jour. Aucune information sur ce Mac n’est envoyée.";
 "ClamStop does not open at login" = "ClamStop ne s’ouvre pas avec la session";
@@ -542,3 +541,9 @@
 "In use by %@" = "Utilisé par %@";
 "In use" = "En cours d’utilisation";
 "About hibernation" = "À propos de l’hibernation";
+"A small hook lets each agent tell ClamStop when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "Un petit hook permet à chaque agent d’indiquer à ClamStop quand une tâche commence et se termine. Vos autres réglages ne changent pas, et une copie de sauvegarde est conservée à côté de chaque fichier existant.";
+"What do the hooks send?" = "Qu’envoient les hooks ?";
+"Only technical details reach ClamStop: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "Seuls des détails techniques parviennent à ClamStop : l’événement (tâche commencée, terminée…), un identifiant de session, le numéro de processus de l’agent et l’emplacement de son fichier de transcription, pour voir quand il a été écrit pour la dernière fois.";
+"Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "Vos messages et les réponses de l’agent ne sont jamais envoyés ni lus, et rien ne quitte votre Mac.";
+"Already in place" = "Déjà en place";
+"Will be added" = "Sera ajouté";

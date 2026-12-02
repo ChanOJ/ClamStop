@@ -202,12 +202,6 @@ extension AppModel {
         agentsFound.filter { agentHookStates[$0] != .installed }
     }
 
-    /// Files changed by installing the hooks, for the confirmation shown first (spec I5).
-    var agentHookFiles: [String] {
-        let missing = Set(agentsMissingHooks)
-        return AgentHookTarget.all.filter { missing.contains($0.agent) }.map { "~/" + $0.file }
-    }
-
     /// Add ClamStop's hook to every agent found on this Mac, or remove it from every agent.
     func setAgentHooks(installed: Bool) {
         guard !Self.previewSettings else { return }
