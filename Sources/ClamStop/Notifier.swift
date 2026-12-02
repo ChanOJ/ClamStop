@@ -135,7 +135,11 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
-        if let category { content.categoryIdentifier = category }
+        if let category {
+            content.categoryIdentifier = category
+            // A category has a button: these wait for an answer, the others only inform.
+            content.sound = .default
+        }
         center.add(UNNotificationRequest(identifier: id, content: content, trigger: nil)) { error in
             if let error { logger.error("notification not posted: \(error.localizedDescription, privacy: .public)") }
         }
@@ -175,7 +179,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                             withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-        completionHandler([.banner, .list])
+        completionHandler([.banner, .list, .sound])
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
