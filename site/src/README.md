@@ -20,7 +20,11 @@ The site has been online since 2026-11-28. On a fork, or after switching it off,
    `PUBLISH_SITE`, value `true`.
 3. **Actions > Pages > Run workflow** on `main`.
 
-Before that, check that a stable release exists (the download buttons point to it). The ClamStop
+The download buttons point to `releases/latest/download/ClamStop.dmg`, the fixed-name copy of
+the DMG that `scripts/publish-release.sh` uploads with each release. v1.0.0 does not have it: do
+not publish the site by hand before the next final release is out.
+
+Before that, check that a stable release has this file. The ClamStop
 Lite button leads to the App Store's home until it is on sale: then set `APP_STORE_URL` in
 `build.py` to its product page and run the workflow.
 

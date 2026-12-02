@@ -302,7 +302,8 @@ def main():
             "@prefix": prefix,
             "@base_path": BASE_PATH,
             "@repo": REPO_URL,
-            "@download": f"{REPO_URL}/releases/latest",
+            # The fixed-name asset of scripts/publish-release.sh: a direct download.
+            "@download": f"{REPO_URL}/releases/latest/download/ClamStop.dmg",
             "@releases": f"{REPO_URL}/releases",
             "@donation": DONATION_URL,
             "@contact": obfuscated_email(CONTACT_EMAIL, strings["mail.at"], strings["mail.dot"]),
