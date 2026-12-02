@@ -150,7 +150,9 @@ committed.
 The tag must point to a commit of `main`, and the repository does not let a `v*` tag be moved
 or deleted, nor a published release be changed: after a mistake, release the next version.
 
-1. From an up-to-date `main`, create the tag:
+1. Before a version's first tag, write `docs/release-notes/<version>.md` (what changes for
+   users, one short line per topic, no CI or docs work) and merge it. Then, from an up-to-date
+   `main`, create the tag:
 
    ```bash
    git tag v1.0.0
