@@ -57,7 +57,8 @@ Catalog either (see "Localization").
 
 ## Defaults to restore on uninstall
 
-`hibernatemode 3`, cancel any wake the daemon scheduled, `disablesleep 0` only if ClamStop set it
+Undo only what ClamStop changed: the saved `hibernatemode`
+(`PersistedState.savedHibernateMode`; a desktop Mac or the person may use another than 3), cancel any wake the daemon scheduled, `disablesleep 0` only if ClamStop set it
 (`PersistedState.sleepDisabledByClamStop`), and remove the agent hooks from every file of
 `AgentHookTarget.all` (done by the app). Do not write `standbydelay*` (no effect on Apple silicon);
 on Intel Macs restore `standbydelayhigh 86400`, `standbydelaylow 10800`.

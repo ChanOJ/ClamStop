@@ -250,7 +250,8 @@ public final class PowerController {
         update(phase: .idle, pendingWake: nil)
     }
 
-    /// Uninstall: back to macOS defaults (`hibernatemode 3`, no ClamStop wake).
+    /// Uninstall: undo what ClamStop changed (its `hibernatemode`, wakes and `disablesleep`). A
+    /// `hibernatemode` chosen by the person, or the Mac's own default, stays.
     public func restoreDefaults() {
         // Nothing may change the Mac again before the daemon is removed.
         settings.enabled = false
@@ -261,15 +262,12 @@ public final class PowerController {
         conditionsGeneration += 1
         cancelPendingWake()
         effects.cancelAllOwnWakes()
-        if effects.currentHibernateMode() != HibernateMode.default {
-            effects.setHibernateMode(HibernateMode.default)
-        }
-        state.savedHibernateMode = nil
+        restoreHibernateMode()
         stopKeepingAwake()
         endSession(reason: "defaults restored")
         releaseSleepPrevention()
         update(phase: .idle, pendingWake: nil)
-        log("defaults restored: hibernatemode \(HibernateMode.default), wakes cancelled")
+        log("defaults restored: changes undone, wakes cancelled")
     }
 
     public func apply(settings newSettings: ClamStopSettings) {

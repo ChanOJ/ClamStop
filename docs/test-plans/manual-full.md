@@ -160,7 +160,7 @@ plugged in" chosen, and some audio playing (Music).
 - **Open at login and language** (changed): restart the Mac; change the language in the App tab,
   then "Restart ClamStop".
 - **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall ClamStop…; Claude
-  checks `hibernatemode 3`, no scheduled wake, `disablesleep 0`, hooks removed, service gone;
+  checks `hibernatemode` as before the install, no scheduled wake, `disablesleep 0`, hooks removed, service gone;
   then reinstalls.
 - **VoiceOver** (layout changed): `--dump-accessibility` (CLAUDE.md) read by Claude; by ear only if
   the dump looks wrong.

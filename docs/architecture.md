@@ -32,8 +32,8 @@ daemon, fake in the tests) and persists its state, so that a restart or an unins
 everything:
 
 - **Delayed hibernation**: on a lid-close sleep, a wake is scheduled after the delay; on that
-  wake, `hibernatemode 25` and sleep again; `hibernatemode 3` comes back on a user wake or after
-  hibernation.
+  wake, `hibernatemode 25` and sleep again; the mode saved before comes back on a user wake, after
+  hibernation or at uninstall, which leaves a mode ClamStop did not change.
 - **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
   recorded in `PersistedState.sleepDisabledByClamStop`.
 - **Inactive without the app**: the app's status poll is the XPC call `appStatus`; the daemon
