@@ -1,6 +1,7 @@
 #!/bin/bash
 # Builds the universal (arm64 + x86_64) ClamStop.app into dist/ and signs it.
-# Works with the Command Line Tools alone; Xcode is not required.
+# Works with the Command Line Tools alone; where a universal build asks for Xcode, NATIVE_ARCH=1
+# builds this Mac's architecture only (unsigned trials).
 #
 # Optional environment:
 #   VERSION        marketing version, e.g. 1.2.3 or 1.2.3-rc.1 (default: latest v* tag, else 0.0.0)
@@ -31,7 +32,8 @@ APP_ID=$(identifier appBundleID)
 DAEMON_ID=$(identifier daemonLabel)
 DAEMON_PLIST=$(identifier daemonPlistName)
 
-build_flags=(-c release --arch arm64 --arch x86_64)
+build_flags=(-c release)
+for arch in "${ARCHS[@]}"; do build_flags+=(--arch "$arch"); done
 appstore=
 bundle_name=$APP_NAME
 if [ "${CLAMSTOP_EDITION:-}" = appstore ]; then
@@ -54,7 +56,7 @@ if [ "${CLAMSTOP_EDITION:-}" = appstore ]; then
     cp Package.resolved "$resolved"
     trap 'cp "$resolved" "$ROOT/Package.resolved"' EXIT
 fi
-log "Building $bundle_name $VERSION ($BUILD_NUMBER), arm64 + x86_64${appstore:+, Mac App Store edition}"
+log "Building $bundle_name $VERSION ($BUILD_NUMBER), ${ARCHS[*]}${appstore:+, Mac App Store edition}"
 swift build "${build_flags[@]}"
 BIN=$(swift build "${build_flags[@]}" --show-bin-path)
 

@@ -80,3 +80,12 @@ sign() {
         codesign --force --sign - "$@" "$target"
     fi
 }
+
+# The slices of a build: both, or with NATIVE_ARCH=1 this Mac's only (screenshots and local trials:
+# a universal build needs Xcode on some Macs). Never for a build signed for others.
+if [ "${NATIVE_ARCH:-0}" = 1 ]; then
+    [ -z "${SIGN_IDENTITY:-}${APPSTORE_IDENTITY:-}" ] || { echo "error: NATIVE_ARCH=1 is not for signed builds" >&2; exit 1; }
+    ARCHS=("$(uname -m)")
+else
+    ARCHS=(arm64 x86_64)
+fi
