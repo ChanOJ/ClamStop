@@ -128,8 +128,10 @@ extension AppDelegate {
                       state: .busy(["Capture One", "Finder", "HandBrake", "Photos"])),
                 .init(id: "b", name: "Backup", icon: icon, state: .unmounted),
             ])
-            contentWindow = FittedWindow(title: Edition.current.appName, model: model,
-                                         rootView: HibernateConfirmView(model: sample))
+            // The window itself, as shown for real.
+            let panel = HibernateConfirm.panel(model: sample)
+            panel.setFrameOrigin(NSPoint(x: -4000, y: -4000))
+            panel.orderFront(nil)
         } else if args.contains("--hooks-confirm") {
             contentWindow = FittedWindow(title: Edition.current.appName, model: model,
                                          rootView: HooksConfirmView(model: model))

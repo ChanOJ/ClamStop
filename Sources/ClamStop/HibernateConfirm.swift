@@ -142,6 +142,20 @@ enum HibernateConfirm {
     /// Seconds between two attempts on a busy disk.
     private static let retryInterval = 2
 
+    /// A window like an alert's: no title bar to see, nor room left for one.
+    static func panel(model: HibernateConfirmModel) -> NSPanel {
+        let controller = NSHostingController(rootView: HibernateConfirmView(model: model))
+        controller.sizingOptions = [.preferredContentSize]
+        controller.safeAreaRegions = []
+        let panel = NSPanel(contentViewController: controller)
+        panel.styleMask = [.titled, .fullSizeContentView]
+        panel.titleVisibility = .hidden
+        panel.titlebarAppearsTransparent = true
+        panel.title = String(localized: "Hibernate now?")  // for VoiceOver
+        panel.isReleasedWhenClosed = false
+        return panel
+    }
+
     /// True to go on and hibernate.
     static func run(disks: ExternalDisks?) -> Bool {
         // Icons are read now: an unmounted volume has none left.
@@ -149,14 +163,7 @@ enum HibernateConfirm {
             .init(id: $0.bsdName, name: $0.name, icon: NSWorkspace.shared.icon(forFile: $0.path))
         })
         model.decide = { NSApp.stopModal(withCode: $0 ? .OK : .cancel) }
-        let controller = NSHostingController(rootView: HibernateConfirmView(model: model))
-        controller.sizingOptions = [.preferredContentSize]
-        let panel = NSPanel(contentViewController: controller)
-        panel.styleMask = [.titled, .fullSizeContentView]
-        panel.titleVisibility = .hidden
-        panel.titlebarAppearsTransparent = true
-        panel.title = String(localized: "Hibernate now?")  // for VoiceOver
-        panel.isReleasedWhenClosed = false
+        let panel = panel(model: model)
 
         disks?.onChange = { [weak disks] in
             for index in model.rows.indices { model.rows[index].state = disks?.states[model.rows[index].id] }
