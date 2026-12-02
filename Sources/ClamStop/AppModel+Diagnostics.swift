@@ -27,6 +27,15 @@ extension AppModel {
         return checks.filter { shown.contains($0.kind) }
     }
 
+    /// The worst level of the health checks that are not green: flags the Diagnostics tab.
+    var healthFlag: HealthCheck.Level? {
+        // The sample state of the previews has an agent without hook: shown on that tab only,
+        // not on every screenshot of the website.
+        if Self.previewSettings, settingsTab != .diagnostics { return nil }
+        guard serviceState != .checking, systemState != nil else { return nil }
+        return HealthCheck.worstLevel(of: healthChecks)
+    }
+
     private var serviceHealth: ServiceHealth {
         switch serviceState {
         case .checking: .checking

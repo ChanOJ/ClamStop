@@ -169,32 +169,9 @@ private struct HealthRow: View {
         }
     }
 
-    private var symbol: String {
-        switch check.level {
-        case .ok: "checkmark.circle.fill"
-        case .info: "info.circle"
-        case .warning: "exclamationmark.triangle.fill"
-        case .problem: "xmark.octagon.fill"
-        }
-    }
-
-    private var color: Color {
-        switch check.level {
-        case .ok: .green
-        case .info: .secondary
-        case .warning: .orange
-        case .problem: .red
-        }
-    }
-
-    private var spokenLevel: Text {
-        switch check.level {
-        case .ok: Text("OK")
-        case .info: Text("Note")
-        case .warning: Text("Warning")
-        case .problem: Text("Problem")
-        }
-    }
+    private var symbol: String { check.level.symbol }
+    private var color: Color { check.level.color }
+    private var spokenLevel: Text { check.level.spoken }
 
     private var title: String {
         let ok = check.level == .ok
@@ -221,7 +198,7 @@ private struct HealthRow: View {
         case .notifications:
             switch check.level {
             case .ok: return String(localized: "Notifications allowed")
-            case .info: return String(localized: "Notifications not allowed yet")
+            case .info where model.notificationAccess == .notAsked: return String(localized: "Notifications not allowed yet")
             default: return String(localized: "Notifications are turned off")
             }
         case .agentHooks:
@@ -306,6 +283,36 @@ private struct HealthRow: View {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(command, forType: .string)
             VoiceOver.say(String(localized: "Command copied"))
+        }
+    }
+}
+
+/// How a level looks, in the list and on the Diagnostics tab.
+extension HealthCheck.Level {
+    var symbol: String {
+        switch self {
+        case .ok: "checkmark.circle.fill"
+        case .info: "info.circle"
+        case .warning: "exclamationmark.triangle.fill"
+        case .problem: "xmark.octagon.fill"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .ok: .green
+        case .info: .secondary
+        case .warning: .orange
+        case .problem: .red
+        }
+    }
+
+    var spoken: Text {
+        switch self {
+        case .ok: Text("OK")
+        case .info: Text("Note")
+        case .warning: Text("Warning")
+        case .problem: Text("Problem")
         }
     }
 }

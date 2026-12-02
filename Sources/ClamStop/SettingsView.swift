@@ -1,4 +1,5 @@
 import SwiftUI
+import ClamStopAppCore
 import ClamStopShared
 
 /// Content of the settings window: a tab bar over seven tabs (spec section 5). Only settings with
@@ -8,7 +9,7 @@ struct SettingsRootView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SettingsTabBar(selection: $model.settingsTab)
+            SettingsTabBar(selection: $model.settingsTab, diagnostics: model.healthFlag)
             Divider()
             // A tab taller than the screen (General on a small one) scrolls.
             HeightCap(maximum: Self.maximumTabHeight) {
@@ -42,6 +43,9 @@ struct SettingsRootView: View {
             Text(model.errorMessage ?? "")
         }
         .onAppear { model.refresh() }
+        // Read here too, for the badge of the Diagnostics tab.
+        .task { await model.readHealthFacts() }
+        .onChange(of: model.serviceState) { Task { await model.readHealthFacts() } }
     }
 
     /// What is left of the screen below the title bar and the tab bar.
@@ -132,6 +136,8 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 /// Tab bar at the top of the settings window, in the style of macOS settings toolbars.
 private struct SettingsTabBar: View {
     @Binding var selection: SettingsTab
+    /// Shown on the Diagnostics tab's icon, with the symbol and color of its row in the list.
+    var diagnostics: HealthCheck.Level?
 
     var body: some View {
         HStack(spacing: 2) {
@@ -144,6 +150,14 @@ private struct SettingsTabBar: View {
                         Image(systemName: tab.symbol)
                             .font(.title2)
                             .frame(height: 24)
+                            .overlay(alignment: .topTrailing) {
+                                if tab == .diagnostics, let diagnostics {
+                                    Image(systemName: diagnostics.symbol)
+                                        .font(.system(size: 10))
+                                        .foregroundStyle(diagnostics.color)
+                                        .offset(x: 8, y: -2)
+                                }
+                            }
                         Text(tab.title)
                             .font(.caption)
                     }
@@ -158,6 +172,7 @@ private struct SettingsTabBar: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(tab.title)
+                .accessibilityValue((tab == .diagnostics ? diagnostics?.spoken : nil) ?? Text(verbatim: ""))
                 .accessibilityAddTraits(selected ? [.isSelected, .isButton] : .isButton)
             }
         }
