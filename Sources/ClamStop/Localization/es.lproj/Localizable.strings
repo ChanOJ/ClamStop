@@ -536,7 +536,6 @@
 "Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "“Mantener activo” y las reglas solo lo mantienen activo con la tapa cerrada si el adaptador de corriente y una pantalla externa están conectados.";
 "Could not stay awake with the lid closed" = "No se pudo mantener activo con la tapa cerrada";
 "Needs an external screen and the power adapter" = "Requiere una pantalla externa y el adaptador de corriente";
-"macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first. macOS mounts them again when your Mac wakes." = "macOS corta la alimentación de los discos externos durante la hibernación, así que ClamStop los desactiva antes. macOS vuelve a activarlos al despertar el Mac.";
 "Quit the apps using them or eject the disks yourself: ClamStop keeps trying." = "Sal de las apps que los usan o expulsa tú los discos: ClamStop sigue intentándolo.";
 "Unmounted" = "Desactivado";
 "Unmounting…" = "Desactivando…";
@@ -551,3 +550,6 @@
 "Will be added" = "Se añadirá";
 "ClamStop cannot show the sleep report until macOS allows its notifications." = "ClamStop no puede mostrar el informe de reposo hasta que macOS permita sus notificaciones.";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications." = "Mientras macOS no permita las notificaciones de ClamStop, no se te avisa antes de que tu Mac entre en reposo por la batería ni puedes elegir que no lo haga.";
+"macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "macOS corta la alimentación de los discos externos durante la hibernación, así que ClamStop los desactiva antes y vuelve a activarlos al despertar el Mac.";
+"A disk was not mounted again" = "Un disco no se ha vuelto a activar";
+"Mount it in Disk Utility: %@. An encrypted disk asks for its password." = "Actívalo en Utilidad de Discos: %@. Un disco cifrado pide su contraseña.";

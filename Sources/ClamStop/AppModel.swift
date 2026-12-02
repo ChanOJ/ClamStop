@@ -158,6 +158,8 @@ final class AppModel: ObservableObject {
     /// Opens the first-run assistant again, after "Reset Settings".
     var onShowWelcome: () -> Void = {}
     var onSleepReport: (SleepReport) -> Void = { _ in }
+    var onDisksLeftUnmounted: ([String]) -> Void = { _ in }
+    var disksToMountAtWake: ExternalDisks?
 
     var enabled: Bool { status?.settings.enabled ?? false }
     var delayMinutes: Int { status?.settings.hibernateDelayMinutes ?? ClamStopSettings.defaultDelayMinutes }
@@ -188,7 +190,10 @@ final class AppModel: ObservableObject {
         refresh()
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification,
                                                           object: nil, queue: .main) { [weak self] _ in
-            Task { @MainActor in self?.checkSleepReport() }
+            Task { @MainActor in
+                self?.checkSleepReport()
+                self?.mountDisksAgain()
+            }
         }
         timer = Timer.scheduledTimer(withTimeInterval: ServiceWait.eagerInterval, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
