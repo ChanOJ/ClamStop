@@ -531,7 +531,6 @@
 "Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "„Wach bleiben“ und Regeln halten ihn bei geschlossenem Deckel nur wach, wenn Netzteil und externer Bildschirm angeschlossen sind.";
 "Could not stay awake with the lid closed" = "Konnte bei geschlossenem Deckel nicht wach bleiben";
 "Needs an external screen and the power adapter" = "Erfordert einen externen Bildschirm und das Netzteil";
-"macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first. macOS mounts them again when your Mac wakes." = "macOS unterbricht im Tiefschlaf die Stromversorgung externer Laufwerke, deshalb deaktiviert ClamStop sie vorher. macOS aktiviert sie beim Aufwachen wieder.";
 "Quit the apps using them or eject the disks yourself: ClamStop keeps trying." = "Beende die Apps, die sie verwenden, oder wirf die Laufwerke selbst aus: ClamStop versucht es weiter.";
 "Unmounted" = "Deaktiviert";
 "Unmounting…" = "Wird deaktiviert …";
@@ -546,3 +545,6 @@
 "Will be added" = "Wird hinzugefügt";
 "ClamStop cannot show the sleep report until macOS allows its notifications." = "ClamStop kann den Ruhezustandsbericht erst anzeigen, wenn macOS seine Mitteilungen erlaubt.";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications." = "Solange macOS die Mitteilungen von ClamStop nicht erlaubt, wirst du nicht gewarnt, bevor dein Mac wegen der Batterie in den Ruhezustand wechselt, und kannst nicht „Nicht in den Ruhezustand“ wählen.";
+"macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "macOS unterbricht im Tiefschlaf die Stromversorgung externer Laufwerke, deshalb deaktiviert ClamStop sie vorher und aktiviert sie beim Aufwachen wieder.";
+"A disk was not mounted again" = "Ein Laufwerk wurde nicht wieder aktiviert";
+"Mount it in Disk Utility: %@. An encrypted disk asks for its password." = "Aktiviere es im Festplattendienstprogramm: %@. Ein verschlüsseltes Laufwerk fragt nach seinem Passwort.";

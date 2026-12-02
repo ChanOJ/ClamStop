@@ -525,7 +525,6 @@
 "Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "ふたを閉じた状態では、“スリープ防止”とルールでスリープを防止できるのは、電源アダプタと外部ディスプレイが接続されているときだけです。";
 "Could not stay awake with the lid closed" = "ふたを閉じた状態でスリープを防止できませんでした";
 "Needs an external screen and the power adapter" = "外部ディスプレイと電源アダプタが必要です";
-"macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first. macOS mounts them again when your Mac wakes." = "ハイバネーション中はmacOSが外付けディスクへの電源供給を止めるため、ClamStopが先にマウントを解除します。Macのスリープ解除時にmacOSが再びマウントします。";
 "Quit the apps using them or eject the disks yourself: ClamStop keeps trying." = "使用中のアプリを終了するか、ディスクを取り出してください。ClamStopは繰り返し試みます。";
 "Unmounted" = "マウント解除済み";
 "Unmounting…" = "マウント解除中…";
@@ -540,3 +539,6 @@
 "Will be added" = "追加されます";
 "ClamStop cannot show the sleep report until macOS allows its notifications." = "macOSがClamStopの通知を許可するまで、スリープレポートは表示できません。";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications." = "macOSがClamStopの通知を許可するまで、バッテリーのためにMacがスリープする前の警告はなく、スリープを止めることもできません。";
+"macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "ハイバネーション中はmacOSが外付けディスクへの電源供給を止めるため、ClamStopが先にマウントを解除し、Macのスリープ解除時に再びマウントします。";
+"A disk was not mounted again" = "ディスクを再マウントできませんでした";
+"Mount it in Disk Utility: %@. An encrypted disk asks for its password." = "ディスクユーティリティでマウントしてください：%@。暗号化されたディスクはパスワードの入力が必要です。";

@@ -126,6 +126,8 @@ Flags: `--preview-settings --hibernate-confirm` (sample disks)
 - **F-HIB-1** MUST: "Hibernate now?" with an ⓘ button; the note that macOS cuts the power to
   external disks; two rows with an icon: "Photos" in use by Capture One, Finder, HandBrake and
   Photos (warning sign), "Backup" unmounted (check mark); the note to quit the apps or eject.
+- **F-HIB-3** Without any disk (add `no-disk` to the flags; no shot): no ⓘ, the explanation is
+  written under the title.
 - **F-HIB-2** MUST: "Cancel" and a greyed "Hibernate" button without a countdown.
 
 ### F-UNT: `until` (menu > Stay Awake > Until…)

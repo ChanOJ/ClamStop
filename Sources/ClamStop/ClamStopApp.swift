@@ -224,6 +224,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         notifier.onExtendSession = { [model] in model.extendSession() }
         notifier.onWaiveBatteryFloor = { [model] in model.waiveBatteryFloor() }
         model.onSleepReport = { [notifier] in notifier.sleepEnded($0) }
+        model.onDisksLeftUnmounted = { [notifier] in notifier.disksLeftUnmounted($0) }
         notifier.start()
         model.onApprovalReminder = { [notifier] in notifier.serviceStillNeedsApproval() }
         notifierObservers.append(model.$status.sink { [notifier] status in

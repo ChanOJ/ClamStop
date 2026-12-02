@@ -44,15 +44,23 @@ struct HibernateConfirmView: View {
                 Text("Hibernate now?")
                     .font(.headline)
                     .fixedSize(horizontal: false, vertical: true)
-                HelpButton("About hibernation", isPresented: $model.showHelp) {
-                    Text("Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment.")
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(width: 240, alignment: .leading)
-                        .padding(14)
+                // With disks, the explanation makes room for them behind ⓘ.
+                if !model.rows.isEmpty {
+                    HelpButton("About hibernation", isPresented: $model.showHelp) {
+                        explanation
+                            .frame(width: 240, alignment: .leading)
+                            .padding(14)
+                    }
                 }
             }
             .padding(.top, 14)
-            if !model.rows.isEmpty { disks }
+            if model.rows.isEmpty {
+                explanation
+                    .font(.callout)
+                    .padding(.top, 8)
+            } else {
+                disks
+            }
             HStack(spacing: 8) {
                 Button { model.decide(false) } label: { Text("Cancel").frame(maxWidth: .infinity) }
                     .keyboardShortcut(.cancelAction)
@@ -70,8 +78,13 @@ struct HibernateConfirmView: View {
         .frame(width: 300, alignment: .leading)
     }
 
+    private var explanation: some View {
+        Text("Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment.")
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
     @ViewBuilder private var disks: some View {
-        Text("macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first. macOS mounts them again when your Mac wakes.")
+        Text("macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first, and mounts them again when your Mac wakes.")
             .font(.callout)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 8)

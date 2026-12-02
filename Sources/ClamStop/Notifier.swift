@@ -130,6 +130,12 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         post(id: Self.sleepReportID, title: SleepReport.title, body: report.body)
     }
 
+    /// Disks unmounted before "Hibernate Now" that did not come back at wake.
+    func disksLeftUnmounted(_ names: [String]) {
+        post(id: "disks-unmounted", title: String(localized: "A disk was not mounted again"),
+             body: String(localized: "Mount it in Disk Utility: \(names.formatted(.list(type: .and))). An encrypted disk asks for its password."))
+    }
+
     private func post(id: String, title: String, body: String, category: String? = nil) {
         guard available else { return }
         let content = UNMutableNotificationContent()
