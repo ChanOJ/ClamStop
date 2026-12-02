@@ -16,6 +16,12 @@ cd "$DIST"
 shasum -a 256 "$dmg" >"$dmg.sha256"
 cat "$dmg.sha256"
 
+# The same DMG under a name without the version: the website's download buttons point at
+# releases/latest/download/$APP_NAME.dmg (site/src/build.py).
+stable="$APP_NAME.dmg"
+cp "$dmg" "$stable"
+shasum -a 256 "$stable" >"$stable.sha256"
+
 # A stapled ticket is the proof that notarization happened.
 if xcrun stapler validate "$dmg" >/dev/null 2>&1; then
     notes="Signed with Developer ID and notarized by Apple."
@@ -27,7 +33,7 @@ notes="$notes
 
 SHA-256: \`$(cut -d ' ' -f 1 "$dmg.sha256")\`"
 
-assets=("$dmg" "$dmg.sha256")
+assets=("$dmg" "$dmg.sha256" "$stable" "$stable.sha256")
 # Sparkle feed (scripts/make-appcast.sh), absent when the EdDSA key secret is not set.
 [ -f appcast.xml ] && assets+=(appcast.xml)
 
