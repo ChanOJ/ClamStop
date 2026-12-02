@@ -51,7 +51,8 @@ Start with the power adapter and the external screen plugged in, "Sleep, even wi
 plugged in" chosen, and some audio playing (Music).
 
 1. **Lid with screen and adapter.** Close the lid 30 s, then open it.
-   Checks: sleep requested and taken, audio paused before sleep, screen locked on wake ("Lock the
+   Checks: sleep requested and taken, audio paused before sleep (and still playing
+   while an agent or a session keeps the closed Mac awake), screen locked on wake ("Lock the
    screen when your Mac sleeps" on), one wake, no second sleep, journal lines.
 2. **Stay Awake.** Menu > Stay Awake > For 15 minutes; close the lid 30 s, then open it; then
    menu > Turn Off Stay Awake.
