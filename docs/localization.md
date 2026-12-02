@@ -102,6 +102,7 @@ every language are in `CLAUDE.md` ("Localization").
 | Working now / Idle / Finishing | 工作中 / 空闲 / 即将结束 | 活动中 |
 | Note (Diagnostics level) | 提示 | 注意 (means caution) |
 | Time Machine | 时间机器 | |
+| Agent hooks | 钩子 | hook (but the command /hooks) |
 
 ## Open points
 
