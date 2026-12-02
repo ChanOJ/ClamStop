@@ -15,7 +15,7 @@ extension AppDelegate {
     ///   true then.
     func runDevelopmentCommands() -> Bool {
         switch Self.argument(after: "--appearance") {
-        case "light": NSApp.appearance = NSAppearance(named: .darkAqua)
+        case "light": NSApp.appearance = NSAppearance(named: .aqua)
         case "dark": NSApp.appearance = NSAppearance(named: .darkAqua)
         default: break
         }

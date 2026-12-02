@@ -531,8 +531,8 @@
 "In use by %@" = "%@ 正在使用";
 "In use" = "正在使用";
 "About hibernation" = "关于休眠";
-"A small hook lets each agent tell ClamStop when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "一个小小的 hook 让每个代理在任务开始和结束时告知 ClamStop。你的其他设置保持不变，每个现有文件旁都会保留一份备份。";
-"What do the hooks send?" = "hook 会发送什么？";
+"A small hook lets each agent tell ClamStop when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "一个小小的钩子让每个代理在任务开始和结束时告知 ClamStop。你的其他设置保持不变，每个现有文件旁都会保留一份备份。";
+"What do the hooks send?" = "钩子会发送什么？";
 "Only technical details reach ClamStop: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "ClamStop 只会收到技术信息：事件（任务开始、结束等）、会话标识符、代理的进程号，以及其对话记录文件的位置（用于查看最后写入时间）。";
 "Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "你的消息和代理的回答从不会被发送或读取，任何内容都不会离开你的 Mac。";
 "Already in place" = "已就位";
