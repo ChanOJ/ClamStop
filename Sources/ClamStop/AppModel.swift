@@ -115,6 +115,9 @@ final class AppModel: ObservableObject {
     /// services are unfolded.
     @Published var awakeList: AwakeList?
     @Published var showSystemHolders = false
+    /// The natural heights in "What Keeps My Mac Awake?", for the window's size.
+    var awakeHeaderHeight: CGFloat = 0
+    @Published var awakeListHeight: CGFloat = 0
     /// While "Check Again" runs: how many checks show their result again. nil otherwise.
     @Published var revealedChecks: Int?
     @Published var preparingReport = false

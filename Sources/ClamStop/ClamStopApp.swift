@@ -39,6 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var journalWindow: NSWindow?
     private var awakeWindow: NSWindow?
     private var awakeTimer: Timer?
+    private var awakeHeight: AnyCancellable?
     private var notificationClicked = Date.distantPast
     private var lidLock = LidLock()
 
@@ -280,7 +281,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if awakeWindow == nil {
             let window = resizableWindow(title: String(localized: "What Keeps My Mac Awake?"),
                                          rootView: AwakeView(model: model))
+            window.contentMinSize.height = AwakeView.minHeight
             awakeWindow = window
+            awakeHeight = model.$awakeListHeight.removeDuplicates().filter { $0 > 0 }
+                .receive(on: RunLoop.main)
+                .sink { [weak self] height in MainActor.assumeIsolated { self?.fitAwakeWindow(listHeight: height) } }
             NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window,
                                                    queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated {
@@ -301,6 +306,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// A list in a window of its own: resizable, unlike the other windows.
+    /// As tall as its list, up to most of the screen (it scrolls beyond), the top edge in place.
+    private func fitAwakeWindow(listHeight: CGFloat) {
+        guard let window = awakeWindow else { return }
+        let screen = (window.screen ?? NSScreen.main)?.visibleFrame.height ?? 800
+        let wanted = min(max(model.awakeHeaderHeight + 1 + listHeight, AwakeView.minHeight), screen * 0.8)
+        let current = window.contentLayoutRect.height
+        guard abs(wanted - current) > 0.5 else { return }
+        var frame = window.frame
+        frame.origin.y -= wanted - current
+        frame.size.height += wanted - current
+        window.setFrame(frame, display: true)
+    }
+
     private func resizableWindow<Content: View>(title: String, rootView: Content) -> NSWindow {
         let controller = NSHostingController(rootView: rootView)
         controller.sizingOptions = []
