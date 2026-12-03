@@ -2,13 +2,18 @@ import AppKit
 import SwiftUI
 
 /// Drawing of the row to turn on in System Settings > General > Login Items & Extensions >
-/// Background App Activity. Drawn rather than a screenshot so that it follows the light or dark
+/// Background App Activity ("Allow in the Background" before macOS 26). Drawn rather than a screenshot so that it follows the light or dark
 /// appearance, the app icon and the app's language. `README.md` uses PNG exports of it
 /// (`ClamStop --export-illustration <png> [--appearance light|dark]`).
 struct ApprovalIllustration: View {
+    /// macOS 15 names the section otherwise (seen on 15.8.3).
+    static var usesOldSectionName: Bool {
+        if #available(macOS 26, *) { false } else { true }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Background App Activity")
+            (Self.usesOldSectionName ? Text("Allow in the Background") : Text("Background App Activity"))
                 .font(.headline)
             HStack(spacing: 10) {
                 Image(nsImage: NSApp.applicationIconImage)

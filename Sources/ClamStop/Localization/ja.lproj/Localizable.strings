@@ -539,6 +539,8 @@
 "Will be added" = "追加されます";
 "ClamStop cannot show the sleep report until macOS allows its notifications." = "macOSがClamStopの通知を許可するまで、スリープレポートは表示できません。";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications." = "macOSがClamStopの通知を許可するまで、バッテリーのためにMacがスリープする前の警告はなく、スリープを止めることもできません。";
-"macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "ハイバネーション中はmacOSが外付けディスクへの電源供給を止めるため、ClamStopが先にマウントを解除し、Macのスリープ解除時に再びマウントします。";
 "A disk was not mounted again" = "ディスクを再マウントできませんでした";
 "Mount it in Disk Utility: %@. An encrypted disk asks for its password." = "ディスクユーティリティでマウントしてください：%@。暗号化されたディスクはパスワードの入力が必要です。";
+"Allow in the Background" = "バックグラウンドでの実行を許可";
+"2. Under Allow in the Background, turn on ClamStop:" = "2.「バックグラウンドでの実行を許可」でClamStopをオンにします：";
+"Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "ハイバネーション中は外付けディスクへの電源供給が止まることがあるため、ClamStopが先にマウントを解除し、Macのスリープ解除時に再びマウントします。";

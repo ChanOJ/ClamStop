@@ -87,7 +87,7 @@ struct HibernateConfirmView: View {
     }
 
     @ViewBuilder private var disks: some View {
-        Text("macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first, and mounts them again when your Mac wakes.")
+        Text("Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes.")
             .font(.callout)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 8)
