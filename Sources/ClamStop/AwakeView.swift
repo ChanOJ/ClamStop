@@ -5,6 +5,8 @@ import ClamStopAppCore
 /// "What keeps my Mac awake?" (spec H2): ClamStop's reasons, the apps that hold sleep off, and
 /// macOS's own services folded away.
 struct AwakeView: View {
+    static let minHeight: CGFloat = 200
+
     @ObservedObject var model: AppModel
 
     var body: some View {
@@ -16,6 +18,7 @@ struct AwakeView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
+                .onGeometryChange(for: CGFloat.self, of: \.size.height) { model.awakeHeaderHeight = $0 }
             Divider()
             if let list = model.awakeList {
                 if list.isEmpty {
@@ -31,7 +34,7 @@ struct AwakeView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .frame(minWidth: 420, minHeight: 300)
+        .frame(minWidth: 420, minHeight: AwakeView.minHeight)
     }
 
     private func content(_ list: AwakeList) -> some View {
@@ -77,6 +80,8 @@ struct AwakeView: View {
                 }
             }
             .padding(.bottom, 12)
+            // The window takes the list's height (`AppDelegate.fitAwakeWindow`).
+            .onGeometryChange(for: CGFloat.self, of: \.size.height) { model.awakeListHeight = $0 }
         }
     }
 

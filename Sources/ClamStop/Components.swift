@@ -100,10 +100,12 @@ struct RecommendedBadge: View {
     var body: some View {
         Text("Recommended")
             .font(.caption)
-            .foregroundStyle(Color.accentColor)
+            // Grey, like the system's own badges, at about 6:1 (WCAG AA asks 4.5:1; blue on blue
+            // stayed near 3:1).
+            .foregroundStyle(Color.primary.opacity(0.8))
             .padding(.horizontal, 6)
             .padding(.vertical, 1)
-            .background(Capsule().fill(Color.accentColor.opacity(0.12)))
+            .background(Capsule().fill(Color.primary.opacity(0.1)))
             .fixedSize()
     }
 }
