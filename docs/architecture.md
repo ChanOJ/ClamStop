@@ -175,7 +175,9 @@ Hibernation cuts the ports' power, so an external disk comes back "not ejected p
 from the app): `HibernateConfirm` lists them with their icons, names the apps holding a busy one (`lsof`),
 retries every 2 s and keeps "Hibernate" off until none is left; Cancel mounts them again, and the
 app does at wake (`diskutil mount` by volume UUID, 3 tries), with a notification for those left
-out. Network shares and disk images are left alone. Automatic hibernations (lid,
+out. A FileVault volume cannot be unlocked that way
+(`diskutil mount` refuses, seen 2026-12-03 on macOS 15.8.3 with a port that kept its power): its
+row says it may stay locked, and the notification opens Disk Utility. No keychain access. Network shares and disk images are left alone. Automatic hibernations (lid,
 delay) do not unmount yet.
 `ScreenLocker` calls the private `SACLockScreenImmediate` (`login.framework`, full edition only;
 falls back to `pmset displaysleepnow`). Audio pause before a planned hibernation is automatic

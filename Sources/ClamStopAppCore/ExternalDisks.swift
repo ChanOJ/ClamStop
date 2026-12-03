@@ -22,12 +22,15 @@ public final class ExternalDisks {
         public let bsdName: String
         /// The volume's UUID: a disk powered off and on again may get another BSD name.
         public let uuid: String?
+        /// FileVault: the app cannot unlock it again (seen 2026-12-03), only macOS can.
+        public let encrypted: Bool
 
-        public init(name: String, path: String, bsdName: String, uuid: String? = nil) {
+        public init(name: String, path: String, bsdName: String, uuid: String? = nil, encrypted: Bool = false) {
             self.name = name
             self.path = path
             self.bsdName = bsdName
             self.uuid = uuid
+            self.encrypted = encrypted
         }
     }
 
@@ -54,7 +57,8 @@ public final class ExternalDisks {
             let uuid = description[kDADiskDescriptionVolumeUUIDKey as String].flatMap {
                 CFUUIDCreateString(kCFAllocatorDefault, ($0 as! CFUUID)) as String?
             }
-            return Volume(name: url.lastPathComponent, path: url.path, bsdName: String(cString: bsdName), uuid: uuid)
+            return Volume(name: url.lastPathComponent, path: url.path, bsdName: String(cString: bsdName), uuid: uuid,
+                          encrypted: description[kDADiskDescriptionMediaEncryptedKey as String] as? Bool ?? false)
         }
         guard !volumes.isEmpty else { return nil }
         self.session = session

@@ -127,7 +127,7 @@ extension AppDelegate {
             let sample = HibernateConfirmModel(rows: args.contains("no-disk") ? [] : [
                 .init(id: "a", name: "Photos", icon: icon,
                       state: .busy(["Capture One", "Finder", "HandBrake", "Photos"])),
-                .init(id: "b", name: "Backup", icon: icon, state: .unmounted),
+                .init(id: "b", name: "Backup", icon: icon, encrypted: true, state: .unmounted),
             ])
             // The window itself, as shown for real.
             let panel = HibernateConfirm.panel(model: sample)

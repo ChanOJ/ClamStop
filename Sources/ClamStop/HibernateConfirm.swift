@@ -10,6 +10,7 @@ final class HibernateConfirmModel: ObservableObject {
         let id: String  // BSD name
         let name: String
         let icon: NSImage
+        var encrypted = false
         var state: VolumeState?
     }
 
@@ -124,6 +125,12 @@ private struct HibernateDiskRow: View {
                 status
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
+                if row.encrypted {
+                    Text("Encrypted: it may stay locked after the wake.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Group {
@@ -176,7 +183,8 @@ enum HibernateConfirm {
     static func run(disks: ExternalDisks?) -> Bool {
         // Icons are read now: an unmounted volume has none left.
         let model = HibernateConfirmModel(rows: (disks?.volumes ?? []).map {
-            .init(id: $0.bsdName, name: $0.name, icon: NSWorkspace.shared.icon(forFile: $0.path))
+            .init(id: $0.bsdName, name: $0.name, icon: NSWorkspace.shared.icon(forFile: $0.path),
+                  encrypted: $0.encrypted)
         })
         model.decide = { NSApp.stopModal(withCode: $0 ? .OK : .cancel) }
         let panel = panel(model: model)
