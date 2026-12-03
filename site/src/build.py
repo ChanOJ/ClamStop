@@ -302,8 +302,10 @@ def main():
             "@prefix": prefix,
             "@base_path": BASE_PATH,
             "@repo": REPO_URL,
-            # The fixed-name asset of scripts/publish-release.sh: a direct download.
-            "@download": f"{REPO_URL}/releases/latest/download/ClamStop.dmg",
+            # Until 1.1.0: the latest release's page. v1.0.0 has no ClamStop.dmg (the fixed-name
+            # asset of scripts/publish-release.sh); put the direct download back before that tag:
+            # f"{REPO_URL}/releases/latest/download/ClamStop.dmg"
+            "@download": f"{REPO_URL}/releases/latest",
             "@releases": f"{REPO_URL}/releases",
             "@donation": DONATION_URL,
             "@contact": obfuscated_email(CONTACT_EMAIL, strings["mail.at"], strings["mail.dot"]),
