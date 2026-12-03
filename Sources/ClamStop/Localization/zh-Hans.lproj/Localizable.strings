@@ -541,5 +541,5 @@
 "Allow in the Background" = "允许在后台";
 "2. Under Allow in the Background, turn on ClamStop:" = "2. 在“允许在后台”下，打开 ClamStop：";
 "Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "休眠期间外接磁盘的供电可能会被切断，因此 ClamStop 会先卸载它们，并在 Mac 唤醒时重新装载。";
-"Encrypted: it may stay locked after the wake." = "已加密：唤醒后可能保持锁定。";
+"Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**." = "已加密：唤醒后，ClamStop 会用钥匙串中存储的密码将其解锁。如果 macOS 提示，请输入你的登录密码并点按“**始终允许**”。";
 "Click to open Disk Utility and mount %@. For an encrypted disk, macOS may ask your login password." = "点按以打开磁盘工具并装载 %@。对于加密磁盘，macOS 可能会要求输入你的登录密码。";

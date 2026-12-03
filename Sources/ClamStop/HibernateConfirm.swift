@@ -127,7 +127,10 @@ private struct HibernateDiskRow: View {
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
                 if row.encrypted {
-                    Text("Encrypted: it may stay locked after the wake.")
+                    // The sign flows with the text: the person has a step to take at wake.
+                    (Text(Image(systemName: "exclamationmark.triangle.fill")).foregroundColor(.orange)
+                        + Text(verbatim: " ")
+                        + Text("Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -215,7 +218,6 @@ enum HibernateConfirm {
         timer.invalidate()
         panel.orderOut(nil)
         disks?.onChange = {}
-        if !confirmed { disks?.remount() }
         return confirmed
     }
 }

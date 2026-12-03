@@ -29,9 +29,23 @@ import Testing
         let volumes = [ExternalDisks.Volume(name: "Photos", path: "/Volumes/Photos", bsdName: "disk4s1", uuid: "A"),
                        ExternalDisks.Volume(name: "Vault", path: "/Volumes/Vault", bsdName: "disk5s1")]
         let tries = Tries()
-        let left = await ExternalDisks.mountAgain(volumes, pause: .zero) { tries.mount($0, succeedingAt: ["A": 2]) }
+        let left = await ExternalDisks.mountAgain(volumes, pause: .zero) {
+            tries.mount($0.uuid ?? $0.bsdName, succeedingAt: ["A": 2]) ? .mounted : .retry
+        }
         #expect(left == ["Vault"])
         #expect(tries.count == ["A": 2, "disk5s1": 3])
+    }
+
+    @Test func aLockedVolumeIsNotTriedAgain() async {
+        let volumes = [ExternalDisks.Volume(name: "Photos", path: "/Volumes/Photos", bsdName: "disk4s1", encrypted: true),
+                       ExternalDisks.Volume(name: "Backup", path: "/Volumes/Backup", bsdName: "disk5s1")]
+        let tries = Tries()
+        let left = await ExternalDisks.mountAgain(volumes, pause: .zero) {
+            _ = tries.mount($0.bsdName, succeedingAt: [:])
+            return $0.encrypted ? .giveUp : .mounted
+        }
+        #expect(left == ["Photos"])
+        #expect(tries.count == ["disk4s1": 1, "disk5s1": 1])
     }
 
     private final class Tries: @unchecked Sendable {

@@ -75,11 +75,16 @@ plugged in" chosen, and some audio playing (Music).
 
 ## C. Extra modules (only when the area changed)
 
-- **External disks and Hibernate Now** (`ExternalDisks`, `HibernateConfirm` changed; an external
-  disk plugged in). Hibernate Now: the alert lists the disk, unmounted, then counts down; after
-  wake ClamStop has mounted it again (or says it could not: encrypted) and macOS shows no "Disk Not Ejected Properly". Again with a file of the
-  disk open in an app: the app is named, "Hibernate" stays off until it quits; Cancel mounts the
-  other disks again.
+- **External disks and Hibernate Now** (`ExternalDisks`, `HibernateConfirm`, `DiskMount` changed;
+  an external disk plugged in). Hibernate Now: the alert lists the disk, unmounted, then counts
+  down; after wake ClamStop has mounted it again and macOS shows no "Disk Not Ejected Properly".
+  Again with a file of the disk open in an app: the app is named, "Hibernate" stays off until it
+  quits; Cancel mounts the other disks again at once.
+  With an encrypted disk whose password is saved in the keychain: after wake (and after Cancel),
+  macOS asks for the login password naming ClamStop; note the dialog's text and how many come.
+  "Always Allow": the disk is unlocked and mounted; next time, no dialog. Deny: a notification
+  at once, which opens Disk Utility. Afterwards, remove ClamStop from the item's access list in
+  Keychain Access if the person wants.
 
 - **Install and approval** (daemon changed, ad-hoc builds): the switch in System Settings >
   General > Login Items & Extensions; icon not crossed out within about 5 s. Settings >

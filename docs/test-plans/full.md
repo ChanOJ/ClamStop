@@ -125,7 +125,7 @@ Flags: `--preview-settings --hibernate-confirm` (sample disks)
 
 - **F-HIB-1** MUST: "Hibernate now?" with an ⓘ button; the note that hibernation can cut the power to
   external disks; two rows with an icon: "Photos" in use by Capture One, Finder, HandBrake and
-  Photos (warning sign), "Backup" unmounted (check mark) with "Encrypted: it may stay locked after the wake."; the note to quit the apps or eject.
+  Photos (warning sign), "Backup" unmounted (check mark) with an orange warning sign before "Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**."; the note to quit the apps or eject.
 - **F-HIB-3** Without any disk (add `no-disk` to the flags; no shot): no ⓘ, the explanation is
   written under the title.
 - **F-HIB-2** MUST: "Cancel" and a greyed "Hibernate" button without a countdown.

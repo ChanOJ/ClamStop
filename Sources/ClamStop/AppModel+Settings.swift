@@ -95,34 +95,20 @@ extension AppModel {
         defer { hibernateConfirmationShown = false }
         // The Store edition does not hibernate.
         let disks = Edition.current == .full ? ExternalDisks() : nil
-        guard HibernateConfirm.run(disks: disks) else { return }
+        guard HibernateConfirm.run(disks: disks) else {
+            mountDisksAgain(disks)
+            return
+        }
         disksToMountAtWake = disks
         hibernateNow()
     }
 
-    /// `diskutil mount` finds a volume by its UUID, and succeeds when it is mounted already.
-    /// Not in the Store binary: that edition does not hibernate.
-    nonisolated static func diskutilMount(_ identifier: String) -> Bool {
-        #if APPSTORE
-        return false
-        #else
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/sbin/diskutil")
-        process.arguments = ["mount", identifier]
-        process.standardOutput = FileHandle.nullDevice
-        process.standardError = FileHandle.nullDevice
-        guard (try? process.run()) != nil else { return false }
-        process.waitUntilExit()
-        return process.terminationStatus == 0
-        #endif
-    }
-
-    /// At wake: the disks unmounted before "Hibernate Now".
-    func mountDisksAgain() {
-        guard let disks = disksToMountAtWake else { return }
-        disksToMountAtWake = nil
+    /// At wake, or after a cancelled "Hibernate Now": the disks it unmounted.
+    func mountDisksAgain(_ disks: ExternalDisks? = nil) {
+        guard let disks = disks ?? disksToMountAtWake else { return }
+        if disks === disksToMountAtWake { disksToMountAtWake = nil }
         Task {
-            let left = await disks.mountAgain(Self.diskutilMount)
+            let left = await disks.mountAgain { DiskMount.mount($0) }
             if !left.isEmpty { onDisksLeftUnmounted(left) }
         }
     }
