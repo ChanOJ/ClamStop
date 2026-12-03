@@ -187,7 +187,7 @@ Flags: `--preview-settings --tab safety`
 Flags: `--preview-settings --tab diagnostics`
 
 - **F-DIA-0** MUST: on the Diagnostics tab's icon, the sign of the worst row (here the orange
-  warning); none on the other tabs' shots.
+  warning); none on the other tabs' shots (the `approval` shot aside: the service waits there).
 - **F-DIA-1** MUST: "Health check" with "Check Again"; green rows "ClamStop is in the Applications
   folder", "Background service running", "No leftover setting blocks sleep", "Hibernation mode as
   expected", "No leftover wake-up", "Notifications allowed", "ClamStop opens at login", "Menu bar

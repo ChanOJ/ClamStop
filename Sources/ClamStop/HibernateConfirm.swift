@@ -65,7 +65,10 @@ struct HibernateConfirmView: View {
                 Button { model.decide(false) } label: { Text("Cancel").frame(maxWidth: .infinity) }
                     .keyboardShortcut(.cancelAction)
                 Button { model.decide(true) } label: {
+                    // Smaller rather than cut: the countdown must show (ja).
                     (model.waiting ? Text("Hibernate") : Text("Hibernate (\(model.secondsLeft))"))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                         .frame(maxWidth: .infinity)
                 }
                 .keyboardShortcut(.defaultAction)
