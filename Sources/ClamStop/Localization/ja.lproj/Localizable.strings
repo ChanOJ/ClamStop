@@ -543,5 +543,5 @@
 "Allow in the Background" = "バックグラウンドでの実行を許可";
 "2. Under Allow in the Background, turn on ClamStop:" = "2.「バックグラウンドでの実行を許可」でClamStopをオンにします：";
 "Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "ハイバネーション中は外付けディスクへの電源供給が止まることがあるため、ClamStopが先にマウントを解除し、Macのスリープ解除時に再びマウントします。";
-"Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click Always Allow." = "暗号化済み：スリープ解除後、ClamStopがキーチェーンに保存されたパスワードでロックを解除します。macOSに求められたら、ログインパスワードを入力して「常に許可」をクリックしてください。";
+"Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**." = "暗号化済み：スリープ解除後、ClamStopがキーチェーンに保存されたパスワードでロックを解除します。macOSに求められたら、ログインパスワードを入力して「**常に許可**」をクリックしてください。";
 "Click to open Disk Utility and mount %@. For an encrypted disk, macOS may ask your login password." = "クリックしてディスクユーティリティを開き、%@をマウントしてください。暗号化されたディスクでは、macOSがログインパスワードを求めることがあります。";
