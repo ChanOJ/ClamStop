@@ -551,5 +551,5 @@
 "Allow in the Background" = "Autoriser en arrière-plan";
 "2. Under Allow in the Background, turn on ClamStop:" = "2. Sous « Autoriser en arrière-plan », activez ClamStop :";
 "Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "L’hibernation peut couper l’alimentation des disques externes : ClamStop les démonte donc avant, et les remonte au réveil du Mac.";
-"Encrypted: it may stay locked after the wake." = "Chiffré : il pourrait rester verrouillé au réveil.";
+"Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click Always Allow." = "Chiffré : ClamStop le déverrouille au réveil avec le mot de passe enregistré dans votre trousseau. Si macOS le demande, saisissez le mot de passe de votre session et cliquez sur « Toujours autoriser ».";
 "Click to open Disk Utility and mount %@. For an encrypted disk, macOS may ask your login password." = "Cliquez pour ouvrir Utilitaire de disque et monter %@. Pour un disque chiffré, macOS peut demander le mot de passe de votre session.";

@@ -174,11 +174,21 @@ Hibernation cuts the ports' power, so an external disk comes back "not ejected p
 2026-12-02). "Hibernate Now" unmounts external volumes first (`ExternalDisks`, DiskArbitration,
 from the app): `HibernateConfirm` lists them with their icons, names the apps holding a busy one (`lsof`),
 retries every 2 s and keeps "Hibernate" off until none is left, then counts down 10 s (5 s was
-too short to read, 2026-12-03) and hibernates; Cancel mounts them again, and the
-app does at wake (`diskutil mount` by volume UUID, 3 tries), with a notification for those left
-out. A FileVault volume cannot be unlocked that way
-(`diskutil mount` refuses, seen 2026-12-03 on macOS 15.8.3 with a port that kept its power): its
-row says it may stay locked, and the notification opens Disk Utility. No keychain access. Network shares and disk images are left alone. Automatic hibernations (lid,
+too short to read, 2026-12-03) and hibernates. Cancel mounts them again at once, and the app
+does at wake (`DiskMount`: `diskutil mount` by volume UUID, checked with `diskutil info`; 3 tries
+5 s apart while the volume is not back), with a notification that opens Disk Utility for those
+left out. An unmounted FileVault volume locks at once, and neither `diskutil mount` nor
+DiskArbitration unlocks it (`mountDisk` and a whole-disk `DADiskMount` report success; the latter
+mounts the EFI partition instead), seen 2026-12-03 on macOS 15.8.3. Its passphrase, when macOS
+saved it, is a generic password of the login keychain whose service and account are the volume
+UUID (label: the volume name, kind "Encrypted Volume Password"): the app reads it with
+`SecItemCopyMatching` and pipes it to `diskutil apfs unlockVolume <uuid> -stdinpassphrase` (no
+administrator needed), never keeping or logging it. macOS asks for the login password: with
+Allow, twice at every wake; with "Always Allow", once, then never (the app joins the item's
+access list, next to Disk Utility and APFSUserAgent); Deny gives `errSecUserCanceled`. A locked
+volume is not tried again. The window's row for an encrypted volume says to click "Always
+Allow". Tried with an ad-hoc test binary only: the dialog for the signed app, and whether the
+access survives an update, are not checked. Network shares and disk images are left alone. Automatic hibernations (lid,
 delay) do not unmount yet.
 `ScreenLocker` calls the private `SACLockScreenImmediate` (`login.framework`, full edition only;
 falls back to `pmset displaysleepnow`). Audio pause before a planned hibernation is automatic

@@ -22,7 +22,7 @@ public final class ExternalDisks {
         public let bsdName: String
         /// The volume's UUID: a disk powered off and on again may get another BSD name.
         public let uuid: String?
-        /// FileVault: the app cannot unlock it again (seen 2026-12-03), only macOS can.
+        /// FileVault: it locks once unmounted, and only its passphrase unlocks it.
         public let encrypted: Bool
 
         public init(name: String, path: String, bsdName: String, uuid: String? = nil, encrypted: Bool = false) {
@@ -93,29 +93,37 @@ public final class ExternalDisks {
         }
     }
 
-    /// After a cancelled hibernation: mounts again what this object unmounted.
-    public func remount() {
-        for volume in volumes where unmountedHere.contains(volume.bsdName) {
-            guard let disk = DADiskCreateFromBSDName(kCFAllocatorDefault, session, volume.bsdName) else { continue }
-            DADiskMount(disk, nil, DADiskMountOptions(kDADiskMountOptionDefault), nil, nil)
-        }
+    /// What one attempt to mount a volume again gave.
+    public enum MountOutcome: Sendable {
+        case mounted
+        /// Not there yet (a disk powered off takes a moment to come back): try again.
+        case retry
+        /// Trying again cannot help (an encrypted volume left locked).
+        case giveUp
     }
 
-    /// After the wake: mounts again what this object unmounted. Returns the names of the volumes
-    /// that stayed unmounted (unplugged, or encrypted and locked).
-    public func mountAgain(_ mount: @escaping @Sendable (String) -> Bool) async -> [String] {
+    /// After the wake or a cancelled hibernation: mounts again what this object unmounted.
+    /// Returns the names of the volumes that stayed unmounted (unplugged, or encrypted and locked).
+    public func mountAgain(_ mount: @escaping @Sendable (Volume) -> MountOutcome) async -> [String] {
         await Self.mountAgain(volumes.filter { unmountedHere.contains($0.bsdName) }, mount: mount)
     }
 
-    /// Tries a few times: a disk powered off takes a moment to come back.
+    /// Tries at once, then a few times more.
     public nonisolated static func mountAgain(_ volumes: [Volume], attempts: Int = 3, pause: Duration = .seconds(5),
-                                              mount: @Sendable (String) -> Bool) async -> [String] {
+                                              mount: @Sendable (Volume) -> MountOutcome) async -> [String] {
         var left = volumes
-        for _ in 0..<attempts where !left.isEmpty {
-            try? await Task.sleep(for: pause)
-            left.removeAll { mount($0.uuid ?? $0.bsdName) }
+        var lost: [Volume] = []
+        for attempt in 0..<attempts where !left.isEmpty {
+            if attempt > 0 { try? await Task.sleep(for: pause) }
+            left = left.filter { volume in
+                switch mount(volume) {
+                case .mounted: return false
+                case .retry: return true
+                case .giveUp: lost.append(volume); return false
+                }
+            }
         }
-        return left.map(\.name)
+        return volumes.filter { volume in left.contains(volume) || lost.contains(volume) }.map(\.name)
     }
 
     private func finished(_ volume: Volume, refused: Bool) {
