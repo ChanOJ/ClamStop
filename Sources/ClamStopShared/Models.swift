@@ -1,4 +1,5 @@
 import Foundation
+import IOKit.ps
 
 /// Sleep behavior for one power source (separate settings on battery and on power adapter).
 public struct PowerSourceProfile: Codable, Equatable, Sendable {
@@ -297,8 +298,18 @@ public enum ClamStopVersion {
 
 /// macOS `hibernatemode` values used by ClamStop.
 public enum HibernateMode {
-    /// Default on portables: sleep to RAM, write a hibernation image as a backup.
-    public static let `default` = 3
+    /// macOS default: 3 on portables (sleep to RAM, write a hibernation image as a backup), 0 on
+    /// desktops (no image), per `man pmset`.
+    public static func `default`(portable: Bool = isPortable) -> Int { portable ? 3 : 0 }
+    /// A Mac with an internal battery: the way macOS tells portables from desktops.
+    public static var isPortable: Bool {
+        guard let info = IOPSCopyPowerSourcesInfo()?.takeRetainedValue(),
+              let list = IOPSCopyPowerSourcesList(info)?.takeRetainedValue() as? [CFTypeRef] else { return true }
+        return list.contains {
+            (IOPSGetPowerSourceDescription(info, $0)?.takeUnretainedValue() as? [String: Any])?[kIOPSTypeKey] as? String
+                == kIOPSInternalBatteryType
+        }
+    }
     /// Write the image and power off memory: real hibernation.
     public static let hibernate = 25
 }

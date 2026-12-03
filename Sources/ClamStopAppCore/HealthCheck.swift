@@ -21,15 +21,22 @@ public struct SystemSleepState: Equatable, Sendable {
     public var hibernateMode: Int?
     /// Wakes scheduled by ClamStop's daemon.
     public var scheduledWakes: [Date]
+    /// A portable Mac: its default `hibernatemode` is 3, a desktop's 0.
+    public var portable: Bool
 
-    public init(sleepDisabled: Bool? = nil, hibernateMode: Int? = nil, scheduledWakes: [Date] = []) {
+    public init(sleepDisabled: Bool? = nil, hibernateMode: Int? = nil, scheduledWakes: [Date] = [],
+                portable: Bool = true) {
         self.sleepDisabled = sleepDisabled
         self.hibernateMode = hibernateMode
         self.scheduledWakes = scheduledWakes
+        self.portable = portable
     }
 
+    /// The macOS default `hibernatemode` of this Mac.
+    public var defaultHibernateMode: Int { HibernateMode.default(portable: portable) }
+
     /// From the output of `pmset -g`.
-    public init(pmsetOutput: String, scheduledWakes: [Date] = []) {
+    public init(pmsetOutput: String, scheduledWakes: [Date] = [], portable: Bool = true) {
         var values: [String: String] = [:]
         for line in pmsetOutput.split(separator: "\n") {
             let fields = line.split(whereSeparator: \.isWhitespace)
@@ -38,7 +45,7 @@ public struct SystemSleepState: Equatable, Sendable {
         // `SleepDisabled` only shows once it has been set; absent means sleep works.
         self.init(sleepDisabled: values.isEmpty ? nil : values["SleepDisabled"] == "1",
                   hibernateMode: values["hibernatemode"].flatMap(Int.init),
-                  scheduledWakes: scheduledWakes)
+                  scheduledWakes: scheduledWakes, portable: portable)
     }
 }
 
@@ -130,7 +137,7 @@ public struct HealthCheck: Equatable, Sendable, Identifiable {
         // While the service handles a sleep, a changed mode and a scheduled wake are expected.
         let atRest = status.map { $0.phase == .idle } ?? true
         if let mode = status?.hibernateMode ?? facts.system?.hibernateMode {
-            checks.append(HealthCheck(.hibernateMode, mode != HibernateMode.default && atRest ? .warning : .ok))
+            checks.append(HealthCheck(.hibernateMode, mode != (facts.system?.defaultHibernateMode ?? HibernateMode.default(portable: true)) && atRest ? .warning : .ok))
         }
         if let system = facts.system {
             let stray = !system.scheduledWakes.isEmpty && atRest && status?.pendingWake == nil

@@ -939,7 +939,7 @@ public final class PowerController {
     private func hibernate(after sleepDelay: TimeInterval = PowerController.resleepDelay) {
         cancelPendingWake()  // already fired; cancel in case it was coalesced
         if state.savedHibernateMode == nil {
-            state.savedHibernateMode = effects.currentHibernateMode() ?? HibernateMode.default
+            state.savedHibernateMode = effects.currentHibernateMode() ?? HibernateMode.default()
         }
         hibernationStartedAt = effects.now()
         hibernationGeneration = sleepGeneration

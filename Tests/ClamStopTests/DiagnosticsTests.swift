@@ -61,6 +61,14 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         #expect(level(.sleepDisabled, facts(status: status(sleepDisabled: true, byClamStop: true))) == .ok)
     }
 
+    @Test func desktopDefaultHibernateModeIsZero() {
+        let desktop = { (mode: Int) in SystemSleepState(sleepDisabled: false, hibernateMode: mode, portable: false) }
+        #expect(level(.hibernateMode, facts(status: status(hibernateMode: 0), system: desktop(0))) == .ok)
+        #expect(level(.hibernateMode, facts(status: status(hibernateMode: 3), system: desktop(3))) == .warning)
+        #expect(HibernateMode.default(portable: false) == 0)
+        #expect(HibernateMode.default(portable: true) == 3)
+    }
+
     @Test func leftoversOnlyAtRest() {
         let wake = SystemSleepState(sleepDisabled: false, hibernateMode: 25, scheduledWakes: [Date()])
         let idle = facts(status: status(hibernateMode: 25), system: wake)
