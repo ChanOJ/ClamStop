@@ -33,7 +33,8 @@ enum SystemProbe {
         let events = IOPMCopyScheduledPowerEvents()?.takeRetainedValue() as? [[String: Any]] ?? []
         let wakes = events.filter { $0["scheduledby"] as? String == ClamStopID.daemonLabel }
             .compactMap { $0["time"] as? Date }
-        return SystemSleepState(pmsetOutput: (try? output.get()) ?? "", scheduledWakes: wakes)
+        return SystemSleepState(pmsetOutput: (try? output.get()) ?? "", scheduledWakes: wakes,
+                                portable: HibernateMode.isPortable)
     }
 
     /// ClamStop's lines of the unified log. Only administrator accounts can read it.

@@ -21,7 +21,8 @@ The probes are in [`spike/`](../spike/README.md). Facts about one feature's desi
 4. **`hibernatemode 25` works**: "Wake from Hibernate" after a lid-close sleep. So the daemon does
    delayed hibernation itself: on sleep, it schedules a wake after the delay
    (`IOPMSchedulePowerEvent`, root); on that scheduled dark wake it sets `hibernatemode 25` and
-   sleeps again; on a user wake or after hibernation it restores `hibernatemode 3`.
+   sleeps again; on a user wake or after hibernation it restores the saved `hibernatemode` (3 by default on
+   portables, 0 on desktops per `man pmset`; not read on a fresh desktop).
    Not verified: the scheduled wake with the lid closed, and whether the re-sleep happens before
    the display wakes.
 5. **Sandboxed app, no root** (2026-11-26, `spike/store-sandbox/`): the lid notification and

@@ -228,7 +228,7 @@ private struct HealthRow: View {
             }
             return String(localized: "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: \(Self.enableSleepCommand)")
         case .hibernateMode:
-            return String(localized: "If you did not choose this “hibernatemode”, restore it in Terminal: \(Self.hibernateCommand)")
+            return String(localized: "If you did not choose this “hibernatemode”, restore it in Terminal: \(hibernateCommand)")
         case .scheduledWake:
             return String(localized: "The background service removes it when it starts.")
         case .notifications:
@@ -244,7 +244,10 @@ private struct HealthRow: View {
     }
 
     private static let enableSleepCommand = "sudo pmset -a disablesleep 0"
-    private static let hibernateCommand = "sudo pmset -a hibernatemode \(HibernateMode.default)"
+    private var hibernateCommand: String {
+        let mode = model.healthFacts.system?.defaultHibernateMode ?? HibernateMode.default()
+        return "sudo pmset -a hibernatemode \(mode)"
+    }
 
     @ViewBuilder private var fix: some View {
         switch check.kind {
@@ -257,7 +260,7 @@ private struct HealthRow: View {
         case .sleepDisabled where Edition.current.hasBackgroundService:
             copyButton(Self.enableSleepCommand)
         case .hibernateMode:
-            copyButton(Self.hibernateCommand)
+            copyButton(hibernateCommand)
         case .notifications:
             Button("Open Notification Settings…") { model.openNotificationSettings() }
         case .agentHooks:

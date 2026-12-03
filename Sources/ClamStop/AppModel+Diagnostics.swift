@@ -50,7 +50,7 @@ extension AppModel {
     /// Read again what the app does not already follow: macOS sleep settings and notifications.
     func readHealthFacts() async {
         if Self.previewSettings {
-            systemState = SystemSleepState(sleepDisabled: Edition.current.hasBackgroundService, hibernateMode: HibernateMode.default)
+            systemState = SystemSleepState(sleepDisabled: Edition.current.hasBackgroundService, hibernateMode: HibernateMode.default())
             // Development aid (`--notifications-denied`): the warning signs next to the settings.
             notificationAccess = CommandLine.arguments.contains("--notifications-denied") ? .denied : .allowed
             launchAtLogin = true
