@@ -14,7 +14,8 @@ final class HibernateConfirmModel: ObservableObject {
         var state: VolumeState?
     }
 
-    static let countdown = 5
+    /// Seconds before it hibernates by itself, once no disk is left: 5 s was too short to read.
+    static let countdown = 10
 
     @Published var rows: [Row]
     @Published var secondsLeft = countdown

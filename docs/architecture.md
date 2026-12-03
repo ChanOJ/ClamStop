@@ -173,7 +173,8 @@ locks before every sleep and holds it 0.5 s; Sleep Now and Hibernate Now lock 1 
 Hibernation cuts the ports' power, so an external disk comes back "not ejected properly" (seen
 2026-12-02). "Hibernate Now" unmounts external volumes first (`ExternalDisks`, DiskArbitration,
 from the app): `HibernateConfirm` lists them with their icons, names the apps holding a busy one (`lsof`),
-retries every 2 s and keeps "Hibernate" off until none is left; Cancel mounts them again, and the
+retries every 2 s and keeps "Hibernate" off until none is left, then counts down 10 s (5 s was
+too short to read, 2026-12-03) and hibernates; Cancel mounts them again, and the
 app does at wake (`diskutil mount` by volume UUID, 3 tries), with a notification for those left
 out. A FileVault volume cannot be unlocked that way
 (`diskutil mount` refuses, seen 2026-12-03 on macOS 15.8.3 with a port that kept its power): its
