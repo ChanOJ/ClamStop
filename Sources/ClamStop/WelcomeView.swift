@@ -118,7 +118,9 @@ struct WelcomeView: View {
                     detail: "To put your Mac to sleep and stop it using the battery, ClamStop uses a small background service. macOS asks you to allow it once.")
             VStack(alignment: .leading, spacing: 6) {
                 Text("1. Click Open System Settings.")
-                Text("2. Under Background App Activity, turn on ClamStop:")
+                ApprovalIllustration.usesOldSectionName
+                    ? Text("2. Under Allow in the Background, turn on ClamStop:")
+                    : Text("2. Under Background App Activity, turn on ClamStop:")
             }
             ApprovalIllustration()
             HStack(spacing: 12) {

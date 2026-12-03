@@ -537,6 +537,8 @@
 "Will be added" = "将添加";
 "ClamStop cannot show the sleep report until macOS allows its notifications." = "在 macOS 允许 ClamStop 的通知之前，无法显示睡眠报告。";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications." = "在 macOS 允许 ClamStop 的通知之前，Mac 因电量进入睡眠前不会提醒你，你也无法选择不睡眠。";
-"macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "休眠期间 macOS 会切断外接磁盘的供电，因此 ClamStop 会先卸载它们，并在 Mac 唤醒时重新装载。";
 "A disk was not mounted again" = "有磁盘未能重新装载";
 "Mount it in Disk Utility: %@. An encrypted disk asks for its password." = "请在磁盘工具中装载：%@。加密磁盘会要求输入密码。";
+"Allow in the Background" = "允许在后台";
+"2. Under Allow in the Background, turn on ClamStop:" = "2. 在“允许在后台”下，打开 ClamStop：";
+"Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "休眠期间外接磁盘的供电可能会被切断，因此 ClamStop 会先卸载它们，并在 Mac 唤醒时重新装载。";

@@ -547,6 +547,8 @@
 "Will be added" = "Sera ajouté";
 "ClamStop cannot show the sleep report until macOS allows its notifications." = "ClamStop ne peut pas afficher le rapport de veille tant que macOS n’autorise pas ses notifications.";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications." = "Tant que macOS n’autorise pas les notifications de ClamStop, aucune alerte ne précède la mise en veille due à la batterie, et vous ne pouvez pas la refuser.";
-"macOS cuts the power to external disks during hibernation, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "macOS coupe l’alimentation des disques externes pendant l’hibernation : ClamStop doit donc les démonter avant, et les remonte au réveil du Mac.";
 "A disk was not mounted again" = "Un disque n’a pas été remonté";
 "Mount it in Disk Utility: %@. An encrypted disk asks for its password." = "Montez-le dans Utilitaire de disque : %@. Un disque chiffré demande son mot de passe.";
+"Allow in the Background" = "Autoriser en arrière-plan";
+"2. Under Allow in the Background, turn on ClamStop:" = "2. Sous « Autoriser en arrière-plan », activez ClamStop :";
+"Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "L’hibernation peut couper l’alimentation des disques externes : ClamStop les démonte donc avant, et les remonte au réveil du Mac.";

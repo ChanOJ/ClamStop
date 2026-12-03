@@ -123,7 +123,7 @@ Flags: `--preview-settings --tab sessions --hooks-confirm` (sample states)
 
 Flags: `--preview-settings --hibernate-confirm` (sample disks)
 
-- **F-HIB-1** MUST: "Hibernate now?" with an ⓘ button; the note that macOS cuts the power to
+- **F-HIB-1** MUST: "Hibernate now?" with an ⓘ button; the note that hibernation can cut the power to
   external disks; two rows with an icon: "Photos" in use by Capture One, Finder, HandBrake and
   Photos (warning sign), "Backup" unmounted (check mark); the note to quit the apps or eject.
 - **F-HIB-3** Without any disk (add `no-disk` to the flags; no shot): no ⓘ, the explanation is
@@ -187,7 +187,7 @@ Flags: `--preview-settings --tab safety`
 Flags: `--preview-settings --tab diagnostics`
 
 - **F-DIA-0** MUST: on the Diagnostics tab's icon, the sign of the worst row (here the orange
-  warning); none on the other tabs' shots.
+  warning); none on the other tabs' shots (the `approval` shot aside: the service waits there).
 - **F-DIA-1** MUST: "Health check" with "Check Again"; green rows "ClamStop is in the Applications
   folder", "Background service running", "No leftover setting blocks sleep", "Hibernation mode as
   expected", "No leftover wake-up", "Notifications allowed", "ClamStop opens at login", "Menu bar
@@ -260,7 +260,8 @@ Flags: `--preview-settings --welcome 1 agents`
 Flags: `--preview-approval --welcome 2`
 
 - **F-WEL2-1** MUST: "Step 2 of 3"; "Allow ClamStop in System Settings"; the two numbered steps;
-  the drawn "Background App Activity" row with the ClamStop icon and a switch circled in orange;
+  the drawn "Background App Activity" row ("Allow in the
+  Background" on macOS 15, in step 2 too) with the ClamStop icon and a switch circled in orange;
   "Open System Settings" and "Waiting for you to turn it on…"; "Back" and a greyed "Continue".
 - **F-WEL2-2** MUST: in other languages the drawn row uses the System Settings wording of that
   language.
