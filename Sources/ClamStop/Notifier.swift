@@ -23,6 +23,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     var onExtendSession: () -> Void = {}
     var onWaiveBatteryFloor: () -> Void = {}
     private nonisolated static let sleepReportID = "sleep-report"
+    private nonisolated static let disksID = "disks-unmounted"
     private nonisolated static let sessionEndingID = "session-ending"
     private nonisolated static let extendActionID = "extend"
     private nonisolated static let batteryWarningID = "battery-warning"
@@ -132,8 +133,8 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 
     /// Disks unmounted before "Hibernate Now" that did not come back at wake.
     func disksLeftUnmounted(_ names: [String]) {
-        post(id: "disks-unmounted", title: String(localized: "A disk was not mounted again"),
-             body: String(localized: "Mount it in Disk Utility: \(names.formatted(.list(type: .and))). An encrypted disk asks for its password."))
+        post(id: Self.disksID, title: String(localized: "A disk was not mounted again"),
+             body: String(localized: "Click to open Disk Utility and mount \(names.formatted(.list(type: .and))). For an encrypted disk, macOS may ask your login password."))
     }
 
     private func post(id: String, title: String, body: String, category: String? = nil) {
@@ -196,6 +197,12 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
             logger.notice("notification clicked: \(id, privacy: .public), \(action, privacy: .public)")
             self.onClick()
             switch id {
+            case Self.disksID:
+                #if !APPSTORE
+                NSWorkspace.shared.openApplication(
+                    at: URL(fileURLWithPath: "/System/Applications/Utilities/Disk Utility.app"),
+                    configuration: NSWorkspace.OpenConfiguration())
+                #endif
             case Self.sleepReportID:
                 self.onOpenJournal()
             case Self.sessionEndingID:
