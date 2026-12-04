@@ -173,7 +173,17 @@ final class DaemonClient {
     }
 
     private func record(_ kind: SleepEvent.Kind, _ detail: String?, names: [String]? = nil) {
+        if kind == .wake, let index = KernelSleep.unslept(in: sleepEvents, lastSleep: KernelSleep.last()) {
+            // "Will sleep" then "did wake" without a sleep: neither goes in the journal.
+            logger.notice("journal: no sleep, sleep and wake left out")
+            sleepEvents.remove(at: index)
+            files.saveSleepLog(sleepEvents)
+            return
+        }
         var detail = detail
+        // A Mac without a lid: nothing to say about it.
+        let portable = kind != .wake || HibernateMode.isPortable
+        if !portable { detail = nil }
         // The controller decided to stay awake, but without a screen and the power adapter macOS
         // sleeps anyway: the journal says so instead of "Staying awake".
         if kind == .keptAwake {
@@ -181,12 +191,13 @@ final class DaemonClient {
             if !(context.externalDisplay && context.onPowerAdapter) { detail = JournalDetail.cannotStayAwake }
         }
         let battery = StoreEffects.battery()
-        let wake = kind != .wake ? nil : WakeReason(
+        var wake = kind != .wake ? nil : WakeReason(
             reason: StoreEffects.rootDomainProperty("Wake Reason") as? String ?? "",
-            type: StoreEffects.rootDomainProperty("Wake Type") as? String ?? "").rawValue
+            type: StoreEffects.rootDomainProperty("Wake Type") as? String ?? "")
+        if !portable, wake == .lid { wake = nil }
         sleepEvents = SleepLog.appending(SleepEvent(date: Date(), kind: kind, batteryPercent: battery.percent,
                                                     onPowerAdapter: battery.onPowerAdapter, detail: detail,
-                                                    wakeReason: wake, thermal: ThermalLevel.current.rawValue,
+                                                    wakeReason: wake?.rawValue, thermal: ThermalLevel.current.rawValue,
                                                     names: names),
                                          to: sleepEvents)
         files.saveSleepLog(sleepEvents)

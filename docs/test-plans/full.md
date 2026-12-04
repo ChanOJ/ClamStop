@@ -218,9 +218,9 @@ Flags: `--preview-settings --journal`
   closed" with "AI agents working", "Mac hot", "Stopped staying awake" with "Battery too low · Mac
   hot".
 - **F-JRN-3** MUST: "Mac started up", "ClamStop updated" with "Version …", "Power adapter plugged
-  in", "Disk mounted" and "Disk removed without being ejected" with "Backup", "Sleep prevented"
-  with "Kept awake by Transmission and VLC", "Screen locked", "Screen unlocked", "Screens turned
-  off", "Screens turned on", "External screen connected" with "DELL S2719DM". Every entry is
+  in", "Hibernation cancelled", "Disk mounted" and "Disk removed without being ejected" with
+  "Backup", "Sleep prevented" with "Kept awake by Transmission and VLC", "Session locked",
+  "Session unlocked", "Screens turned off", "Screens turned on", "External screen connected" with "DELL S2719DM". Every entry is
   visible without scrolling.
 - **F-JRN-4** MUST: ⚠️ before "Stopped staying awake", "Mac hot" and "Sleep prevented"; 🛑 before
   "Disk removed without being ejected"; no sign on the other entries.

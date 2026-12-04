@@ -52,6 +52,9 @@ private struct JournalSection: View {
     @ObservedObject var model: AppModel
     @AppStorage(DefaultsKey.sleepReport) private var sleepReport = false
 
+    /// A desktop Mac has no lid and no battery to speak of.
+    private static let portable = HibernateMode.isPortable
+
     var body: some View {
         Section {
             OptionRow(title: "What keeps my Mac awake?",
@@ -61,8 +64,12 @@ private struct JournalSection: View {
             }
             OptionRow(title: "Sleep journal",
                       note: Edition.current.hasBackgroundService
-                          ? "What your Mac did: lid, sleep, wake and hibernation, screens, power adapter, disks, startups and shutdowns, and the battery used. Kept for 30 days, on this Mac only."
-                          : "What your Mac did: lid, sleep and wake, screens, power adapter, and the battery used. Kept for 30 days, on this Mac only.") {
+                          ? (Self.portable
+                              ? "What your Mac did: lid, sleep, wake and hibernation, screens, power adapter, disks, startups and shutdowns, and the battery used. Kept for 30 days, on this Mac only."
+                              : "What your Mac did: sleep, wake and hibernation, screens, disks, startups and shutdowns. Kept for 30 days, on this Mac only.")
+                          : (Self.portable
+                              ? "What your Mac did: lid, sleep and wake, screens, power adapter, and the battery used. Kept for 30 days, on this Mac only."
+                              : "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only.")) {
                 Button("Show…") { model.onShowJournal() }
                     .accessibilityLabel("Show the sleep journal")
                     .disabled(!model.serviceRunning)

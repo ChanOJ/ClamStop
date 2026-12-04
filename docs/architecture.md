@@ -215,7 +215,12 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
 ### Sleep journal and report (spec H3, B5)
 
 - The daemon journals its events (full wakes only), shown by day in `JournalView`, a resizable
-  window. Wake reasons come from `IOPMrootDomain` "Wake Reason" / "Wake Type" (`WakeReason`,
+  window, with seconds (events often share a minute). A full wake with no kernel sleep since
+  the last "will sleep" (`kern.sleeptime` older than that message, minus 60 s, or than the
+  previous wake: `KernelSleep`) removes that sleep and is not journaled: with `disablesleep 1`
+  macOS sends both when the screens turn off without sleeping. On a Mac without a battery
+  (`HibernateMode.isPortable`) wakes carry no lid detail and no "lid" reason, and any wake ends
+  the sleep session. Wake reasons come from `IOPMrootDomain` "Wake Reason" / "Wake Type" (`WakeReason`,
   matched on strings seen on this Mac); entries written by earlier versions have no reason.
   Dates are stored in UTC (ISO 8601), shown in local time; the diagnostics report writes local
   time with its offset. At most 5 000 events, 30 days.
@@ -246,10 +251,15 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   - seen by the app (`JournalObserver`) and sent with the XPC `appEvent`, limited to
     `SleepEvent.appJournalKinds`: screens off and on (`NSWorkspace.screensDidSleep/Wake`: macOS
     turns every screen off together), external screens connected or disconnected with their
-    name (`NSScreen.localizedName`, compared 5 s after a change), screen locked and unlocked
-    (`com.apple.screenIsLocked` / `screenIsUnlocked`). Nothing while the app is not running.
+    name (`NSScreen.localizedName`, compared 5 s after a change), session locked and unlocked
+    (`com.apple.screenIsLocked` / `screenIsUnlocked`; "Session", the user's wording,
+    2026-12-05), and "Hibernate Now" cancelled in its confirmation. Nothing while the app is not
+    running.
   - ClamStop Lite records the app's events, the adapter, its starts and quits itself; no boot,
     disk, `hibernatemode`, dark wake or sleep-prevented events.
+- "Mac warm", "hot" or "very hot" follow only sleep, wake, hibernation and staying-awake lines,
+  where heat counts (the level is stored with every event). The Diagnostics description of the
+  journal leaves out the lid, adapter and battery on a desktop Mac.
 - Each event has a severity (`SleepEvent.severity`, derived, so older entries get one): info,
   warning (⚠️: staying awake stopped by a guard such as heat or battery, "Mac hot", sleep
   prevented, `hibernatemode` changed by others, Lite unable to stay awake) or critical (🛑:

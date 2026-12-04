@@ -96,6 +96,7 @@ extension AppModel {
         // The Store edition does not hibernate.
         let disks = Edition.current == .full ? ExternalDisks() : nil
         guard HibernateConfirm.run(disks: disks) else {
+            client.journal(AppJournalEvent(kind: .hibernateCancelled))
             mountDisksAgain(disks)
             return
         }

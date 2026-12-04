@@ -155,10 +155,20 @@ final class DaemonService {
     }
 
     func record(_ kind: SleepEvent.Kind, _ detail: String?, names: [String]? = nil) {
+        if kind == .wake, let index = KernelSleep.unslept(in: sleepLog, lastSleep: KernelSleep.last()) {
+            // "Will sleep" then "did wake" without a sleep: neither goes in the journal.
+            Log.info("journal: no sleep since \(sleepLog[index].date), sleep and wake left out")
+            sleepLog.remove(at: index)
+            store.saveSleepLog(sleepLog)
+            return
+        }
         let battery = SystemPower.battery()
+        // A Mac without a lid: nothing to say about it.
+        let portable = kind != .wake || HibernateMode.isPortable
+        let reason = kind == .wake ? power.wakeReason : nil
         let event = SleepEvent(date: Date(), kind: kind, batteryPercent: battery.percent,
-                               onPowerAdapter: battery.onPowerAdapter, detail: detail,
-                               wakeReason: kind == .wake ? power.wakeReason.rawValue : nil,
+                               onPowerAdapter: battery.onPowerAdapter, detail: portable ? detail : nil,
+                               wakeReason: portable || reason != .lid ? reason?.rawValue : nil,
                                thermal: ThermalLevel.current.rawValue, names: names)
         sleepLog = SleepLog.appending(event, to: sleepLog)
         store.saveSleepLog(sleepLog)

@@ -197,7 +197,8 @@ private func date(_ text: String) -> Date {
 
     @Test func info() {
         for kind in [SleepEvent.Kind.lidClosed, .sleep, .wake, .hibernate, .displayConnected, .diskMounted,
-                     .diskUnmounted, .adapterDisconnected, .screenLocked, .appLaunched, .shutdown] {
+                     .diskUnmounted, .adapterDisconnected, .screenLocked, .appLaunched, .shutdown,
+                     .hibernateCancelled] {
             #expect(severity(kind) == .info, "\(kind)")
         }
         #expect(severity(.startup) == .info)
@@ -225,5 +226,55 @@ private func date(_ text: String) -> Date {
         #expect(severity(.appQuit, SleepLog.unexpected) == .critical)
         #expect(severity(.thermalChanged, thermal: .trapping) == .critical)
         #expect(severity(.keepAwakeEnded, KeepAwakeEnd.appUnresponsive.rawValue) == .critical)
+    }
+}
+
+@Suite struct KernelSleepTests {
+    private let start = Date(timeIntervalSince1970: 1_796_400_000)
+    private func at(_ seconds: TimeInterval, _ kind: SleepEvent.Kind) -> SleepEvent {
+        SleepEvent(date: start.addingTimeInterval(seconds), kind: kind)
+    }
+
+    @Test func realSleepIsKept() {
+        // The kernel sleeps a few seconds after ClamStop hears "will sleep".
+        let events = [at(0, .wake), at(600, .sleep)]
+        #expect(KernelSleep.unslept(in: events, lastSleep: start.addingTimeInterval(603)) == nil)
+    }
+
+    @Test func sleepWithoutKernelSleepIsDropped() {
+        // disablesleep 1: "will sleep" when the screens turn off, then "did wake", no sleep.
+        let events = [at(0, .wake), at(600, .sleep), at(601, .screenLocked)]
+        #expect(KernelSleep.unslept(in: events, lastSleep: start.addingTimeInterval(-3_600)) == 1)
+    }
+
+    @Test func kernelSleepBeforeThePreviousWakeIsOld() {
+        // The last kernel sleep ended at the previous wake, 30 s before this "will sleep".
+        let events = [at(0, .wake), at(30, .sleep)]
+        #expect(KernelSleep.unslept(in: events, lastSleep: start.addingTimeInterval(-5)) == 1)
+    }
+
+    @Test func nothingToCheck() {
+        #expect(KernelSleep.unslept(in: [at(0, .sleep)], lastSleep: nil) == nil)
+        #expect(KernelSleep.unslept(in: [at(0, .sleep), at(5, .wake)], lastSleep: start.addingTimeInterval(-99)) == nil)
+        #expect(KernelSleep.unslept(in: [at(0, .wake)], lastSleep: start) == nil)
+    }
+}
+
+@Suite struct DesktopWakeTests {
+    @Test func wakeWithoutLidDetailEndsTheSession() {
+        let start = Date(timeIntervalSince1970: 1_796_400_000)
+        let events = [SleepEvent(date: start, kind: .sleep),
+                      SleepEvent(date: start.addingTimeInterval(3_600), kind: .wake)]
+        let sessions = SleepLog.sessions(from: events)
+        #expect(sessions.count == 1)
+        #expect(sessions.first?.end == start.addingTimeInterval(3_600))
+        #expect(sessions.first?.wakes == 0)
+    }
+
+    @Test func wakeWithTheLidClosedKeepsItOpen() {
+        let start = Date(timeIntervalSince1970: 1_796_400_000)
+        let events = [SleepEvent(date: start, kind: .sleep),
+                      SleepEvent(date: start.addingTimeInterval(60), kind: .wake, detail: SleepLog.wakeLidClosed)]
+        #expect(SleepLog.sessions(from: events).first?.end == nil)
     }
 }

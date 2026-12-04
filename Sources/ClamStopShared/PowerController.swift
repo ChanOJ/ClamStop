@@ -690,7 +690,7 @@ public final class PowerController {
         // The wake can be reported before the lid message, which then finds the lid known open.
         if lastLidClosed && !lidClosed { record(.lidOpened, nil) }
         if fullWake {
-            record(.wake, lidClosed ? "lid closed" : SleepLog.wakeLidOpen)
+            record(.wake, lidClosed ? SleepLog.wakeLidClosed : SleepLog.wakeLidOpen)
         }
         if !lidClosed { keepAwakeReleased = false }
         lastLidClosed = lidClosed

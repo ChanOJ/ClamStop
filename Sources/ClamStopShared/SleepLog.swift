@@ -50,11 +50,14 @@ public struct SleepEvent: Codable, Equatable, Sendable {
         case screenUnlocked
         /// macOS's idle sleep delay passed but apps kept the Mac awake (names: the apps).
         case sleepPrevented
+        /// "Hibernate Now" cancelled in its confirmation (seen by the app).
+        case hibernateCancelled
     }
 
     /// What the app may add to the daemon's journal.
     public static let appJournalKinds: Set<Kind> = [.displaysOff, .displaysOn, .displayConnected,
-                                                    .displayDisconnected, .screenLocked, .screenUnlocked]
+                                                    .displayDisconnected, .screenLocked, .screenUnlocked,
+                                                    .hibernateCancelled]
 
     public var date: Date
     public var kind: Kind
@@ -207,6 +210,8 @@ public enum SleepLog {
     public static let retention: TimeInterval = 30 * 86_400
     /// `detail` of a wake event with the lid open: the end of a sleep session.
     public static let wakeLidOpen = "lid open"
+    /// `detail` of a wake event with the lid closed. A Mac without a lid records no detail.
+    public static let wakeLidClosed = "lid closed"
     /// `detail` of a startup after a shutdown the daemon did not see, or of an app that ended
     /// without quitting.
     public static let unexpected = "unexpected"
