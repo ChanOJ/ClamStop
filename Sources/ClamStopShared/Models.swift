@@ -23,11 +23,6 @@ public struct PowerSourceProfile: Codable, Equatable, Sendable {
         self.init(enabled: try c.decode(Bool.self, forKey: .enabled),
                   hibernateDelayMinutes: try c.decode(Int.self, forKey: .hibernateDelayMinutes))
     }
-
-    /// Seconds before hibernating, nil when hibernation is off.
-    public var hibernateDelay: TimeInterval? {
-        hibernateDelayMinutes < 0 ? nil : TimeInterval(hibernateDelayMinutes * 60)
-    }
 }
 
 /// User settings, owned and persisted by the daemon. Fields added after 0.1 decode with their
