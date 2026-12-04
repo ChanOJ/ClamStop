@@ -33,7 +33,9 @@ everything:
 
 - **Delayed hibernation**: on a lid-close sleep, a wake is scheduled after the delay; on that
   wake, `hibernatemode 25` and sleep again; the mode saved before comes back on a user wake, after
-  hibernation or at uninstall, which leaves a mode ClamStop did not change.
+  hibernation or at uninstall, which leaves a mode ClamStop did not change. When the current mode
+  cannot be read (two `pmset -g` failures), the Mac sleeps normally and the mode is left alone:
+  ClamStop never guesses a mode to put back.
 - **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
   recorded in `PersistedState.sleepDisabledByClamStop`.
 - **Inactive without the app**: the app's status poll is the XPC call `appStatus`; the daemon
