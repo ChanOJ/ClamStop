@@ -296,6 +296,21 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
         #expect(e.sleepDisabled)
     }
 
+    @Test func sleepNowHoldOffSurvivesTheWillSleepMessage() {
+        // Seen 2026-12-05 on a Mac mini (rc.3): macOS sends "will sleep" as the display turns
+        // off, then an agent event set disablesleep again before the sleep, which did not happen.
+        let (c, e, _) = controller()
+        c.agentsChanged(working: true)
+        c.sleepNow()
+        c.systemWillSleep()
+        c.agentsChanged(working: true)
+        c.reevaluate(trigger: "agent check")
+        #expect(!e.sleepDisabled)
+        c.systemDidWake()  // back: hold again while the agent works
+        c.reevaluate(trigger: "agent check")
+        #expect(e.sleepDisabled)
+    }
+
     @Test func hibernateNowWhileAgentsWork() {
         let (c, e, _) = controller()
         c.agentsChanged(working: true)
