@@ -323,17 +323,20 @@ struct SessionUntilView: View {
     }
 }
 
-/// The icon of the agent's app when it is installed (Claude, Cursor, Codex, Antigravity), read
-/// from the app itself; a terminal for command-line agents. Codex is part of the ChatGPT app,
-/// which ships a Codex icon next to its own (seen in 26.1120, 2026-12-01).
+/// The icon of the agent's app when it is installed (Claude, Cursor, Codex, Antigravity, Mistral
+/// Vibe), read from the app itself; a terminal for command-line agents. Codex is part of the
+/// ChatGPT app, which ships a Codex icon next to its own (seen in 26.1120, 2026-12-01).
 struct AgentIcon: View {
     let agent: AgentKind
 
     private static let appNames: [AgentKind: String] = [
         .claude: "Claude", .cursor: "Cursor", .antigravity: "Antigravity",
     ]
-    /// Found by identifier: the app that holds Codex is not named after it.
-    private static let codexBundleID = "com.openai.codex"
+    /// Found by identifier: the app that holds Codex is not named after it, and "Vibe.app" is
+    /// too common a name (Mistral's desktop app, 1.8.0 seen 2026-12-04).
+    private static let bundleIDs: [AgentKind: String] = [
+        .codex: "com.openai.codex", .vibe: "ai.mistral.lechat.desktop",
+    ]
 
     var body: some View {
         if let image = Self.image(agent) {
@@ -354,8 +357,8 @@ struct AgentIcon: View {
     }
 
     private static func appPath(_ agent: AgentKind) -> String? {
-        if agent == .codex {
-            return NSWorkspace.shared.urlForApplication(withBundleIdentifier: codexBundleID)?.path
+        if let id = bundleIDs[agent] {
+            return NSWorkspace.shared.urlForApplication(withBundleIdentifier: id)?.path
         }
         guard let name = appNames[agent] else { return nil }
         let roots = ["/Applications", NSHomeDirectory() + "/Applications"]
