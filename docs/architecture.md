@@ -49,6 +49,8 @@ everything:
   a screen and the power adapter. Test by freezing the app (`kill -STOP <pid>`, then
   `kill -CONT <pid>`).
 - **Menu actions**: Sleep Now and Hibernate Now go through XPC (`sleepNow`, `hibernateNow`).
+  Both release `disablesleep` and keep it off until the wake (`sleepPending`, not cleared by
+  "will sleep", which macOS can send without sleeping), or for 30 s if no sleep comes.
 
 ## XPC and who may call
 

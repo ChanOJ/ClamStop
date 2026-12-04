@@ -634,7 +634,9 @@ public final class PowerController {
 
     public func systemWillSleep() {
         awake = false
-        sleepPending = false
+        // `sleepPending` stays until the wake: macOS can say "will sleep" and still not sleep
+        // (seen on a Mac mini when the display turns off), and disablesleep set again in
+        // between would stop the sleep that Sleep Now asked for.
         idleCheckGeneration += 1
         idleCheckScheduled = false
         sleepGeneration += 1

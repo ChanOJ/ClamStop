@@ -71,6 +71,9 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
 - `pmset -a disablesleep 1` is the only setting that also stops the lid-close sleep of a Mac
   without external display. It must be set before the lid closes: a Mac without display sleeps at
   once otherwise.
+- With `disablesleep 1`, macOS can still send "will sleep" (`kIOMessageSystemWillSleep`) and not
+  sleep: seen 2026-12-04 on a Mac mini 2018 (macOS 15.8.3) each time the display turned off, with
+  no Sleep or Wake line in `pmset -g log` (only the display and assertion lines).
 - Under `disablesleep`, with the lid closed, macOS leaves the built-in panel lit (2026-11-28):
   ClamStop sets its brightness to 0 itself.
 
