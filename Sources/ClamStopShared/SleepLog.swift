@@ -88,6 +88,50 @@ public struct SleepEvent: Codable, Equatable, Sendable {
     }
 }
 
+/// How much an event deserves attention: shown as a sign in the journal, written in the
+/// diagnostics report. Derived from the kind and detail, so older entries get one too.
+public enum JournalSeverity: Int, Comparable, Sendable {
+    /// What the Mac normally does.
+    case info = 0
+    /// Worth a look: staying awake stopped by a guard (heat, battery…), heat, sleep prevented,
+    /// a setting changed by others.
+    case warning = 1
+    /// Something went wrong: an unexpected shutdown or crash, a disk not ejected, very hot.
+    case critical = 2
+
+    public static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
+}
+
+extension SleepEvent {
+    public var severity: JournalSeverity {
+        switch kind {
+        case .diskRemoved, .serviceRestarted:
+            return .critical
+        case .startup, .appQuit:
+            return detail == SleepLog.unexpected ? .critical : .info
+        case .thermalChanged:
+            switch thermal.flatMap(ThermalLevel.init(rawValue:)) {
+            case .trapping, .sleeping: return .critical
+            case .heavy: return .warning
+            default: return .info
+            }
+        case .keepAwakeEnded:
+            // A normal end says nothing; a guard that stopped it (heat, battery…) is worth a look.
+            switch KeepAwakeEnd(rawValue: detail ?? "") {
+            case .finished, .sessionEnded, .changed, nil: return .info
+            case .appUnresponsive: return .critical
+            default: return .warning
+            }
+        case .keptAwake:
+            return detail == SleepLog.cannotStayAwake ? .warning : .info
+        case .sleepPrevented, .hibernateModeChanged:
+            return .warning
+        default:
+            return .info
+        }
+    }
+}
+
 /// An event the app sends for the daemon's journal (`ClamStopDaemonXPC.appEvent`).
 public struct AppJournalEvent: Codable, Equatable, Sendable {
     public var kind: SleepEvent.Kind
@@ -168,6 +212,8 @@ public enum SleepLog {
     public static let unexpected = "unexpected"
     /// `detail` of an app start with another version than the previous one.
     public static let updated = "updated"
+    /// `detail` of staying awake that the Mac App Store edition cannot do (`JournalDetail`).
+    public static let cannotStayAwake = "cannotStayAwake"
     /// `detail` of an encrypted volume's unmount.
     public static let locked = "locked"
 

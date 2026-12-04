@@ -161,6 +161,11 @@ public struct DiagnosticsReport: Sendable {
 
     private static func line(_ event: SleepEvent) -> String {
         var parts = [format(event.date), event.kind.rawValue]
+        switch event.severity {
+        case .warning: parts.append("severity=1")
+        case .critical: parts.append("severity=2")
+        case .info: break
+        }
         if let battery = event.batteryPercent { parts.append("battery=\(battery)") }
         if let adapter = event.onPowerAdapter { parts.append("adapter=\(adapter)") }
         if let detail = event.detail { parts.append("detail=\"\(detail)\"") }

@@ -222,6 +222,8 @@ Flags: `--preview-settings --journal`
   with "Kept awake by Transmission and VLC", "Screen locked", "Screen unlocked", "Screens turned
   off", "Screens turned on", "External screen connected" with "DELL S2719DM". Every entry is
   visible without scrolling.
+- **F-JRN-4** MUST: ⚠️ before "Stopped staying awake", "Mac hot" and "Sleep prevented"; 🛑 before
+  "Disk removed without being ejected"; no sign on the other entries.
 
 ### F-AWK: `awake` (Diagnostics > What keeps my Mac awake? > Show…)
 

@@ -243,6 +243,11 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
     (`com.apple.screenIsLocked` / `screenIsUnlocked`). Nothing while the app is not running.
   - ClamStop Lite records the app's events, the adapter, its starts and quits itself; no boot,
     disk, `hibernatemode`, dark wake or sleep-prevented events.
+- Each event has a severity (`SleepEvent.severity`, derived, so older entries get one): info,
+  warning (⚠️: staying awake stopped by a guard such as heat or battery, "Mac hot", sleep
+  prevented, `hibernatemode` changed by others, Lite unable to stay awake) or critical (🛑:
+  unexpected shutdown, daemon or app crash, disk not ejected, "Mac very hot", app not
+  responding). The report writes `severity=1|2` (user's request, 2026-12-04).
   Volume, screen and app names go into the diagnostics report too: the person reads it before
   sending (decided 2026-12-04).
 - Sleep report (app only): on `didWakeNotification` and on lid open, 5 s and 30 s later,

@@ -137,7 +137,7 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
                                      model: "Mac17,1", facts: facts(), events: [wake, disk], log: .success(""))
             .text(home: "/Users/someone")
         #expect(text.contains("wake battery=50 from=disk darkWakes=3"))
-        #expect(text.contains("diskRemoved names=\"Backup\""))
+        #expect(text.contains("diskRemoved severity=2 names=\"Backup\""))
     }
 
     @Test func unavailableParts() {

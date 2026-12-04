@@ -94,7 +94,17 @@ private struct JournalRow: View {
                 .foregroundStyle(.secondary)
                 .frame(width: Self.timeWidth, alignment: .leading)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title)
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    switch entry.event.severity {
+                    case .warning:
+                        Text(verbatim: "⚠️").accessibilityLabel(Text("Warning"))
+                    case .critical:
+                        Text(verbatim: "🛑").accessibilityLabel(Text("Problem"))
+                    case .info:
+                        EmptyView()
+                    }
+                    Text(title)
+                }
                 if let summary {
                     Text(summary)
                         .font(.caption)
@@ -274,5 +284,5 @@ private struct JournalRow: View {
 /// Journal details written by the app alone (the Mac App Store edition), next to the daemon's.
 enum JournalDetail {
     /// The edition cannot keep a Mac awake with the lid closed without a screen and the adapter.
-    static let cannotStayAwake = "cannotStayAwake"
+    static let cannotStayAwake = SleepLog.cannotStayAwake
 }

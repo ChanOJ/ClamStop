@@ -189,3 +189,41 @@ private func date(_ text: String) -> Date {
         #expect(events.first?.names == nil)
     }
 }
+
+@Suite struct JournalSeverityTests {
+    private func severity(_ kind: SleepEvent.Kind, _ detail: String? = nil, thermal: ThermalLevel? = nil) -> JournalSeverity {
+        SleepEvent(date: Date(), kind: kind, detail: detail, thermal: thermal?.rawValue).severity
+    }
+
+    @Test func info() {
+        for kind in [SleepEvent.Kind.lidClosed, .sleep, .wake, .hibernate, .displayConnected, .diskMounted,
+                     .diskUnmounted, .adapterDisconnected, .screenLocked, .appLaunched, .shutdown] {
+            #expect(severity(kind) == .info, "\(kind)")
+        }
+        #expect(severity(.startup) == .info)
+        #expect(severity(.appQuit) == .info)
+        #expect(severity(.keptAwake, KeepAwakeReason.agents.rawValue) == .info)
+        #expect(severity(.thermalChanged, thermal: .moderate) == .info)
+        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.finished.rawValue) == .info)
+        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.sessionEnded.rawValue) == .info)
+    }
+
+    @Test func warning() {
+        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.heat.rawValue) == .warning)
+        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.batteryFloor.rawValue) == .warning)
+        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.unplugged.rawValue) == .warning)
+        #expect(severity(.keptAwake, SleepLog.cannotStayAwake) == .warning)
+        #expect(severity(.thermalChanged, thermal: .heavy) == .warning)
+        #expect(severity(.sleepPrevented) == .warning)
+        #expect(severity(.hibernateModeChanged) == .warning)
+    }
+
+    @Test func critical() {
+        #expect(severity(.diskRemoved) == .critical)
+        #expect(severity(.serviceRestarted) == .critical)
+        #expect(severity(.startup, SleepLog.unexpected) == .critical)
+        #expect(severity(.appQuit, SleepLog.unexpected) == .critical)
+        #expect(severity(.thermalChanged, thermal: .trapping) == .critical)
+        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.appUnresponsive.rawValue) == .critical)
+    }
+}
