@@ -1,5 +1,6 @@
 import AppKit
 import ClamStopAppCore
+import Combine
 import SwiftUI
 
 /// State of the "Hibernate now?" window (view state lives here: no `@State` with the Command
@@ -184,7 +185,10 @@ enum HibernateConfirm {
     /// A window like an alert's: no title bar to see, nor room left for one.
     static func panel(model: HibernateConfirmModel) -> NSPanel {
         let controller = NSHostingController(rootView: HibernateConfirmView(model: model))
-        controller.sizingOptions = [.preferredContentSize]
+        // Sized by `fit`, never from inside a layout pass: with `.preferredContentSize`, a disk
+        // row changing while the window opened made AppKit loop on its constraints and abort
+        // (seen twice on 2026-12-04, 1.1.0-rc.2).
+        controller.sizingOptions = []
         controller.safeAreaRegions = []
         let panel = NSPanel(contentViewController: controller)
         panel.styleMask = [.titled, .fullSizeContentView]
@@ -192,7 +196,18 @@ enum HibernateConfirm {
         panel.titlebarAppearsTransparent = true
         panel.title = String(localized: "Hibernate now?")  // for VoiceOver
         panel.isReleasedWhenClosed = false
+        fit(panel)
         return panel
+    }
+
+    /// The window's size to its content, top edge kept in place.
+    static func fit(_ panel: NSPanel) {
+        guard let controller = panel.contentViewController as? NSHostingController<HibernateConfirmView> else { return }
+        let size = controller.sizeThatFits(in: NSSize(width: 10_000, height: 10_000))
+        guard size.width > 0, size.height > 0, panel.contentRect(forFrameRect: panel.frame).size != size else { return }
+        var frame = panel.frameRect(forContentRect: NSRect(origin: .zero, size: size))
+        frame.origin = NSPoint(x: panel.frame.minX, y: panel.frame.maxY - frame.height)
+        panel.setFrame(frame, display: true)
     }
 
     /// True to go on and hibernate.
@@ -204,6 +219,10 @@ enum HibernateConfirm {
         })
         model.decide = { NSApp.stopModal(withCode: $0 ? .OK : .cancel) }
         let panel = panel(model: model)
+        // After the change, outside SwiftUI's update: a row's text changes the height.
+        let resize = model.objectWillChange.sink { _ in
+            DispatchQueue.main.async { fit(panel) }
+        }
 
         disks?.onChange = { [weak disks] in
             for index in model.rows.indices { model.rows[index].state = disks?.states[model.rows[index].id] }
@@ -233,6 +252,7 @@ enum HibernateConfirm {
         timer.invalidate()
         panel.orderOut(nil)
         disks?.onChange = {}
+        resize.cancel()
         return confirmed
     }
 }

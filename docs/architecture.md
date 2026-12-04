@@ -175,7 +175,9 @@ Hibernation cuts the ports' power, so an external disk comes back "not ejected p
 from the app): `HibernateConfirm` lists them with their icons, names the apps holding a busy one (`lsof`),
 retries every 2 s and keeps "Hibernate" off until none is left, then counts down 10 s (5 s was
 too short to read, 2026-12-03) and hibernates. A click in the window, outside its buttons,
-pauses the countdown ("Hibernate (6 ⏸)") and another resumes it (user's request, 2026-12-04). Cancel mounts them again at once, and the app
+pauses the countdown ("Hibernate (6 ⏸)") and another resumes it (user's request, 2026-12-04).
+The window is sized by `HibernateConfirm.fit` after each change, not by the hosting
+controller (`.preferredContentSize` made AppKit loop on constraints and abort, 2026-12-04). Cancel mounts them again at once, and the app
 does at wake (`DiskMount`: `diskutil mount` by volume UUID, checked with `diskutil info`; 3 tries
 5 s apart while the volume is not back), with a notification that opens Disk Utility for those
 left out. An unmounted FileVault volume locks at once, and neither `diskutil mount` nor
