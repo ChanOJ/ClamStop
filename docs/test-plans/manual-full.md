@@ -173,6 +173,14 @@ plugged in" chosen, and some audio playing (Music).
 - **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall ClamStop…; the
   assistant checks `hibernatemode` as before the install, no scheduled wake, `disablesleep 0`, hooks
   removed, service gone; then reinstalls.
+- **Sleep journal sources** (journal changed): with the journal window open after each action,
+  check its line: plug and unplug the adapter; lock and unlock the screen; let the screens turn
+  off; plug in an external screen; mount, eject and unplug an external disk, then pull one out
+  while mounted ("Disk removed without being ejected", not seen yet); `sudo pmset -a hibernatemode
+  0` then back ("Hibernation mode changed", from 3 to 0); quit ClamStop from its menu ("ClamStop
+  quit") and with `kill -9` ("ClamStop stopped unexpectedly"); restart the Mac ("Mac shut down or
+  restarted", "Mac started up"); after a lid-close sleep of a few minutes, the wake line says
+  "resumed from memory" and, after a hibernation, "resumed from disk".
 - **VoiceOver** (layout changed): `--dump-accessibility` (AGENTS.md) read by the assistant; by ear
   only if the dump looks wrong.
 

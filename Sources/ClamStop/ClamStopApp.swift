@@ -36,7 +36,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settingsWindow: FittedWindow?
     private var welcomeWindow: FittedWindow?
     private var untilWindow: FittedWindow?
-    private var journalWindow: NSWindow?
+    /// Not private: development runs size it (`--journal`).
+    var journalWindow: NSWindow?
     private var awakeWindow: NSWindow?
     private var awakeTimer: Timer?
     private var awakeHeight: AnyCancellable?
@@ -172,6 +173,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         model.screenDimmer.restore()
+        if !Main.isDevelopmentRun { model.client.journalQuit() }
     }
 
     /// Opening the app again (Finder, Spotlight, Launchpad) while it runs: show the settings.

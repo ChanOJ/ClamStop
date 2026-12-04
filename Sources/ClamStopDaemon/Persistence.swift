@@ -14,6 +14,7 @@ final class FileStore: StateStore {
     private var stateURL: URL { directory.appendingPathComponent("state.json") }
     private var settingsURL: URL { directory.appendingPathComponent("settings.json") }
     private var sleepLogURL: URL { directory.appendingPathComponent("sleep-log.json") }
+    private var journalStateURL: URL { directory.appendingPathComponent("journal-state.json") }
 
     init(directory: URL = FileStore.defaultDirectory) {
         self.directory = directory
@@ -54,6 +55,14 @@ final class FileStore: StateStore {
 
     func saveSleepLog(_ events: [SleepEvent]) {
         write(events, to: sleepLogURL)
+    }
+
+    func loadJournalState() -> JournalState {
+        read(JournalState.self, from: journalStateURL) ?? JournalState()
+    }
+
+    func saveJournalState(_ state: JournalState) {
+        write(state, to: journalStateURL)
     }
 
     /// Uninstall: forget everything.

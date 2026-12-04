@@ -22,6 +22,14 @@ final class DaemonService {
     let apps = AppMonitor()
     private(set) var settings: ClamStopSettings
     private(set) var sleepLog: [SleepEvent]
+    /// Boot, stop and app starts, kept between runs (`BootHistory`).
+    private var journalState: JournalState
+    private var hibernateModes = HibernateModeWatch()
+    private var lastOnPowerAdapter: Bool?
+    /// The app process that said it was quitting (`appEvent`).
+    private var appQuitting: pid_t = 0
+    /// A `sleepPrevented` event was written for the current idle stretch.
+    private var sleepPreventedNoted = false
     /// The code this process was started from (`DaemonTakeover`).
     private let launchIdentity = SelfUpdate.identity(of: SelfUpdate.executablePath)
     private var restarting = false
@@ -30,9 +38,11 @@ final class DaemonService {
         self.store = store
         settings = store.loadSettings()
         sleepLog = store.loadSleepLog()
+        journalState = store.loadJournalState()
         controller = PowerController(settings: settings, effects: power, store: store, log: Log.info)
         controller.delayOverride = delayOverride
         controller.record = { [unowned self] kind, detail in self.record(kind, detail) }
+        power.onSetHibernateMode = { [unowned self] mode in self.hibernateModes.setByClamStop(mode) }
         controller.onAppUnresponsive = { [unowned self] in self.updateApps() }
         agents.onChange = { [unowned self] working in
             self.controller.agentsChanged(working: working)
@@ -79,6 +89,8 @@ final class DaemonService {
         source.setEventHandler { [weak self] in
             guard let self, self.appPID == pid else { return }
             Log.info("app process \(pid) ended")
+            self.record(.appQuit, self.appQuitting == pid ? nil : SleepLog.unexpected)
+            self.appQuitting = 0
             self.appWatcher?.cancel()
             self.appWatcher = nil
             self.appPID = 0
@@ -99,6 +111,7 @@ final class DaemonService {
             return
         }
         Log.info("app process \(pid) connected")
+        appStarted(pid: pid)
         controller.setAppRunning(true)
         updateApps()
         restartIfUpdated()
@@ -117,6 +130,7 @@ final class DaemonService {
             return
         }
         restarting = true
+        stopping()
         Log.info("a new daemon build is installed (\(onDisk.cdhash)): restoring state and exiting for launchd to start it")
         // Let the pending reply reach the app first.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
@@ -140,14 +154,139 @@ final class DaemonService {
         controller.conditionsChanged(trigger: "display changed")
     }
 
-    func record(_ kind: SleepEvent.Kind, _ detail: String?) {
+    func record(_ kind: SleepEvent.Kind, _ detail: String?, names: [String]? = nil) {
         let battery = SystemPower.battery()
-        sleepLog = SleepLog.appending(SleepEvent(date: Date(), kind: kind, batteryPercent: battery.percent,
-                                                 onPowerAdapter: battery.onPowerAdapter, detail: detail,
-                                                 wakeReason: kind == .wake ? power.wakeReason.rawValue : nil,
-                                                 thermal: ThermalLevel.current.rawValue),
-                                      to: sleepLog)
+        let event = SleepEvent(date: Date(), kind: kind, batteryPercent: battery.percent,
+                               onPowerAdapter: battery.onPowerAdapter, detail: detail,
+                               wakeReason: kind == .wake ? power.wakeReason.rawValue : nil,
+                               thermal: ThermalLevel.current.rawValue, names: names)
+        sleepLog = SleepLog.appending(event, to: sleepLog)
         store.saveSleepLog(sleepLog)
+        if kind == .wake { readPowerLog(for: event.date) }
+    }
+
+    /// An event that happened earlier (startup, shutdown): no battery or heat of now.
+    private func recordPast(_ event: BootHistory.Event) {
+        sleepLog = SleepLog.appending(SleepEvent(date: event.date, kind: event.kind, detail: event.detail), to: sleepLog)
+        store.saveSleepLog(sleepLog)
+    }
+
+    // MARK: Journal sources added in 1.1.0
+
+    /// At start: the startup and shutdown since the previous run, or a crash of the daemon.
+    func journalBoot() {
+        guard let boot = SystemPower.bootTime() else { return }
+        for event in BootHistory.events(boot: boot, previousBoot: journalState.boot,
+                                        stoppedAt: journalState.stoppedAt, now: Date()) {
+            Log.info("journal: \(event.kind.rawValue) \(event.detail ?? "")")
+            recordPast(event)
+        }
+        if journalState.boot.map({ abs($0.timeIntervalSince(boot)) >= 5 }) ?? true { journalState.appPID = nil }
+        journalState.boot = boot
+        journalState.stoppedAt = nil
+        store.saveJournalState(journalState)
+        lastOnPowerAdapter = SystemPower.battery().onPowerAdapter
+        hibernateModes = HibernateModeWatch(known: Self.powerSetting("Hibernate Mode"))
+    }
+
+    /// Told to stop (SIGTERM at shutdown or uninstall, update): the next start knows it.
+    func stopping() {
+        journalState.stoppedAt = Date()
+        store.saveJournalState(journalState)
+    }
+
+    /// A new app process: journal its start, and an update when its version changed.
+    private func appStarted(pid: pid_t) {
+        guard journalState.appPID != pid else { return }
+        let version = Self.appVersion()
+        let updated = version != nil && journalState.appVersion != nil && version != journalState.appVersion
+        record(.appLaunched, updated ? SleepLog.updated : nil, names: version.map { [$0] })
+        journalState.appPID = pid
+        if let version { journalState.appVersion = version }
+        store.saveJournalState(journalState)
+    }
+
+    /// The version of the app this daemon belongs to, read from disk (it changes on update).
+    private static func appVersion() -> String? {
+        guard let app = XPCServer.containingAppURL(),
+              let info = NSDictionary(contentsOf: app.appendingPathComponent("Contents/Info.plist")) else { return nil }
+        return info["CFBundleShortVersionString"] as? String
+    }
+
+    /// What the app saw (screens, lock), or that it quits.
+    func appEvent(_ event: AppJournalEvent, pid: pid_t) {
+        if event.kind == .appQuit {
+            appQuitting = pid
+            return
+        }
+        guard SleepEvent.appJournalKinds.contains(event.kind) else {
+            Log.error("app event \(event.kind.rawValue) refused")
+            return
+        }
+        let names = event.names.map { $0.prefix(8).map { String($0.prefix(200)) } }
+        record(event.kind, nil, names: names)
+    }
+
+    func powerSourceChanged() {
+        let onAdapter = SystemPower.battery().onPowerAdapter
+        defer { lastOnPowerAdapter = onAdapter }
+        guard let last = lastOnPowerAdapter, last != onAdapter else { return }
+        record(onAdapter ? .adapterConnected : .adapterDisconnected, nil)
+    }
+
+    /// macOS published other power settings (`pmset`).
+    func powerSettingsChanged() {
+        guard let mode = Self.powerSetting("Hibernate Mode"),
+              let (old, new) = hibernateModes.observed(mode) else { return }
+        Log.info("hibernatemode changed from \(old) to \(new) by something else")
+        record(.hibernateModeChanged, nil, names: [String(old), String(new)])
+    }
+
+    static let powerSettingsKey = "State:/IOKit/PowerManagement/CurrentSettings"
+
+    /// A value of the power settings in use, as macOS publishes them (no `pmset` process).
+    static func powerSetting(_ key: String) -> Int? {
+        guard let settings = SCDynamicStoreCopyValue(nil, powerSettingsKey as CFString) as? [String: Any] else { return nil }
+        return (settings[key] as? NSNumber)?.intValue
+    }
+
+    /// Every minute: apps that keep the Mac from its idle sleep, once per idle stretch.
+    func checkSleepPrevented() {
+        guard let idle = power.userIdleTime(), let minutes = Self.powerSetting("System Sleep Timer"), minutes > 0
+        else { return }
+        let delay = TimeInterval(minutes * 60)
+        guard idle >= delay else {
+            sleepPreventedNoted = false
+            return
+        }
+        // ClamStop itself keeps the Mac awake, or the lid is closed (ClamStop's own decision).
+        guard !sleepPreventedNoted, idle >= delay + 60, controller.appRunning, !power.isLidClosed(),
+              !controller.idleSleepPrevented, !controller.keepingAwake,
+              controller.state.sleepDisabledByClamStop != true else { return }
+        let apps = SystemPower.appsPreventingIdleSleep(except: [getpid(), appPID])
+        guard !apps.isEmpty else { return }
+        sleepPreventedNoted = true
+        record(.sleepPrevented, nil, names: apps)
+    }
+
+    /// Shortly after a full wake: resumed from disk or memory, and the dark wakes, from
+    /// `pmset -g log` (read away from the main queue: about a second of CPU).
+    private func readPowerLog(for wake: Date, attempt: Int = 1) {
+        guard let sleep = sleepLog.last(where: { $0.kind == .sleep && $0.date < wake })?.date else { return }
+        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 15) {
+            let (status, output) = SystemPower.pmset(["-g", "log"])
+            let found = status == 0 ? PowerLog.wake(after: sleep, in: output) : nil
+            DispatchQueue.main.async {
+                guard let found else {
+                    if attempt < 3 { self.readPowerLog(for: wake, attempt: attempt + 1) }
+                    return
+                }
+                guard let index = self.sleepLog.lastIndex(where: { $0.kind == .wake && $0.date == wake }) else { return }
+                self.sleepLog[index].fromDisk = found.fromDisk
+                self.sleepLog[index].darkWakes = found.darkWakes
+                self.store.saveSleepLog(self.sleepLog)
+            }
+        }
     }
 
     func apply(_ newSettings: ClamStopSettings) {
@@ -225,6 +364,7 @@ if service.power.sleepDisabled {
     Log.error("SleepDisabled is set (pmset disablesleep 1): lid close cannot put the Mac to sleep")
 }
 
+service.journalBoot()
 service.controller.start()
 // Inactive until the app connects (in the foreground test mode there is no app).
 if foreground {
@@ -255,6 +395,7 @@ guard monitor.start() else {
 var powerSourceToken: Int32 = 0
 notify_register_dispatch(kIOPSNotifyPowerSource, &powerSourceToken, .main) { _ in
     Log.info("power source changed, on adapter=\(SystemPower.battery().onPowerAdapter)")
+    service.powerSourceChanged()
     service.controller.conditionsChanged(trigger: "power source changed")
 }
 
@@ -270,6 +411,28 @@ let thermalObserver = NotificationCenter.default.addObserver(
     service.controller.thermalChanged(ThermalLevel.current)
 }
 
+// `pmset` settings (hibernatemode changed by someone else).
+let powerSettingsStore = SCDynamicStoreCreate(nil, "ClamStopDaemon" as CFString, { _, _, _ in
+    DispatchQueue.main.async { service.powerSettingsChanged() }
+}, nil)
+if let powerSettingsStore {
+    SCDynamicStoreSetNotificationKeys(powerSettingsStore, [DaemonService.powerSettingsKey] as CFArray, nil)
+    SCDynamicStoreSetDispatchQueue(powerSettingsStore, .main)
+}
+
+// External disks, for the journal.
+let diskMonitor = DiskMonitor()
+diskMonitor.onEvent = { event in
+    service.record(event.kind, event.detail, names: [event.name])
+}
+diskMonitor.start()
+
+// Apps that keep the Mac from its idle sleep.
+let sleepPreventedTimer = DispatchSource.makeTimerSource(queue: .main)
+sleepPreventedTimer.schedule(deadline: .now() + 60, repeating: 60, leeway: .seconds(10))
+sleepPreventedTimer.setEventHandler { service.checkSleepPrevented() }
+sleepPreventedTimer.resume()
+
 // Leave the system as it was on SIGTERM (unregister, shutdown) and Ctrl-C.
 var signalSources: [DispatchSourceSignal] = []
 for sig in [SIGTERM, SIGINT] {
@@ -277,6 +440,7 @@ for sig in [SIGTERM, SIGINT] {
     let source = DispatchSource.makeSignalSource(signal: sig, queue: .main)
     source.setEventHandler {
         Log.info("signal \(sig): restoring state and exiting")
+        service.stopping()
         service.controller.stop()
         exit(0)
     }

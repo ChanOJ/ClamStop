@@ -213,9 +213,15 @@ Flags: `--preview-settings --journal`
 
 - **F-JRN-1** MUST: title "Sleep Journal"; columns Time, Activity, Battery; groups "Today" and
   "Yesterday"; footer "Kept for 30 days, on this Mac only."
-- **F-JRN-2** MUST: entries "Hibernated", a "Woke up" line with "hibernated" in its details,
-  "Staying awake with the lid closed" with "AI agents working", "Mac hot", "Stopped staying awake"
-  with "Battery too low · Mac hot".
+- **F-JRN-2** MUST: entries "Hibernated", a "Woke up" line with "resumed from disk" and "woke
+  briefly 1 time" in its details, another with "resumed from memory", "Staying awake with the lid
+  closed" with "AI agents working", "Mac hot", "Stopped staying awake" with "Battery too low · Mac
+  hot".
+- **F-JRN-3** MUST: "Mac started up", "ClamStop updated" with "Version …", "Power adapter plugged
+  in", "Disk mounted" and "Disk removed without being ejected" with "Backup", "Sleep prevented"
+  with "Kept awake by Transmission and VLC", "Screen locked", "Screen unlocked", "Screens turned
+  off", "Screens turned on", "External screen connected" with "DELL S2719DM". Every entry is
+  visible without scrolling.
 
 ### F-AWK: `awake` (Diagnostics > What keeps my Mac awake? > Show…)
 

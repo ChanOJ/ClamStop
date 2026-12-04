@@ -21,6 +21,8 @@ final class SystemPower: PowerEffects {
     /// A screen other than the built-in one is connected, as the app reports it: a root daemon
     /// has no window server connection to ask.
     var externalDisplay = false
+    /// Called with each `hibernatemode` ClamStop sets, before setting it (journal).
+    var onSetHibernateMode: (Int) -> Void = { _ in }
 
     func now() -> Date { Date() }
 
@@ -100,6 +102,7 @@ final class SystemPower: PowerEffects {
 
     @discardableResult
     func setHibernateMode(_ mode: Int) -> Bool {
+        onSetHibernateMode(mode)
         // Seen on 2026-11-26 during a scheduled wake: pmset exited 0 but `pmset -g` still showed
         // the old value right after. Re-read for a moment, then set again once.
         for attempt in 1...2 {
@@ -250,6 +253,46 @@ final class SystemPower: PowerEffects {
             }
         }
         return result
+    }
+
+    /// Apps whose power assertions stop macOS's idle sleep (ClamStop's own left out), by app
+    /// name: assertion names can hold window titles or file names, so they are not kept.
+    static func appsPreventingIdleSleep(except excluded: Set<Int32>) -> [String] {
+        var byProcess: Unmanaged<CFDictionary>?
+        guard IOPMCopyAssertionsByProcess(&byProcess) == kIOReturnSuccess,
+              let map = byProcess?.takeRetainedValue() as? [NSNumber: [[String: Any]]] else { return [] }
+        let types: Set<String> = [kIOPMAssertPreventUserIdleSystemSleep, kIOPMAssertionTypePreventSystemSleep,
+                                  kIOPMAssertionTypeNoIdleSleep]
+        var names: Set<String> = []
+        for (holder, assertions) in map where !excluded.contains(holder.int32Value) {
+            for assertion in assertions {
+                guard let type = (assertion["AssertionTrueType"] ?? assertion[kIOPMAssertionTypeKey]) as? String,
+                      types.contains(type), (assertion[kIOPMAssertionLevelKey] as? Int ?? 255) != 0 else { continue }
+                // Sound played for an app counts as that app's.
+                let onBehalf = (assertion["AssertionOnBehalfOfPID"] as? NSNumber)?.int32Value ?? 0
+                for pid in [onBehalf, holder.int32Value] where pid > 0 && !excluded.contains(pid) {
+                    if let path = processPath(pid), let name = ProcessNames.appName(path: path) {
+                        names.insert(name)
+                        break
+                    }
+                }
+            }
+        }
+        return names.sorted()
+    }
+
+    static func processPath(_ pid: Int32) -> String? {
+        var buffer = [CChar](repeating: 0, count: 4 * Int(MAXPATHLEN))
+        guard proc_pidpath(pid, &buffer, UInt32(buffer.count)) > 0 else { return nil }
+        return String(cString: buffer)
+    }
+
+    /// When the Mac started (`kern.boottime`).
+    static func bootTime() -> Date? {
+        var time = timeval()
+        var size = MemoryLayout<timeval>.size
+        guard sysctlbyname("kern.boottime", &time, &size, nil, 0) == 0 else { return nil }
+        return Date(timeIntervalSince1970: TimeInterval(time.tv_sec) + TimeInterval(time.tv_usec) / 1_000_000)
     }
 
     // MARK: Helpers

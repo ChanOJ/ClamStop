@@ -390,8 +390,6 @@
 "When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "MacBook 连接电源和外接显示器时，合盖后 macOS 仍让它保持唤醒（合盖模式）。系统设置中没有关闭此行为的选项。";
 "When all of these are true" = "当以下条件全部满足时";
 "When no rule matches, the settings of the General tab apply." = "没有匹配的规则时，采用“通用”标签页中的设置。";
-"When the lid closed and opened, when your Mac slept and woke, and the battery used. Kept for 30 days, on this Mac only." = "合盖和开盖的时间，Mac 睡眠和唤醒的时间，以及耗电量。保留 30 天，仅存储在这台 Mac 上。";
-"When the lid closed and opened, when your Mac slept, woke and hibernated, and the battery used. Kept for 30 days, on this Mac only." = "合盖和开盖的时间，Mac 睡眠、唤醒和休眠的时间，以及耗电量。保留 30 天，仅存储在这台 Mac 上。";
 "When you close the lid, macOS decides, as if ClamStop were not installed." = "合盖时由 macOS 决定，就像未安装 ClamStop。";
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "合盖时，即使连接了显示器，你的 Mac 也会进入睡眠。";
 "When you close the lid, your Mac stays awake." = "合盖时，你的 Mac 保持唤醒。";
@@ -544,3 +542,36 @@
 "Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "休眠期间外接磁盘的供电可能会被切断，因此 ClamStop 会先卸载它们，并在 Mac 唤醒时重新装载。";
 "Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**." = "已加密：唤醒后，ClamStop 会用钥匙串中存储的密码将其解锁。如果 macOS 提示，请输入你的登录密码并点按“**始终允许**”。";
 "Click to open Disk Utility and mount %@. For an encrypted disk, macOS may ask your login password." = "点按以打开磁盘工具并装载 %@。对于加密磁盘，macOS 可能会要求输入你的登录密码。";
+
+/* Sleep journal events (1.1.0) */
+"Mac started up" = "Mac 已启动";
+"Mac shut down or restarted" = "Mac 已关机或重新启动";
+"Background service restarted" = "后台服务已重新启动";
+"ClamStop opened" = "已打开 ClamStop";
+"ClamStop updated" = "ClamStop 已更新";
+"ClamStop stopped unexpectedly" = "ClamStop 意外停止";
+"Power adapter plugged in" = "已接入电源适配器";
+"Power adapter unplugged" = "电源适配器已断开";
+"Hibernation mode changed" = "休眠模式已更改";
+"Disk mounted" = "磁盘已装载";
+"Disk unmounted" = "磁盘已卸载";
+"Disk unmounted and locked" = "磁盘已卸载并锁定";
+"Disk removed without being ejected" = "磁盘未推出即被移除";
+"Screens turned off" = "显示器已关闭";
+"Screens turned on" = "显示器已打开";
+"External screen connected" = "外接显示器已连接";
+"External screen disconnected" = "外接显示器已断开";
+"Screen locked" = "屏幕已锁定";
+"Screen unlocked" = "屏幕已解锁";
+"Sleep prevented" = "睡眠被阻止";
+"after an unexpected shutdown (power cut, crash or forced shutdown)" = "在意外关机之后（断电、崩溃或强制关机）";
+"after it stopped unexpectedly" = "在意外停止之后";
+"crash or forced quit" = "崩溃或强制退出";
+"from %@ to %@, by another app or command" = "从 %@ 改为 %@，由其他 App 或命令更改";
+"kept awake by %@" = "%@ 使 Mac 保持唤醒";
+"resumed from disk" = "从磁盘恢复";
+"resumed from memory" = "从内存恢复";
+"version %@" = "版本 %@";
+"What your Mac did: lid, sleep, wake and hibernation, screens, power adapter, disks, startups and shutdowns, and the battery used. Kept for 30 days, on this Mac only." = "Mac 的活动：合盖与开盖、睡眠、唤醒与休眠、显示器、电源适配器、磁盘、启动与关机，以及所用电量。仅在这台 Mac 上保存 30 天。";
+"What your Mac did: lid, sleep and wake, screens, power adapter, and the battery used. Kept for 30 days, on this Mac only." = "Mac 的活动：合盖与开盖、睡眠与唤醒、显示器、电源适配器，以及所用电量。仅在这台 Mac 上保存 30 天。";
+"woke briefly %lld times" = "短暂唤醒 %lld 次";

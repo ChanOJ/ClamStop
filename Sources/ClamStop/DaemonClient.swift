@@ -137,6 +137,21 @@ final class DaemonClient {
         }
     }
 
+    /// For the journal: no answer awaited.
+    func journal(_ event: AppJournalEvent) {
+        guard let data = try? JSONEncoder().encode(event) else { return }
+        proxy { _ in }?.appEvent(data) { _ in }
+    }
+
+    /// Tells the daemon that the app quits normally (not a crash). Waits a second at most.
+    func journalQuit() {
+        guard let data = try? JSONEncoder().encode(AppJournalEvent(kind: .appQuit)) else { return }
+        let done = DispatchSemaphore(value: 0)
+        guard let proxy = proxy(onError: { _ in done.signal() }) else { return }
+        proxy.appEvent(data) { _ in done.signal() }
+        _ = done.wait(timeout: .now() + 1)
+    }
+
     func restoreDefaults() async throws -> DaemonStatus {
         try await call { $0.restoreDefaults(reply: $1) }
     }
