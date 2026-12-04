@@ -318,3 +318,16 @@ public enum HibernateMode {
     /// Write the image and power off memory: real hibernation.
     public static let hibernate = 25
 }
+
+extension ClamStopSettings {
+    /// The settings for the unified log, which other accounts may read: every value but the
+    /// watched apps, whose names and paths are replaced by their count.
+    public var logDescription: String {
+        var shown = self
+        shown.watchedApps = []
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        let json = (try? encoder.encode(shown)).map { String(decoding: $0, as: UTF8.self) } ?? "{}"
+        return "\(json) watchedApps: \(watchedApps.count)"
+    }
+}

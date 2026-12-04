@@ -156,7 +156,7 @@ final class DaemonService {
         store.saveSettings(newSettings)
         controller.apply(settings: newSettings)
         updateApps()
-        Log.info("settings: \(String(decoding: (try? JSONEncoder().encode(newSettings)) ?? Data(), as: UTF8.self))")
+        Log.info("settings: \(newSettings.logDescription)")
     }
 
     /// Uninstall: macOS defaults back, then delete the daemon's files.
