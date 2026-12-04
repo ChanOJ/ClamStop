@@ -158,11 +158,11 @@
 "Hibernate when the battery is low" = "バッテリー残量が少ないときはハイバネーション";
 "Hibernated" = "ハイバネーション";
 "Hibernation mode as expected" = "ハイバネーションモードは正常です";
-"Hibernation mode is not the macOS default" = "ハイバネーションモードがmacOSのデフォルトと異なります";
+"ClamStop did not put the hibernation mode back" = "ClamStopがハイバネーションモードを元に戻していません";
 /* Invariable state, shared by apps and AI agents. */
 "Idle" = "待機中";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "オンにしたときにClamStopが終了した場合は、“アプリケーション”フォルダからもう一度開いてください。";
-"If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "この“hibernatemode”を自分で設定していない場合は、ターミナルで元に戻してください: %@";
+"ClamStop changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "ClamStopはハイバネーションのために“hibernatemode”を変更し、元に戻せませんでした。ターミナルで元に戻してください: %@";
 "Immediately" = "すぐに";
 "Install Background Service" = "バックグラウンドサービスをインストール";
 "Install Hooks" = "フックをインストール";

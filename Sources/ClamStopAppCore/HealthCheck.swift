@@ -136,8 +136,11 @@ public struct HealthCheck: Equatable, Sendable, Identifiable {
         }
         // While the service handles a sleep, a changed mode and a scheduled wake are expected.
         let atRest = status.map { $0.phase == .idle } ?? true
+        // Only a mode ClamStop changed and did not put back: a mode the person (or another tool)
+        // chose is not a fault, whatever the macOS default.
         if let mode = status?.hibernateMode ?? facts.system?.hibernateMode {
-            checks.append(HealthCheck(.hibernateMode, mode != (facts.system?.defaultHibernateMode ?? HibernateMode.default(portable: true)) && atRest ? .warning : .ok))
+            let left = status?.hibernateModeToRestore.map { $0 != mode } ?? false
+            checks.append(HealthCheck(.hibernateMode, left && atRest ? .warning : .ok))
         }
         if let system = facts.system {
             let stray = !system.scheduledWakes.isEmpty && atRest && status?.pendingWake == nil

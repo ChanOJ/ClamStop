@@ -182,7 +182,8 @@ final class DaemonService {
             onPowerAdapter: context.onPowerAdapter, batteryPercent: context.batteryPercent,
             lastLidDecision: controller.lastLidDecision, appRunning: controller.appRunning, session: controller.session,
             notices: controller.notices, lidPlan: controller.currentPlan, apps: apps.tracker.activity,
-            idleSleepPrevented: controller.idleSleepPrevented)
+            idleSleepPrevented: controller.idleSleepPrevented,
+            hibernateModeToRestore: controller.state.savedHibernateMode)
     }
 }
 
