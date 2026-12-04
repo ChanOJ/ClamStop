@@ -16,5 +16,14 @@ change, so that we can agree on it first.
    reports missing ones; terms in [docs/localization.md](docs/localization.md)).
 4. Write in English, with neutral, inclusive wording.
 
+Before opening the pull request, check that it carries, in the same change ([AGENTS.md](AGENTS.md)
+has the details):
+
+- the translations of every new or changed string;
+- the section of `docs/architecture.md` for the feature, and any fact found in
+  `docs/macos-behavior.md`;
+- the UI test plans in `docs/test-plans/` when what a window shows changes;
+- the regenerated website pages (`python3 site/src/build.py`) when the About tagline changes.
+
 The check **Build, test, package** must pass; [docs/testing.md](docs/testing.md) says what runs
 when. By contributing, you agree that your work is published under the [MIT license](LICENSE).
