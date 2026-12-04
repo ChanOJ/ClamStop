@@ -77,8 +77,8 @@ macOS does not lock the screen on sleep by default (seen 2026-11-30).
 
 - `NSHostingController.view.fittingSize` stays zero on macOS 27.2: windows are sized with
   `sizeThatFits` (`FittedWindow`).
-- `screencapture` from a shell started by Claude returns a black image: the menu bar is checked by
-  eye.
+- `screencapture` from a shell started by a coding agent returns a black image: the menu bar is
+  checked by eye.
 - A SwiftUI `List` blocked VoiceOver, and section headers were read last (2026-11-28).
   Keyboard shortcuts on digits must use key codes (French layout).
 - Gmail answers "400" to a long `mailto:` link (2026-11-28).
