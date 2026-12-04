@@ -396,8 +396,6 @@
 "When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "Ist ein MacBook mit dem Netzteil und einem externen Bildschirm verbunden, hält macOS es nach dem Zuklappen wach (Clamshell-Modus). In den Systemeinstellungen gibt es keine Option, um das abzuschalten.";
 "When all of these are true" = "Wenn all das zutrifft";
 "When no rule matches, the settings of the General tab apply." = "Wenn keine Regel passt, gelten die Einstellungen im Tab „Allgemein“.";
-"When the lid closed and opened, when your Mac slept and woke, and the battery used. Kept for 30 days, on this Mac only." = "Wann der Deckel geschlossen und geöffnet wurde, wann dein Mac im Ruhezustand war und aufgewacht ist, und der Batterieverbrauch. 30 Tage lang gespeichert, nur auf diesem Mac.";
-"When the lid closed and opened, when your Mac slept, woke and hibernated, and the battery used. Kept for 30 days, on this Mac only." = "Wann der Deckel geschlossen und geöffnet wurde, wann dein Mac im Ruhezustand oder Tiefschlaf war und aufgewacht ist, und der Batterieverbrauch. 30 Tage lang gespeichert, nur auf diesem Mac.";
 "When you close the lid, macOS decides, as if ClamStop were not installed." = "Wenn du den Deckel schließt, entscheidet macOS, als wäre ClamStop nicht installiert.";
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "Wenn du den Deckel schließt, wechselt dein Mac in den Ruhezustand, auch mit angeschlossenem Bildschirm.";
 "When you close the lid, your Mac stays awake." = "Wenn du den Deckel schließt, bleibt dein Mac wach.";
@@ -552,3 +550,35 @@
 "Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "Im Tiefschlaf kann die Stromversorgung externer Laufwerke unterbrochen werden, deshalb deaktiviert ClamStop sie vorher und aktiviert sie beim Aufwachen wieder.";
 "Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**." = "Verschlüsselt: ClamStop entsperrt es nach dem Aufwachen mit dem Passwort aus deinem Schlüsselbund. Fragt macOS danach, gib dein Anmeldepasswort ein und klicke auf „**Immer erlauben**“.";
 "Click to open Disk Utility and mount %@. For an encrypted disk, macOS may ask your login password." = "Klicke, um das Festplattendienstprogramm zu öffnen und %@ zu aktivieren. Bei einem verschlüsselten Laufwerk fragt macOS vielleicht nach deinem Anmeldepasswort.";
+
+/* Sleep journal events (1.1.0) */
+"Mac started up" = "Mac gestartet";
+"Mac shut down or restarted" = "Mac ausgeschaltet oder neu gestartet";
+"Background service restarted" = "Hintergrunddienst neu gestartet";
+"ClamStop opened" = "ClamStop geöffnet";
+"ClamStop updated" = "ClamStop aktualisiert";
+"ClamStop stopped unexpectedly" = "ClamStop unerwartet beendet";
+"Power adapter plugged in" = "Netzteil angeschlossen";
+"Power adapter unplugged" = "Netzteil getrennt";
+"Hibernation mode changed" = "Tiefschlafmodus geändert";
+"Disk mounted" = "Datenträger aktiviert";
+"Disk unmounted" = "Datenträger deaktiviert";
+"Disk unmounted and locked" = "Datenträger deaktiviert und gesperrt";
+"Disk removed without being ejected" = "Datenträger entfernt, ohne ihn auszuwerfen";
+"Screens turned off" = "Bildschirme ausgeschaltet";
+"Screens turned on" = "Bildschirme eingeschaltet";
+"External screen connected" = "Externer Bildschirm angeschlossen";
+"External screen disconnected" = "Externer Bildschirm getrennt";
+"Screen locked" = "Bildschirm gesperrt";
+"Screen unlocked" = "Bildschirm entsperrt";
+"Sleep prevented" = "Ruhezustand verhindert";
+"after an unexpected shutdown (power cut, crash or forced shutdown)" = "nach einem unerwarteten Ausschalten (Stromausfall, Absturz oder erzwungenes Ausschalten)";
+"after it stopped unexpectedly" = "nach einem unerwarteten Ende";
+"crash or forced quit" = "Absturz oder sofortiges Beenden";
+"from %@ to %@, by another app or command" = "von %@ auf %@, durch eine andere App oder einen Befehl";
+"kept awake by %@" = "wach gehalten von %@";
+"resumed from disk" = "vom Datenträger fortgesetzt";
+"resumed from memory" = "aus dem Arbeitsspeicher fortgesetzt";
+"version %@" = "Version %@";
+"What your Mac did: lid, sleep, wake and hibernation, screens, power adapter, disks, startups and shutdowns, and the battery used. Kept for 30 days, on this Mac only." = "Was dein Mac getan hat: Deckel, Ruhezustand, Aufwachen und Tiefschlaf, Bildschirme, Netzteil, Datenträger, Starts und Ausschalten sowie die verbrauchte Batterie. 30 Tage lang gespeichert, nur auf diesem Mac.";
+"What your Mac did: lid, sleep and wake, screens, power adapter, and the battery used. Kept for 30 days, on this Mac only." = "Was dein Mac getan hat: Deckel, Ruhezustand und Aufwachen, Bildschirme, Netzteil sowie die verbrauchte Batterie. 30 Tage lang gespeichert, nur auf diesem Mac.";

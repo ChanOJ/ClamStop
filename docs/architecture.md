@@ -213,6 +213,46 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
 - The daemon journals its events (full wakes only), shown by day in `JournalView`, a resizable
   window. Wake reasons come from `IOPMrootDomain` "Wake Reason" / "Wake Type" (`WakeReason`,
   matched on strings seen on this Mac); entries written by earlier versions have no reason.
+  Dates are stored in UTC (ISO 8601), shown in local time; the diagnostics report writes local
+  time with its offset. At most 5 000 events, 30 days.
+- Since 1.1.0 (`SleepEvent.Kind`, pure logic in `JournalSources.swift`), only what macOS reports
+  reliably without the unified log (`log show` is refused on a standard account):
+  - startup and shutdown (`BootHistory`): `kern.boottime` at the daemon's start, compared with
+    the boot and the stop time the previous run saved (`JournalState`, `journal-state.json`;
+    SIGTERM and the update takeover save the stop). A new boot without a saved stop is an
+    unexpected shutdown (power cut, crash, forced shutdown); the same boot without one is a
+    crash of the daemon. Shutdown and restart cannot be told apart.
+  - resumed from disk or memory, and dark wakes: `pmset -g log` (no administrator needed), read
+    15 s after each full wake (up to 3 tries, about 1 s of CPU, off the main queue): the first
+    "Wake from …" line after the sleep ("Hibernate" = disk; "Standby", logged by an Intel Mac mini
+    for both, = unknown) and the `DarkWake` lines
+    before it (`PowerLog`). The wake's line shows a count, not one line per dark wake.
+  - power adapter plugged in or unplugged: `kIOPSNotifyPowerSource`, only when the state changes.
+  - `hibernatemode` changed by others: the SCDynamicStore key
+    `State:/IOKit/PowerManagement/CurrentSettings` ("Hibernate Mode"); the values ClamStop sets
+    are left out (`HibernateModeWatch`).
+  - external volumes (`DiskMonitor`, DiskArbitration, `ExternalVolume.isExternal`): mounted,
+    unmounted (an encrypted one "and locked"), removed while mounted ("not ejected properly",
+    not verified on a real Mac). The volumes there at start are not journaled.
+  - the app's starts (version, "updated" when it changed), quits, and ends without its quit
+    message (`appEvent(.appQuit)` from `applicationWillTerminate`): a crash or a forced quit.
+  - sleep prevented: every minute, once macOS's idle delay ("System Sleep Timer") plus a minute
+    has passed with the lid open and ClamStop not keeping the Mac awake, the apps whose
+    assertions stop idle sleep, by app name (`ProcessNames.appName`, never assertion names).
+  - seen by the app (`JournalObserver`) and sent with the XPC `appEvent`, limited to
+    `SleepEvent.appJournalKinds`: screens off and on (`NSWorkspace.screensDidSleep/Wake`: macOS
+    turns every screen off together), external screens connected or disconnected with their
+    name (`NSScreen.localizedName`, compared 5 s after a change), screen locked and unlocked
+    (`com.apple.screenIsLocked` / `screenIsUnlocked`). Nothing while the app is not running.
+  - ClamStop Lite records the app's events, the adapter, its starts and quits itself; no boot,
+    disk, `hibernatemode`, dark wake or sleep-prevented events.
+- Each event has a severity (`SleepEvent.severity`, derived, so older entries get one): info,
+  warning (⚠️: staying awake stopped by a guard such as heat or battery, "Mac hot", sleep
+  prevented, `hibernatemode` changed by others, Lite unable to stay awake) or critical (🛑:
+  unexpected shutdown, daemon or app crash, disk not ejected, "Mac very hot", app not
+  responding). The report writes `severity=1|2` (user's request, 2026-12-04).
+  Volume, screen and app names go into the diagnostics report too: the person reads it before
+  sending (decided 2026-12-04).
 - Sleep report (app only): on `didWakeNotification` and on lid open, 5 s and 30 s later,
   `SleepReport.latest` reads the journal (newest sleep of 4 h or more, ended less than 1 h ago,
   once). Try it with a 2-minute minimum, then delete the key:

@@ -98,5 +98,21 @@
 			<string>Kein Batterieverbrauch mehr nach %lld Minuten Ruhezustand</string>
 		</dict>
 	</dict>
+	<key>woke briefly %lld times</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld-mal kurz aufgewacht</string>
+			<key>other</key>
+			<string>%lld-mal kurz aufgewacht</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

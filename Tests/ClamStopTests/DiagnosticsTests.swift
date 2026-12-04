@@ -128,6 +128,18 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         }
     }
 
+    @Test func reportLine() {
+        var wake = SleepEvent(date: Date(timeIntervalSince1970: 0), kind: .wake, batteryPercent: 50)
+        wake.fromDisk = true
+        wake.darkWakes = 3
+        let disk = SleepEvent(date: Date(timeIntervalSince1970: 60), kind: .diskRemoved, names: ["Backup"])
+        let text = DiagnosticsReport(date: Date(timeIntervalSince1970: 0), appVersion: "1.2.3 (45)", macOSVersion: "27.2",
+                                     model: "Mac17,1", facts: facts(), events: [wake, disk], log: .success(""))
+            .text(home: "/Users/someone")
+        #expect(text.contains("wake battery=50 from=disk darkWakes=3"))
+        #expect(text.contains("diskRemoved severity=2 names=\"Backup\""))
+    }
+
     @Test func unavailableParts() {
         let text = report(events: nil, log: .failure(.init("not an administrator")),
                           facts: facts(service: .notResponding, status: nil, system: nil))

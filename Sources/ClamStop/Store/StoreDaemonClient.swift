@@ -23,10 +23,29 @@ final class DaemonClient {
     private var settings: ClamStopSettings
     private var sleepEvents: [SleepEvent]
     private var externalDisplay = false
+    private var lastOnPowerAdapter: Bool?
 
     init() {
         settings = files.loadSettings()
         sleepEvents = files.loadSleepLog()
+        // No service to see the app start: journal it here.
+        guard !Main.isDevelopmentRun else { return }
+        let version = ClamStopVersion.current
+        let previous = UserDefaults.standard.string(forKey: Self.lastVersionKey)
+        record(.appLaunched, previous != nil && previous != version ? SleepLog.updated : nil, names: [version])
+        UserDefaults.standard.set(version, forKey: Self.lastVersionKey)
+    }
+
+    private static let lastVersionKey = "journalAppVersion"
+
+    func journal(_ event: AppJournalEvent) {
+        guard SleepEvent.appJournalKinds.contains(event.kind) else { return }
+        record(event.kind, nil, names: event.names)
+    }
+
+    func journalQuit() {
+        guard !Main.isDevelopmentRun else { return }
+        record(.appQuit, nil)
     }
 
     /// A screen other than the built-in one is connected (including one that sleeps).
@@ -134,7 +153,11 @@ final class DaemonClient {
             let capabilities = StoreEffects.rootDomainProperty("System Capabilities") as? Int
             controller.systemDidWake(fullWake: capabilities.map { $0 & 0x2 != 0 } ?? true)
         }
-        monitor.onPowerSourceChange = { controller.conditionsChanged(trigger: "power source changed") }
+        lastOnPowerAdapter = StoreEffects.battery().onPowerAdapter
+        monitor.onPowerSourceChange = { [weak self] in
+            MainActor.assumeIsolated { self?.powerSourceChanged() }
+            controller.conditionsChanged(trigger: "power source changed")
+        }
         monitor.onThermalChange = { controller.thermalChanged(ThermalLevel.current) }
         monitor.start()
         let context = effects.powerContext()
@@ -142,7 +165,14 @@ final class DaemonClient {
         return controller
     }
 
-    private func record(_ kind: SleepEvent.Kind, _ detail: String?) {
+    private func powerSourceChanged() {
+        let onAdapter = StoreEffects.battery().onPowerAdapter
+        defer { lastOnPowerAdapter = onAdapter }
+        guard let last = lastOnPowerAdapter, last != onAdapter else { return }
+        record(onAdapter ? .adapterConnected : .adapterDisconnected, nil)
+    }
+
+    private func record(_ kind: SleepEvent.Kind, _ detail: String?, names: [String]? = nil) {
         var detail = detail
         // The controller decided to stay awake, but without a screen and the power adapter macOS
         // sleeps anyway: the journal says so instead of "Staying awake".
@@ -156,7 +186,8 @@ final class DaemonClient {
             type: StoreEffects.rootDomainProperty("Wake Type") as? String ?? "").rawValue
         sleepEvents = SleepLog.appending(SleepEvent(date: Date(), kind: kind, batteryPercent: battery.percent,
                                                     onPowerAdapter: battery.onPowerAdapter, detail: detail,
-                                                    wakeReason: wake, thermal: ThermalLevel.current.rawValue),
+                                                    wakeReason: wake, thermal: ThermalLevel.current.rawValue,
+                                                    names: names),
                                          to: sleepEvents)
         files.saveSleepLog(sleepEvents)
     }

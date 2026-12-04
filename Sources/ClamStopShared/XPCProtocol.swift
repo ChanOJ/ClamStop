@@ -30,6 +30,9 @@ import Foundation
     /// stays inactive while no app process is alive (not called by `--agent-hook`).
     /// `externalDisplay`: a screen other than the built-in one is connected (rules, spec D1).
     func appStatus(externalDisplay: Bool, reply: @escaping (Data) -> Void)
+    /// JSON-encoded `AppJournalEvent` seen by the app: one of `SleepEvent.appJournalKinds`, or
+    /// `appQuit` when it quits normally. Replies with empty `Data` once recorded.
+    func appEvent(_ event: Data, reply: @escaping (Data) -> Void)
 }
 
 public extension NSXPCInterface {

@@ -27,6 +27,7 @@ every language are in `AGENTS.md` ("Localization").
 | Stay awake | Rester / maintenir en éveil in the app's interface; allumé in marketing texts (`brand.md`) | éveillé (agrees in gender) |
 | Lid | Capot | |
 | On power adapter | Sur secteur | |
+| Mount / unmount a disk | Monter / démonter (Utilitaire de disque) | Éjecter (removes the disk) |
 | Login Items & Extensions | Ouverture et extensions | Éléments de démarrage |
 | Working now / Idle / Finishing | En activité / En attente / Se termine | Au travail, travaille |
 | Not running | À l'arrêt | Non ouverte |
@@ -44,6 +45,7 @@ every language are in `AGENTS.md` ("Localization").
 | Sleep journal | Ruheprotokoll | Schlafprotokoll |
 | Battery | Batterie, Batteriebetrieb | Akku |
 | Disk | Datenträger | Festplatte |
+| Mount / unmount a disk | Aktivieren / Deaktivieren (Festplattendienstprogramm) | Mounten |
 | Save | Sichern | |
 | Do what macOS does | Wie macOS | Wie macOS verfahren |
 | Open at Login | Bei der Anmeldung öffnen | Bei Anmeldung öffnen |
@@ -62,6 +64,7 @@ every language are in `AGENTS.md` ("Localization").
 | Stay Awake | Mantener activo | Mantener despierto |
 | Wake | Reactivar, reactivación | encendido (the Mac is not off) |
 | Sleep journal | Registro de reposo | diario |
+| Mount / unmount a disk | Montar / desmontar | Expulsar (removes the disk) |
 | Working now / Idle / Finishing | En actividad / Sin actividad / Terminando | En reposo (means asleep) |
 | Not running | No se ejecuta | No está abierta |
 | Keyboard shortcuts | Funciones rápidas de teclado | Atajos de teclado |
@@ -85,6 +88,7 @@ every language are in `AGENTS.md` ("Localization").
 | Working now / Idle / Finishing | 作業中 / 待機中 / まもなく完了 | 処理中 |
 | Note (Diagnostics level) | 情報 | メモ |
 | Journal events | plain past た form (ふたを閉じた) | |
+| Mount / unmount a disk | マウント / マウント解除 | |
 | Punctuation | full-width ？ and （ ）; quotes “ ” | 「 」 mixed with “ ” |
 
 ## Simplified Chinese (你)
@@ -96,6 +100,7 @@ every language are in `AGENTS.md` ("Localization").
 | Copy / Save / OK | 拷贝 / 存储 / 好 | 复制 / 保存 |
 | Screen plugged in | 连接了显示器 | 接有显示器, 接入显示器 |
 | External display | 外接显示器 | 外部显示器 |
+| Mount / unmount a disk | 装载 / 卸载 | 挂载 |
 | Lid closed | 合盖 | 合上机盖 |
 | Clamshell mode | 合盖模式 | |
 | Days (weekdays) | 星期 | 日期 (calendar dates) |

@@ -89,6 +89,18 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, ClamStopDaemonXPC {
         }
     }
 
+    func appEvent(_ data: Data, reply: @escaping (Data) -> Void) {
+        let pid = NSXPCConnection.current()?.processIdentifier ?? 0
+        let caller = Self.callerUID()
+        DispatchQueue.main.async {
+            if self.service.mayControl(caller), data.count <= Self.maxAgentEventSize,
+               let event = try? JSONDecoder().decode(AppJournalEvent.self, from: data) {
+                self.service.appEvent(event, pid: pid)
+            }
+            reply(Data())
+        }
+    }
+
     func appHeartbeat() {
         // Only the followed process counts (`DaemonService.appHeartbeat`).
         let pid = NSXPCConnection.current()?.processIdentifier ?? 0

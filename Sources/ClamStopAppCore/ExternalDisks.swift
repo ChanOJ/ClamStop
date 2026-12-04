@@ -1,4 +1,5 @@
 import AppKit
+import ClamStopShared
 import DiskArbitration
 import Foundation
 
@@ -66,10 +67,7 @@ public final class ExternalDisks {
     }
 
     public nonisolated static func isExternalDisk(_ description: [String: Any]) -> Bool {
-        let network = description[kDADiskDescriptionVolumeNetworkKey as String] as? Bool ?? false
-        let transport = description[kDADiskDescriptionDeviceProtocolKey as String] as? String
-        let internalDisk = description[kDADiskDescriptionDeviceInternalKey as String] as? Bool ?? true
-        return !network && transport != "Virtual Interface" && !internalDisk
+        ExternalVolume.isExternal(description)
     }
 
     /// Tries every volume still mounted; safe to call again until `allUnmounted`.

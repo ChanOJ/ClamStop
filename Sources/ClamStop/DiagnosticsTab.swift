@@ -61,8 +61,8 @@ private struct JournalSection: View {
             }
             OptionRow(title: "Sleep journal",
                       note: Edition.current.hasBackgroundService
-                          ? "When the lid closed and opened, when your Mac slept, woke and hibernated, and the battery used. Kept for 30 days, on this Mac only."
-                          : "When the lid closed and opened, when your Mac slept and woke, and the battery used. Kept for 30 days, on this Mac only.") {
+                          ? "What your Mac did: lid, sleep, wake and hibernation, screens, power adapter, disks, startups and shutdowns, and the battery used. Kept for 30 days, on this Mac only."
+                          : "What your Mac did: lid, sleep and wake, screens, power adapter, and the battery used. Kept for 30 days, on this Mac only.") {
                 Button("Show…") { model.onShowJournal() }
                     .accessibilityLabel("Show the sleep journal")
                     .disabled(!model.serviceRunning)

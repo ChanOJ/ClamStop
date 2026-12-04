@@ -67,6 +67,10 @@ plugged in" chosen, and some audio playing (Music).
 4. **Keyboard.** From another app: ⌃⌘S (Sleep Now), wake with a key; then ⇧⌃⌘S (Hibernate Now,
    confirm).
    Checks: both shortcuts, the confirmation, "Wake from Hibernate", `hibernatemode 3` afterwards.
+   Journal: the Sleep Now wake says "resumed from memory", the Hibernate Now wake "resumed from
+   disk". After each wake the assistant also reads `IOHibernateState` (2 seen after a wake from
+   disk; not yet read after one from memory), a possible source for Macs whose log says neither:
+   `ioreg -r -n IOPMrootDomain -l -d1 | grep -E "IOHibernateState|IOPMSystemSleepType"`
 5. **Lid hibernation.** With the delay set to "Immediately" by the assistant: close the lid 60 s,
    open.
    Checks: hibernates (not only sleeps), no scheduled wake left.
@@ -173,6 +177,14 @@ plugged in" chosen, and some audio playing (Music).
 - **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall ClamStop…; the
   assistant checks `hibernatemode` as before the install, no scheduled wake, `disablesleep 0`, hooks
   removed, service gone; then reinstalls.
+- **Sleep journal sources** (journal changed): with the journal window open after each action,
+  check its line: plug and unplug the adapter; lock and unlock the screen; let the screens turn
+  off; plug in an external screen; mount, eject and unplug an external disk, then pull one out
+  while mounted ("Disk removed without being ejected", not seen yet); `sudo pmset -a hibernatemode
+  0` then back ("Hibernation mode changed", from 3 to 0); quit ClamStop from its menu ("ClamStop
+  quit") and with `kill -9` ("ClamStop stopped unexpectedly"); restart the Mac ("Mac shut down or
+  restarted", "Mac started up"); after a lid-close sleep of a few minutes, the wake line says
+  "resumed from memory" and, after a hibernation, "resumed from disk".
 - **VoiceOver** (layout changed): `--dump-accessibility` (AGENTS.md) read by the assistant; by ear
   only if the dump looks wrong.
 
@@ -189,6 +201,13 @@ Never run there before. Note `pmset -g` first: a desktop's default `hibernatemod
 5. Hibernate Now (⇧⌃⌘S): the disk is unmounted, the Mac hibernates and wakes, the disk is back
    with no alert, `hibernatemode` as before.
 6. One AI agent with its hook, or `--simulate-agent`: no idle sleep while it works.
-7. Uninstall ClamStop…: `pmset -g` as noted before the install (not only `hibernatemode 3`), no
+7. Sleep journal, never checked on this Mac: the disk lines of step 5, "Mac started up" after a
+   restart. Wake from memory or disk: `pmset -g log` says "Wake from Standby" both ways here, so
+   the journal says neither. After a wake from memory (step 4) and one from disk (step 5, power
+   cut), the assistant looks for another source that tells them apart, reading each time:
+   `ioreg -r -n IOPMrootDomain -l -d1 | grep -E "IOHibernateState|IOPMSystemSleepType|Last Sleep Reason"`
+   and the `HibernateStats` and `Wake` lines of `pmset -g log`. If one differs reliably, use it
+   in `PowerLog` (or the daemon) so that the journal says it as on the MacBook.
+8. Uninstall ClamStop…: `pmset -g` as noted before the install (not only `hibernatemode 3`), no
    scheduled wake, service gone.
 

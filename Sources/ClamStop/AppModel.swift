@@ -132,6 +132,7 @@ final class AppModel: ObservableObject {
     var pendingFirstRun: FirstRunResult?
 
     let client = DaemonClient()
+    private var journalObserver: JournalObserver?
     /// Switches the built-in screen off while the Mac stays awake with the lid closed (spec G2).
     let screenDimmer = ScreenDimmer(screen: BuiltInScreen(), store: DefaultsLevelStore()) { message in
         logger.info("\(message, privacy: .public)")
@@ -203,6 +204,8 @@ final class AppModel: ObservableObject {
         }
         timer?.tolerance = 0.2
         startHeartbeat()
+        journalObserver = JournalObserver { [client] in client.journal($0) }
+        journalObserver?.start()
         // A screen plugged in or unplugged: tell the daemon at once (rules, spec D1).
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification,
                                                object: nil, queue: .main) { [weak self] _ in

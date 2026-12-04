@@ -55,43 +55,67 @@ extension AppModel {
         }
         let now = Date()
         func event(_ ago: TimeInterval, _ kind: SleepEvent.Kind, _ battery: Int, _ detail: String? = nil,
-                   _ wake: WakeReason? = nil, _ thermal: ThermalLevel? = nil) -> SleepEvent {
-            SleepEvent(date: now - ago, kind: kind, batteryPercent: battery, detail: detail, wakeReason: wake?.rawValue,
-                       thermal: thermal?.rawValue)
+                   _ wake: WakeReason? = nil, _ thermal: ThermalLevel? = nil, names: [String]? = nil,
+                   fromDisk: Bool? = nil, darkWakes: Int? = nil) -> SleepEvent {
+            var event = SleepEvent(date: now - ago, kind: kind, batteryPercent: battery, detail: detail,
+                                   wakeReason: wake?.rawValue, thermal: thermal?.rawValue, names: names)
+            event.fromDisk = fromDisk
+            event.darkWakes = darkWakes
+            return event
         }
         sleepLog = [
+            event(140_000, .startup, 66),
+            event(139_970, .appLaunched, 66, SleepLog.updated, names: [ClamStopVersion.current]),
             event(136_000, .lidClosed, 64),
             event(135_990, .keptAwake, 64, KeepAwakeReason.agents.rawValue),
             event(133_000, .thermalChanged, 42, ThermalLevel.heavy.rawValue, nil, .heavy),
             event(130_000, .keepAwakeEnded, 19, KeepAwakeEnd.batteryFloor.rawValue, nil, .heavy),
             event(129_990, .sleep, 19),
             event(100_000, .lidOpened, 18),
-            event(99_999, .wake, 18, SleepLog.wakeLidOpen, .lid),
+            event(99_999, .wake, 18, SleepLog.wakeLidOpen, .lid, fromDisk: false, darkWakes: 4),
+            event(99_990, .screenUnlocked, 18),
+            event(99_000, .adapterConnected, 18),
+            event(98_000, .diskMounted, 20, names: ["Backup"]),
+            event(60_000, .sleepPrevented, 70, names: ["Transmission", "VLC"]),
             event(41_000, .lidClosed, 79),
+            event(40_998, .screenLocked, 79),
             event(40_990, .sleep, 79),
             event(37_390, .hibernate, 79),
             event(6_660, .lidOpened, 76),
-            event(6_659, .wake, 76, SleepLog.wakeLidOpen, .lid),
+            event(6_659, .wake, 76, SleepLog.wakeLidOpen, .lid, fromDisk: true, darkWakes: 1),
+            event(6_650, .diskRemoved, 76, names: ["Backup"]),
+            event(6_640, .diskMounted, 76, names: ["Backup"]),
+            event(6_600, .screenUnlocked, 76),
+            event(3_000, .displayConnected, 76, names: ["DELL S2719DM"]),
+            event(1_900, .displaysOff, 75),
             event(1_800, .sleep, 75),
-            event(600, .wake, 75, SleepLog.wakeLidOpen, .keyboard),
+            event(600, .wake, 75, SleepLog.wakeLidOpen, .keyboard, fromDisk: false, darkWakes: 0),
+            event(598, .displaysOn, 75),
+            event(590, .screenUnlocked, 75),
         ]
         // The Store edition: no hibernation, AI agents or battery floor; it stays awake with the lid
         // closed only with a screen and the adapter, and says when it cannot.
         if !Edition.current.hasBackgroundService {
             sleepLog = [
+                event(139_970, .appLaunched, 66, names: [ClamStopVersion.current]),
                 event(136_000, .lidClosed, 64),
                 event(135_990, .keptAwake, 64, KeepAwakeReason.session.rawValue),
                 event(130_000, .keepAwakeEnded, 64, KeepAwakeEnd.sessionEnded.rawValue),
                 event(129_990, .sleep, 64),
                 event(100_000, .lidOpened, 63),
                 event(99_999, .wake, 63, SleepLog.wakeLidOpen, .lid),
+                event(99_000, .adapterConnected, 63),
                 event(41_000, .lidClosed, 79),
+                event(40_998, .screenLocked, 79),
                 event(40_995, .keptAwake, 79, JournalDetail.cannotStayAwake),
                 event(40_990, .sleep, 79),
                 event(6_660, .lidOpened, 76),
                 event(6_659, .wake, 76, SleepLog.wakeLidOpen, .lid),
+                event(6_600, .screenUnlocked, 76),
+                event(1_900, .displaysOff, 75),
                 event(1_800, .sleep, 75),
                 event(600, .wake, 75, SleepLog.wakeLidOpen, .keyboard),
+                event(598, .displaysOn, 75),
             ]
         }
     }

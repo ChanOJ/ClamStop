@@ -31,6 +31,22 @@ The probes are in [`spike/`](../spike/README.md). Facts about one feature's desi
 
 macOS does not lock the screen on sleep by default (seen 2026-11-30).
 
+Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
+
+- `pmset -g log` works without an administrator and keeps weeks of lines (25 000 here, about 1 s
+  of CPU to print). Each line: date with offset, domain, tab, message. `Wake` lines say "Wake from
+  Hibernate" or "Wake from Deep Idle" and the cause ("Wake from Standby" on the Intel Mac mini,
+  from memory or disk alike: read as unknown); `DarkWake` lines come for each dark wake
+  (up to 39 in one night here); `Notification` lines say "Display is turned on/off". No line says
+  why the Mac shut down.
+- `IOPMrootDomain` "IOHibernateState" was 2 after a wake from hibernation (not used: not checked
+  after a wake from memory).
+- powerd publishes its settings at the SCDynamicStore key
+  `State:/IOKit/PowerManagement/CurrentSettings` ("Hibernate Mode", "System Sleep Timer" in
+  minutes), readable without spawning `pmset`.
+- `notifyutil -g com.apple.iokit.hid.displayStatus` read 0 with the screen on: not used for the
+  screens.
+
 ## External disks and hibernation
 
 1. **Hibernation cuts the power of the ports, sleep does not.** A volume still mounted when the

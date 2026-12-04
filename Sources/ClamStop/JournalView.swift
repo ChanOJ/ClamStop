@@ -94,7 +94,17 @@ private struct JournalRow: View {
                 .foregroundStyle(.secondary)
                 .frame(width: Self.timeWidth, alignment: .leading)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title)
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    switch entry.event.severity {
+                    case .warning:
+                        Text(verbatim: "⚠️").accessibilityLabel(Text("Warning"))
+                    case .critical:
+                        Text(verbatim: "🛑").accessibilityLabel(Text("Problem"))
+                    case .info:
+                        EmptyView()
+                    }
+                    Text(title)
+                }
                 if let summary {
                     Text(summary)
                         .font(.caption)
@@ -134,6 +144,29 @@ private struct JournalRow: View {
             case .trapping, .sleeping: String(localized: "Mac very hot")
             case nil: String(localized: "Temperature changed")
             }
+        case .startup: String(localized: "Mac started up")
+        case .shutdown: String(localized: "Mac shut down or restarted")
+        case .serviceRestarted: String(localized: "Background service restarted")
+        case .appLaunched:
+            entry.event.detail == SleepLog.updated ? String(localized: "ClamStop updated") : String(localized: "ClamStop opened")
+        case .appQuit:
+            entry.event.detail == SleepLog.unexpected ? String(localized: "ClamStop stopped unexpectedly")
+                : String(localized: "ClamStop quit")
+        case .adapterConnected: String(localized: "Power adapter plugged in")
+        case .adapterDisconnected: String(localized: "Power adapter unplugged")
+        case .hibernateModeChanged: String(localized: "Hibernation mode changed")
+        case .diskMounted: String(localized: "Disk mounted")
+        case .diskUnmounted:
+            entry.event.detail == SleepLog.locked ? String(localized: "Disk unmounted and locked")
+                : String(localized: "Disk unmounted")
+        case .diskRemoved: String(localized: "Disk removed without being ejected")
+        case .displaysOff: String(localized: "Screens turned off")
+        case .displaysOn: String(localized: "Screens turned on")
+        case .displayConnected: String(localized: "External screen connected")
+        case .displayDisconnected: String(localized: "External screen disconnected")
+        case .screenLocked: String(localized: "Screen locked")
+        case .screenUnlocked: String(localized: "Screen unlocked")
+        case .sleepPrevented: String(localized: "Sleep prevented")
         }
     }
 
@@ -157,9 +190,30 @@ private struct JournalRow: View {
     private var summary: String? {
         var parts: [String] = []
         let detail = entry.event.detail ?? ""
+        let names = entry.event.names ?? []
         switch entry.event.kind {
         case .wake:
             if let reason = entry.event.wakeReason.flatMap(WakeReason.init) { parts.append(text(reason)) }
+            if let fromDisk = entry.event.fromDisk {
+                parts.append(fromDisk ? String(localized: "resumed from disk") : String(localized: "resumed from memory"))
+            }
+            if let count = entry.event.darkWakes, count > 0 {
+                parts.append(String(localized: "woke briefly \(count) times"))
+            }
+        case .startup where detail == SleepLog.unexpected:
+            parts.append(String(localized: "after an unexpected shutdown (power cut, crash or forced shutdown)"))
+        case .serviceRestarted:
+            parts.append(String(localized: "after it stopped unexpectedly"))
+        case .appLaunched:
+            if let version = names.first { parts.append(String(localized: "version \(version)")) }
+        case .appQuit where detail == SleepLog.unexpected:
+            parts.append(String(localized: "crash or forced quit"))
+        case .hibernateModeChanged where names.count == 2:
+            parts.append(String(localized: "from \(names[0]) to \(names[1]), by another app or command"))
+        case .sleepPrevented:
+            parts.append(String(localized: "kept awake by \(names.formatted(.list(type: .and)))"))
+        case .diskMounted, .diskUnmounted, .diskRemoved, .displayConnected, .displayDisconnected:
+            if let name = names.first { parts.append(name) }
         case .keptAwake:
             if detail == JournalDetail.cannotStayAwake {
                 parts.append(String(localized: "Needs an external screen and the power adapter"))
@@ -173,10 +227,12 @@ private struct JournalRow: View {
         if let session = entry.asleep, let end = session.end {
             parts.append(String(localized: "asleep \(duration(from: session.start, to: end))"))
             if let used = session.batteryUsed, used > 0 { parts.append(String(localized: "battery −\(used)%")) }
-            if session.hibernated { parts.append(String(localized: "hibernated")) }
+            // "Resumed from disk" already says it.
+            if session.hibernated, entry.event.fromDisk == nil { parts.append(String(localized: "hibernated")) }
         }
         guard let first = parts.first else { return nil }
-        parts[0] = first.prefix(1).uppercased() + first.dropFirst()
+        // Names (disks, screens) keep their own case.
+        if !names.contains(first) { parts[0] = first.prefix(1).uppercased() + first.dropFirst() }
         return parts.joined(separator: " · ")
     }
 
@@ -228,5 +284,5 @@ private struct JournalRow: View {
 /// Journal details written by the app alone (the Mac App Store edition), next to the daemon's.
 enum JournalDetail {
     /// The edition cannot keep a Mac awake with the lid closed without a screen and the adapter.
-    static let cannotStayAwake = "cannotStayAwake"
+    static let cannotStayAwake = SleepLog.cannotStayAwake
 }

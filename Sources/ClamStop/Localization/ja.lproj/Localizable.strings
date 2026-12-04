@@ -388,8 +388,6 @@
 "When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "MacBookを電源と外部ディスプレイに接続していると、ふたを閉じてもmacOSはMacをスリープさせません（クラムシェルモード）。システム設定には、これをオフにする項目はありません。";
 "When all of these are true" = "次のすべてを満たす場合";
 "When no rule matches, the settings of the General tab apply." = "一致するルールがないときは、“一般”タブの設定が適用されます。";
-"When the lid closed and opened, when your Mac slept and woke, and the battery used. Kept for 30 days, on this Mac only." = "ふたの開閉、Macのスリープと復帰の時刻と、使ったバッテリー。30日間、このMacにのみ保存されます。";
-"When the lid closed and opened, when your Mac slept, woke and hibernated, and the battery used. Kept for 30 days, on this Mac only." = "ふたの開閉、Macのスリープ・復帰・ハイバネーションの時刻と、使ったバッテリー。30日間、このMacにのみ保存されます。";
 "When you close the lid, macOS decides, as if ClamStop were not installed." = "ふたを閉じると、ClamStopがない場合と同じように、macOSが判断します。";
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "ふたを閉じると、ディスプレイを接続していてもMacはスリープします。";
 "When you close the lid, your Mac stays awake." = "ふたを閉じてもMacはスリープしません。";
@@ -546,3 +544,36 @@
 "Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "ハイバネーション中は外付けディスクへの電源供給が止まることがあるため、ClamStopが先にマウントを解除し、Macのスリープ解除時に再びマウントします。";
 "Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**." = "暗号化済み：スリープ解除後、ClamStopがキーチェーンに保存されたパスワードでロックを解除します。macOSに求められたら、ログインパスワードを入力して「**常に許可**」をクリックしてください。";
 "Click to open Disk Utility and mount %@. For an encrypted disk, macOS may ask your login password." = "クリックしてディスクユーティリティを開き、%@をマウントしてください。暗号化されたディスクでは、macOSがログインパスワードを求めることがあります。";
+
+/* Sleep journal events (1.1.0) */
+"Mac started up" = "Macが起動した";
+"Mac shut down or restarted" = "Macがシステム終了または再起動した";
+"Background service restarted" = "バックグラウンドサービスが再起動した";
+"ClamStop opened" = "ClamStopを開いた";
+"ClamStop updated" = "ClamStopがアップデートされた";
+"ClamStop stopped unexpectedly" = "ClamStopが予期せず終了した";
+"Power adapter plugged in" = "電源アダプタを接続した";
+"Power adapter unplugged" = "電源アダプタを取り外した";
+"Hibernation mode changed" = "ハイバネーションモードが変更された";
+"Disk mounted" = "ディスクがマウントされた";
+"Disk unmounted" = "ディスクがマウント解除された";
+"Disk unmounted and locked" = "ディスクがマウント解除されロックされた";
+"Disk removed without being ejected" = "ディスクが取り出されずに取り外された";
+"Screens turned off" = "ディスプレイがオフになった";
+"Screens turned on" = "ディスプレイがオンになった";
+"External screen connected" = "外部ディスプレイを接続した";
+"External screen disconnected" = "外部ディスプレイを取り外した";
+"Screen locked" = "画面がロックされた";
+"Screen unlocked" = "画面のロックが解除された";
+"Sleep prevented" = "スリープが妨げられた";
+"after an unexpected shutdown (power cut, crash or forced shutdown)" = "予期しないシステム終了の後（停電、クラッシュ、または強制終了）";
+"after it stopped unexpectedly" = "予期せず停止した後";
+"crash or forced quit" = "クラッシュまたは強制終了";
+"from %@ to %@, by another app or command" = "%@から%@へ、ほかのアプリまたはコマンドによる";
+"kept awake by %@" = "%@がスリープを防止";
+"resumed from disk" = "ディスクから復帰";
+"resumed from memory" = "メモリから復帰";
+"version %@" = "バージョン %@";
+"What your Mac did: lid, sleep, wake and hibernation, screens, power adapter, disks, startups and shutdowns, and the battery used. Kept for 30 days, on this Mac only." = "Macの動作：ふた、スリープ、復帰、ハイバネーション、ディスプレイ、電源アダプタ、ディスク、起動とシステム終了、使用したバッテリー。このMacにのみ30日間保存されます。";
+"What your Mac did: lid, sleep and wake, screens, power adapter, and the battery used. Kept for 30 days, on this Mac only." = "Macの動作：ふた、スリープと復帰、ディスプレイ、電源アダプタ、使用したバッテリー。このMacにのみ30日間保存されます。";
+"woke briefly %lld times" = "%lld回の短い復帰";
