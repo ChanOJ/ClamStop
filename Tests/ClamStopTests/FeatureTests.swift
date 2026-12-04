@@ -280,6 +280,31 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
         #expect(!e.sleepDisabled)
     }
 
+    @Test func sleepNowWithTheLidOpenWhileAgentsWork() {
+        // Seen 2026-12-04: an agent event right after Sleep Now set disablesleep again, and
+        // `pmset sleepnow` failed.
+        let (c, e, _) = controller()
+        c.agentsChanged(working: true)
+        #expect(e.sleepDisabled)  // held before the lid closes
+        c.sleepNow()
+        #expect(!e.sleepDisabled)
+        #expect(e.sleepRequests == 1)
+        c.agentsChanged(working: true)
+        c.reevaluate(trigger: "agent check")
+        #expect(!e.sleepDisabled)  // the sleep is on its way
+        e.advance(31)  // no sleep came: hold again
+        #expect(e.sleepDisabled)
+    }
+
+    @Test func hibernateNowWhileAgentsWork() {
+        let (c, e, _) = controller()
+        c.agentsChanged(working: true)
+        c.hibernateNow()
+        c.reevaluate(trigger: "agent check")
+        #expect(!e.sleepDisabled)
+        #expect(e.sleepRequests == 1)
+    }
+
     @Test func foreignDisableSleepIsLeftAlone() {
         let (c, e, _) = controller()
         e.sleepDisabled = true  // set by the user or another tool
