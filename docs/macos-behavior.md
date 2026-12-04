@@ -31,6 +31,25 @@ The probes are in [`spike/`](../spike/README.md). Facts about one feature's desi
 
 macOS does not lock the screen on sleep by default (seen 2026-11-30).
 
+## External disks and hibernation
+
+1. **Hibernation cuts the power of the ports, sleep does not.** A volume still mounted when the
+   Mac hibernates is gone at wake: the kernel logs a "dangling mount" for it, and Finder shows
+   "Disk Not Ejected Properly: Eject “Photos CS” before disconnecting or turning it off." Seen on
+   2026-12-02 and again on 2026-12-04 (APFS FileVault SSD on Thunderbolt, lid-close hibernation
+   with the delay set to "Immediately").
+2. **Only "Hibernate Now" unmounts disks first** (architecture.md, "Hibernate Now"): a lid-close
+   or delayed hibernation still leaves them mounted, so the notification comes (to cover in a later
+   version, decided 2026-12-04).
+3. **An unmounted FileVault volume locks at once**; `diskutil mount` cannot unlock it (macOS 15.8.3,
+   2026-12-03; macOS 27.2.1, 2026-12-04).
+4. **When the power comes back, macOS mounts an encrypted volume again by itself** if its
+   passphrase is in the keychain (macOS 27.2.1, 2026-12-04: `mount_apfs` about 9 s after the wake
+   from hibernation, without a dialog).
+5. **A desktop Mac in `hibernatemode 25` wakes from memory when the power was not cut** (Mac mini
+   2018, macOS 15.8.3): the disk keeps its power, and `pmset -g log` says "Wake from Standby"
+   both ways.
+
 ## Staying awake with the lid closed
 
 - `pmset -a disablesleep 1` is the only setting that also stops the lid-close sleep of a Mac
