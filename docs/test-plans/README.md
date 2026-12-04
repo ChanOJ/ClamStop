@@ -34,7 +34,7 @@ truncated or overlapping text. They cannot check behavior: see "Manual checklist
    version. The Lite images come from an ad-hoc build without the sandbox
    (`APPSTORE_SANDBOX=0 scripts/build-appstore.sh`): never submit it.
 
-2. Review them. A Sonnet session is enough. Prompt:
+2. Review them. Another session on a cheaper model is enough. Prompt:
 
    > Run docs/test-plans/lite.md and report. The screenshots are in tmp/ui-test/lite
    > (capture them first with `scripts/ui-test.sh lite tmp/ui-test/lite` if the folder is

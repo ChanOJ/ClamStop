@@ -108,7 +108,7 @@ the GitHub environment `release` ([signing.md](signing.md), section 4).
    rm ~/Downloads/clamstop-sparkle-private-key.txt
    ```
 
-8. Give the public key (step 2) to Claude, or write it alone in
+8. Give the public key (step 2) to the coding agent, or write it alone in
    `Resources/sparkle-public-ed-key.txt` and commit it (it is public).
 
 The key also stays in the login keychain ("Private key for signing Sparkle updates", account

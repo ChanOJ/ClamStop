@@ -170,10 +170,11 @@ Start the next branch from `origin/main`.
   writes the whole menu as text.
 - README images in `docs/images/`: `dist/ClamStop.app/Contents/MacOS/ClamStop --appearance
   light|dark --export-illustration <png>`.
-- UI test plans: `scripts/ui-test.sh full|lite <folder>`, reviewed by a Sonnet session
-  (`docs/test-plans/README.md`). A UI or text change that alters what an edition shows updates the
-  plan in the same pull request; a new window gets a shot in `scripts/screenshots.sh`.
-- The menu bar itself is checked by eye (`screencapture` from Claude's shell is black).
+- UI test plans: `scripts/ui-test.sh full|lite <folder>`, reviewed by another session
+  on a cheaper model (`docs/test-plans/README.md`). A UI or text change that alters what an edition
+  shows updates the plan in the same pull request; a new window gets a shot in
+  `scripts/screenshots.sh`.
+- The menu bar itself is checked by eye (`screencapture` from a coding agent's shell is black).
 - DMG window: `scripts/make-dmg.sh` runs pinned `dmgbuild` (`scripts/dmg-settings.py`, background
   from `swift scripts/make-dmg-background.swift`, committed in `Resources/DMG/`). Window 560 x 380
   with the title bar: Finder may show the person's path and status bars over the bottom 56 pt.

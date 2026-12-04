@@ -2,18 +2,19 @@
 
 What screenshots ([full.md](full.md)) and unit tests cannot check: the lid, sleep, hibernation,
 the background service, notifications, installs and updates. Built to take little of the
-tester's time: Claude does everything that needs no hands, and each physical step checks several
-things at once. Do one step at a time; after each, Claude reads the evidence and says pass or fail.
+tester's time: the assistant (the coding agent running the test with the tester) does everything
+that needs no hands, and each physical step checks several things at once. Do one step at a time;
+after each, the assistant reads the evidence and says pass or fail.
 
 - **Core run** (every release candidate, about 15 minutes of the tester's time): part A, then
   part B steps 1 to 6.
 - **Extra modules** (part C): only when the area changed since the last run.
 
-Before starting, Claude installs the build (CLAUDE.md, "Installing a new build on this Mac") and,
-to keep waits short, sets the hibernation delay to "Immediately" for step 5 only, then restores
+Before starting, the assistant installs the build (CLAUDE.md, "Installing a new build on this Mac")
+and, to keep waits short, sets the hibernation delay to "Immediately" for step 5 only, then restores
 the person's settings at the end.
 
-## Evidence Claude reads after each step
+## Evidence the assistant reads after each step
 
 ```bash
 pmset -g log | grep -E "Entering Sleep|Wake from|DarkWake" | tail -4
@@ -34,7 +35,7 @@ pmset -g sched
 End of every run: `hibernatemode 3`, `SleepDisabled 0`, no ClamStop wake in `pmset -g sched`,
 the person's settings back.
 
-## A. Claude alone (no hands)
+## A. The assistant alone (no hands)
 
 - Signed build: `spctl -a -vv` says "Notarized Developer ID"; `codesign --verify --strict --deep`.
 - `launchctl print system/io.github.chanoj.clamstop.daemon`: running; the log has the app
@@ -65,11 +66,12 @@ plugged in" chosen, and some audio playing (Music).
 4. **Keyboard.** From another app: ⌃⌘S (Sleep Now), wake with a key; then ⇧⌃⌘S (Hibernate Now,
    confirm).
    Checks: both shortcuts, the confirmation, "Wake from Hibernate", `hibernatemode 3` afterwards.
-5. **Lid hibernation.** With the delay set to "Immediately" by Claude: close the lid 60 s, open.
+5. **Lid hibernation.** With the delay set to "Immediately" by the assistant: close the lid 60 s,
+   open.
    Checks: hibernates (not only sleeps), no scheduled wake left.
-6. **Notifications and menu bar.** Claude starts a 15-minute Stay Awake session (10 minutes or less
-   get no reminder); when the reminder arrives, click "+30 min". Look at the menu bar icon in light
-   and dark mode. The reminder plays a sound.
+6. **Notifications and menu bar.** The assistant starts a 15-minute Stay Awake session (10 minutes
+   or less get no reminder); when the reminder arrives, click "+30 min". Look at the menu bar icon
+   in light and dark mode. The reminder plays a sound.
    Checks: reminder and "+30 min" (a new session), icon drawn correctly (`screencapture` from a
    shell is black, so this one is by eye).
 
@@ -93,14 +95,14 @@ plugged in" chosen, and some audio playing (Music).
   Check for Updates…, install; the old daemon exits ("a new daemon build is installed") and the
   new one starts without a switch. Verified v0.1.0 → v1.0.0 on 2026-11-30 (v0.1.0 has no takeover:
   restart needed).
-- **Safety guards** (policy or guards changed): Claude sets "Longest time" low and "Sleep when the
-  power adapter is unplugged"; one lid-closed session on the adapter, then unplug: ends and
+- **Safety guards** (policy or guards changed): the assistant sets "Longest time" low and "Sleep
+  when the power adapter is unplugged"; one lid-closed session on the adapter, then unplug: ends and
   sleeps. Battery warning near the floor: "Don't Sleep" keeps the Mac awake.
 - **Rules** (rules changed): an external-screen rule applies about 5 s after plugging the screen
   ("Applies now"); turning the rule off stops it.
 - **Watched apps** (changed): a busy app keeps the Mac awake, an idle one lets it sleep after 90 s.
 - **Codex hooks** (Codex hooks, agent tracking or the Codex row changed; the ChatGPT app, free
-  plan, in its Codex section, on an empty test folder). Claude reads the log lines
+  plan, in its Codex section, on an empty test folder). The assistant reads the log lines
   `agent codex session …` after each step.
   1. Settings > Stay Awake: Remove Hooks, then Install Hooks…. The Codex row shows the Codex icon
      and an orange warning sign.
@@ -119,12 +121,13 @@ plugged in" chosen, and some audio playing (Music).
   untrusted hooks skipped, trust, and the events of steps 4 to 6. Never run with ClamStop's own
   hook; no subagent could be started.
 - **Mistral Vibe hooks** (Vibe hooks, agent tracking or process matching changed; Vibe 3.1.3 or
-  later, free plan, on an empty test folder). Claude reads the log lines `agent vibe session …`.
+  later, free plan, on an empty test folder). The assistant reads the log lines
+  `agent vibe session …`.
   1. Settings > Stay Awake: Install Hooks…. `~/.vibe/hooks.toml` ends with ClamStop's block; Vibe
      starts without a hook warning.
   2. Ask `Run the shell command "sleep 30", then answer only: done`: "turn started", "turn ended,
-     grace period", then "done" about 90 s later. Claude checks that the daemon found the process
-     (`disablesleep 1` while it runs, no "process gone").
+     grace period", then "done" about 90 s later. The assistant checks that the daemon found the
+     process (`disablesleep 1` while it runs, no "process gone").
   3. Delegate the same command to a subagent: a second session starts and ends.
   4. Same with `sleep 60`, Esc after 15 s: no line; the session stays until the idle timeout.
   5. `/exit`: "session ended" (or "process gone" for a session left by Esc).
@@ -134,7 +137,8 @@ plugged in" chosen, and some audio playing (Music).
   events of steps 2 to 5; Vibe's own loader accepts ClamStop's block. Never run with ClamStop's
   installed hook.
 - **Kiro CLI hooks** (Kiro hooks, agent tracking or process matching changed; Kiro CLI 3, free
-  plan, `kiro-cli --v3` in an empty test folder). Claude reads the log lines `agent kiro session …`.
+  plan, `kiro-cli --v3` in an empty test folder). The assistant reads the log lines
+  `agent kiro session …`.
   1. Settings > Stay Awake: Install Hooks…: `~/.kiro/hooks/clamstop.json` exists.
   2. Ask `Run the shell command "sleep 30", then answer only: done`: "turn started", "turn ended,
      grace period", then "done" about 90 s later; `disablesleep 1` while it runs, no "process gone".
@@ -148,8 +152,8 @@ plugged in" chosen, and some audio playing (Music).
   **Due at the next release candidate.** Seen on 2026-12-01 (Kiro CLI 3.8.0) with a test hook: the
   events of steps 2 to 5. Never run with ClamStop's own hook; step 6 never run.
 - **Hooks around a Homebrew removal** (`AgentHookSuspension`, `Main.swift` or the cask changed;
-  installed copy, hooks of at least one agent). Claude does it all; the app restarts, which ends a
-  Stay Awake session.
+  installed copy, hooks of at least one agent). The assistant does it all; the app restarts, which
+  ends a Stay Awake session.
   1. Quit ClamStop, then run `/Applications/ClamStop.app/Contents/MacOS/ClamStop
      --suspend-agent-hooks`: it ends at once with status 0, shows nothing, no hook command left in
      the agents' files, no backup left, other settings unchanged.
@@ -164,11 +168,11 @@ plugged in" chosen, and some audio playing (Music).
   Applications: the settings open.
 - **Open at login and language** (changed): restart the Mac; change the language in the App tab,
   then "Restart ClamStop".
-- **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall ClamStop…; Claude
-  checks `hibernatemode` as before the install, no scheduled wake, `disablesleep 0`, hooks removed, service gone;
-  then reinstalls.
-- **VoiceOver** (layout changed): `--dump-accessibility` (CLAUDE.md) read by Claude; by ear only if
-  the dump looks wrong.
+- **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall ClamStop…; the
+  assistant checks `hibernatemode` as before the install, no scheduled wake, `disablesleep 0`, hooks
+  removed, service gone; then reinstalls.
+- **VoiceOver** (layout changed): `--dump-accessibility` (CLAUDE.md) read by the assistant; by ear
+  only if the dump looks wrong.
 
 ## D. Intel desktop Mac (before a final release with daemon or power changes)
 

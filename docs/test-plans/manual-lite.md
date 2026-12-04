@@ -1,8 +1,9 @@
 # Manual tests: ClamStop Lite (Mac App Store edition)
 
 What screenshots ([lite.md](lite.md)) and unit tests cannot check. Built to take little of the
-tester's time: Claude does everything that needs no hands, and each physical step checks several
-things at once. Do one step at a time; after each, Claude reads the evidence (same commands as in
+tester's time: the assistant (the coding agent running the test with the tester) does everything
+that needs no hands, and each physical step checks several things at once. Do one step at a time;
+after each, the assistant reads the evidence (same commands as in
 [manual-full.md](manual-full.md)) and says pass or fail.
 
 - **Core run** (before every upload meant for review, about 10 minutes): parts A and B.
@@ -11,7 +12,7 @@ things at once. Do one step at a time; after each, Claude reads the evidence (sa
 Lite keeps a closed Mac awake only with the power adapter and an external screen; macOS sleeps it
 otherwise. The run checks that the app says so where it cannot.
 
-## A. Claude alone (no hands)
+## A. The assistant alone (no hands)
 
 - Build the sandboxed app (not the screenshot build), quit ClamStop (full edition: both would act
   on the lid), open `dist/appstore/ClamStop Lite.app`:
@@ -41,7 +42,7 @@ Start with the power adapter and the external screen plugged in.
    adapter and Plugged in), cancel; then a rule Power: Battery → "Do what macOS does", save.
    Unplug the adapter 10 s, plug it back.
    Checks: locked conditions, "Applies now" appears and disappears.
-6. **Diagnostics.** Copy Diagnostics (paste it to Claude); Report by Email… (do not send);
+6. **Diagnostics.** Copy Diagnostics (paste it to the assistant); Report by Email… (do not send);
    the Help and Privacy Policy links.
    Checks: "ClamStop Lite" in the report with journal and log, prefilled mail, pages open.
 
