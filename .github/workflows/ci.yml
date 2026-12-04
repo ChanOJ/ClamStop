@@ -40,7 +40,7 @@ jobs:
             exit 0
           fi
           files=$(git diff --name-only "$BASE...HEAD")
-          others=$(grep -v -E '^(docs/|site/|spike/|\.claude/|CLAUDE\.md$|CONTRIBUTING\.md$|README\.md$|SECURITY\.md$|LICENSE$|\.gitignore$|\.github/dependabot\.yml$|\.github/workflows/(codeql|pages|release|appstore|appstore-metadata)\.yml$)' <<<"$files" || true)
+          others=$(grep -v -E '^(docs/|site/|spike/|\.claude/|AGENTS\.md$|CLAUDE\.md$|CONTRIBUTING\.md$|README\.md$|SECURITY\.md$|LICENSE$|\.gitignore$|\.github/dependabot\.yml$|\.github/workflows/(codeql|pages|release|appstore|appstore-metadata)\.yml$)' <<<"$files" || true)
           if [ -n "$others" ]; then
             echo "app=true" >>"$GITHUB_OUTPUT"
             printf 'Files that need the build:\n%s\n' "$others"

@@ -10,7 +10,7 @@ after each, the assistant reads the evidence and says pass or fail.
   part B steps 1 to 6.
 - **Extra modules** (part C): only when the area changed since the last run.
 
-Before starting, the assistant installs the build (CLAUDE.md, "Installing a new build on this Mac")
+Before starting, the assistant installs the build (AGENTS.md, "Installing a new build on this Mac")
 and, to keep waits short, sets the hibernation delay to "Immediately" for step 5 only, then restores
 the person's settings at the end.
 
@@ -59,8 +59,9 @@ plugged in" chosen, and some audio playing (Music).
    menu > Turn Off Stay Awake.
    Checks: stays awake, built-in screen dark with the lid closed and its brightness back on open,
    session ended, menu header and icon follow.
-3. **Unplug everything.** Unplug the screen and the adapter. Ask Claude Code for a task of a few
-   minutes; close the lid while it works for 60 s, then open it.
+3. **Unplug everything.** Unplug the screen and the adapter. Ask an AI agent with its hooks
+   installed (e.g. Mistral Vibe) for a task of a few minutes; close the lid while it works
+   for 60 s, then open it.
    Checks: stays awake on battery for the agent (`disablesleep 1` set before the lid closed),
    watchdog (part A), sleeps about 90 s after the task ends.
 4. **Keyboard.** From another app: ⌃⌘S (Sleep Now), wake with a key; then ⇧⌃⌘S (Hibernate Now,
@@ -171,7 +172,7 @@ plugged in" chosen, and some audio playing (Music).
 - **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall ClamStop…; the
   assistant checks `hibernatemode` as before the install, no scheduled wake, `disablesleep 0`, hooks
   removed, service gone; then reinstalls.
-- **VoiceOver** (layout changed): `--dump-accessibility` (CLAUDE.md) read by the assistant; by ear
+- **VoiceOver** (layout changed): `--dump-accessibility` (AGENTS.md) read by the assistant; by ear
   only if the dump looks wrong.
 
 ## D. Intel desktop Mac (before a final release with daemon or power changes)

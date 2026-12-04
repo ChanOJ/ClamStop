@@ -1,5 +1,5 @@
 #!/bin/bash
-# Checks that an assembled ClamStop.app follows the bundle contract (see CLAUDE.md).
+# Checks that an assembled ClamStop.app follows the bundle contract (see AGENTS.md).
 # Usage: scripts/verify-app.sh [path/to/ClamStop.app]
 
 set -euo pipefail

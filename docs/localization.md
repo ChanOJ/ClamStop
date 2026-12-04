@@ -6,7 +6,7 @@ once. Reasons for single entries live as `/* … */` comments above them in the 
 (JSON has none: the reasons for the site are summed up here).
 
 From the translation reviews of 2026-11-30 (app: 57 fixes; site: 147 fixes). Rules that apply to
-every language are in `CLAUDE.md` ("Localization").
+every language are in `AGENTS.md` ("Localization").
 
 ## Every language
 

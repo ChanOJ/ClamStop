@@ -1,0 +1,213 @@
+# ClamStop: project notes
+
+Open source (MIT) macOS menu bar app: on lid close, force sleep even in clamshell mode, then
+hibernate after a configurable delay. GitHub: `ChanOJ/ClamStop` (public). Minimum macOS 14 Sonoma.
+Two editions: ClamStop (Developer ID, root daemon) and ClamStop Lite (Mac App Store, sandboxed).
+
+## Where to read first
+
+| Topic | File |
+|---|---|
+| Targets, decisions, each feature's design, XPC security | `docs/architecture.md` |
+| What macOS was seen doing (lid, pmset, hibernation, heat, windows) | `docs/macos-behavior.md` |
+| Tests, CI, CodeQL, GitHub settings, when each check runs | `docs/testing.md` |
+| UI test plans and manual tests | `docs/test-plans/` |
+| Signing, notarization, releases | `docs/signing.md` |
+| Sparkle updates, daemon takeover | `docs/updates.md` |
+| Brand messaging: positioning, voice, taglines, descriptions, keywords | `docs/brand.md` |
+| Mac App Store edition | `docs/app-store-edition.md`, `docs/app-store-metadata.md` |
+| Translations glossary | `docs/localization.md` |
+| Product spec (spec IDs such as C1) | `docs/functional-spec.md` |
+| Website | `site/src/README.md` |
+
+Read the section of a feature in `docs/architecture.md` before changing it, and update it (and any
+verified fact in `docs/macos-behavior.md`) in the same pull request.
+
+## Texts that must stay in step
+
+- Public text (README, code comments, UI strings) uses neutral, inclusive wording.
+- `docs/brand.md` is the source of every public text about ClamStop (website, README, app,
+  App Store, GitHub, Homebrew tap, mach73.eu, directories): read it before writing one, and change
+  it first when the message changes. Surfaces not aligned yet are noted at its top.
+- `README.md` opens with the lead and the summary of `docs/brand.md`; the ⓘ help popover
+  (`LidHelpView` in `Sources/ClamStop/SettingsView.swift`) opens with its lid explanation.
+- The About tagline (`WelcomeView.swift`, full and Lite variants, every language) is also the lead
+  of the website's home page and Lite help page. `site/src/build.py` reads it from the app: never
+  copy it into `site/src/strings/`; after changing it, run `python3 site/src/build.py` and commit
+  the pages.
+
+## Layout and identifiers (shared contract, do not rename without updating every user)
+
+- SwiftPM package (`swift build`, no Xcode project), targets in `docs/architecture.md`. App-only
+  code goes in `ClamStopAppCore`, not `ClamStopShared`: the daemon does not link it.
+- Identifiers: `Sources/ClamStopShared/Identifiers.swift`. App bundle id
+  `io.github.chanoj.clamstop`; daemon label `io.github.chanoj.clamstop.daemon`; XPC Mach service
+  `io.github.chanoj.clamstop.daemon.xpc`.
+- App bundle (assembled by `scripts/build-app.sh`, templates in `Resources/`):
+  `ClamStop.app/Contents/MacOS/ClamStop`, `Contents/MacOS/ClamStopDaemon`,
+  `Contents/Library/LaunchDaemons/io.github.chanoj.clamstop.daemon.plist`
+  (`BundleProgram` = `Contents/MacOS/ClamStopDaemon`, `MachServices` = the XPC name),
+  `Contents/Info.plist` with `LSUIElement` = true, `LSMinimumSystemVersion` = 14.0.
+
+## Build and test with the Command Line Tools
+
+This Mac has only the Command Line Tools: run the tests with `scripts/test.sh`, not plain
+`swift test`. The SwiftUI `@State` macro is unavailable: keep view state in `AppModel`. No String
+Catalog either (see "Localization").
+
+## Defaults to restore on uninstall
+
+Undo only what ClamStop changed: the saved `hibernatemode`
+(`PersistedState.savedHibernateMode`; a desktop Mac or the person may use another than 3), cancel any wake the daemon scheduled, `disablesleep 0` only if ClamStop set it
+(`PersistedState.sleepDisabledByClamStop`), and remove the agent hooks from every file of
+`AgentHookTarget.all` (done by the app). Do not write `standbydelay*` (no effect on Apple silicon);
+on Intel Macs restore `standbydelayhigh 86400`, `standbydelaylow 10800`.
+
+## Installing a new build on this Mac (ad-hoc signed)
+
+First `codesign -dv --verbose=2 /Applications/ClamStop.app`: when a Developer ID release is there
+(the case since 2026-11-28), ask the user before replacing it, whatever the daemon comparison says.
+An ad-hoc build is signed differently, so expect the "Different" case below the first time (not
+tried). Signing local builds with `SIGN_IDENTITY` (`docs/signing.md`) has not been tried either.
+
+After `scripts/build-app.sh`, compare the daemons first:
+`cmp dist/ClamStop.app/Contents/MacOS/ClamStopDaemon /Applications/ClamStop.app/Contents/MacOS/ClamStopDaemon`.
+Any change in `ClamStopShared` changes the daemon.
+
+- Identical: quit the app, `ditto dist/ClamStop.app /Applications/ClamStop.app`,
+  `open /Applications/ClamStop.app`. No approval needed.
+- Same code, other bytes: a build from another folder changes the debug paths in the daemon.
+  When `otool -arch <arch> -tv` and the `uuid` load command match for both architectures, copy the
+  installed daemon into `dist/ClamStop.app/Contents/MacOS/`, sign the bundle again
+  (`codesign --force --sign - --identifier io.github.chanoj.clamstop dist/ClamStop.app`) and
+  install as for an identical daemon.
+- Different: same, with `open /Applications/ClamStop.app --args --reinstall-service` (always quit
+  first: `open --args` passes nothing to a running app), then the user turns the switch on once
+  (README "Updating an unsigned build"). The app registers a silent service again by itself
+  (`ServiceWait`). Every such install needs the user's approval again, so batch daemon changes.
+
+Check with `launchctl print system/io.github.chanoj.clamstop.daemon` and the log
+(`/usr/bin/log show --predicate 'subsystem == "io.github.chanoj.clamstop"'`; the app's `service`
+lines are `notice`, kept; `info` lines disappear within minutes). Do not run `sfltool dumpbtm`
+(administrator prompt at every call). End real-Mac tests with `hibernatemode 3` and no stray
+ClamStop wake (`pmset -g`, `pmset -g sched`). Quitting the app to install ends a running
+"Stay Awake" session and releases `disablesleep`.
+
+## Pull requests
+
+`main` takes pull requests only, with the check "Build, test, package" required (ruleset without
+bypass); changes that cannot affect the app skip it (reported as skipped, which passes). Which
+check runs when, and the GitHub settings: `docs/testing.md`. Squash merge only; auto-merge is
+allowed (since 2026-12-01). Desktop sessions never poll or watch CI:
+
+- "Pousse": push, open the pull request, give its link; no auto-merge.
+- "Pousse et merge": also `gh pr merge <n> --auto --squash`, read its status once, and once it is
+  merged sync `~/Code/ClamStop` (`git pull --ff-only`).
+- Stacked pull requests: auto-merge one at a time, in order, each after rebasing it on `main`.
+
+Start the next branch from `origin/main`.
+
+## Releases
+
+- Developer ID signing and notarization since 2026-11-28 (Apple Developer Program, company
+  account). `release.yml` signs, notarizes and writes the Sparkle appcast on `v*` tags; "Run workflow" is a
+  dry run (version 0.0.0) that publishes nothing. Ask the user before pushing a tag. A tag whose
+  commit is not on `main` is refused; tags cannot be moved or deleted, releases are immutable.
+- Six secrets in the GitHub environment `release` (none at repository level), copies in Proton
+  Pass (`docs/signing.md`, `docs/updates.md`): never print or commit them; the user enters them.
+  A release run waits for the user's approval: never approve it for them. The certificate expires
+  on 2027-12-28.
+- `ci.yml` and local builds without `SIGN_IDENTITY` are ad-hoc signed.
+- Releases: `v0.1.0` (2026-11-28), candidates `v1.0.0-rc.1` to `rc.5`, then `v1.0.0` (2026-11-30;
+  CodeQL full: no alert). Verified 2026-11-30: a Sparkle update v0.1.0 -> v1.0.0 from the menu
+  (v0.1.0's daemon has no takeover: restart after it). Candidates are tested with
+  `docs/test-plans/` before the final tag.
+- Before the tag: check the site's texts against the app, `scripts/build-app.sh`,
+  `scripts/screenshots.sh` (site screenshots and Open Graph images in every language, README
+  illustration), `python3 site/src/build.py`, then merge: the release publishes the site.
+- Website online since 2026-11-28 (<https://chanoj.github.io/ClamStop/>, variable `PUBLISH_SITE`):
+  deployed after each final release, or by hand (Pages > Run workflow on `main`); merging `site/`
+  changes alone publishes nothing.
+
+## Updates (details in `docs/updates.md`)
+
+- Sparkle 2, exact pin in `Package.swift`, full edition only. Feed: the `appcast.xml` asset of the
+  latest GitHub Release, written and signed by `scripts/make-appcast.sh` for Developer ID builds
+  only. Never edit a published or generated feed.
+- Daemon takeover (`DaemonTakeover`, `Sources/ClamStopDaemon/SelfUpdate.swift`): a Developer ID
+  daemon exits when a valid build of its team with another cdhash is on disk; launchd starts the
+  new one. Ad-hoc daemons never do.
+
+## Localization
+
+- Keys are the English strings of the code, one table per language in
+  `Sources/ClamStop/Localization/<lang>.lproj` (`.strings`; `.stringsdict` for counts that can be
+  1; `InfoPlist.strings`). No String Catalog: the Command Line Tools cannot compile one.
+- `scripts/localization.py` builds, reads the keys the compiler writes and reports missing,
+  unused or broken translations. CI fails on any of them: every string change carries its
+  translations in the same pull request. A plain `String` shown in the UI is invisible to it: use
+  `String(localized:)`. Never build a sentence from translated pieces (lowercasing, appending).
+  Strings compiled only for the Store edition (`#if APPSTORE`) are not seen either.
+- Terms follow macOS in each language (System Settings names from its `.loctable` files). German,
+  Spanish and Chinese use the informal "you", French "vous". Inclusive wording everywhere.
+- `docs/localization.md` is the glossary (app and site): follow it for new strings and update it
+  in the same pull request when a term changes.
+- UI and website: English, German, Spanish, French, Japanese, Simplified Chinese. README, the
+  diagnostics report and GitHub issues stay in English.
+- Check the fit with `scripts/screenshots.sh --all <folder>` (every window and language).
+
+## Development runs, screenshots and UI checks
+
+- Development runs (`--preview-*`, `--snapshot`, exports) start without a menu bar item
+  (`Main.swift`): they share the installed app's preferences, and a hidden item there made the
+  installed app's icon disappear. Add new development flags to `developmentRunFlags`.
+- Settings: `--preview-settings --tab general|sessions|rules|safety|diagnostics|app|about`
+  (+ `--snapshot <png>`, `--show-help agent|history`, `--welcome 1|2|3 [agents]`, `--until`,
+  `--awake`, `--journal`). Both appearances: `--preview-approval --appearance light|dark
+  --snapshot <png>` (no registration, no Screen Recording permission). Add `--dump-accessibility`
+  to a `--snapshot` run to print what VoiceOver gets.
+- Menu: `--export-menu-header <png>`; `--preview-settings [--preview-session] --dump-menu <txt>`
+  writes the whole menu as text.
+- README images in `docs/images/`: `dist/ClamStop.app/Contents/MacOS/ClamStop --appearance
+  light|dark --export-illustration <png>`.
+- UI test plans: `scripts/ui-test.sh full|lite <folder>`, reviewed by another session
+  on a cheaper model (`docs/test-plans/README.md`). A UI or text change that alters what an edition
+  shows updates the plan in the same pull request; a new window gets a shot in
+  `scripts/screenshots.sh`.
+- The menu bar itself is checked by eye (`screencapture` from a coding agent's shell is black).
+- DMG window: `scripts/make-dmg.sh` runs pinned `dmgbuild` (`scripts/dmg-settings.py`, background
+  from `swift scripts/make-dmg-background.swift`, committed in `Resources/DMG/`). Window 560 x 380
+  with the title bar: Finder may show the person's path and status bars over the bottom 56 pt.
+
+## Mac App Store edition (1.0.0 build 81 submitted for review 2026-11-30)
+
+- Named "ClamStop Lite", bundle id `io.github.chanoj.clamstop.appstore`. Code and translations
+  keep writing "ClamStop": `scripts/store-strings.py` renames the Store bundle's string tables. A
+  name shown from a plain `String` or `Text(verbatim:)` must use `Edition.current.appName`.
+- `scripts/build-appstore.sh` writes `dist/appstore/`. Upload: `appstore.yml` or Transporter
+  (`altool` is not in the Command Line Tools). Product page: `appstore-metadata.yml`. One App Manager team key in the `appstore` environment
+  does both. The person
+  submits in App Store Connect. Release manually once approved, then set `APP_STORE_URL` in
+  `site/src/build.py` and publish the site.
+- `Sources/ClamStop/Store/`: `PowerController` runs in the app behind a `DaemonClient` with the
+  same interface as the XPC one; changing a call there means changing both clients.
+  `ClamStopSettings.limitedToStoreEdition` (AppCore) removes hibernation, battery lid hold,
+  agents and watched apps.
+- UI: gate with `Edition.current.hasBackgroundService`; use `#if APPSTORE` for private API,
+  commands and links, which must not be in the Store binary (`verify-appstore.sh` greps it).
+- Sandbox: no CPU time of other processes (so no watched apps); no private API (`AudioPauser`,
+  `ScreenLocker`, `BuiltInScreen`).
+
+## Features (design in `docs/architecture.md`)
+
+Everything is free (no Pro tier, no license). Keep in mind when changing them:
+
+- Only settings with real behavior are shown; others arrive with their feature.
+- Keep new XPC methods behind `XPCServer.control`.
+- The agent hook always exits 0 and prints only what the agent expects (`hookReply`): nothing for
+  Claude Code and Kiro, whose context gets its output.
+- Process anchor of an agent: the nearest ancestor recognized as it (`ProcessTable.agentKind`),
+  never the outermost.
+- Reports name apps, never power assertions (they can hold titles or file names).
+- Sleep on heat from "very hot" only (user's choice, 2026-11-28).
+- A crossed-out menu bar icon means a service problem only (user's choice, 2026-11-29).
