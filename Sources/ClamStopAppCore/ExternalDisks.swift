@@ -125,8 +125,17 @@ public final class ExternalDisks {
     }
 
     private func finished(_ volume: Volume, refused: Bool) {
-        if !refused { unmountedHere.insert(volume.bsdName) }
-        set(refused ? .busy(Self.holders(of: volume.path)) : .unmounted, volume)
+        guard refused else {
+            unmountedHere.insert(volume.bsdName)
+            set(.unmounted, volume)
+            return
+        }
+        // `lsof` can take a while: run it off the main thread, the window keeps responding.
+        let path = volume.path
+        Task { [weak self] in
+            let names = await Task.detached { Self.holders(of: path) }.value
+            self?.set(.busy(names), volume)
+        }
     }
 
     private func set(_ state: VolumeState, _ volume: Volume) {
@@ -135,7 +144,7 @@ public final class ExternalDisks {
     }
 
     /// Apps with files open on the volume, as far as this user can see.
-    private static func holders(of path: String) -> [String] {
+    private nonisolated static func holders(of path: String) -> [String] {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/sbin/lsof")
         process.arguments = ["-w", "+c", "0", "-Fpc", "+f", "--", path]

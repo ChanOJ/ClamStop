@@ -580,3 +580,6 @@
 "Session unlocked" = "会话已解锁";
 "What your Mac did: sleep, wake and hibernation, screens, disks, startups and shutdowns. Kept for 30 days, on this Mac only." = "Mac 的活动：睡眠、唤醒与休眠、显示器、磁盘、启动与关机。仅在这台 Mac 上保存 30 天。";
 "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Mac 的活动：睡眠与唤醒、显示器。仅在这台 Mac 上保存 30 天。";
+"ClamStop could not restore the sleep settings" = "ClamStop 未能恢复睡眠设置";
+"Uninstall Anyway" = "仍然卸载";
+"The background service is not responding: the hibernation mode and sleep may stay as ClamStop set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving ClamStop to the Trash:\n\n%@" = "后台服务没有响应：休眠模式和睡眠可能保持 ClamStop 设置的状态。如果仍然卸载，请在将 ClamStop 移到废纸篓之前，在终端中运行已拷贝到剪贴板的命令：\n\n%@";

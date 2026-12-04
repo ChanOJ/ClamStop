@@ -36,6 +36,9 @@ everything:
   hibernation or at uninstall, which leaves a mode ClamStop did not change. When the current mode
   cannot be read (two `pmset -g` failures), the Mac sleeps normally and the mode is left alone:
   ClamStop never guesses a mode to put back.
+  When the service cannot restore the sleep settings at uninstall (not running, or the call fails), the app
+  stops and says so; Uninstall Anyway copies the `--restore-defaults` command (README) to the
+  clipboard.
 - **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
   recorded in `PersistedState.sleepDisabledByClamStop`.
 - **Inactive without the app**: the app's status poll is the XPC call `appStatus`; the daemon

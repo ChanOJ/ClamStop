@@ -582,3 +582,6 @@
 "Session unlocked" = "セッションのロックが解除された";
 "What your Mac did: sleep, wake and hibernation, screens, disks, startups and shutdowns. Kept for 30 days, on this Mac only." = "Macの動作：スリープ、復帰、ハイバネーション、ディスプレイ、ディスク、起動とシステム終了。このMacにのみ30日間保存されます。";
 "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Macの動作：スリープと復帰、ディスプレイ。このMacにのみ30日間保存されます。";
+"ClamStop could not restore the sleep settings" = "ClamStopはスリープ設定を元に戻せませんでした";
+"Uninstall Anyway" = "このままアンインストール";
+"The background service is not responding: the hibernation mode and sleep may stay as ClamStop set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving ClamStop to the Trash:\n\n%@" = "バックグラウンドサービスが応答していません。ハイバネーションモードとスリープはClamStopが設定したままになる可能性があります。このままアンインストールする場合は、ClamStopをゴミ箱に入れる前に、クリップボードにコピーされたコマンドをターミナルで実行してください:\n\n%@";
