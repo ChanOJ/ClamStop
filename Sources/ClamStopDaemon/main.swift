@@ -315,7 +315,9 @@ final class DaemonService {
         return DaemonStatus(
             version: ClamStopVersion.current, settings: settings, phase: controller.state.phase,
             pendingWake: controller.state.pendingWake, lidClosed: power.isLidClosed(),
-            sleepDisabled: power.sleepDisabled, hibernateMode: power.currentHibernateMode(),
+            sleepDisabled: power.sleepDisabled,
+            // The power settings store, read without a process; `pmset -g` only if it is missing.
+            hibernateMode: Self.powerSetting("Hibernate Mode") ?? power.currentHibernateMode(),
             sleepDisabledByClamStop: controller.state.sleepDisabledByClamStop == true,
             agents: agents.tracker.sessions, keepingAwake: controller.keepingAwake,
             onPowerAdapter: context.onPowerAdapter, batteryPercent: context.batteryPercent,

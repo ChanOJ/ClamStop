@@ -7,7 +7,10 @@ final class FakeEffects: PowerEffects {
     var lidClosed = false
     var hibernateMode: Int? = 3
     var scheduled: [Date] = []
-    var sleepRequests = 0
+    /// Delay of each sleep request, in order.
+    var sleepDelays: [TimeInterval] = []
+    var sleepRequests: Int { sleepDelays.count }
+    var hibernateModeReadFails = false
     var cancelAllCount = 0
     var setModeFails = false
     var timers: [(Date, () -> Void)] = []
@@ -21,11 +24,11 @@ final class FakeEffects: PowerEffects {
 
     func now() -> Date { clock }
     func isLidClosed() -> Bool { lidClosed }
-    func requestSleep(after delay: TimeInterval) { sleepRequests += 1 }
+    func requestSleep(after delay: TimeInterval) { sleepDelays.append(delay) }
     func scheduleWake(at date: Date) -> Bool { scheduled.append(date); return true }
     func cancelWake(at date: Date) { scheduled.removeAll { $0 == date } }
     func cancelAllOwnWakes() { cancelAllCount += 1; scheduled.removeAll() }
-    func currentHibernateMode() -> Int? { hibernateMode }
+    func currentHibernateMode() -> Int? { hibernateModeReadFails ? nil : hibernateMode }
     func setHibernateMode(_ mode: Int) -> Bool {
         guard !setModeFails else { return false }
         hibernateMode = mode
@@ -91,7 +94,7 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         c.lidChanged(closed: false)  // two "open" messages on wake
         #expect(e.sleepRequests == 1)
         c.lidChanged(closed: true)
-        #expect(e.sleepRequests == 2)
+        #expect(e.sleepDelays == [0, 0])
     }
 
     @Test func disabledDoesNothing() {
@@ -142,7 +145,7 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         e.advance(600)
         c.systemDidWake()
         #expect(e.hibernateMode == 25)
-        #expect(e.sleepRequests == 2)
+        #expect(e.sleepDelays == [0, PowerController.resleepDelay])
         #expect(e.scheduled.isEmpty)
         #expect(c.state.phase == .hibernating)
         #expect(s.state.savedHibernateMode == 3)
@@ -249,7 +252,21 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         e.advance(600)
         c.systemDidWake()
         #expect(e.hibernateMode == 3)
-        #expect(e.sleepRequests == 2)
+        #expect(e.sleepDelays == [0, PowerController.resleepDelay])
+        #expect(c.state.phase == .idle)
+    }
+
+    @Test func unreadableModeSleepsNormallyWithoutTouchingIt() {
+        let (c, e, s) = makeController(delayMinutes: 10)
+        e.hibernateMode = 0  // the person's own mode, not the default
+        closeLidAndSleep(c, e)
+        e.hibernateModeReadFails = true
+        e.advance(600)
+        c.systemDidWake()
+        e.hibernateModeReadFails = false
+        #expect(e.hibernateMode == 0)
+        #expect(s.state.savedHibernateMode == nil)
+        #expect(e.sleepDelays == [0, PowerController.resleepDelay])
         #expect(c.state.phase == .idle)
     }
 
@@ -314,7 +331,7 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         e.lidClosed = true
         c.lidChanged(closed: true)
         #expect(e.hibernateMode == 25)
-        #expect(e.sleepRequests == 1)
+        #expect(e.sleepDelays == [0])
         #expect(s.state.savedHibernateMode == 3)
         c.systemWillSleep()
         #expect(e.scheduled.isEmpty)
