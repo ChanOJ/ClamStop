@@ -197,6 +197,9 @@ Never run there before. Note `pmset -g` first: a desktop's default `hibernatemod
 5. Hibernate Now (⇧⌃⌘S): the disk is unmounted, the Mac hibernates and wakes, the disk is back
    with no alert, `hibernatemode` as before.
 6. One AI agent with its hook, or `--simulate-agent`: no idle sleep while it works.
-7. Uninstall ClamStop…: `pmset -g` as noted before the install (not only `hibernatemode 3`), no
+7. Sleep journal: after steps 4 and 5, the wake lines say neither "resumed from memory" nor
+   "resumed from disk" (`pmset -g log` says "Wake from Standby" both ways on this Mac: compare with
+   it); the disk lines of step 5, "Mac started up" after a restart. Never checked on this Mac.
+8. Uninstall ClamStop…: `pmset -g` as noted before the install (not only `hibernatemode 3`), no
    scheduled wake, service gone.
 
