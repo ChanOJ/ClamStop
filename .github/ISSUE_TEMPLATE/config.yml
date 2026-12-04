@@ -1,0 +1,9 @@
+# Blank issues stay enabled: the app's "Report on GitHub…" opens issues/new with the report filled in.
+blank_issues_enabled: true
+contact_links:
+  - name: Ideas and feature requests
+    url: https://github.com/ChanOJ/ClamStop/discussions/categories/ideas
+    about: Propose an idea or vote for one in Discussions.
+  - name: Security issues
+    url: https://github.com/ChanOJ/ClamStop/security/policy
+    about: Never in public; see the security policy.

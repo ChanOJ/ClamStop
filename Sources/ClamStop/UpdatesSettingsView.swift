@@ -139,18 +139,3 @@ struct UpdatesSettingsView: View {
         }
     }
 }
-
-/// "Check for Updates…" (or "Update Available…") in the menu bar menu.
-struct CheckForUpdatesMenuItem: View {
-    @ObservedObject var updater: UpdaterModel
-
-    var body: some View {
-        if updater.isAvailable {
-            Button { updater.checkForUpdates() } label: {
-                Label(updater.updateAvailable ? "Update Available…" : "Check for Updates…",
-                      systemImage: "arrow.triangle.2.circlepath")
-            }
-            .disabled(!updater.canCheckForUpdates)
-        }
-    }
-}
