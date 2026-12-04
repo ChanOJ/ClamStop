@@ -235,6 +235,9 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     public var apps: [WatchedAppActivity]?
     /// An idle-sleep assertion is held (session, or agents and apps with the lid open).
     public var idleSleepPrevented: Bool?
+    /// The `hibernatemode` ClamStop saved before changing it and must put back; nil when
+    /// ClamStop has not changed it (a mode the person chose is theirs).
+    public var hibernateModeToRestore: Int?
 
     public init(version: String, settings: ClamStopSettings, phase: PowerPhase, pendingWake: Date?,
                 lidClosed: Bool, sleepDisabled: Bool, hibernateMode: Int?,
@@ -242,7 +245,8 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
                 keepingAwake: Bool? = nil, onPowerAdapter: Bool? = nil, batteryPercent: Int? = nil,
                 lastLidDecision: String? = nil, appRunning: Bool? = nil, session: StayAwakeSession? = nil,
                 notices: [Notice]? = nil, lidPlan: LidPlan? = nil,
-                apps: [WatchedAppActivity]? = nil, idleSleepPrevented: Bool? = nil) {
+                apps: [WatchedAppActivity]? = nil, idleSleepPrevented: Bool? = nil,
+                hibernateModeToRestore: Int? = nil) {
         self.version = version
         self.settings = settings
         self.phase = phase
@@ -262,6 +266,7 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
         self.lidPlan = lidPlan
         self.apps = apps
         self.idleSleepPrevented = idleSleepPrevented
+        self.hibernateModeToRestore = hibernateModeToRestore
     }
 
     // JSON keys are part of the XPC contract with older apps and daemons: `keepingAwake` keeps
@@ -269,7 +274,7 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case version, settings, phase, pendingWake, lidClosed, sleepDisabled, hibernateMode,
              sleepDisabledByClamStop, agents, onPowerAdapter, batteryPercent, lastLidDecision,
-             session, notices, appRunning, lidPlan, apps, idleSleepPrevented
+             session, notices, appRunning, lidPlan, apps, idleSleepPrevented, hibernateModeToRestore
         case keepingAwake = "keepingAwakeForAgents"
     }
 

@@ -232,6 +232,11 @@ nothing itself and holds no secret (no SMTP, no GitHub token). E-mail reports go
 `--export-diagnostics <file>` writes the real report without telling the daemon that the app runs
 (installed copy only: another build gets no XPC answer).
 
+The `hibernatemode` check warns only when the daemon still has a mode to put back
+(`DaemonStatus.hibernateModeToRestore`, the saved `PersistedState.savedHibernateMode`) while idle:
+a mode the person or another tool chose is never a fault, whatever the macOS default (3 on
+portables, 0 on desktops; decided 2026-12-04 after the Mac mini test).
+
 ### Notifications (spec H5)
 
 The root daemon cannot post them: `PowerController.notify` keeps the last `Notice`s in

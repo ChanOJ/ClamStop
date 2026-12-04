@@ -157,11 +157,11 @@
 "Hibernate when the battery is low" = "电量低时休眠";
 "Hibernated" = "已休眠";
 "Hibernation mode as expected" = "休眠模式正常";
-"Hibernation mode is not the macOS default" = "休眠模式不是 macOS 默认值";
+"ClamStop did not put the hibernation mode back" = "ClamStop 未恢复休眠模式";
 /* Invariable state, shared by apps and AI agents. */
 "Idle" = "空闲";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "如果打开开关时 ClamStop 退出，请从“应用程序”文件夹重新打开。";
-"If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "如果这个“hibernatemode”不是你设置的，请在终端中恢复：%@";
+"ClamStop changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "ClamStop 为进入休眠更改了“hibernatemode”，但未能将其恢复。请在终端中恢复：%@";
 "Immediately" = "立即";
 "Install Background Service" = "安装后台服务";
 "Install Hooks" = "安装钩子";

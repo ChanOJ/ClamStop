@@ -163,11 +163,11 @@
 "Hibernate when the battery is low" = "Tiefschlaf bei niedrigem Batteriestand";
 "Hibernated" = "Im Tiefschlaf";
 "Hibernation mode as expected" = "Tiefschlafmodus wie erwartet";
-"Hibernation mode is not the macOS default" = "Tiefschlafmodus entspricht nicht dem macOS-Standard";
+"ClamStop did not put the hibernation mode back" = "ClamStop hat den Tiefschlafmodus nicht wiederhergestellt";
 /* Invariable state, shared by apps and AI agents. */
 "Idle" = "Inaktiv";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "Falls ClamStop beim Aktivieren beendet wird, öffne es erneut aus dem Ordner „Programme“.";
-"If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "Wenn du diesen „hibernatemode“ nicht selbst gewählt hast, stelle ihn im Terminal wieder her: %@";
+"ClamStop changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "ClamStop hat „hibernatemode“ für den Tiefschlaf geändert und konnte ihn nicht wiederherstellen. Stelle ihn im Terminal wieder her: %@";
 "Immediately" = "Sofort";
 "Install Background Service" = "Hintergrunddienst installieren";
 "Install Hooks" = "Hooks installieren";

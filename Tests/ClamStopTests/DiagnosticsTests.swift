@@ -4,11 +4,11 @@ import Foundation
 import Testing
 
 private func status(phase: PowerPhase = .idle, pendingWake: Date? = nil, sleepDisabled: Bool = false,
-                    byClamStop: Bool = false, hibernateMode: Int = 3, appRunning: Bool = true,
-                    settings: ClamStopSettings = ClamStopSettings()) -> DaemonStatus {
+                    byClamStop: Bool = false, hibernateMode: Int = 3, toRestore: Int? = nil,
+                    appRunning: Bool = true, settings: ClamStopSettings = ClamStopSettings()) -> DaemonStatus {
     DaemonStatus(version: "0.1.0", settings: settings, phase: phase, pendingWake: pendingWake, lidClosed: false,
                  sleepDisabled: sleepDisabled, hibernateMode: hibernateMode, sleepDisabledByClamStop: byClamStop,
-                 onPowerAdapter: true, batteryPercent: 80, appRunning: appRunning)
+                 onPowerAdapter: true, batteryPercent: 80, appRunning: appRunning, hibernateModeToRestore: toRestore)
 }
 
 private func facts(service: ServiceHealth = .running, status answer: DaemonStatus? = status(),
@@ -61,20 +61,26 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         #expect(level(.sleepDisabled, facts(status: status(sleepDisabled: true, byClamStop: true))) == .ok)
     }
 
-    @Test func desktopDefaultHibernateModeIsZero() {
+    @Test func chosenHibernateModeIsNotAWarning() {
+        // A mode the person chose, whatever the macOS default of this Mac.
         let desktop = { (mode: Int) in SystemSleepState(sleepDisabled: false, hibernateMode: mode, portable: false) }
         #expect(level(.hibernateMode, facts(status: status(hibernateMode: 0), system: desktop(0))) == .ok)
-        #expect(level(.hibernateMode, facts(status: status(hibernateMode: 3), system: desktop(3))) == .warning)
+        #expect(level(.hibernateMode, facts(status: status(hibernateMode: 25), system: desktop(25))) == .ok)
+        #expect(level(.hibernateMode, facts(status: status(hibernateMode: 3), system: desktop(3))) == .ok)
+        // ClamStop's change already undone: nothing left to restore.
+        #expect(level(.hibernateMode, facts(status: status(hibernateMode: 0, toRestore: 0), system: desktop(0))) == .ok)
+        // Without the service's answer, nothing says ClamStop changed it.
+        #expect(level(.hibernateMode, facts(status: nil, system: desktop(25))) == .ok)
         #expect(HibernateMode.default(portable: false) == 0)
         #expect(HibernateMode.default(portable: true) == 3)
     }
 
     @Test func leftoversOnlyAtRest() {
         let wake = SystemSleepState(sleepDisabled: false, hibernateMode: 25, scheduledWakes: [Date()])
-        let idle = facts(status: status(hibernateMode: 25), system: wake)
+        let idle = facts(status: status(hibernateMode: 25, toRestore: 3), system: wake)
         #expect(level(.hibernateMode, idle) == .warning)
         #expect(level(.scheduledWake, idle) == .warning)
-        let busy = facts(status: status(phase: .hibernating, hibernateMode: 25), system: wake)
+        let busy = facts(status: status(phase: .hibernating, hibernateMode: 25, toRestore: 3), system: wake)
         #expect(level(.hibernateMode, busy) == .ok)
         #expect(level(.scheduledWake, busy) == .ok)
     }

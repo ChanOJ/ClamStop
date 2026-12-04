@@ -160,11 +160,11 @@
 "Hibernate when the battery is low" = "Hibernar con poca batería";
 "Hibernated" = "En hibernación";
 "Hibernation mode as expected" = "Modo de hibernación correcto";
-"Hibernation mode is not the macOS default" = "El modo de hibernación no es el habitual de macOS";
+"ClamStop did not put the hibernation mode back" = "ClamStop no ha restaurado el modo de hibernación";
 /* “Sin actividad”: “reposo” is macOS’s Sleep; invariable for agents and apps, pairs with “En actividad”. */
 "Idle" = "Sin actividad";
 "If ClamStop quits when you turn it on, open it again from the Applications folder." = "Si ClamStop se cierra al activarlo, vuelve a abrirlo desde la carpeta Aplicaciones.";
-"If you did not choose this “hibernatemode”, restore it in Terminal: %@" = "Si no has elegido este “hibernatemode”, restáuralo en Terminal: %@";
+"ClamStop changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "ClamStop cambió “hibernatemode” para hibernar y no pudo restaurarlo. Restáuralo en Terminal: %@";
 "Immediately" = "Inmediatamente";
 "Install Background Service" = "Instalar el servicio en segundo plano";
 "Install Hooks" = "Instalar hooks";

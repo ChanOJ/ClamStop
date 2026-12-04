@@ -182,7 +182,7 @@ private struct HealthRow: View {
                 : String(localized: "A setting stops your Mac from sleeping")
         case .hibernateMode:
             return ok ? String(localized: "Hibernation mode as expected")
-                : String(localized: "Hibernation mode is not the macOS default")
+                : String(localized: "ClamStop did not put the hibernation mode back")
         case .scheduledWake:
             return ok ? String(localized: "No leftover wake-up")
                 : String(localized: "A wake-up planned by ClamStop is left over")
@@ -228,7 +228,7 @@ private struct HealthRow: View {
             }
             return String(localized: "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: \(Self.enableSleepCommand)")
         case .hibernateMode:
-            return String(localized: "If you did not choose this “hibernatemode”, restore it in Terminal: \(hibernateCommand)")
+            return String(localized: "ClamStop changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: \(hibernateCommand)")
         case .scheduledWake:
             return String(localized: "The background service removes it when it starts.")
         case .notifications:
@@ -245,7 +245,8 @@ private struct HealthRow: View {
 
     private static let enableSleepCommand = "sudo pmset -a disablesleep 0"
     private var hibernateCommand: String {
-        let mode = model.healthFacts.system?.defaultHibernateMode ?? HibernateMode.default()
+        let mode = model.healthFacts.status?.hibernateModeToRestore
+            ?? model.healthFacts.system?.defaultHibernateMode ?? HibernateMode.default()
         return "sudo pmset -a hibernatemode \(mode)"
     }
 
