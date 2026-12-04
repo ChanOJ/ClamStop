@@ -96,7 +96,10 @@ public final class PowerController {
     /// ClamStop applies macOS's idle delay itself (`idleCheck`).
     private var idleCheckGeneration = 0
     /// Sleep was asked after the idle delay: do not take `disablesleep` again before it happens.
-    private var idleSleepPending = false
+    /// A sleep ClamStop asked for is on its way: holding `disablesleep` again for agents or apps
+    /// would make `pmset sleepnow` fail (Sleep Now with an agent working, seen 2026-12-04).
+    private var sleepPending = false
+    private var sleepPendingGeneration = 0
     private var idleCheckScheduled = false
     public static let idleCheckInterval: TimeInterval = 60
     /// Warn this many points above the battery floor.
@@ -424,8 +427,22 @@ public final class PowerController {
             keepAwakeReleased = true
             stopKeepingAwake()
         }
+        holdOffUntilSleep()
         releaseSleepPrevention()
         effects.requestSleep(after: 0)
+    }
+
+    /// No `disablesleep` until the sleep ClamStop asks for happens; if it does not within 30 s,
+    /// hold again as before.
+    private func holdOffUntilSleep() {
+        sleepPending = true
+        sleepPendingGeneration += 1
+        let generation = sleepPendingGeneration
+        effects.run(at: effects.now().addingTimeInterval(30)) { [weak self] in
+            guard let self, self.sleepPendingGeneration == generation, self.sleepPending else { return }
+            self.sleepPending = false
+            self.updateSleepPrevention()
+        }
     }
 
     /// "Hibernate Now" from the menu (full edition): save memory to disk and power off now.
@@ -438,6 +455,7 @@ public final class PowerController {
         }
         cancelPendingWake()
         update(phase: .idle, pendingWake: nil)
+        holdOffUntilSleep()
         act(on: .sleep(hibernateAfter: 0, reason: "hibernate now"))
     }
 
@@ -517,7 +535,7 @@ public final class PowerController {
             want = (settings.keepAwakeForAgents && agentsWorking) || appsWorking || session != nil
                 || !(context.externalDisplay && context.onPowerAdapter)
         }
-        if idleSleepPending { want = false }
+        if sleepPending { want = false }
         if want { preventSleep() } else { releaseSleepPrevention() }
         updateIdleCheck()
         updateIdleSleepPrevention()
@@ -559,16 +577,9 @@ public final class PowerController {
         if let delay = effects.systemIdleSleepDelay(), let idle = effects.userIdleTime(), idle >= delay,
            !effects.othersPreventIdleSleep() {
             log("idle for \(Int(idle / 60)) min (macOS sleeps after \(Int(delay / 60)) min): sleeping")
-            idleSleepPending = true
+            holdOffUntilSleep()
             releaseSleepPrevention()
             effects.requestSleep(after: 0)
-            // If the sleep does not happen, hold again later.
-            let generation = idleCheckGeneration
-            effects.run(at: effects.now().addingTimeInterval(30)) { [weak self] in
-                guard let self, self.idleCheckGeneration == generation, self.idleSleepPending else { return }
-                self.idleSleepPending = false
-                self.updateSleepPrevention()
-            }
             return
         }
         scheduleIdleCheck()
@@ -623,7 +634,7 @@ public final class PowerController {
 
     public func systemWillSleep() {
         awake = false
-        idleSleepPending = false
+        sleepPending = false
         idleCheckGeneration += 1
         idleCheckScheduled = false
         sleepGeneration += 1
@@ -671,7 +682,7 @@ public final class PowerController {
     ///   on AC power can also be notified (verified: capabilities 9 = CPU + network).
     public func systemDidWake(fullWake: Bool = true) {
         defer { if fullWake { resumeAfterWake() } }
-        if fullWake { idleSleepPending = false }
+        if fullWake { sleepPending = false }
         if fullWake { awake = true }
         let lidClosed = effects.isLidClosed()
         // The wake can be reported before the lid message, which then finds the lid known open.
