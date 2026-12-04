@@ -508,6 +508,7 @@
 "Hibernate now?" = "立即休眠？";
 "Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment." = "你的 Mac 会将内存存储到磁盘，然后关闭。完成之前屏幕会变黑，Mac 也不会响应，这可能需要一点时间。";
 "Hibernate (%lld)" = "休眠（%lld）";
+"Hibernate (%lld ⏸)" = "休眠（%lld ⏸）";
 /* “合盖” and “连接了显示器” as everywhere else. */
 "Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "规则决定在特定情况下合盖时会发生什么：连接了显示器时、使用电池时或一天中的某些时段。";
 "The first rule that matches applies." = "应用第一条匹配的规则。";

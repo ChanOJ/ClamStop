@@ -129,6 +129,12 @@ extension AppDelegate {
                       state: .busy(["Capture One", "Finder", "HandBrake", "Photos"])),
                 .init(id: "b", name: "Backup", icon: icon, encrypted: true, state: .unmounted),
             ])
+            // `paused`: every disk unmounted, the countdown stopped by a click.
+            if args.contains("paused") {
+                sample.rows.removeFirst()
+                sample.secondsLeft = 6
+                sample.paused = true
+            }
             // The window itself, as shown for real.
             let panel = HibernateConfirm.panel(model: sample)
             panel.setFrameOrigin(NSPoint(x: -4000, y: -4000))

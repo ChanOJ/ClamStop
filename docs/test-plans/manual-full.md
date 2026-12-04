@@ -80,7 +80,8 @@ plugged in" chosen, and some audio playing (Music).
 
 - **External disks and Hibernate Now** (`ExternalDisks`, `HibernateConfirm`, `DiskMount` changed;
   an external disk plugged in). Hibernate Now: the alert lists the disk, unmounted, then counts
-  down; after wake ClamStop has mounted it again and macOS shows no "Disk Not Ejected Properly".
+  down (a click in the window, outside the buttons, pauses it, another resumes it); after wake
+  ClamStop has mounted it again and macOS shows no "Disk Not Ejected Properly".
   Again with a file of the disk open in an app: the app is named, "Hibernate" stays off until it
   quits; Cancel mounts the other disks again at once.
   With an encrypted disk whose password is saved in the keychain: after wake (and after Cancel),

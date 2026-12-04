@@ -130,6 +130,13 @@ Flags: `--preview-settings --hibernate-confirm` (sample disks)
   written under the title.
 - **F-HIB-2** MUST: "Cancel" and a greyed "Hibernate" button without a countdown.
 
+### F-HIP: `hibernate-paused` (Hibernate Now, countdown paused)
+
+Flags: `--preview-settings --hibernate-confirm paused`
+
+- **F-HIP-1** MUST: one row, "Backup" unmounted with its encrypted note; "Cancel" and the default
+  "Hibernate (6 ⏸)" button, not cut.
+
 ### F-UNT: `until` (menu > Stay Awake > Until…)
 
 Flags: `--preview-settings --until`

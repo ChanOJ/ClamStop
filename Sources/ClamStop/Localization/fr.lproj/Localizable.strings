@@ -520,6 +520,7 @@
 "Hibernate now?" = "Mettre en hibernation maintenant ?";
 "Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment." = "Votre Mac enregistre sa mémoire sur le disque, puis s’éteint. L’écran devient noir et le Mac ne répond plus jusqu’à la fin de la mise en hibernation, ce qui peut prendre un moment.";
 "Hibernate (%lld)" = "Hibernation (%lld)";
+"Hibernate (%lld ⏸)" = "Hibernation (%lld ⏸)";
 "Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "Les règles choisissent ce qui se passe quand vous fermez le capot dans une situation donnée : avec un écran branché, sur batterie ou à certaines heures.";
 "The first rule that matches applies." = "La première règle qui correspond s’applique.";
 "Screen lock" = "Verrouillage de l’écran";

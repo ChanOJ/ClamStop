@@ -19,6 +19,8 @@ final class HibernateConfirmModel: ObservableObject {
 
     @Published var rows: [Row]
     @Published var secondsLeft = countdown
+    /// A click in the window, outside its buttons, stops the countdown to read; another goes on.
+    @Published var paused = false
     @Published var showHelp = false
     /// True to hibernate.
     var decide: (Bool) -> Void = { _ in }
@@ -68,7 +70,7 @@ struct HibernateConfirmView: View {
                     .keyboardShortcut(.cancelAction)
                 Button { model.decide(true) } label: {
                     // Smaller rather than cut: the countdown must show (ja).
-                    (model.waiting ? Text("Hibernate") : Text("Hibernate (\(model.secondsLeft))"))
+                    countdownLabel
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                         .frame(maxWidth: .infinity)
@@ -81,6 +83,16 @@ struct HibernateConfirmView: View {
         }
         .padding(16)
         .frame(width: 300, alignment: .leading)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            if !model.waiting { model.paused.toggle() }
+        }
+    }
+
+    private var countdownLabel: Text {
+        if model.waiting { return Text("Hibernate") }
+        // ⏸ (U+23F8): the number stays, so the person sees where it stopped.
+        return model.paused ? Text("Hibernate (\(model.secondsLeft) ⏸)") : Text("Hibernate (\(model.secondsLeft))")
     }
 
     private var explanation: some View {
@@ -203,7 +215,10 @@ enum HibernateConfirm {
                 ticks += 1
                 if model.waiting {
                     model.secondsLeft = HibernateConfirmModel.countdown
+                    model.paused = false
                     if ticks % retryInterval == 0 { disks?.unmount() }
+                } else if model.paused {
+                    return
                 } else if model.secondsLeft > 1 {
                     model.secondsLeft -= 1
                 } else {
