@@ -58,6 +58,9 @@ everything:
 - The daemon keeps its settings, state and journal as JSON files (`FileStore`) in
   `/Library/Application Support/ClamStop`: folder 0700, files 0600, root only (after 1.0.0;
   earlier versions left them readable by every account, fixed at the next daemon start).
+- The unified log can be read by other accounts: a settings change is logged with every value but
+  the watched apps, replaced by their count (`ClamStopSettings.logDescription`, since 1.1.0). The
+  diagnostics report still holds them all.
 - Limits: settings and agent message sizes, `AgentTracker.maxLeases`, only the sender's files count
   as transcript activity, and decoded settings are clamped in their `init(from:)`.
 
