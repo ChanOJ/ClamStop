@@ -39,6 +39,14 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
   from memory or disk alike: read as unknown); `DarkWake` lines come for each dark wake
   (up to 39 in one night here); `Notification` lines say "Display is turned on/off". No line says
   why the Mac shut down.
+- `sysctl kern.sleeptime` (readable by anyone) is the kernel's last sleep, updated at every
+  sleep including the return to sleep after a dark wake: 23:40:00 here for a pmset "Sleep" line
+  at 23:39:57. `kern.waketime` is the last wake, dark ones included.
+- With `disablesleep 1` (ClamStop holding sleep for an agent), macOS sends "will sleep" when the
+  screens turn off, then "did wake" (full) with no sleep: `pmset -g log` has no Sleep or Wake
+  line between them, only display and assertion lines (Intel Mac mini 2018, macOS 15.8.3,
+  2026-12-05, rc.3). `kern.sleeptime` does not move then (deduced from the kernel's behavior
+  above, not yet read on that Mac).
 - `IOPMrootDomain` "IOHibernateState" was 2 after a wake from hibernation (not used: not checked
   after a wake from memory).
 - powerd publishes its settings at the SCDynamicStore key

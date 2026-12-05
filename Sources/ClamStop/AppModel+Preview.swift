@@ -75,6 +75,7 @@ extension AppModel {
             event(99_999, .wake, 18, SleepLog.wakeLidOpen, .lid, fromDisk: false, darkWakes: 4),
             event(99_990, .screenUnlocked, 18),
             event(99_000, .adapterConnected, 18),
+            event(98_030, .hibernateCancelled, 20),
             event(98_000, .diskMounted, 20, names: ["Backup"]),
             event(60_000, .sleepPrevented, 70, names: ["Transmission", "VLC"]),
             event(41_000, .lidClosed, 79),

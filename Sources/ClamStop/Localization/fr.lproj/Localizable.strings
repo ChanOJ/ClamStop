@@ -571,8 +571,6 @@
 "Screens turned on" = "Écrans allumés";
 "External screen connected" = "Écran externe branché";
 "External screen disconnected" = "Écran externe débranché";
-"Screen locked" = "Écran verrouillé";
-"Screen unlocked" = "Écran déverrouillé";
 "Sleep prevented" = "Veille empêchée";
 "after an unexpected shutdown (power cut, crash or forced shutdown)" = "après un arrêt inattendu (coupure de courant, plantage ou arrêt forcé)";
 "after it stopped unexpectedly" = "après un arrêt inattendu";
@@ -584,3 +582,10 @@
 "version %@" = "version %@";
 "What your Mac did: lid, sleep, wake and hibernation, screens, power adapter, disks, startups and shutdowns, and the battery used. Kept for 30 days, on this Mac only." = "Ce qu’a fait votre Mac : capot, veille, réveil et hibernation, écrans, adaptateur secteur, disques, démarrages et extinctions, et la batterie utilisée. Conservé 30 jours, sur ce Mac uniquement.";
 "What your Mac did: lid, sleep and wake, screens, power adapter, and the battery used. Kept for 30 days, on this Mac only." = "Ce qu’a fait votre Mac : capot, veille et réveil, écrans, adaptateur secteur, et la batterie utilisée. Conservé 30 jours, sur ce Mac uniquement.";
+
+/* Sleep journal follow-ups (1.1.0) */
+"Hibernation cancelled" = "Hibernation annulée";
+"Session locked" = "Session verrouillée";
+"Session unlocked" = "Session déverrouillée";
+"What your Mac did: sleep, wake and hibernation, screens, disks, startups and shutdowns. Kept for 30 days, on this Mac only." = "Ce qu’a fait votre Mac : veille, réveil et hibernation, écrans, disques, démarrages et extinctions. Conservé 30 jours, sur ce Mac uniquement.";
+"What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Ce qu’a fait votre Mac : veille et réveil, et écrans. Conservé 30 jours, sur ce Mac uniquement.";

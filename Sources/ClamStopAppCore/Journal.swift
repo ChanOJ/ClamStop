@@ -64,7 +64,8 @@ extension SleepLog {
     }
 
     /// Group events into sleep sessions, newest first. A session ends at a wake with the lid open
-    /// (or the next lid opening); wakes before that count as intermediate wakes.
+    /// or on a Mac without a lid (or the next lid opening); wakes before that count as
+    /// intermediate wakes.
     public static func sessions(from events: [SleepEvent]) -> [SleepSession] {
         var result: [SleepSession] = []
         var current: SleepSession?
@@ -94,7 +95,7 @@ extension SleepLog {
                 current?.hibernated = true
             case .wake:
                 current?.wakes += 1
-                if event.detail == wakeLidOpen { close(at: event) }
+                if event.detail != wakeLidClosed { close(at: event) }
             case .lidOpened:
                 close(at: event)
             default:

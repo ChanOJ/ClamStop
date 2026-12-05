@@ -561,8 +561,6 @@
 "Screens turned on" = "显示器已打开";
 "External screen connected" = "外接显示器已连接";
 "External screen disconnected" = "外接显示器已断开";
-"Screen locked" = "屏幕已锁定";
-"Screen unlocked" = "屏幕已解锁";
 "Sleep prevented" = "睡眠被阻止";
 "after an unexpected shutdown (power cut, crash or forced shutdown)" = "在意外关机之后（断电、崩溃或强制关机）";
 "after it stopped unexpectedly" = "在意外停止之后";
@@ -575,3 +573,10 @@
 "What your Mac did: lid, sleep, wake and hibernation, screens, power adapter, disks, startups and shutdowns, and the battery used. Kept for 30 days, on this Mac only." = "Mac 的活动：合盖与开盖、睡眠、唤醒与休眠、显示器、电源适配器、磁盘、启动与关机，以及所用电量。仅在这台 Mac 上保存 30 天。";
 "What your Mac did: lid, sleep and wake, screens, power adapter, and the battery used. Kept for 30 days, on this Mac only." = "Mac 的活动：合盖与开盖、睡眠与唤醒、显示器、电源适配器，以及所用电量。仅在这台 Mac 上保存 30 天。";
 "woke briefly %lld times" = "短暂唤醒 %lld 次";
+
+/* Sleep journal follow-ups (1.1.0) */
+"Hibernation cancelled" = "已取消休眠";
+"Session locked" = "会话已锁定";
+"Session unlocked" = "会话已解锁";
+"What your Mac did: sleep, wake and hibernation, screens, disks, startups and shutdowns. Kept for 30 days, on this Mac only." = "Mac 的活动：睡眠、唤醒与休眠、显示器、磁盘、启动与关机。仅在这台 Mac 上保存 30 天。";
+"What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Mac 的活动：睡眠与唤醒、显示器。仅在这台 Mac 上保存 30 天。";

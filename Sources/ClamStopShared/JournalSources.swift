@@ -60,6 +60,34 @@ public enum PowerLog {
     }
 }
 
+/// Sleeps macOS announced but did not go through. With sleep turned off (`disablesleep 1`, held
+/// for an agent), macOS still sends "will sleep" when the screens turn off, then "did wake" with
+/// no sleep in between (Intel Mac mini, macOS 15.8.3, 2026-12-05: `pmset -g log` has no Sleep
+/// or Wake line). The kernel's last sleep time (`kern.sleeptime`) tells them apart.
+public enum KernelSleep {
+    /// How long before the "will sleep" message the kernel may date the sleep.
+    static let tolerance: TimeInterval = 60
+
+    /// When the kernel last went to sleep, nil if it cannot be read.
+    public static func last() -> Date? {
+        var time = timeval()
+        var size = MemoryLayout<timeval>.size
+        guard sysctlbyname("kern.sleeptime", &time, &size, nil, 0) == 0, time.tv_sec > 0 else { return nil }
+        return Date(timeIntervalSince1970: TimeInterval(time.tv_sec) + TimeInterval(time.tv_usec) / 1_000_000)
+    }
+
+    /// At a full wake: the index of the sleep event to drop when the kernel did not sleep since
+    /// it was recorded (then the wake is not journaled either). nil when the sleep was real or
+    /// cannot be checked.
+    public static func unslept(in events: [SleepEvent], lastSleep: Date?) -> Int? {
+        guard let lastSleep, let index = events.lastIndex(where: { $0.kind == .sleep }),
+              !events[(index + 1)...].contains(where: { $0.kind == .wake }) else { return nil }
+        let previousWake = events[..<index].last(where: { $0.kind == .wake })?.date ?? .distantPast
+        let since = max(previousWake, events[index].date.addingTimeInterval(-tolerance))
+        return lastSleep > since ? nil : index
+    }
+}
+
 /// Startups and shutdowns, from the boot time and what the previous daemon left
 /// (`JournalState`).
 public enum BootHistory {

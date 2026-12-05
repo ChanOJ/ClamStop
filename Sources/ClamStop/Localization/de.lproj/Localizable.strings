@@ -569,8 +569,6 @@
 "Screens turned on" = "Bildschirme eingeschaltet";
 "External screen connected" = "Externer Bildschirm angeschlossen";
 "External screen disconnected" = "Externer Bildschirm getrennt";
-"Screen locked" = "Bildschirm gesperrt";
-"Screen unlocked" = "Bildschirm entsperrt";
 "Sleep prevented" = "Ruhezustand verhindert";
 "after an unexpected shutdown (power cut, crash or forced shutdown)" = "nach einem unerwarteten Ausschalten (Stromausfall, Absturz oder erzwungenes Ausschalten)";
 "after it stopped unexpectedly" = "nach einem unerwarteten Ende";
@@ -582,3 +580,10 @@
 "version %@" = "Version %@";
 "What your Mac did: lid, sleep, wake and hibernation, screens, power adapter, disks, startups and shutdowns, and the battery used. Kept for 30 days, on this Mac only." = "Was dein Mac getan hat: Deckel, Ruhezustand, Aufwachen und Tiefschlaf, Bildschirme, Netzteil, Datenträger, Starts und Ausschalten sowie die verbrauchte Batterie. 30 Tage lang gespeichert, nur auf diesem Mac.";
 "What your Mac did: lid, sleep and wake, screens, power adapter, and the battery used. Kept for 30 days, on this Mac only." = "Was dein Mac getan hat: Deckel, Ruhezustand und Aufwachen, Bildschirme, Netzteil sowie die verbrauchte Batterie. 30 Tage lang gespeichert, nur auf diesem Mac.";
+
+/* Sleep journal follow-ups (1.1.0) */
+"Hibernation cancelled" = "Tiefschlaf abgebrochen";
+"Session locked" = "Sitzung gesperrt";
+"Session unlocked" = "Sitzung entsperrt";
+"What your Mac did: sleep, wake and hibernation, screens, disks, startups and shutdowns. Kept for 30 days, on this Mac only." = "Was dein Mac getan hat: Ruhezustand, Aufwachen und Tiefschlaf, Bildschirme, Datenträger, Starts und Ausschalten. 30 Tage lang gespeichert, nur auf diesem Mac.";
+"What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Was dein Mac getan hat: Ruhezustand und Aufwachen sowie Bildschirme. 30 Tage lang gespeichert, nur auf diesem Mac.";

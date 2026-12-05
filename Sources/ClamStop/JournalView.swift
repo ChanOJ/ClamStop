@@ -83,13 +83,14 @@ struct JournalView: View {
 
 private struct JournalRow: View {
     static let columnSpacing: CGFloat = 12
-    static let timeWidth: CGFloat = 64
+    static let timeWidth: CGFloat = 84
 
     let entry: JournalEntry
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Self.columnSpacing) {
-            Text(entry.event.date.formatted(date: .omitted, time: .shortened))
+            // Seconds: several events often share a minute.
+            Text(entry.event.date.formatted(date: .omitted, time: .standard))
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .frame(width: Self.timeWidth, alignment: .leading)
@@ -128,9 +129,10 @@ private struct JournalRow: View {
         case .lidOpened: String(localized: "Lid opened")
         case .sleep: String(localized: "Went to sleep")
         case .hibernate: String(localized: "Hibernated")
+        case .hibernateCancelled: String(localized: "Hibernation cancelled")
         case .wake:
-            entry.event.detail == SleepLog.wakeLidOpen ? String(localized: "Woke up")
-                : String(localized: "Woke up with the lid closed")
+            entry.event.detail == SleepLog.wakeLidClosed ? String(localized: "Woke up with the lid closed")
+                : String(localized: "Woke up")
         case .keptAwake:
             entry.event.detail == JournalDetail.cannotStayAwake
                 ? String(localized: "Could not stay awake with the lid closed")
@@ -164,8 +166,8 @@ private struct JournalRow: View {
         case .displaysOn: String(localized: "Screens turned on")
         case .displayConnected: String(localized: "External screen connected")
         case .displayDisconnected: String(localized: "External screen disconnected")
-        case .screenLocked: String(localized: "Screen locked")
-        case .screenUnlocked: String(localized: "Screen unlocked")
+        case .screenLocked: String(localized: "Session locked")
+        case .screenUnlocked: String(localized: "Session unlocked")
         case .sleepPrevented: String(localized: "Sleep prevented")
         }
     }
@@ -174,9 +176,12 @@ private struct JournalRow: View {
         entry.event.thermal.flatMap(ThermalLevel.init(rawValue:))
     }
 
+    /// Lines that say how warm the Mac was: those of sleeping and staying awake, where heat counts.
+    private static let heatKinds: Set<SleepEvent.Kind> = [.sleep, .wake, .hibernate, .keptAwake, .keepAwakeEnded]
+
     /// How warm the Mac was, only when warmer than normal and not already said by the line.
     private var heat: String? {
-        guard entry.event.kind != .thermalChanged,
+        guard Self.heatKinds.contains(entry.event.kind),
               !(entry.event.kind == .keepAwakeEnded && entry.event.detail == KeepAwakeEnd.heat.rawValue) else { return nil }
         switch thermalLevel {
         case .moderate: return String(localized: "Mac warm")

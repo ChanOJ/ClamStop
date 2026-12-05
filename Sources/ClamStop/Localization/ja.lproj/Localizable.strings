@@ -563,8 +563,6 @@
 "Screens turned on" = "ディスプレイがオンになった";
 "External screen connected" = "外部ディスプレイを接続した";
 "External screen disconnected" = "外部ディスプレイを取り外した";
-"Screen locked" = "画面がロックされた";
-"Screen unlocked" = "画面のロックが解除された";
 "Sleep prevented" = "スリープが妨げられた";
 "after an unexpected shutdown (power cut, crash or forced shutdown)" = "予期しないシステム終了の後（停電、クラッシュ、または強制終了）";
 "after it stopped unexpectedly" = "予期せず停止した後";
@@ -577,3 +575,10 @@
 "What your Mac did: lid, sleep, wake and hibernation, screens, power adapter, disks, startups and shutdowns, and the battery used. Kept for 30 days, on this Mac only." = "Macの動作：ふた、スリープ、復帰、ハイバネーション、ディスプレイ、電源アダプタ、ディスク、起動とシステム終了、使用したバッテリー。このMacにのみ30日間保存されます。";
 "What your Mac did: lid, sleep and wake, screens, power adapter, and the battery used. Kept for 30 days, on this Mac only." = "Macの動作：ふた、スリープと復帰、ディスプレイ、電源アダプタ、使用したバッテリー。このMacにのみ30日間保存されます。";
 "woke briefly %lld times" = "%lld回の短い復帰";
+
+/* Sleep journal follow-ups (1.1.0) */
+"Hibernation cancelled" = "ハイバネーションがキャンセルされた";
+"Session locked" = "セッションがロックされた";
+"Session unlocked" = "セッションのロックが解除された";
+"What your Mac did: sleep, wake and hibernation, screens, disks, startups and shutdowns. Kept for 30 days, on this Mac only." = "Macの動作：スリープ、復帰、ハイバネーション、ディスプレイ、ディスク、起動とシステム終了。このMacにのみ30日間保存されます。";
+"What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Macの動作：スリープと復帰、ディスプレイ。このMacにのみ30日間保存されます。";
