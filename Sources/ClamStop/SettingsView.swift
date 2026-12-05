@@ -33,6 +33,12 @@ struct SettingsRootView: View {
         } message: {
             Text("ClamStop restores the default sleep settings, removes its background service and login item, then quits. To finish, move ClamStop from the Applications folder to the Trash.")
         }
+        .alert("ClamStop could not restore the sleep settings", isPresented: $model.confirmUninstallWithoutRestore) {
+            Button("Uninstall Anyway", role: .destructive) { model.uninstall(anyway: true) }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("The background service is not responding: the hibernation mode and sleep may stay as ClamStop set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving ClamStop to the Trash:\n\n\(model.restoreDefaultsCommand)")
+        }
         .sheet(isPresented: $model.confirmAgentHooks) { HooksConfirmView(model: model) }
         .alert(Text(verbatim: Edition.current.appName), isPresented: Binding(
             get: { model.errorMessage != nil },

@@ -587,3 +587,6 @@
 "Session unlocked" = "Sitzung entsperrt";
 "What your Mac did: sleep, wake and hibernation, screens, disks, startups and shutdowns. Kept for 30 days, on this Mac only." = "Was dein Mac getan hat: Ruhezustand, Aufwachen und Tiefschlaf, Bildschirme, Datenträger, Starts und Ausschalten. 30 Tage lang gespeichert, nur auf diesem Mac.";
 "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Was dein Mac getan hat: Ruhezustand und Aufwachen sowie Bildschirme. 30 Tage lang gespeichert, nur auf diesem Mac.";
+"ClamStop could not restore the sleep settings" = "ClamStop konnte die Einstellungen für den Ruhezustand nicht wiederherstellen";
+"Uninstall Anyway" = "Trotzdem deinstallieren";
+"The background service is not responding: the hibernation mode and sleep may stay as ClamStop set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving ClamStop to the Trash:\n\n%@" = "Der Hintergrunddienst antwortet nicht: Tiefschlafmodus und Ruhezustand können so bleiben, wie ClamStop sie eingestellt hat. Wenn du trotzdem deinstallierst, führe den in die Zwischenablage kopierten Befehl im Terminal aus, bevor du ClamStop in den Papierkorb bewegst:\n\n%@";

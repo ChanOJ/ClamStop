@@ -177,6 +177,9 @@ plugged in" chosen, and some audio playing (Music).
 - **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall ClamStop…; the
   assistant checks `hibernatemode` as before the install, no scheduled wake, `disablesleep 0`, hooks
   removed, service gone; then reinstalls.
+  With the service stopped first (`sudo launchctl bootout system/io.github.chanoj.clamstop.daemon`),
+  Uninstall ClamStop… stops on the alert "ClamStop could not restore the sleep settings";
+  Uninstall Anyway copies the `--restore-defaults` command to the clipboard.
 - **Sleep journal sources** (journal changed): with the journal window open after each action,
   check its line: plug and unplug the adapter; lock and unlock the screen; let the screens turn
   off; plug in an external screen; mount, eject and unplug an external disk, then pull one out

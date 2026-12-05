@@ -589,3 +589,6 @@
 "Session unlocked" = "Session déverrouillée";
 "What your Mac did: sleep, wake and hibernation, screens, disks, startups and shutdowns. Kept for 30 days, on this Mac only." = "Ce qu’a fait votre Mac : veille, réveil et hibernation, écrans, disques, démarrages et extinctions. Conservé 30 jours, sur ce Mac uniquement.";
 "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Ce qu’a fait votre Mac : veille et réveil, et écrans. Conservé 30 jours, sur ce Mac uniquement.";
+"ClamStop could not restore the sleep settings" = "ClamStop n’a pas pu rétablir les réglages de veille";
+"Uninstall Anyway" = "Désinstaller quand même";
+"The background service is not responding: the hibernation mode and sleep may stay as ClamStop set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving ClamStop to the Trash:\n\n%@" = "Le service en arrière-plan ne répond pas : le mode d’hibernation et la veille peuvent rester tels que ClamStop les a réglés. Si vous désinstallez quand même, exécutez dans Terminal la commande copiée dans le presse-papiers avant de placer ClamStop dans la Corbeille :\n\n%@";

@@ -90,6 +90,8 @@ final class AppModel: ObservableObject {
     // macro plugin behind @State is missing on recent SDKs, and plain `swift build` must work.
     @Published var confirmUninstall = false
     @Published var confirmReset = false
+    /// Uninstall stopped: the background service did not restore the sleep settings.
+    @Published var confirmUninstallWithoutRestore = false
     @Published var showLidHelp = false
     // Settings tabs, agents, journal (see AppModel+Settings.swift)
     @Published var settingsTab = SettingsTab.initial
@@ -525,12 +527,29 @@ final class AppModel: ObservableObject {
     // MARK: Uninstall
 
     /// Restore the default power settings, remove the daemon and the login item, reveal the app, quit.
-    func uninstall() {
+    /// The command that restores the sleep settings when the service did not (README, Uninstall).
+    var restoreDefaultsCommand: String {
+        "sudo \(Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/ClamStopDaemon").path) --restore-defaults"
+    }
+
+    /// - Parameter anyway: go on even though the sleep settings could not be restored; the
+    ///   command that restores them is then on the clipboard.
+    func uninstall(anyway: Bool = false) {
         Task {
-            screenDimmer.restore()  // before its saved level is removed below
+            var restored = false
             if serviceState == .running {
-                _ = try? await client.restoreDefaults()
+                restored = (try? await client.restoreDefaults()) != nil
             }
+            // Never leave hibernatemode 25 or disablesleep 1 behind without saying so.
+            if !restored, Edition.current.hasBackgroundService {
+                guard anyway else {
+                    confirmUninstallWithoutRestore = true
+                    return
+                }
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(restoreDefaultsCommand, forType: .string)
+            }
+            screenDimmer.restore()  // before its saved level is removed below
             client.invalidate()
             setAgentHooks(installed: false)
             try? await daemonService.unregister()
