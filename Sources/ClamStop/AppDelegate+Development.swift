@@ -157,7 +157,7 @@ extension AppDelegate {
         } else if args.contains("--journal") {
             showJournal()
             // Tall enough for every sample entry: the UI test plans read them all.
-            journalWindow?.setContentSize(NSSize(width: 520, height: 1150))
+            journalWindow?.setContentSize(NSSize(width: 520, height: 1200))
         } else if args.contains("--awake") {
             showAwake()
         } else {

@@ -130,6 +130,8 @@ private struct JournalRow: View {
         case .sleep: String(localized: "Went to sleep")
         case .hibernate: String(localized: "Hibernated")
         case .hibernateCancelled: String(localized: "Hibernation cancelled")
+        case .sleepRequested: String(localized: "Sleep Now requested in ClamStop")
+        case .hibernateRequested: String(localized: "Hibernate Now requested in ClamStop")
         case .wake:
             entry.event.detail == SleepLog.wakeLidClosed ? String(localized: "Woke up with the lid closed")
                 : String(localized: "Woke up")
@@ -197,6 +199,10 @@ private struct JournalRow: View {
         let detail = entry.event.detail ?? ""
         let names = entry.event.names ?? []
         switch entry.event.kind {
+        case .sleep:
+            if let cause = entry.event.sleepCause.flatMap(SleepCause.init), let text = text(cause, app: names.first) {
+                parts.append(text)
+            }
         case .wake:
             if let reason = entry.event.wakeReason.flatMap(WakeReason.init) { parts.append(text(reason)) }
             if let fromDisk = entry.event.fromDisk {
@@ -249,8 +255,23 @@ private struct JournalRow: View {
         case .powerAdapter: String(localized: "power adapter")
         case .network: String(localized: "network")
         case .scheduled: String(localized: "scheduled wake")
-        case .user: String(localized: "user activity")
+        case .user: String(localized: "keyboard, mouse or trackpad")
+        case .powerButton: String(localized: "power button")
+        case .maintenance: String(localized: "maintenance")
         case .other: String(localized: "other reason")
+        }
+    }
+
+    private func text(_ cause: SleepCause, app: String?) -> String? {
+        switch cause {
+        case .appleMenu: String(localized: "Apple menu")
+        case .clamStop: String(localized: "asked by ClamStop")
+        case .app: app.map { String(localized: "asked by \($0)") }
+        case .idle: String(localized: "inactivity")
+        case .lid: String(localized: "lid closed")
+        case .powerButton: String(localized: "power button")
+        case .backToSleep: String(localized: "back to sleep after a maintenance wake")
+        case .other: nil
         }
     }
 

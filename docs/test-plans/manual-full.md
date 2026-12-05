@@ -85,7 +85,10 @@ plugged in" chosen, and some audio playing (Music).
 - **External disks and Hibernate Now** (`ExternalDisks`, `HibernateConfirm`, `DiskMount` changed;
   an external disk plugged in). Hibernate Now: the alert lists the disk, unmounted, then counts
   down (a click in the window, outside the buttons, pauses it, another resumes it); after wake
-  ClamStop has mounted it again and macOS shows no "Disk Not Ejected Properly".
+  ClamStop has mounted it again and macOS shows no "Disk Not Ejected Properly". That alert
+  proves something only after a power cut: without one the disk keeps its power through the
+  hibernation. On a desktop Mac, cut the power once the power light is off (in `hibernatemode`
+  25 it takes more than 20 s: the image is being written), then plug it back and wake it.
   Again with a file of the disk open in an app: the app is named, "Hibernate" stays off until it
   quits; Cancel mounts the other disks again at once.
   With an encrypted disk whose password is saved in the keychain: after wake (and after Cancel),
@@ -200,9 +203,13 @@ Never run there before. Note `pmset -g` first: a desktop's default `hibernatemod
 2. Settings and menu: nothing broken without a lid or a battery; note the options that make no
    sense there.
 3. Stay Awake for 15 minutes, then turn it off; the reminder plays a sound.
-4. Sleep Now (⌃⌘S): the Mac sleeps and wakes with a key; the screen is locked if asked.
-5. Hibernate Now (⇧⌃⌘S): the disk is unmounted, the Mac hibernates and wakes, the disk is back
-   with no alert, `hibernatemode` as before.
+4. Sleep Now (⌃⌘S): the Mac sleeps and wakes with a key; the screen is locked if asked. Wake it
+   with a key: a first mouse click may only start a dark wake (nothing visible), a second one
+   wakes it.
+5. Hibernate Now (⇧⌃⌘S): the disk is unmounted, the Mac hibernates; wait until the power light
+   is off (more than 20 s in mode 25: the image is being written), cut the power, plug it back,
+   wake it: the disk is back with no "Disk Not Ejected Properly" alert (without the power cut
+   that alert proves nothing), `hibernatemode` as before.
 6. One AI agent with its hook, or `--simulate-agent`: no idle sleep while it works.
 7. Sleep journal, never checked on this Mac: the disk lines of step 5, "Mac started up" after a
    restart. Wake from memory or disk: `pmset -g log` says "Wake from Standby" both ways here, so
@@ -211,6 +218,11 @@ Never run there before. Note `pmset -g` first: a desktop's default `hibernatemod
    `ioreg -r -n IOPMrootDomain -l -d1 | grep -E "IOHibernateState|IOPMSystemSleepType|Last Sleep Reason"`
    and the `HibernateStats` and `Wake` lines of `pmset -g log`. If one differs reliably, use it
    in `PowerLog` (or the daemon) so that the journal says it as on the MacBook.
+   Causes: "Went to sleep" says "Apple menu" after Apple menu > Sleep, "Asked by
+   ClamStop" after step 4 (with "Sleep Now requested in ClamStop" just before), "Inactivity"
+   after the idle delay; its time is that of `pmset -g log`'s "Entering Sleep state" line, not of
+   the screens turning off. "Woke up" says "Keyboard, mouse or trackpad" for a key or a click
+   (two clicks: "woke briefly 1 time" too), "Power button" for the power button.
 8. Uninstall ClamStop…: `pmset -g` as noted before the install (not only `hibernatemode 3`), no
    scheduled wake, service gone.
 

@@ -464,7 +464,6 @@
 "scheduled wake" = "geplantes Aufwachen";
 "settings or conditions changed" = "Einstellungen oder Bedingungen geändert";
 "trackpad" = "Trackpad";
-"user activity" = "Aktivität am Mac";
 "work finished" = "Arbeit beendet";
 "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: %@" = "„disablesleep“ ist aktiviert: Dein Mac kann beim Schließen des Deckels nicht in den Ruhezustand wechseln. Wenn kein anderes Programm das braucht, schalte es im Terminal aus: %@";
 
@@ -590,3 +589,16 @@
 "ClamStop could not restore the sleep settings" = "ClamStop konnte die Einstellungen für den Ruhezustand nicht wiederherstellen";
 "Uninstall Anyway" = "Trotzdem deinstallieren";
 "The background service is not responding: the hibernation mode and sleep may stay as ClamStop set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving ClamStop to the Trash:\n\n%@" = "Der Hintergrunddienst antwortet nicht: Tiefschlafmodus und Ruhezustand können so bleiben, wie ClamStop sie eingestellt hat. Wenn du trotzdem deinstallierst, führe den in die Zwischenablage kopierten Befehl im Terminal aus, bevor du ClamStop in den Papierkorb bewegst:\n\n%@";
+
+/* Sleep and wake causes (1.1.0) */
+"Sleep Now requested in ClamStop" = "„Jetzt in den Ruhezustand“ in ClamStop angefordert";
+"Hibernate Now requested in ClamStop" = "„Jetzt in den Tiefschlaf“ in ClamStop angefordert";
+"Apple menu" = "Apple-Menü";
+"asked by ClamStop" = "von ClamStop angefordert";
+"asked by %@" = "von %@ angefordert";
+"inactivity" = "Inaktivität";
+"lid closed" = "Deckel geschlossen";
+"power button" = "Ein-/Ausschalter";
+"back to sleep after a maintenance wake" = "zurück in den Ruhezustand nach einem Aufwachen zur Wartung";
+"keyboard, mouse or trackpad" = "Tastatur, Maus oder Trackpad";
+"maintenance" = "Wartung";

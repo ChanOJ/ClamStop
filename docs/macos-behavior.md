@@ -47,6 +47,27 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
   line between them, only display and assertion lines (Intel Mac mini 2018, macOS 15.8.3,
   2026-12-05, rc.3). `kern.sleeptime` does not move then (deduced from the kernel's behavior
   above, not yet read on that Mac).
+- `pmset -g log` on the Intel Mac mini 2018 (macOS 15.8.3, rc.4, 2026-12-05):
+  - "will sleep" comes when the screens turn off, the "Entering Sleep state" line up to 16 s
+    later (21:22:51 / 21:23:07, 21:06:31 / 21:06:46). The app's "screens did sleep" came 14 s
+    after the "Display is turned off" line once (21:03:19 / 21:03:33).
+  - Sleep causes, in quotes: Apple menu "Software Sleep pid=176" (176 = loginwindow); ClamStop's
+    Sleep Now "Entering DarkWake state due to 'Software Sleep pid=3312'" then "Entering Sleep
+    state" with the same short-lived pid (its `pmset sleepnow`); idle "Idle Sleep"; back to sleep
+    after maintenance "Maintenance Sleep". ⇧⌃⏏ only turns the screens off; a short press of the
+    power button does nothing.
+  - Wake causes, after "due to": "EC.PowerButton/User" (power button),
+    "EC.Bluetooth/UserActivity Assertion" or "EC.Bluetooth/HID Activity" (keyboard, mouse or
+    trackpad, not told apart), "EC.WoL/Network", "EC.RTC/Maintenance" (scheduled wake),
+    "EC.Bluetooth/Maintenance" (maintenance). A first mouse click gives "DarkWake from Standby
+    [CDN] : due to EC.Bluetooth/Maintenance" (nothing visible), a second one "DarkWake to
+    FullWake from Standby [CDNVA] : due to HID Activity"; a key wakes it at once. After a power
+    cut: a boot, no Wake line.
+  - In `hibernatemode` 25 the power light goes off more than 20 s after the sleep (the image is
+    being written).
+- `IOPMrootDomain` "Last Sleep Reason" holds the latest sleep's reason, including the returns to
+  sleep after dark wakes ("Sleep Service Back to Sleep"): not the cause of the sleep a person
+  sees; `pmset -g log` is used instead.
 - `IOPMrootDomain` "IOHibernateState" was 2 after a wake from hibernation (not used: not checked
   after a wake from memory).
 - powerd publishes its settings at the SCDynamicStore key

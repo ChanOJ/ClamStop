@@ -97,6 +97,7 @@ final class DaemonClient {
     }
 
     func sleepNow() async throws -> DaemonStatus {
+        record(.sleepRequested, nil)
         start().sleepNow()
         return snapshot()
     }
@@ -252,7 +253,7 @@ private final class StoreFiles: StateStore {
     private func read<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
         guard let data = try? Data(contentsOf: directory.appendingPathComponent(name)) else { return nil }
         let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
+        decoder.dateDecodingStrategy = SavedDates.decoding
         do {
             return try decoder.decode(type, from: data)
         } catch {
@@ -263,7 +264,7 @@ private final class StoreFiles: StateStore {
 
     private func write<T: Encodable>(_ value: T, _ name: String) {
         let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
+        encoder.dateEncodingStrategy = SavedDates.encoding
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try encoder.encode(value).write(to: directory.appendingPathComponent(name), options: .atomic)

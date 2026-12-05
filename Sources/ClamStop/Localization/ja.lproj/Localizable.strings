@@ -454,7 +454,6 @@
 "scheduled wake" = "予約された起動";
 "settings or conditions changed" = "設定または条件の変更";
 "trackpad" = "トラックパッド";
-"user activity" = "Macの操作";
 "work finished" = "作業完了";
 "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: %@" = "“disablesleep”がオンのため、ふたを閉じてもMacはスリープできません。ほかのツールで必要でなければ、ターミナルでオフにしてください: %@";
 
@@ -585,3 +584,16 @@
 "ClamStop could not restore the sleep settings" = "ClamStopはスリープ設定を元に戻せませんでした";
 "Uninstall Anyway" = "このままアンインストール";
 "The background service is not responding: the hibernation mode and sleep may stay as ClamStop set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving ClamStop to the Trash:\n\n%@" = "バックグラウンドサービスが応答していません。ハイバネーションモードとスリープはClamStopが設定したままになる可能性があります。このままアンインストールする場合は、ClamStopをゴミ箱に入れる前に、クリップボードにコピーされたコマンドをターミナルで実行してください:\n\n%@";
+
+/* Sleep and wake causes (1.1.0) */
+"Sleep Now requested in ClamStop" = "ClamStopで「今すぐスリープ」を要求した";
+"Hibernate Now requested in ClamStop" = "ClamStopで「今すぐハイバネーション」を要求した";
+"Apple menu" = "Appleメニュー";
+"asked by ClamStop" = "ClamStopによる要求";
+"asked by %@" = "%@による要求";
+"inactivity" = "一定時間操作なし";
+"lid closed" = "ふたを閉じた";
+"power button" = "電源ボタン";
+"back to sleep after a maintenance wake" = "メンテナンス後に再スリープ";
+"keyboard, mouse or trackpad" = "キーボード、マウス、またはトラックパッド";
+"maintenance" = "メンテナンス";

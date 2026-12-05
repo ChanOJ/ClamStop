@@ -29,6 +29,7 @@ every language are in `AGENTS.md` ("Localization").
 | On power adapter | Sur secteur | |
 | Mount / unmount a disk | Monter / démonter (Utilitaire de disque) | Éjecter (removes the disk) |
 | Session locked (journal, the user's choice over "screen") | Session verrouillée / déverrouillée | Écran verrouillé |
+| Journal causes | menu Pomme, inactivité, retour en veille, bouton d’alimentation, clavier, souris ou trackpad, maintenance | |
 | Login Items & Extensions | Ouverture et extensions | Éléments de démarrage |
 | Working now / Idle / Finishing | En activité / En attente / Se termine | Au travail, travaille |
 | Not running | À l'arrêt | Non ouverte |
@@ -48,6 +49,7 @@ every language are in `AGENTS.md` ("Localization").
 | Disk | Datenträger | Festplatte |
 | Mount / unmount a disk | Aktivieren / Deaktivieren (Festplattendienstprogramm) | Mounten |
 | Session locked (journal) | Sitzung gesperrt / entsperrt | Bildschirm gesperrt |
+| Journal causes | Apple-Menü, Inaktivität, Ein-/Ausschalter, Tastatur, Maus oder Trackpad, Wartung | |
 | Save | Sichern | |
 | Do what macOS does | Wie macOS | Wie macOS verfahren |
 | Open at Login | Bei der Anmeldung öffnen | Bei Anmeldung öffnen |
@@ -68,6 +70,7 @@ every language are in `AGENTS.md` ("Localization").
 | Sleep journal | Registro de reposo | diario |
 | Mount / unmount a disk | Montar / desmontar | Expulsar (removes the disk) |
 | Session locked (journal) | Sesión bloqueada / desbloqueada | Pantalla bloqueada |
+| Journal causes | menú Apple, inactividad, botón de encendido, teclado, ratón o trackpad, mantenimiento | |
 | Working now / Idle / Finishing | En actividad / Sin actividad / Terminando | En reposo (means asleep) |
 | Not running | No se ejecuta | No está abierta |
 | Keyboard shortcuts | Funciones rápidas de teclado | Atajos de teclado |
@@ -93,6 +96,7 @@ every language are in `AGENTS.md` ("Localization").
 | Journal events | plain past た form (ふたを閉じた) | |
 | Mount / unmount a disk | マウント / マウント解除 | |
 | Session locked (journal) | セッションがロックされた / ロックが解除された | 画面がロックされた |
+| Journal causes | Appleメニュー, 一定時間操作なし, 電源ボタン, キーボード、マウス、またはトラックパッド, メンテナンス | |
 | Punctuation | full-width ？ and （ ）; quotes “ ” | 「 」 mixed with “ ” |
 
 ## Simplified Chinese (你)
@@ -106,6 +110,7 @@ every language are in `AGENTS.md` ("Localization").
 | External display | 外接显示器 | 外部显示器 |
 | Mount / unmount a disk | 装载 / 卸载 | 挂载 |
 | Session locked (journal) | 会话已锁定 / 已解锁 | 屏幕已锁定 |
+| Journal causes | 苹果菜单, 闲置, 电源按钮, 键盘、鼠标或触控板, 维护 | |
 | Lid closed | 合盖 | 合上机盖 |
 | Clamshell mode | 合盖模式 | |
 | Days (weekdays) | 星期 | 日期 (calendar dates) |

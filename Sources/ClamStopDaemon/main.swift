@@ -30,6 +30,8 @@ final class DaemonService {
     private var appQuitting: pid_t = 0
     /// A `sleepPrevented` event was written for the current idle stretch.
     private var sleepPreventedNoted = false
+    /// A `pmset -g log` read is planned (`readPowerLog`).
+    private var powerLogReadPending = false
     /// The code this process was started from (`DaemonTakeover`).
     private let launchIdentity = SelfUpdate.identity(of: SelfUpdate.executablePath)
     private var restarting = false
@@ -154,7 +156,7 @@ final class DaemonService {
         controller.conditionsChanged(trigger: "display changed")
     }
 
-    func record(_ kind: SleepEvent.Kind, _ detail: String?, names: [String]? = nil) {
+    func record(_ kind: SleepEvent.Kind, _ detail: String?, names: [String]? = nil, at date: Date = Date()) {
         if kind == .wake, let index = KernelSleep.unslept(in: sleepLog, lastSleep: KernelSleep.last()) {
             // "Will sleep" then "did wake" without a sleep: neither goes in the journal.
             Log.info("journal: no sleep since \(sleepLog[index].date), sleep and wake left out")
@@ -166,13 +168,13 @@ final class DaemonService {
         // A Mac without a lid: nothing to say about it.
         let portable = kind != .wake || HibernateMode.isPortable
         let reason = kind == .wake ? power.wakeReason : nil
-        let event = SleepEvent(date: Date(), kind: kind, batteryPercent: battery.percent,
+        let event = SleepEvent(date: date, kind: kind, batteryPercent: battery.percent,
                                onPowerAdapter: battery.onPowerAdapter, detail: portable ? detail : nil,
                                wakeReason: portable || reason != .lid ? reason?.rawValue : nil,
                                thermal: ThermalLevel.current.rawValue, names: names)
         sleepLog = SleepLog.appending(event, to: sleepLog)
         store.saveSleepLog(sleepLog)
-        if kind == .wake { readPowerLog(for: event.date) }
+        if kind == .wake || kind == .displaysOn { readPowerLog() }
     }
 
     /// An event that happened earlier (startup, shutdown): no battery or heat of now.
@@ -234,7 +236,10 @@ final class DaemonService {
             return
         }
         let names = event.names.map { $0.prefix(8).map { String($0.prefix(200)) } }
-        record(event.kind, nil, names: names)
+        // When the app saw it, if plausible: its message may come late.
+        let now = Date()
+        let date = event.date.flatMap { $0 > now.addingTimeInterval(-600) && $0 <= now ? $0 : nil } ?? now
+        record(event.kind, nil, names: names, at: date)
     }
 
     func powerSourceChanged() {
@@ -279,22 +284,28 @@ final class DaemonService {
         record(.sleepPrevented, nil, names: apps)
     }
 
-    /// Shortly after a full wake: resumed from disk or memory, and the dark wakes, from
-    /// `pmset -g log` (read away from the main queue: about a second of CPU).
-    private func readPowerLog(for wake: Date, attempt: Int = 1) {
-        guard let sleep = sleepLog.last(where: { $0.kind == .sleep && $0.date < wake })?.date else { return }
+    /// Shortly after a full wake or the screens turning on: from `pmset -g log`, the real dates
+    /// of sleeps and screens, the sleep causes, resumed from disk or memory, the dark wakes and
+    /// the wake cause (read away from the main queue: about a second of CPU).
+    private func readPowerLog(attempt: Int = 1) {
+        guard attempt > 1 || !powerLogReadPending else { return }
+        powerLogReadPending = true
+        let since = Date().addingTimeInterval(-3 * 3600)
         DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 15) {
             let (status, output) = SystemPower.pmset(["-g", "log"])
-            let found = status == 0 ? PowerLog.wake(after: sleep, in: output) : nil
+            let lines = status == 0 ? PowerLog.lines(output, from: since.addingTimeInterval(-600)) : []
             DispatchQueue.main.async {
-                guard let found else {
-                    if attempt < 3 { self.readPowerLog(for: wake, attempt: attempt + 1) }
-                    return
+                let pids = Set(self.power.sleepNowPIDs + [getpid()])
+                let complete = PowerLogAnnotation.apply(to: &self.sleepLog, lines: lines, since: since,
+                                                        hasLid: HibernateMode.isPortable) {
+                    SleepCause.from($0, clamStopPIDs: pids, processPath: SystemPower.processPath)
                 }
-                guard let index = self.sleepLog.lastIndex(where: { $0.kind == .wake && $0.date == wake }) else { return }
-                self.sleepLog[index].fromDisk = found.fromDisk
-                self.sleepLog[index].darkWakes = found.darkWakes
                 self.store.saveSleepLog(self.sleepLog)
+                if !complete, attempt < 3 {
+                    self.readPowerLog(attempt: attempt + 1)
+                } else {
+                    self.powerLogReadPending = false
+                }
             }
         }
     }
