@@ -456,7 +456,6 @@
 "scheduled wake" = "计划唤醒";
 "settings or conditions changed" = "设置或条件已更改";
 "trackpad" = "触控板";
-"user activity" = "用户操作";
 "work finished" = "任务完成";
 "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: %@" = "“disablesleep”已打开：合盖无法让你的 Mac 睡眠。如果没有其他工具需要它，请在终端中关闭：%@";
 
@@ -583,3 +582,16 @@
 "ClamStop could not restore the sleep settings" = "ClamStop 未能恢复睡眠设置";
 "Uninstall Anyway" = "仍然卸载";
 "The background service is not responding: the hibernation mode and sleep may stay as ClamStop set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving ClamStop to the Trash:\n\n%@" = "后台服务没有响应：休眠模式和睡眠可能保持 ClamStop 设置的状态。如果仍然卸载，请在将 ClamStop 移到废纸篓之前，在终端中运行已拷贝到剪贴板的命令：\n\n%@";
+
+/* Sleep and wake causes (1.1.0) */
+"Sleep Now requested in ClamStop" = "已在 ClamStop 中请求“立即睡眠”";
+"Hibernate Now requested in ClamStop" = "已在 ClamStop 中请求“立即休眠”";
+"Apple menu" = "苹果菜单";
+"asked by ClamStop" = "由 ClamStop 请求";
+"asked by %@" = "由 %@ 请求";
+"inactivity" = "闲置";
+"lid closed" = "已合盖";
+"power button" = "电源按钮";
+"back to sleep after a maintenance wake" = "维护唤醒后重新睡眠";
+"keyboard, mouse or trackpad" = "键盘、鼠标或触控板";
+"maintenance" = "维护";

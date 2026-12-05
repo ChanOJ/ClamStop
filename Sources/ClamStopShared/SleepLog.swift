@@ -52,6 +52,9 @@ public struct SleepEvent: Codable, Equatable, Sendable {
         case sleepPrevented
         /// "Hibernate Now" cancelled in its confirmation (seen by the app).
         case hibernateCancelled
+        /// "Sleep Now" or "Hibernate Now" asked of ClamStop (menu or shortcut).
+        case sleepRequested
+        case hibernateRequested
     }
 
     /// What the app may add to the daemon's journal.
@@ -77,6 +80,9 @@ public struct SleepEvent: Codable, Equatable, Sendable {
     public var fromDisk: Bool?
     /// For a full wake: dark wakes since the Mac went to sleep (`pmset -g log`).
     public var darkWakes: Int?
+    /// For a sleep: why macOS went to sleep (a `SleepCause`, from `pmset -g log` after the wake;
+    /// for another app, `names` holds it).
+    public var sleepCause: String?
 
     public init(date: Date, kind: Kind, batteryPercent: Int? = nil, onPowerAdapter: Bool? = nil, detail: String? = nil,
                 wakeReason: String? = nil, thermal: String? = nil, names: [String]? = nil) {
@@ -139,10 +145,54 @@ extension SleepEvent {
 public struct AppJournalEvent: Codable, Equatable, Sendable {
     public var kind: SleepEvent.Kind
     public var names: [String]?
+    /// When the app saw it: its message can reach the daemon later.
+    public var date: Date?
 
-    public init(kind: SleepEvent.Kind, names: [String]? = nil) {
+    public init(kind: SleepEvent.Kind, names: [String]? = nil, date: Date? = nil) {
         self.kind = kind
         self.names = names
+        self.date = date
+    }
+}
+
+/// Why macOS went to sleep, from the first "Sleep" line of `pmset -g log` after "will sleep"
+/// ("Entering Sleep state due to 'Idle Sleep'", "… 'Software Sleep pid=176'").
+public enum SleepCause: String, Sendable, CaseIterable {
+    /// The Apple menu (loginwindow asked).
+    case appleMenu
+    /// ClamStop asked (Sleep Now, the lid, hibernation).
+    case clamStop
+    /// Another app asked (names: the app).
+    case app
+    case idle
+    case lid
+    case powerButton
+    /// Back to sleep after a maintenance or notification wake.
+    case backToSleep
+    case other
+
+    /// - Parameters:
+    ///   - reason: the text between the quotes.
+    ///   - clamStopPIDs: the processes ClamStop started to sleep (`pmset sleepnow`) and its own.
+    ///   - processPath: the path of a running process.
+    /// - Returns: the cause, and the app's name for `.app`.
+    public static func from(_ reason: String, clamStopPIDs: Set<Int32>,
+                            processPath: (Int32) -> String?) -> (SleepCause, String?) {
+        let lower = reason.lowercased()
+        if lower.hasPrefix("software sleep") {
+            guard let pid = reason.split(separator: "=").last.flatMap({ Int32($0.trimmingCharacters(in: .whitespaces)) })
+            else { return (.other, nil) }
+            if clamStopPIDs.contains(pid) { return (.clamStop, nil) }
+            guard let path = processPath(pid) else { return (.other, nil) }
+            if path.hasSuffix("/loginwindow") { return (.appleMenu, nil) }
+            if let name = ProcessNames.appName(path: path) { return (.app, name) }
+            return (.other, nil)
+        }
+        if lower.contains("idle") { return (.idle, nil) }
+        if lower.contains("clamshell") { return (.lid, nil) }
+        if lower.contains("power button") || lower.contains("powerbutton") { return (.powerButton, nil) }
+        if lower.contains("back to sleep") || lower.contains("maintenance") { return (.backToSleep, nil) }
+        return (.other, nil)
     }
 }
 
@@ -155,28 +205,49 @@ public enum WakeReason: String, Sendable, CaseIterable {
     case powerAdapter
     case network
     case scheduled
+    /// Keyboard, mouse or trackpad ("UserActivity", "HID Activity": macOS does not say which).
     case user
+    case powerButton
+    /// A maintenance wake that became a full one without a reason of its own.
+    case maintenance
     case other
 
+    /// Seen on an Intel Mac mini (`pmset -g log`, 2026-12-05): "EC.PowerButton/User",
+    /// "EC.Bluetooth/UserActivity Assertion", "HID Activity", "EC.WoL/Network", "EC.RTC/Maintenance",
+    /// "EC.Bluetooth/Maintenance", "EC.LidOpen/Lid Open".
     public init(reason: String, type: String = "") {
         let words = Set(reason.split { $0 == " " || $0 == "/" }.map(String.init))
-        if words.contains("lid") {
+        let all = "\(reason) \(type)".lowercased()
+        if words.contains("lid") || all.contains("lidopen") {
             self = .lid
+        } else if all.contains("powerbutton") {
+            self = .powerButton
         } else if reason.contains("keyboard") {
             self = .keyboard
         } else if reason.contains("multi-touch") || reason.contains("trackpad") {
             self = .trackpad
         } else if words.contains("acattach") || words.contains("acdetach") {
             self = .powerAdapter
-        } else if words.contains("wifibt") || reason.contains("ARPT") {
+        } else if words.contains("wifibt") || reason.contains("ARPT") || all.contains("ec.wol") || type == "Network" {
             self = .network
-        } else if words.contains("rtc") {
+        } else if words.contains("rtc") || all.contains("ec.rtc") {
             self = .scheduled
         } else if [reason, type].contains(where: { $0.contains("UserActivity") || $0.contains("HID") }) {
             self = .user
+        } else if all.contains("maintenance") {
+            self = .maintenance
         } else {
             self = .other
         }
+    }
+
+    /// From the "due to" text of a `pmset -g log` wake line ("EC.Bluetooth/HID Activity").
+    public init(pmsetCause: String) {
+        guard let slash = pmsetCause.lastIndex(of: "/") else {
+            self.init(reason: pmsetCause)
+            return
+        }
+        self.init(reason: String(pmsetCause[..<slash]), type: String(pmsetCause[pmsetCause.index(after: slash)...]))
     }
 }
 
@@ -224,6 +295,35 @@ public enum SleepLog {
 
     public static func appending(_ event: SleepEvent, to events: [SleepEvent]) -> [SleepEvent] {
         let oldest = event.date.addingTimeInterval(-retention)
-        return Array((events.filter { $0.date >= oldest } + [event]).suffix(capacity))
+        return Array(sorted(events.filter { $0.date >= oldest } + [event]).suffix(capacity))
+    }
+
+    /// By date, to the millisecond; events of the same time keep the order they were recorded in.
+    public static func sorted(_ events: [SleepEvent]) -> [SleepEvent] {
+        events.enumerated().sorted { ($0.element.date, $0.offset) < ($1.element.date, $1.offset) }.map(\.element)
+    }
+}
+
+/// Dates of the saved files: ISO 8601 in UTC with milliseconds, so that events of the same second
+/// keep their order. Files written before 1.1.0 have whole seconds: both are read.
+public enum SavedDates {
+    private static func formatter(fractions: Bool) -> ISO8601DateFormatter {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = fractions ? [.withInternetDateTime, .withFractionalSeconds] : [.withInternetDateTime]
+        return formatter
+    }
+
+    public static let encoding = JSONEncoder.DateEncodingStrategy.custom { date, encoder in
+        var container = encoder.singleValueContainer()
+        try container.encode(formatter(fractions: true).string(from: date))
+    }
+
+    public static let decoding = JSONDecoder.DateDecodingStrategy.custom { decoder in
+        let container = try decoder.singleValueContainer()
+        let text = try container.decode(String.self)
+        guard let date = formatter(fractions: true).date(from: text) ?? formatter(fractions: false).date(from: text) else {
+            throw DecodingError.dataCorruptedError(in: container, debugDescription: "not an ISO 8601 date: \(text)")
+        }
+        return date
     }
 }

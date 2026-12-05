@@ -23,29 +23,147 @@ private func date(_ text: String) -> Date {
     return formatter.date(from: text)!
 }
 
+private func lines(_ log: String) -> [PowerLog.Line] { PowerLog.lines(log, from: .distantPast) }
+
+/// Lines of the Intel Mac mini 2018, macOS 15.8.3 (2026-12-05, rc.4 test), shortened.
+private let macMiniLog = """
+    2026-12-05 21:22:40 +0100 Notification        \tDisplay is turned off
+    2026-12-05 21:23:07 +0100 Sleep               \tEntering Sleep state due to 'Idle Sleep':TCPKeepAlive=active Using AC 28 secs
+    2026-12-05 21:25:35 +0100 DarkWake            \tDarkWake from Standby [CDN] : due to EC.Bluetooth/Maintenance Using AC 7 secs
+    2026-12-05 21:25:42 +0100 Wake                \tDarkWake to FullWake from Standby [CDNVA] : due to HID Activity Using AC
+    2026-12-05 21:25:43 +0100 Notification        \tDisplay is turned on
+    """
+
 @Suite struct PowerLogTests {
     @Test func wakeFromMemory() {
         // ClamStop hears of the sleep a few seconds before macOS logs it.
-        let wake = PowerLog.wake(after: date("2026-12-04 12:19:55 +0100"), in: powerLog)
-        #expect(wake == PowerLog.Wake(fromDisk: false, darkWakes: 0))
+        let wake = PowerLog.wake(after: date("2026-12-04 12:19:55 +0100"), in: lines(powerLog))
+        #expect(wake == PowerLog.Wake(fromDisk: false, darkWakes: 0, cause: "RTP.keyboard/UserActivity Assertion"))
     }
 
     @Test func wakeFromDiskAfterDarkWakes() {
-        let wake = PowerLog.wake(after: date("2026-12-04 12:30:58 +0100"), in: powerLog)
-        #expect(wake == PowerLog.Wake(fromDisk: true, darkWakes: 2))
+        let wake = PowerLog.wake(after: date("2026-12-04 12:30:58 +0100"), in: lines(powerLog))
+        #expect(wake?.fromDisk == true)
+        #expect(wake?.darkWakes == 2)
     }
 
     @Test func intelStandbyIsUnknown() {
         // The Mac mini 2018 logs "Standby" for a wake from memory and from disk alike.
         let log = "2026-12-04 08:00:00 +0100 Wake                \tWake from Standby [CDNVA] : due to EC.LidOpen/Lid Open"
-        let wake = PowerLog.wake(after: date("2026-12-04 07:00:00 +0100"), in: log)
+        let wake = PowerLog.wake(after: date("2026-12-04 07:00:00 +0100"), in: lines(log))
         #expect(wake != nil)
         #expect(wake?.fromDisk == nil)
     }
 
+    @Test func mouseClickDarkWakeThenFullWake() {
+        let wake = PowerLog.wake(after: date("2026-12-05 21:22:51 +0100"), in: lines(macMiniLog))
+        #expect(wake == PowerLog.Wake(fromDisk: nil, darkWakes: 1, cause: "HID Activity"))
+        #expect(WakeReason(pmsetCause: "HID Activity") == .user)
+    }
+
     @Test func wakeNotLoggedYet() {
-        #expect(PowerLog.wake(after: date("2026-12-04 16:00:00 +0100"), in: powerLog) == nil)
-        #expect(PowerLog.wake(after: Date(), in: "") == nil)
+        #expect(PowerLog.wake(after: date("2026-12-04 16:00:00 +0100"), in: lines(powerLog)) == nil)
+        #expect(PowerLog.wake(after: Date(), in: []) == nil)
+    }
+
+    @Test func sleepDateAndCause() {
+        // "Will sleep" when the screens turned off, the sleep 16 s later.
+        let sleep = PowerLog.sleep(after: date("2026-12-05 21:22:51 +0100"), in: lines(macMiniLog))
+        #expect(sleep == PowerLog.Sleep(date: date("2026-12-05 21:23:07 +0100"), cause: "Idle Sleep"))
+    }
+
+    @Test func clamStopSleepEntersDarkWakeFirst() {
+        let log = """
+            2026-12-05 21:06:40 +0100 Sleep               \tEntering DarkWake state due to 'Software Sleep pid=3312': Using AC
+            2026-12-05 21:06:46 +0100 Sleep               \tEntering Sleep state due to 'Software Sleep pid=3312': Using AC
+            """
+        let sleep = PowerLog.sleep(after: date("2026-12-05 21:06:31 +0100"), in: lines(log))
+        #expect(sleep == PowerLog.Sleep(date: date("2026-12-05 21:06:46 +0100"), cause: "Software Sleep pid=3312"))
+    }
+
+    @Test func screenLines() {
+        let all = lines(macMiniLog)
+        #expect(PowerLog.display(on: false, near: date("2026-12-05 21:22:51 +0100"), in: all) == date("2026-12-05 21:22:40 +0100"))
+        #expect(PowerLog.display(on: true, near: date("2026-12-05 21:30:00 +0100"), in: all) == nil)
+    }
+}
+
+@Suite struct CauseTests {
+    @Test func wakeCausesOfTheMacMini() {
+        #expect(WakeReason(pmsetCause: "EC.PowerButton/User") == .powerButton)
+        #expect(WakeReason(pmsetCause: "EC.Bluetooth/UserActivity Assertion") == .user)
+        #expect(WakeReason(pmsetCause: "EC.Bluetooth/HID Activity") == .user)
+        #expect(WakeReason(pmsetCause: "EC.WoL/Network") == .network)
+        #expect(WakeReason(pmsetCause: "EC.RTC/Maintenance") == .scheduled)
+        #expect(WakeReason(pmsetCause: "EC.Bluetooth/Maintenance") == .maintenance)
+        #expect(WakeReason(pmsetCause: "EC.LidOpen/Lid Open") == .lid)
+        #expect(WakeReason(pmsetCause: "Notification") == .other)
+    }
+
+    @Test func wakeCausesOfTheMacBook() {
+        #expect(WakeReason(pmsetCause: "lid IOPortFeatureLDCM.measurement/UserActivity Assertion") == .lid)
+        #expect(WakeReason(pmsetCause: "RTP.keyboard/UserActivity Assertion") == .keyboard)
+        #expect(WakeReason(pmsetCause: "NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance") == .scheduled)
+    }
+
+    @Test func sleepCauses() {
+        let paths: [Int32: String] = [176: "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+                                      500: "/Applications/Amphetamine.app/Contents/MacOS/Amphetamine"]
+        func cause(_ text: String) -> (SleepCause, String?) {
+            SleepCause.from(text, clamStopPIDs: [3312]) { paths[$0] }
+        }
+        #expect(cause("Software Sleep pid=176") == (.appleMenu, nil))
+        #expect(cause("Software Sleep pid=3312") == (.clamStop, nil))
+        #expect(cause("Software Sleep pid=500") == (.app, "Amphetamine"))
+        #expect(cause("Software Sleep pid=9999") == (.other, nil))
+        #expect(cause("Idle Sleep") == (.idle, nil))
+        #expect(cause("Clamshell Sleep") == (.lid, nil))
+        #expect(cause("Maintenance Sleep") == (.backToSleep, nil))
+        #expect(cause("Sleep Service Back to Sleep") == (.backToSleep, nil))
+    }
+}
+
+@Suite struct PowerLogAnnotationTests {
+    @Test func datesSleepsAndScreensAndSorts() {
+        var events = [
+            SleepEvent(date: date("2026-12-05 21:22:39 +0100"), kind: .wake, detail: nil),
+            SleepEvent(date: date("2026-12-05 21:22:51 +0100"), kind: .displaysOff),
+            SleepEvent(date: date("2026-12-05 21:22:51 +0100").addingTimeInterval(0.2), kind: .sleep),
+            SleepEvent(date: date("2026-12-05 21:22:55 +0100"), kind: .screenLocked),
+            SleepEvent(date: date("2026-12-05 21:25:42 +0100"), kind: .wake, wakeReason: WakeReason.maintenance.rawValue),
+            SleepEvent(date: date("2026-12-05 21:25:42 +0100").addingTimeInterval(0.5), kind: .displaysOn),
+        ]
+        events[0].darkWakes = 0  // already read
+        let complete = PowerLogAnnotation.apply(to: &events, lines: lines(macMiniLog), since: .distantPast) {
+            SleepCause.from($0, clamStopPIDs: []) { _ in nil }
+        }
+        #expect(complete)
+        #expect(events.map(\.kind) == [.wake, .displaysOff, .screenLocked, .sleep, .wake, .displaysOn])
+        #expect(events[1].date == date("2026-12-05 21:22:40 +0100"))
+        #expect(events[3].date == date("2026-12-05 21:23:07 +0100"))
+        #expect(events[3].sleepCause == SleepCause.idle.rawValue)
+        #expect(events[4].wakeReason == WakeReason.user.rawValue)
+        #expect(events[4].darkWakes == 1)
+        // Within 2 s of the log: the recorded time, more precise, stays.
+        #expect(events[5].date == date("2026-12-05 21:25:42 +0100").addingTimeInterval(0.5))
+    }
+
+    @Test func wakeNotInTheLogYet() {
+        var events = [SleepEvent(date: date("2026-12-05 22:00:00 +0100"), kind: .sleep),
+                      SleepEvent(date: date("2026-12-05 23:00:00 +0100"), kind: .wake)]
+        #expect(!PowerLogAnnotation.apply(to: &events, lines: lines(macMiniLog), since: .distantPast) { _ in (.other, nil) })
+    }
+
+    @Test func millisecondsAreSavedAndOldFilesRead() throws {
+        let event = SleepEvent(date: Date(timeIntervalSince1970: 1_796_500_000.123), kind: .sleep)
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = SavedDates.encoding
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = SavedDates.decoding
+        let back = try decoder.decode(SleepEvent.self, from: encoder.encode(event))
+        #expect(abs(back.date.timeIntervalSince(event.date)) < 0.001)
+        let old = try decoder.decode(SleepEvent.self, from: Data(#"{"date":"2026-12-05T20:00:00Z","kind":"sleep"}"#.utf8))
+        #expect(old.date == date("2026-12-05 21:00:00 +0100"))
     }
 }
 
@@ -198,7 +316,7 @@ private func date(_ text: String) -> Date {
     @Test func info() {
         for kind in [SleepEvent.Kind.lidClosed, .sleep, .wake, .hibernate, .displayConnected, .diskMounted,
                      .diskUnmounted, .adapterDisconnected, .screenLocked, .appLaunched, .shutdown,
-                     .hibernateCancelled] {
+                     .hibernateCancelled, .sleepRequested, .hibernateRequested] {
             #expect(severity(kind) == .info, "\(kind)")
         }
         #expect(severity(.startup) == .info)

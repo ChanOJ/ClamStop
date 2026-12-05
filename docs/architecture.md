@@ -225,8 +225,11 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   (`HibernateMode.isPortable`) wakes carry no lid detail and no "lid" reason, and any wake ends
   the sleep session. Wake reasons come from `IOPMrootDomain` "Wake Reason" / "Wake Type" (`WakeReason`,
   matched on strings seen on this Mac); entries written by earlier versions have no reason.
-  Dates are stored in UTC (ISO 8601), shown in local time; the diagnostics report writes local
-  time with its offset. At most 5 000 events, 30 days.
+  Dates are stored in UTC (ISO 8601 with milliseconds, `SavedDates`; older files with whole
+  seconds are read too), shown in local time with seconds; the diagnostics report writes local
+  time with its offset. The journal is kept sorted by date (`SleepLog.sorted`, stable: events of
+  the same millisecond keep the order they were recorded in; the user's request, 2026-12-05).
+  At most 5 000 events, 30 days.
 - Since 1.1.0 (`SleepEvent.Kind`, pure logic in `JournalSources.swift`), only what macOS reports
   reliably without the unified log (`log show` is refused on a standard account):
   - startup and shutdown (`BootHistory`): `kern.boottime` at the daemon's start, compared with
@@ -234,11 +237,27 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
     SIGTERM and the update takeover save the stop). A new boot without a saved stop is an
     unexpected shutdown (power cut, crash, forced shutdown); the same boot without one is a
     crash of the daemon. Shutdown and restart cannot be told apart.
-  - resumed from disk or memory, and dark wakes: `pmset -g log` (no administrator needed), read
-    15 s after each full wake (up to 3 tries, about 1 s of CPU, off the main queue): the first
-    "Wake from …" line after the sleep ("Hibernate" = disk; "Standby", logged by an Intel Mac mini
-    for both, = unknown) and the `DarkWake` lines
-    before it (`PowerLog`). The wake's line shows a count, not one line per dark wake.
+  - `pmset -g log` (no administrator needed), read 15 s after each full wake and each "screens
+    turned on" (one read at a time, up to 3 tries while a wake is missing, about 1 s of CPU, off
+    the main queue), for the events of the last 3 hours (`PowerLogAnnotation`):
+    - the real date of a sleep: its "Entering Sleep state" line, up to 16 s after "will sleep"
+      (sent when the screens turn off), and its cause from the first sleep line's quotes
+      (`SleepCause`): "Idle Sleep", "Clamshell Sleep", "Maintenance Sleep" / "… Back to Sleep",
+      "Software Sleep pid=N": ClamStop when N is one of its `pmset sleepnow` processes
+      (`SystemPower.sleepNowPIDs`) or the daemon, the Apple menu when N is `loginwindow`, else
+      the app of that process if it still runs;
+    - for a full wake: the first "Wake from …" or "DarkWake to FullWake from …" line ("Hibernate"
+      = disk; "Standby", logged by an Intel Mac mini for both, = unknown), the `DarkWake` lines
+      before it (a count, not one line each), and its "due to" text, which replaces the IOKit
+      reason unless it says nothing: a mouse click on the Mac mini first makes a dark wake
+      ("EC.Bluetooth/Maintenance", what IOKit still says), a second click the full wake
+      ("HID Activity"). Keyboard, mouse and trackpad cannot be told apart there;
+    - screens off and on: the nearest "Display is turned off/on" line within 30 s (the app's
+      notification came 14 s late once).
+    A date within 2 s of the log's is kept (the log has whole seconds). ClamStop Lite cannot run
+    `pmset`: its sleeps keep the "will sleep" time and have no cause.
+  - "Sleep Now requested in ClamStop" / "Hibernate Now requested in ClamStop": the XPC
+    `sleepNow` / `hibernateNow` (menu or shortcut; Lite: its own `sleepNow`).
   - power adapter plugged in or unplugged: `kIOPSNotifyPowerSource`, only when the state changes.
   - `hibernatemode` changed by others: the SCDynamicStore key
     `State:/IOKit/PowerManagement/CurrentSettings` ("Hibernate Mode"); the values ClamStop sets
@@ -256,8 +275,9 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
     turns every screen off together), external screens connected or disconnected with their
     name (`NSScreen.localizedName`, compared 5 s after a change), session locked and unlocked
     (`com.apple.screenIsLocked` / `screenIsUnlocked`; "Session", the user's wording,
-    2026-12-05), and "Hibernate Now" cancelled in its confirmation. Nothing while the app is not
-    running.
+    2026-12-05), and "Hibernate Now" cancelled in its confirmation. Each carries the time the app
+    saw it (`AppJournalEvent.date`, used when within the last 10 minutes). Nothing while the app
+    is not running.
   - ClamStop Lite records the app's events, the adapter, its starts and quits itself; no boot,
     disk, `hibernatemode`, dark wake or sleep-prevented events.
 - "Mac warm", "hot" or "very hot" follow only sleep, wake, hibernation and staying-awake lines,

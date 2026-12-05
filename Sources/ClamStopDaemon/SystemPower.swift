@@ -23,6 +23,8 @@ final class SystemPower: PowerEffects {
     var externalDisplay = false
     /// Called with each `hibernatemode` ClamStop sets, before setting it (journal).
     var onSetHibernateMode: (Int) -> Void = { _ in }
+    /// The last `pmset sleepnow` processes: `pmset -g log` names them as the sleep's cause.
+    private(set) var sleepNowPIDs: [Int32] = []
 
     func now() -> Date { Date() }
 
@@ -59,7 +61,9 @@ final class SystemPower: PowerEffects {
                 Log.error("SleepDisabled is set (pmset disablesleep 1): the Mac will not sleep")
             }
             // Verified on Apple Silicon: sleeps in clamshell mode despite "prevent sleep" assertions.
-            let (status, output) = Self.pmset(["sleepnow"])
+            let (status, output) = Self.pmset(["sleepnow"]) { pid in
+                self.sleepNowPIDs = Array((self.sleepNowPIDs + [pid]).suffix(10))
+            }
             Log.info("pmset sleepnow exit=\(status) \(output.trimmingCharacters(in: .whitespacesAndNewlines))")
         }
     }
@@ -305,7 +309,7 @@ final class SystemPower: PowerEffects {
     }
 
     @discardableResult
-    static func pmset(_ arguments: [String]) -> (Int32, String) {
+    static func pmset(_ arguments: [String], started: (Int32) -> Void = { _ in }) -> (Int32, String) {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/pmset")
         process.arguments = arguments
@@ -317,6 +321,7 @@ final class SystemPower: PowerEffects {
         } catch {
             return (-1, "\(error)")
         }
+        started(process.processIdentifier)
         let data = pipe.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
         return (process.terminationStatus, String(decoding: data, as: UTF8.self))

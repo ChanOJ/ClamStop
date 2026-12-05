@@ -38,6 +38,8 @@ extension SleepLog {
 
     /// The events by day, newest first, each sleep summed up on the line that ended it.
     public static func journal(from events: [SleepEvent], calendar: Calendar = .autoupdatingCurrent) -> [JournalDay] {
+        // Earlier daemons appended without sorting (a shutdown is written at the next start).
+        let events = sorted(events)
         var entries = events.enumerated().map { JournalEntry(id: $0.offset, event: $0.element, asleep: nil) }
         for session in sessions(from: events) {
             guard let end = session.end,

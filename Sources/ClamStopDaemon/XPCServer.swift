@@ -159,11 +159,17 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, ClamStopDaemonXPC {
     }
 
     func sleepNow(reply: @escaping (Data) -> Void) {
-        control(reply: reply) { self.service.controller.sleepNow() }
+        control(reply: reply) {
+            self.service.record(.sleepRequested, nil)
+            self.service.controller.sleepNow()
+        }
     }
 
     func hibernateNow(reply: @escaping (Data) -> Void) {
-        control(reply: reply) { self.service.controller.hibernateNow() }
+        control(reply: reply) {
+            self.service.record(.hibernateRequested, nil)
+            self.service.controller.hibernateNow()
+        }
     }
 
     func startSession(seconds: Double, reply: @escaping (Data) -> Void) {

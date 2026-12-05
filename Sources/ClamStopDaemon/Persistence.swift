@@ -75,7 +75,7 @@ final class FileStore: StateStore {
         guard let data = try? Data(contentsOf: url) else { return nil }
         do {
             let decoder = JSONDecoder()
-            decoder.dateDecodingStrategy = .iso8601
+            decoder.dateDecodingStrategy = SavedDates.decoding
             return try decoder.decode(type, from: data)
         } catch {
             Log.error("cannot decode \(url.path): \(error)")
@@ -88,7 +88,7 @@ final class FileStore: StateStore {
         do {
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-            encoder.dateEncodingStrategy = .iso8601
+            encoder.dateEncodingStrategy = SavedDates.encoding
             makeDirectory()
             try encoder.encode(value).write(to: url, options: .atomic)
             chmod(url.path, Self.fileMode)

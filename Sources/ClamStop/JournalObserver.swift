@@ -19,12 +19,12 @@ final class JournalObserver {
 
     func start() {
         let workspace = NSWorkspace.shared.notificationCenter
-        observe(workspace, NSWorkspace.screensDidSleepNotification) { $0.send(AppJournalEvent(kind: .displaysOff)) }
-        observe(workspace, NSWorkspace.screensDidWakeNotification) { $0.send(AppJournalEvent(kind: .displaysOn)) }
+        observe(workspace, NSWorkspace.screensDidSleepNotification) { $0.send(AppJournalEvent(kind: .displaysOff, date: Date())) }
+        observe(workspace, NSWorkspace.screensDidWakeNotification) { $0.send(AppJournalEvent(kind: .displaysOn, date: Date())) }
         let distributed = DistributedNotificationCenter.default()
-        observe(distributed, Notification.Name("com.apple.screenIsLocked")) { $0.send(AppJournalEvent(kind: .screenLocked)) }
+        observe(distributed, Notification.Name("com.apple.screenIsLocked")) { $0.send(AppJournalEvent(kind: .screenLocked, date: Date())) }
         observe(distributed, Notification.Name("com.apple.screenIsUnlocked")) {
-            $0.send(AppJournalEvent(kind: .screenUnlocked))
+            $0.send(AppJournalEvent(kind: .screenUnlocked, date: Date()))
         }
         observe(.default, NSApplication.didChangeScreenParametersNotification) { $0.screensChanged() }
     }

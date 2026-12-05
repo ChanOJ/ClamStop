@@ -220,8 +220,10 @@ Flags: `--preview-settings --journal`
 - **F-JRN-3** MUST: "Mac started up", "ClamStop updated" with "Version …", "Power adapter plugged
   in", "Hibernation cancelled", "Disk mounted" and "Disk removed without being ejected" with
   "Backup", "Sleep prevented" with "Kept awake by Transmission and VLC", "Session locked",
-  "Session unlocked", "Screens turned off", "Screens turned on", "External screen connected" with "DELL S2719DM". Every entry is
-  visible without scrolling.
+  "Session unlocked", "Screens turned off", "Screens turned on", "External screen connected" with
+  "DELL S2719DM", "Sleep Now requested in ClamStop", "Went to sleep" with "Asked by ClamStop" and
+  with "Lid closed", "Woke up" with "Keyboard, mouse or trackpad". Times have seconds. Every entry
+  is visible without scrolling.
 - **F-JRN-4** MUST: ⚠️ before "Stopped staying awake", "Mac hot" and "Sleep prevented"; 🛑 before
   "Disk removed without being ejected"; no sign on the other entries.
 

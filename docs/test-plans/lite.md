@@ -158,7 +158,7 @@ Flags: `--preview-settings --journal`
 - **L-JRN-3** MUST: an entry "Could not stay awake with the lid closed" with "Needs an external
   screen and the power adapter" (what Lite writes when a closed Mac is put to sleep by macOS).
 - **L-JRN-4** MUST: "ClamStop opened", "Power adapter plugged in", "Session locked", "Session
-  unlocked", "Screens turned off", "Screens turned on"; MUST NOT: "Mac started up", "Disk …",
+  unlocked", "Screens turned off", "Screens turned on", "Sleep Now requested in ClamStop"; MUST NOT: "Mac started up", "Disk …",
   "Sleep prevented", "resumed from disk".
 - **L-JRN-5** MUST: ⚠️ before "Could not stay awake with the lid closed"; no sign on the other
   entries.
