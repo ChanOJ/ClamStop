@@ -54,3 +54,36 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 - Codex hooks module (needs the ChatGPT app); Vibe and Kiro: Esc, app renamed, Remove Hooks,
   subagent; caller checks for fast user switching; Open at login and language after a restart.
 - No native reading of the German, Spanish, Japanese and Chinese texts.
+
+## After Lite's approval
+
+ClamStop Lite 1.0.0 (build 81) was submitted on 2026-11-30 with manual release; its review status
+was still "Waiting for Review" on 2026-12-06 (a request to App Review support is open; do not cancel
+the submission, it would go back to the end of the queue). Check App Store Connect before acting. Steps once approved: "After approval" in
+[docs/app-store-edition.md](docs/app-store-edition.md). Publishing the site for the App Store link
+also publishes what `main` describes: check what is released first.
+
+## AI agents (monthly check, [docs/routines/](docs/routines/))
+
+- State after 2026-12-01: Codex, Mistral Vibe and Kiro CLI merged; Qoder CLI dropped by the owner.
+  Open, proposed only: Grok Build (`grok`, `~/.grok/hooks/*.json`, rename "Cursor" in the UI);
+  OpenCode V2 plugin (turn event names not documented). Vibe 3.2.0 changed no hook file or event.
+- Each new client: the owner approves its design, then tests it for real on a free plan, guided
+  one step at a time, before any code.
+
+## Feature votes (GitHub Discussions "Ideas")
+
+Announcement 41; 42 A3, 43 B6, 44 C6, 45 C8, 46 D3, 47 D5, 48 F3, 49 I1 (Sleep Now and Hibernate
+Now shortcuts ship; a Stay Awake shortcut or custom keys are still asked), 50 I2, 51 I3, 52 I4, 53
+J4 (six languages ship; other languages asked), 144 end Stay Awake on Low Power Mode, 145 end Stay
+Awake on fast user switching, 146 pre-release updates channel. Other spec items not built: partial
+A2, A4, C1, C7 (OpenCode); low priority A6, A7, C9, D4, F4, G1, H6 ([docs/functional-spec.md](docs/functional-spec.md)).
+Pinning the announcement is manual; not confirmed done.
+
+## Other
+
+- PrivacyInfo.xcprivacy: left as is (file timestamps are read only by the daemon, absent from
+  Lite); revisit only if Apple flags it (ITMS-91053).
+- Not confirmed by a test: the short webmail message in Gmail; sleep on a very hot Mac; a sleep
+  report after a real 4 h sleep or a hibernation; the screen lock that must not happen with an
+  external screen.

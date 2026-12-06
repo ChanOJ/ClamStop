@@ -24,12 +24,42 @@ Two editions: ClamStop (Developer ID, root daemon) and ClamStop Lite (Mac App St
 Read the section of a feature in `docs/architecture.md` before changing it, and update it (and any
 verified fact in `docs/macos-behavior.md`) in the same pull request.
 
+## Map (what to change where)
+
+- `Sources/ClamStop`: menu bar app, entry `Main.swift` / `ClamStopApp.swift`; UI, `AppModel*` (all
+  view state), `DaemonClient`, `Store/` (Lite edition), `Localization/<lang>.lproj`.
+- `Sources/ClamStopAppCore`: app-only logic (hooks, health check, reports, journal); tested.
+- `Sources/ClamStopShared`: what the daemon links (XPC protocol, identifiers, settings, power
+  logic, `SleepPolicy`); any change here changes the daemon.
+- `Sources/ClamStopDaemon`: root LaunchDaemon (`XPCServer`, `PowerController`, `SelfUpdate`).
+- `Tests/ClamStopTests`: run with `scripts/test.sh`. `scripts/`: build, package, CI helpers.
+- `site/`: website, sources in `site/src` (`build.py`). `docs/`: design, tests, releases.
+- `TODO.md`: open work, by version; update it when something is done or found.
+
+Before changing, read:
+
+- XPC, `CallerPolicy`, daemon files: `docs/architecture.md` "XPC and who may call".
+- Sleep, hibernation, heat decisions: `docs/architecture.md` "Decisions" and
+  `docs/macos-behavior.md`.
+- Agent hooks (any agent): `docs/architecture.md` "AI agents" (hook formats were read from each
+  agent's documentation and real payloads).
+- Sleep journal and report: `docs/architecture.md` "Sleep journal and report".
+- Updates, daemon takeover: `docs/updates.md`. Signing, releases: `docs/signing.md`.
+- Lite edition (`#if APPSTORE`): `docs/app-store-edition.md`.
+- Strings, translations: `docs/localization.md`. Public texts: `docs/brand.md`.
+
 ## Texts that must stay in step
 
 - Public text (README, code comments, UI strings) uses neutral, inclusive wording.
 - `docs/brand.md` is the source of every public text about ClamStop (website, README, app,
   App Store, GitHub, Homebrew tap, mach73.eu, directories): read it before writing one, and change
   it first when the message changes. Surfaces not aligned yet are noted at its top.
+- Never reuse the retired claim "Since macOS 26 Tahoe, there is no longer a setting": say that
+  macOS keeps a MacBook awake on the power adapter with an external display, and that System
+  Settings has no option to turn this off. Keep the power adapter condition in any such claim.
+- Public text does not promote the audio pause option (seen as a fix for unwanted behavior).
+- Website style: that of mach73.eu with ClamStop's colors; straight apostrophe `'` everywhere,
+  never the curly one; no pause button on the rotating titles. Check the mobile width first.
 - `README.md` opens with the lead and the summary of `docs/brand.md`; the ⓘ help popover
   (`LidHelpView` in `Sources/ClamStop/SettingsView.swift`) opens with its lid explanation.
 - The About tagline (`WelcomeView.swift`, full and Lite variants, every language) is also the lead
@@ -87,6 +117,11 @@ Any change in `ClamStopShared` changes the daemon.
   (README "Updating an unsigned build"). The app registers a silent service again by itself
   (`ServiceWait`). Every such install needs the user's approval again, so batch daemon changes.
 
+A signed (Developer ID) app cannot be overwritten from the agent's shell: macOS App Management
+refuses `ditto` ("Operation not permitted", the app stays intact; never ask to grant it). Quit
+ClamStop, `open` the DMG, ask the user to drag ClamStop to Applications > Replace, then
+`open /Applications/ClamStop.app --args --reinstall-service` (v0.1.0 to rc.1 needed no switch).
+
 Check with `launchctl print system/io.github.chanoj.clamstop.daemon` and the log
 (`/usr/bin/log show --predicate 'subsystem == "io.github.chanoj.clamstop"'`; the app's `service`
 lines are `notice`, kept; `info` lines disappear within minutes). Do not run `sfltool dumpbtm`
@@ -99,7 +134,8 @@ ClamStop wake (`pmset -g`, `pmset -g sched`). Quitting the app to install ends a
 `main` takes pull requests only, with the check "Build, test, package" required (ruleset without
 bypass); changes that cannot affect the app skip it (reported as skipped, which passes). Which
 check runs when, and the GitHub settings: `docs/testing.md`. Squash merge only; auto-merge is
-allowed (since 2026-12-01). Desktop sessions never poll or watch CI:
+allowed (since 2026-12-01). Agent sessions never poll or watch CI (a stuck macOS runner is
+handled by the global `ci-unstick.sh` rule):
 
 - "Pousse": push, open the pull request, give its link; no auto-merge.
 - "Pousse et merge": also `gh pr merge <n> --auto --squash`, read its status once, and once it is
@@ -212,5 +248,13 @@ Everything is free (no Pro tier, no license). Keep in mind when changing them:
 - Process anchor of an agent: the nearest ancestor recognized as it (`ProcessTable.agentKind`),
   never the outermost.
 - Reports name apps, never power assertions (they can hold titles or file names).
+- Features are put to a vote in GitHub Discussions "Ideas" (announcement 41; index in
+  `TODO.md`). Before picking the next feature, look at the votes. When one ships, edit its
+  discussion rather than close it, or propose closing it with a short comment; publishing or
+  closing is public: show the text and wait for the user's OK. Texts: no date promised, no
+  competing app named, English.
+- Real-Mac tests: run every check yourself (unit tests, snapshots, `--dump-accessibility`,
+  simulated hook events, daemon log) and give the user only what needs their eyes, ears or the
+  lid. Machines and quirks: `docs/testing.md` "Test machines".
 - Sleep on heat from "very hot" only (user's choice, 2026-11-28).
 - A crossed-out menu bar icon means a service problem only (user's choice, 2026-11-29).
