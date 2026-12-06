@@ -51,7 +51,19 @@ Seen on 2026-12-01 (Homebrew 7.0.18, macOS 27.2, ClamStop 1.0.0 from the public 
 - The app is not reopened. Opened by hand, it finds the service silent, registers it again after
   20 s (`ServiceWait`) and gets a new daemon about 2 s later, with no approval asked and the
   settings kept.
-- Not seen: `brew upgrade`, `brew uninstall`, the agent hooks suspended and put back.
+- Not seen: `brew uninstall`.
+
+Seen on 2026-12-06 (macOS 27.2.1, tap bumped from 1.0.0 to 1.1.0, ClamStop 1.1.0 already installed by
+hand while Homebrew still recorded 1.0.0):
+
+- `brew upgrade --cask clamstop` does nothing ("no newer app version was detected"): the cask has
+  `auto_updates`, so Homebrew leaves an app that is already at the cask's version (Sparkle updates
+  it). Expected.
+- `brew reinstall --cask clamstop` (1.1.0) asks for the administrator password, removes the
+  service, quits the app and suspends the agent hooks; the reinstalled app is not reopened.
+  Opened by hand, it puts the hooks back and registers the service again on its own (new daemon,
+  no approval asked); health check all OK. The "prevented from modifying apps" notice appears
+  again (here for the Claude app, whose terminal ran Homebrew); the app is intact.
 
 ## Requirements
 
