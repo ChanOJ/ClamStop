@@ -58,7 +58,8 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 ## After Lite's approval
 
 ClamStop Lite 1.0.0 (build 81) was submitted on 2026-11-30 with manual release; its review status
-is not checked here (ask or open App Store Connect). Steps once approved: "After approval" in
+was still "Waiting for Review" on 2026-12-06 (a request to App Review support is open; do not cancel
+the submission, it would go back to the end of the queue). Check App Store Connect before acting. Steps once approved: "After approval" in
 [docs/app-store-edition.md](docs/app-store-edition.md). Publishing the site for the App Store link
 also publishes what `main` describes: check what is released first.
 
