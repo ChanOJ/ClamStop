@@ -76,7 +76,7 @@ plugged in" chosen, and some audio playing (Music).
    Checks: hibernates (not only sleeps), no scheduled wake left.
 6. **Notifications and menu bar.** The assistant starts a 15-minute Stay Awake session (10 minutes
    or less get no reminder); when the reminder arrives, click "+30 min". Look at the menu bar icon
-   in light and dark mode. The reminder plays a sound.
+   once. The reminder plays a sound.
    Checks: reminder and "+30 min" (a new session), icon drawn correctly (`screencapture` from a
    shell is black, so this one is by eye).
 

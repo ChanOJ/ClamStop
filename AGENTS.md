@@ -120,7 +120,8 @@ Start the next branch from `origin/main`.
 - `ci.yml` and local builds without `SIGN_IDENTITY` are ad-hoc signed.
 - Releases: `v0.1.0` (2026-11-28), candidates `v1.0.0-rc.1` to `rc.5`, then `v1.0.0` (2026-11-30;
   CodeQL full: no alert); `v1.0.1-rc.1` (2026-12-01) and `rc.2` (2026-12-02), its changes ship in
-  1.1.0; `v1.1.0-rc.1` and `rc.2` (2026-12-03). The tags list the later ones (`git tag -l`).
+  1.1.0; `v1.1.0-rc.1` to `rc.5` (2026-12-03 to 2026-12-06), then `v1.1.0` (2026-12-06). The
+  tags list the later ones (`git tag -l`).
   Verified 2026-11-30: a Sparkle update v0.1.0 -> v1.0.0 from the menu (v0.1.0's daemon has no
   takeover: restart after it). Candidates are tested with `docs/test-plans/` before the final tag.
 - Before the tag: check the site's texts against the app, `scripts/build-app.sh`,
