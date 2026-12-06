@@ -101,3 +101,18 @@ CodeQL is not a required check.
 - `github-pages` environment: `main` only.
 - Auto-merge allowed (since 2026-12-01): a pull request set to merge itself waits for the
   required check.
+
+## Test machines
+
+- The author's MacBook Pro (Apple silicon, macOS 27) reaches its external display only through a
+  Dell WD19S dock. macOS 27 has a known bug there: the external display flickers for about 2
+  minutes when it turns on, so display observations through the dock are unreliable (is the
+  display lit during the hibernation wake? "Display is turned on" shows for about 2 s with
+  `capabilities=9`, a dark wake). Settling it needs a test with the display plugged directly into
+  the Mac over HDMI, which may still be blurred by the same bug.
+- A Mac mini (Intel 2018, macOS 15.8.3, `hibernatemode` 25 by the owner's choice, standard
+  non-admin account: `log show` is refused) covers desktop Macs and Intel. Its external
+  disk "Photos CS" is the owner's: ask before any disk test. Apple menu Sleep stays greyed for
+  about 2 minutes after an agent turn (`SleepDisabled`); a display-off test needs about 11 minutes
+  untouched; a mouse wake after a Bluetooth DarkWake needs a second click (wake with a key).
+- Light and dark mode do not change the menu bar on macOS 27: check the icon by eye once.

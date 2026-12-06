@@ -29,5 +29,6 @@ tmp/
 *.pkg
 spike/probe
 
-# Personal Claude Code settings
+# Personal harness settings and agent worktrees
 .claude/settings.local.json
+.claude/worktrees/
