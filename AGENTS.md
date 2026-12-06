@@ -18,6 +18,7 @@ Two editions: ClamStop (Developer ID, root daemon) and ClamStop Lite (Mac App St
 | Mac App Store edition | `docs/app-store-edition.md`, `docs/app-store-metadata.md` |
 | Translations glossary | `docs/localization.md` |
 | Product spec (spec IDs such as C1) | `docs/functional-spec.md` |
+| Prompts of scheduled agent tasks (monthly AI agent check) | `docs/routines/` |
 | Website | `site/src/README.md` |
 
 Read the section of a feature in `docs/architecture.md` before changing it, and update it (and any
