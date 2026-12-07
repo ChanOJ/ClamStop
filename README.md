@@ -279,7 +279,7 @@ written `~`. Sleep Steward sends nothing by itself: you read the report and send
    means there is nothing left.
 
    ```bash
-   defaults delete io.github.chanoj.sleep-steward
+   defaults delete io.github.chanoj.sleepsteward
    ```
 
 Installed with Homebrew: after step 2, run this instead of steps 3 and 4.
@@ -301,7 +301,7 @@ sudo /Applications/SleepSteward.app/Contents/MacOS/ClamStopDaemon --restore-defa
 1. Stop the background service. An error saying it cannot be found means it is already gone.
 
    ```bash
-   sudo launchctl bootout system/io.github.chanoj.sleep-steward.daemon
+   sudo launchctl bootout system/io.github.chanoj.sleepsteward.daemon
    ```
 
 2. Only if `pmset -g` shows `hibernatemode 25` and you did not choose it, restore a MacBook's
@@ -433,7 +433,7 @@ To check the service from Terminal (`state = running`; `last exit code = 78: EX_
 macOS refused the new build, start again at step 1):
 
 ```bash
-launchctl print system/io.github.chanoj.sleep-steward.daemon | grep -E "state|last exit"
+launchctl print system/io.github.chanoj.sleepsteward.daemon | grep -E "state|last exit"
 ```
 
 Builds signed with a Developer ID keep the same signature from one version to the next and do

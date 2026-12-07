@@ -116,7 +116,7 @@ executable, the preferences and the web addresses keep "Sleep Steward".
 ## Bundle identifier
 
 **`io.github.chanoj.clamstop.appstore`**, distinct from the full edition's
-`io.github.chanoj.sleep-steward` (the default of the build script). Separate preferences, login item and
+`io.github.chanoj.sleepsteward` (the default of the build script). Separate preferences, login item and
 signature; both can be installed and tested; Sparkle can never touch the Store copy. It cannot be
 changed after the first upload.
 

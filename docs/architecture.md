@@ -295,7 +295,7 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   once). Try it with a 2-minute minimum, then delete the key:
 
   ```bash
-  defaults write io.github.chanoj.sleep-steward sleepReportMinimumMinutes -int 2
+  defaults write io.github.chanoj.sleepsteward sleepReportMinimumMinutes -int 2
   ```
 
 ### What keeps my Mac awake (spec H2)

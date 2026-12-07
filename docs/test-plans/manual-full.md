@@ -21,7 +21,7 @@ pmset -g log | grep -E "Entering Sleep|Wake from|DarkWake" | tail -4
 ```
 
 ```bash
-/usr/bin/log show --last 10m --predicate 'subsystem == "io.github.chanoj.sleep-steward"' --style compact
+/usr/bin/log show --last 10m --predicate 'subsystem == "io.github.chanoj.sleepsteward"' --style compact
 ```
 
 ```bash
@@ -38,7 +38,7 @@ the person's settings back.
 ## A. The assistant alone (no hands)
 
 - Signed build: `spctl -a -vv` says "Notarized Developer ID"; `codesign --verify --strict --deep`.
-- `launchctl print system/io.github.chanoj.sleep-steward.daemon`: running; the log has the app
+- `launchctl print system/io.github.chanoj.sleepsteward.daemon`: running; the log has the app
   connected and the daemon's version equal to the app's.
 - Diagnostics report (`--export-diagnostics`, installed copy): every health line OK or explained.
 - Agent hooks: the hook command is in the settings file of each installed agent
@@ -180,7 +180,7 @@ plugged in" chosen, and some audio playing (Music).
 - **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall Sleep Steward…; the
   assistant checks `hibernatemode` as before the install, no scheduled wake, `disablesleep 0`, hooks
   removed, service gone; then reinstalls.
-  With the service stopped first (`sudo launchctl bootout system/io.github.chanoj.sleep-steward.daemon`),
+  With the service stopped first (`sudo launchctl bootout system/io.github.chanoj.sleepsteward.daemon`),
   Uninstall Sleep Steward… stops on the alert "Sleep Steward could not restore the sleep settings";
   Uninstall Anyway copies the `--restore-defaults` command to the clipboard.
 - **Sleep journal sources** (journal changed): with the journal window open after each action,

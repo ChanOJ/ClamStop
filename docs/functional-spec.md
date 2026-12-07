@@ -259,7 +259,7 @@ runs. Quitting while a session or lid hold is active asks once and restores norm
 - Every root-level change goes through the daemon, which persists what it changed and restores it.
 - Network: update check (Sparkle, signed appcast) only; listed in the
   privacy page and the README.
-- Logs in the unified log (subsystem `io.github.chanoj.sleep-steward`); journal kept locally, 30 days.
+- Logs in the unified log (subsystem `io.github.chanoj.sleepsteward`); journal kept locally, 30 days.
 - Tests: pure decision logic (lid action, rules, guards, sessions) in the shared target with fake
   clock and effects; real-Mac verification for each new system interaction.
 

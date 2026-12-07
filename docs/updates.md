@@ -132,7 +132,7 @@ lost, generate a new pair and ship the new public key in a release signed with t
 
 `scripts/make-appcast.sh` accepts `DOWNLOAD_URL` and `APPCAST_ANY_SIGNATURE=1` for local tests.
 The end-to-end test of 2026-11-26 built 0.9.0 and 0.9.1 with a test bundle id
-(`io.github.chanoj.sleep-steward.updatetest`, no daemon plist, so the installed Sleep Steward is never
+(`io.github.chanoj.sleepsteward.updatetest`, no daemon plist, so the installed Sleep Steward is never
 touched), a throwaway key (`swift scripts/sparkle-key.swift generate`), a temporary self-signed
 code signing certificate (stable requirement, like Developer ID), and a local feed served on
 `http://127.0.0.1:<port>` (`SPARKLE_FEED_URL`). 0.9.0 found 0.9.1, checked the EdDSA signature
