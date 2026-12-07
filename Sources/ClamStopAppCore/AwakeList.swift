@@ -1,5 +1,5 @@
 // "What keeps my Mac awake?" (spec H2): macOS's power assertions, one line per app, and
-// ClamStop's own reasons in words. Pure logic: the app reads the assertions and the processes.
+// Sleep Steward's own reasons in words. Pure logic: the app reads the assertions and the processes.
 
 import ClamStopShared
 import Foundation
@@ -73,26 +73,26 @@ public struct AwakeList: Equatable, Sendable {
         }
     }
 
-    /// Why ClamStop itself holds sleep off.
-    public enum ClamStopReason: Equatable, Sendable {
+    /// Why Sleep Steward itself holds sleep off.
+    public enum SleepStewardReason: Equatable, Sendable {
         case session(since: Date, until: Date?)
         case agents(names: [String], since: Date)
         case apps(names: [String])
         case rule
     }
 
-    public var clamStop: [ClamStopReason]
+    public var sleepSteward: [SleepStewardReason]
     public var apps: [Holder]
     public var system: [Holder]
-    /// `pmset disablesleep 1` that the service does not report as ClamStop's own (unknown while it
+    /// `pmset disablesleep 1` that the service does not report as Sleep Steward's own (unknown while it
     /// does not answer).
     public var sleepDisabledElsewhere: Bool
 
-    public var isEmpty: Bool { clamStop.isEmpty && apps.isEmpty && system.isEmpty && !sleepDisabledElsewhere }
+    public var isEmpty: Bool { sleepSteward.isEmpty && apps.isEmpty && system.isEmpty && !sleepDisabledElsewhere }
 
-    public init(clamStop: [ClamStopReason] = [], apps: [Holder] = [], system: [Holder] = [],
+    public init(sleepSteward: [SleepStewardReason] = [], apps: [Holder] = [], system: [Holder] = [],
                 sleepDisabledElsewhere: Bool = false) {
-        self.clamStop = clamStop
+        self.sleepSteward = sleepSteward
         self.apps = apps
         self.system = system
         self.sleepDisabledElsewhere = sleepDisabledElsewhere
@@ -103,8 +103,8 @@ public struct AwakeList: Equatable, Sendable {
     static let macTypes: Set<String> = ["PreventUserIdleSystemSleep", "PreventSystemSleep", "NoIdleSleepAssertion"]
     static let screenTypes: Set<String> = ["PreventUserIdleDisplaySleep", "NoDisplaySleepAssertion"]
 
-    /// ClamStop's processes: their assertions show as ClamStop's reasons instead.
-    static let ownProcesses: Set<String> = ["ClamStop", "ClamStopDaemon"]
+    /// Sleep Steward's processes: their assertions show as Sleep Steward's reasons instead.
+    static let ownProcesses: Set<String> = ["Sleep Steward", "SleepStewardDaemon"]
 
     /// Readable names for the macOS services met most often.
     static let systemNames: [String: String] = [
@@ -149,10 +149,10 @@ public struct AwakeList: Equatable, Sendable {
             }
             if isSystem { system[key] = holder } else { apps[key] = holder }
         }
-        self.init(clamStop: status.map(Self.reasons) ?? [], apps: Self.sorted(apps.values),
+        self.init(sleepSteward: status.map(Self.reasons) ?? [], apps: Self.sorted(apps.values),
                   system: Self.sorted(system.values),
                   sleepDisabledElsewhere: (status?.sleepDisabled ?? sleepDisabled) == true
-                      && status?.sleepDisabledByClamStop != true)
+                      && status?.sleepDisabledBySleepSteward != true)
     }
 
     /// Oldest first.
@@ -160,12 +160,12 @@ public struct AwakeList: Equatable, Sendable {
         holders.sorted { ($0.since, $0.name) < ($1.since, $1.name) }
     }
 
-    static func reasons(_ status: DaemonStatus) -> [ClamStopReason] {
-        var reasons: [ClamStopReason] = []
+    static func reasons(_ status: DaemonStatus) -> [SleepStewardReason] {
+        var reasons: [SleepStewardReason] = []
         if let session = status.session {
             reasons.append(.session(since: session.started, until: session.until))
         }
-        guard status.sleepDisabledByClamStop == true || status.keepingAwake == true else { return reasons }
+        guard status.sleepDisabledBySleepSteward == true || status.keepingAwake == true else { return reasons }
         let agents = status.settings.keepAwakeForAgents ? status.agents ?? [] : []
         if let since = agents.map(\.since).min() {
             var names: [String] = []

@@ -17,21 +17,21 @@ final class DaemonClient {
     static let startingTimeout: TimeInterval = 2
     private var connection: NSXPCConnection?
 
-    private func proxy(onError: @escaping (Error) -> Void) -> ClamStopDaemonXPC? {
+    private func proxy(onError: @escaping (Error) -> Void) -> SleepStewardDaemonXPC? {
         if connection == nil {
-            let c = NSXPCConnection(machServiceName: ClamStopID.machServiceName, options: .privileged)
-            c.remoteObjectInterface = .clamStopDaemon()
+            let c = NSXPCConnection(machServiceName: SleepStewardID.machServiceName, options: .privileged)
+            c.remoteObjectInterface = .sleepStewardDaemon()
             c.invalidationHandler = { [weak self] in
                 DispatchQueue.main.async { self?.connection = nil }
             }
             c.resume()
             connection = c
         }
-        return connection?.remoteObjectProxyWithErrorHandler(onError) as? ClamStopDaemonXPC
+        return connection?.remoteObjectProxyWithErrorHandler(onError) as? SleepStewardDaemonXPC
     }
 
     private func call(timeout: TimeInterval = DaemonClient.timeout,
-                      _ body: @escaping (ClamStopDaemonXPC, @escaping (Data) -> Void) -> Void) async throws -> DaemonStatus {
+                      _ body: @escaping (SleepStewardDaemonXPC, @escaping (Data) -> Void) -> Void) async throws -> DaemonStatus {
         try await withCheckedThrowingContinuation { continuation in
             let once = Once()
             let fail: (Error) -> Void = { error in
@@ -90,7 +90,7 @@ final class DaemonClient {
         try await call { $0.setHibernateDelay(minutes: minutes, reply: $1) }
     }
 
-    func setSettings(_ settings: ClamStopSettings) async throws -> DaemonStatus {
+    func setSettings(_ settings: SleepStewardSettings) async throws -> DaemonStatus {
         let data = try JSONEncoder().encode(settings)
         return try await call { $0.setSettings(data, reply: $1) }
     }

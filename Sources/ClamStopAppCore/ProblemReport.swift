@@ -5,7 +5,7 @@ import Foundation
 
 public struct ProblemReport: Sendable {
     /// Name of the edition that wrote the report.
-    public var appName = "ClamStop"
+    public var appName = "Sleep Steward"
     public var appVersion: String
     public var macOSVersion: String
     public var model: String

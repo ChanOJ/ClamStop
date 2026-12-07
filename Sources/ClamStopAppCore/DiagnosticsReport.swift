@@ -1,12 +1,12 @@
 // The text of "Copy Diagnostics" and of a problem report (spec H4). English only: it is read by
-// whoever helps. Nothing is sent by ClamStop itself.
+// whoever helps. Nothing is sent by Sleep Steward itself.
 
 import ClamStopShared
 import Foundation
 
 public struct DiagnosticsReport: Sendable {
     /// Name of the edition that wrote the report.
-    public var appName = "ClamStop"
+    public var appName = "Sleep Steward"
     public var date: Date
     public var appVersion: String
     public var macOSVersion: String
@@ -17,7 +17,7 @@ public struct DiagnosticsReport: Sendable {
     public var facts: HealthFacts
     /// nil when the service did not give its journal.
     public var events: [SleepEvent]?
-    /// ClamStop's lines of the unified log, or why they could not be read.
+    /// Sleep Steward's lines of the unified log, or why they could not be read.
     public var log: Result<String, LogUnavailable>
 
     public struct LogUnavailable: Error, Equatable, Sendable {
@@ -145,7 +145,7 @@ public struct DiagnosticsReport: Sendable {
             let kinds = [holder.keepsMac ? "mac" : nil, holder.keepsScreen ? "screen" : nil]
             return "\(kinds.compactMap { $0 }.joined(separator: "+")) \(holder.name) \(age(holder.since))"
         }
-        var lines = awake.clamStop.map { reason in
+        var lines = awake.sleepSteward.map { reason in
             switch reason {
             case .session(let since, _): "\(appName) session \(age(since))"
             case .agents(let names, let since): "\(appName) agents \(names.joined(separator: ", ")) \(age(since))"

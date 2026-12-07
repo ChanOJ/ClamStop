@@ -13,7 +13,7 @@ import Sparkle
 final class UpdaterModel: NSObject, ObservableObject {
     static let shared = UpdaterModel()
 
-    /// A scheduled check found an update while ClamStop was in the background (no window to
+    /// A scheduled check found an update while Sleep Steward was in the background (no window to
     /// show it in front of): the menu offers it instead of an alert popping up.
     @Published private(set) var updateAvailable = false
     @Published private(set) var canCheckForUpdates = false
@@ -134,7 +134,7 @@ struct UpdatesSettingsView: View {
             } header: {
                 Text("Updates")
             } footer: {
-                Footnote("ClamStop checks GitHub once a day. Nothing about this Mac is sent.")
+                Footnote("Sleep Steward checks GitHub once a day. Nothing about this Mac is sent.")
             }
         }
     }

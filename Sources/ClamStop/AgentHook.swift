@@ -3,7 +3,7 @@
 import Foundation
 import ClamStopShared
 
-/// Runs as an AI agent hook (`ClamStop --agent-hook claude`): reads the event the agent writes
+/// Runs as an AI agent hook (`SleepSteward --agent-hook claude`): reads the event the agent writes
 /// on standard input, adds the agent's process ID, sends it to the daemon and exits. Prints only
 /// what the agent expects (nothing for Claude Code, which adds a UserPromptSubmit hook's output
 /// to the conversation) and always exits 0 within about 2 s, so that a missing daemon never slows
@@ -24,11 +24,11 @@ enum AgentHook {
         }
         guard let payload = try? JSONEncoder().encode(message) else { return }
 
-        let connection = NSXPCConnection(machServiceName: ClamStopID.machServiceName, options: .privileged)
-        connection.remoteObjectInterface = .clamStopDaemon()
+        let connection = NSXPCConnection(machServiceName: SleepStewardID.machServiceName, options: .privileged)
+        connection.remoteObjectInterface = .sleepStewardDaemon()
         connection.resume()
         let done = DispatchSemaphore(value: 0)
-        let proxy = connection.remoteObjectProxyWithErrorHandler { _ in done.signal() } as? ClamStopDaemonXPC
+        let proxy = connection.remoteObjectProxyWithErrorHandler { _ in done.signal() } as? SleepStewardDaemonXPC
         proxy?.agentEvent(payload) { _ in done.signal() }
         _ = done.wait(timeout: .now() + timeout)
         connection.invalidate()

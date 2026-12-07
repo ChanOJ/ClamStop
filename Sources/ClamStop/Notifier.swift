@@ -5,7 +5,7 @@ import ClamStopAppCore
 import ClamStopShared
 import os
 
-private let logger = Logger(subsystem: ClamStopID.appBundleID, category: "notifications")
+private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "notifications")
 
 /// Notifications (spec H5): a "Stay awake" session ended, a safety guard let the Mac sleep,
 /// the background service needs approval. The daemon runs as root and cannot post them: it keeps
@@ -31,7 +31,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     /// The end of the session already reminded of.
     private var remindedEnd: Date?
 
-    /// Only from a ClamStop.app bundle: `current()` raises an exception outside one (`swift run`).
+    /// Only from a SleepSteward.app bundle: `current()` raises an exception outside one (`swift run`).
     private var center: UNUserNotificationCenter { .current() }
     private var available: Bool { Bundle.main.bundleIdentifier != nil }
     /// Date of the newest notice already handled; older ones are never shown again.
@@ -116,8 +116,8 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 
     private func postApproval(id: String) {
         post(id: id,
-             title: String(localized: "ClamStop needs your approval"),
-             body: String(localized: "Turn ClamStop on in System Settings > General > Login Items & Extensions, so that it can work."))
+             title: String(localized: "Sleep Steward needs your approval"),
+             body: String(localized: "Turn Sleep Steward on in System Settings > General > Login Items & Extensions, so that it can work."))
     }
 
     func serviceApproved() {
@@ -164,7 +164,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     static func body(_ notice: Notice) -> String {
         let value = notice.value ?? 0
         if notice.kind == .batteryWarning {
-            return String(localized: "The battery is close to \(value) %: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter.")
+            return String(localized: "The battery is close to \(value) %: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter.")
         }
         switch notice.reason {
         case .timeUp:

@@ -2,7 +2,7 @@ import AppKit
 import ClamStopAppCore
 import SwiftUI
 
-/// Next to a setting that works through notifications, while macOS has them off for ClamStop: an
+/// Next to a setting that works through notifications, while macOS has them off for Sleep Steward: an
 /// orange sign whose popover says what is lost.
 struct NotificationWarning: View {
     @ObservedObject var model: AppModel

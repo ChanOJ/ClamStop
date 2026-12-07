@@ -5,7 +5,7 @@ import Testing
 
 private let t0 = Date(timeIntervalSince1970: 1_800_000_000)
 
-private func controller(_ settings: ClamStopSettings = ClamStopSettings(hibernateDelayMinutes: 10),
+private func controller(_ settings: SleepStewardSettings = SleepStewardSettings(hibernateDelayMinutes: 10),
                         context: PowerContext = PowerContext()) -> (PowerController, FakeEffects, [SleepEvent.Kind]) {
     let effects = FakeEffects()
     effects.context = context
@@ -52,10 +52,10 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 }
 
 @Suite struct RuleIdleSleepTests {
-    /// "Stay awake when a screen is plugged in" on battery: disablesleep is held, so ClamStop
+    /// "Stay awake when a screen is plugged in" on battery: disablesleep is held, so Sleep Steward
     /// applies macOS's idle delay itself.
     private func screenRuleOnBattery() -> (PowerController, FakeEffects) {
-        var settings = ClamStopSettings(hibernateDelayMinutes: 10)
+        var settings = SleepStewardSettings(hibernateDelayMinutes: 10)
         settings.rules = [Rule(display: .connected, action: .stayAwake)]
         settings.onlyWhileCharging = false
         let (c, e, _) = controller(settings, context: PowerContext(onPowerAdapter: false, batteryPercent: 80,
@@ -101,7 +101,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 @Suite struct AgentKeepAwakeTests {
     @Test func lidOpenOnBatteryAgentsPreventIdleSleepOnly() {
         // The Safety guards are for a closed lid: with the lid open, agents keep the Mac awake.
-        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true),
+        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true),
                                    context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
         c.agentsChanged(working: true)
         #expect(e.idleSleepPrevented)
@@ -132,7 +132,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func agentKeepAwakeOffHoldsNothing() {
-        var settings = ClamStopSettings(hibernateDelayMinutes: 10)
+        var settings = SleepStewardSettings(hibernateDelayMinutes: 10)
         settings.keepAwakeForAgents = false
         let (c, e, _) = controller(settings)
         c.agentsChanged(working: true)
@@ -145,7 +145,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
         c.agentsChanged(working: true)
         // Must be set before the lid closes: a Mac without display sleeps at once otherwise.
         #expect(e.sleepDisabled)
-        #expect(c.state.sleepDisabledByClamStop == true)
+        #expect(c.state.sleepDisabledBySleepSteward == true)
         closeLid(c, e)
         #expect(e.sleepRequests == 0)
         #expect(c.keepingAwake)
@@ -157,7 +157,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
         closeLid(c, e)
         c.agentsChanged(working: false)
         #expect(!e.sleepDisabled)
-        #expect(c.state.sleepDisabledByClamStop == nil)
+        #expect(c.state.sleepDisabledBySleepSteward == nil)
         #expect(e.sleepRequests == 1)
         #expect(!c.keepingAwake)
         c.systemWillSleep()
@@ -166,7 +166,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func agentsDoneWithImmediateHibernation() {
-        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 0))
+        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 0))
         c.agentsChanged(working: true)
         closeLid(c, e)
         c.agentsChanged(working: false)
@@ -176,7 +176,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func timeLimitSleepsEvenIfAgentsStillWork() {
-        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, maxAwakeHours: 2))
+        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, maxAwakeHours: 2))
         c.agentsChanged(working: true)
         closeLid(c, e)
         e.advance(2 * 3600)
@@ -193,7 +193,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func noLimitKeepsAwake() {
-        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, maxAwakeHours: 0))
+        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, maxAwakeHours: 0))
         c.agentsChanged(working: true)
         closeLid(c, e)
         e.advance(48 * 3600)
@@ -204,7 +204,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
     @Test func lowBatteryEndsKeepAwake() {
         var context = PowerContext(onPowerAdapter: false, batteryPercent: 50)
-        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, onlyWhileCharging: false), context: context)
+        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: false), context: context)
         c.agentsChanged(working: true)
         closeLid(c, e)
         #expect(c.keepingAwake)
@@ -239,7 +239,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func featureOffMeansNormalSleep() {
-        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, keepAwakeForAgents: false))
+        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, keepAwakeForAgents: false))
         c.agentsChanged(working: true)
         #expect(!e.sleepDisabled)
         closeLid(c, e)
@@ -247,7 +247,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func unpluggingEndsKeepAwake() {
-        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true))
+        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true))
         c.agentsChanged(working: true)
         closeLid(c, e)
         #expect(c.keepingAwake)
@@ -260,7 +260,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func heatGuardCanBeTurnedOff() {
-        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, heatGuard: false))
+        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, heatGuard: false))
         c.agentsChanged(working: true)
         closeLid(c, e)
         e.context.thermalPressure = true
@@ -326,18 +326,18 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
         c.agentsChanged(working: true)
         c.agentsChanged(working: false)
         #expect(e.sleepDisabled)
-        #expect(c.state.sleepDisabledByClamStop == nil)
+        #expect(c.state.sleepDisabledBySleepSteward == nil)
     }
 
     @Test func restartReleasesOwnDisableSleep() {
         let store = MemoryStore()
-        store.state.sleepDisabledByClamStop = true
+        store.state.sleepDisabledBySleepSteward = true
         let e = FakeEffects()
         e.sleepDisabled = true
-        let c = PowerController(settings: ClamStopSettings(), effects: e, store: store)
+        let c = PowerController(settings: SleepStewardSettings(), effects: e, store: store)
         c.start()
         #expect(!e.sleepDisabled)
-        #expect(store.state.sleepDisabledByClamStop == nil)
+        #expect(store.state.sleepDisabledBySleepSteward == nil)
     }
 
     @Test func stopAndUninstallRelease() {
@@ -353,11 +353,11 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
         #expect(e.scheduled.isEmpty)
     }
 
-    @Test func turningClamStopOffReleases() {
+    @Test func turningSleepStewardOffReleases() {
         let (c, e, _) = controller()
         c.agentsChanged(working: true)
         #expect(e.sleepDisabled)
-        c.apply(settings: ClamStopSettings(enabled: false))
+        c.apply(settings: SleepStewardSettings(enabled: false))
         #expect(!e.sleepDisabled)
     }
 
@@ -379,7 +379,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
 @Suite struct RuleControllerTests {
     @Test func batteryProfileDelay() {
-        let s = ClamStopSettings(hibernateDelayMinutes: 120, separateBatterySettings: true,
+        let s = SleepStewardSettings(hibernateDelayMinutes: 120, separateBatterySettings: true,
                                  battery: PowerSourceProfile(enabled: true, hibernateDelayMinutes: 5))
         let (c, e, _) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
         closeLid(c, e)
@@ -388,7 +388,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func powerAdapterProfileDelay() {
-        let s = ClamStopSettings(hibernateDelayMinutes: 120, separateBatterySettings: true,
+        let s = SleepStewardSettings(hibernateDelayMinutes: 120, separateBatterySettings: true,
                                  battery: PowerSourceProfile(enabled: true, hibernateDelayMinutes: 5))
         let (c, e, _) = controller(s, context: PowerContext(onPowerAdapter: true))
         closeLid(c, e)
@@ -397,7 +397,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func offOnPowerAdapter() {
-        let s = ClamStopSettings(separateBatterySettings: true, onPowerAdapterEnabled: false)
+        let s = SleepStewardSettings(separateBatterySettings: true, onPowerAdapterEnabled: false)
         let (c, e, _) = controller(s, context: PowerContext(onPowerAdapter: true))
         closeLid(c, e)
         #expect(e.sleepRequests == 0)
@@ -406,7 +406,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func lowBatteryHibernatesAtOnce() {
-        let s = ClamStopSettings(hibernateDelayMinutes: 60, lowBatteryHibernation: true, lowBatteryPercent: 15)
+        let s = SleepStewardSettings(hibernateDelayMinutes: 60, lowBatteryHibernation: true, lowBatteryPercent: 15)
         let (c, e, _) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 12))
         closeLid(c, e)
         #expect(e.hibernateMode == 25)
@@ -414,7 +414,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func lowBatteryIgnoresTestOverride() {
-        let s = ClamStopSettings(hibernateDelayMinutes: 60, lowBatteryHibernation: true, lowBatteryPercent: 15)
+        let s = SleepStewardSettings(hibernateDelayMinutes: 60, lowBatteryHibernation: true, lowBatteryPercent: 15)
         let (c, e, _) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 12))
         c.delayOverride = 120
         closeLid(c, e)
@@ -422,7 +422,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func hibernateNowWithTheLidOpen() {
-        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: ClamStopSettings.never))
+        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never))
         c.hibernateNow()
         #expect(e.hibernateMode == 25)
         #expect(c.state.phase == .hibernating)
@@ -438,32 +438,32 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 // MARK: Policy
 
 @Suite struct SleepPolicyTests {
-    private func decide(_ s: ClamStopSettings, _ context: PowerContext = PowerContext(), agents: Bool = false) -> LidDecision {
+    private func decide(_ s: SleepStewardSettings, _ context: PowerContext = PowerContext(), agents: Bool = false) -> LidDecision {
         SleepPolicy.decide(settings: s, context: context, agentsWorking: agents)
     }
 
     @Test func basics() {
-        #expect(decide(ClamStopSettings(enabled: false)) == .leaveAlone(reason: "ClamStop off"))
-        #expect(decide(ClamStopSettings(hibernateDelayMinutes: 5)) == .sleep(hibernateAfter: 300, reason: "lid closed"))
-        #expect(decide(ClamStopSettings(hibernateDelayMinutes: -1)) == .sleep(hibernateAfter: nil, reason: "lid closed"))
-        #expect(decide(ClamStopSettings(), agents: true) == .keepAwake)
+        #expect(decide(SleepStewardSettings(enabled: false)) == .leaveAlone(reason: "Sleep Steward off"))
+        #expect(decide(SleepStewardSettings(hibernateDelayMinutes: 5)) == .sleep(hibernateAfter: 300, reason: "lid closed"))
+        #expect(decide(SleepStewardSettings(hibernateDelayMinutes: -1)) == .sleep(hibernateAfter: nil, reason: "lid closed"))
+        #expect(decide(SleepStewardSettings(), agents: true) == .keepAwake)
     }
 
     @Test func batteryGuardsOnlyOnBattery() {
         // With the guard on, staying awake with the lid closed needs the power adapter.
-        #expect(decide(ClamStopSettings(onlyWhileCharging: true), PowerContext(onPowerAdapter: false, batteryPercent: 90), agents: true)
+        #expect(decide(SleepStewardSettings(onlyWhileCharging: true), PowerContext(onPowerAdapter: false, batteryPercent: 90), agents: true)
             == .sleep(hibernateAfter: 3600, reason: "on battery"))
-        let onBattery = ClamStopSettings(onlyWhileCharging: false)
+        let onBattery = SleepStewardSettings(onlyWhileCharging: false)
         #expect(decide(onBattery, PowerContext(onPowerAdapter: false, batteryPercent: 19), agents: true)
             == .sleep(hibernateAfter: 3600, reason: "battery below 20 %"))
         #expect(decide(onBattery, PowerContext(onPowerAdapter: false, batteryPercent: 20), agents: true)
             == .keepAwake)
-        #expect(decide(ClamStopSettings(), PowerContext(onPowerAdapter: true, batteryPercent: 5), agents: true)
+        #expect(decide(SleepStewardSettings(), PowerContext(onPowerAdapter: true, batteryPercent: 5), agents: true)
             == .keepAwake)
     }
 
     @Test func lowBatteryWinsOverAgents() {
-        let s = ClamStopSettings(lowBatteryHibernation: true, lowBatteryPercent: 30, onlyWhileCharging: false)
+        let s = SleepStewardSettings(lowBatteryHibernation: true, lowBatteryPercent: 30, onlyWhileCharging: false)
         #expect(decide(s, PowerContext(onPowerAdapter: false, batteryPercent: 30), agents: true)
             == .sleep(hibernateAfter: 0, reason: "battery at 30 %"))
         // On power adapter the level does not matter.
@@ -476,7 +476,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 @Suite struct SettingsModelTests {
     @Test func oldSettingsFileMigrates() throws {
         let old = Data(#"{"enabled":false,"hibernateDelayMinutes":10,"agentMaxHours":8,"displayExceptions":["A"]}"#.utf8)
-        let s = try JSONDecoder().decode(ClamStopSettings.self, from: old)
+        let s = try JSONDecoder().decode(SleepStewardSettings.self, from: old)
         #expect(!s.enabled)
         #expect(s.hibernateDelayMinutes == 10)
         #expect(s.keepAwakeForAgents)
@@ -488,24 +488,24 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func roundTrip() throws {
-        let s = ClamStopSettings(hibernateDelayMinutes: 5, separateBatterySettings: true,
+        let s = SleepStewardSettings(hibernateDelayMinutes: 5, separateBatterySettings: true,
                                  battery: PowerSourceProfile(enabled: false, hibernateDelayMinutes: 0),
                                  lowBatteryHibernation: true, lowBatteryPercent: 20, batteryFloorPercent: 30,
                                  heatGuard: false, onlyWhileCharging: false, maxAwakeHours: 4)
-        #expect(try JSONDecoder().decode(ClamStopSettings.self, from: JSONEncoder().encode(s)) == s)
+        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: JSONEncoder().encode(s)) == s)
     }
 
     @Test func batteryFloorCanBeTurnedOff() throws {
-        let off = ClamStopSettings(batteryFloorPercent: ClamStopSettings.noBatteryFloor, onlyWhileCharging: false)
+        let off = SleepStewardSettings(batteryFloorPercent: SleepStewardSettings.noBatteryFloor, onlyWhileCharging: false)
         #expect(off.batteryFloorPercent == 0)
-        let saved = try JSONDecoder().decode(ClamStopSettings.self, from: JSONEncoder().encode(off))
+        let saved = try JSONDecoder().decode(SleepStewardSettings.self, from: JSONEncoder().encode(off))
         #expect(saved.batteryFloorPercent == 0)
         let empty = PowerContext(onPowerAdapter: false, batteryPercent: 1)
         #expect(SleepPolicy.decide(settings: off, context: empty, agentsWorking: true) == .keepAwake)
     }
 
     @Test func batteryFloorHasAMinimum() {
-        #expect(ClamStopSettings(batteryFloorPercent: 1).batteryFloorPercent == 5)
+        #expect(SleepStewardSettings(batteryFloorPercent: 1).batteryFloorPercent == 5)
     }
 
     @Test func olderStatusDecodes() throws {
@@ -663,7 +663,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 // MARK: Hook settings
 
 @Suite struct AgentHookSettingsTests {
-    let command = #""/Applications/ClamStop.app/Contents/MacOS/ClamStop" --agent-hook claude"#
+    let command = #""/Applications/SleepSteward.app/Contents/MacOS/SleepSteward" --agent-hook claude"#
     let events = ["UserPromptSubmit", "Stop"]
 
     private var userSettings: [String: Any] {
@@ -703,7 +703,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
     @Test func otherCopyIsOutdatedAndReplaced() {
         let old = AgentHookSettings.merging(into: userSettings,
-                                            events: events) { _ in #""/Users/x/Downloads/ClamStop.app/Contents/MacOS/ClamStop" --agent-hook claude"# }
+                                            events: events) { _ in #""/Users/x/Downloads/SleepSteward.app/Contents/MacOS/SleepSteward" --agent-hook claude"# }
         #expect(AgentHookSettings.state(of: old, events: events) { _ in command } == .outdated)
         let fixed = AgentHookSettings.merging(into: old, events: events) { _ in command }
         #expect(commands(fixed, "Stop") == ["say done", command])
@@ -778,7 +778,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func onBatteryTheLidClosedHoldNeedsTheAdapterWithTheGuard() {
-        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true),
+        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true),
                                    context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
         c.startSession(until: nil)
         #expect(e.idleSleepPrevented)  // lid open: idle sleep only
@@ -791,7 +791,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
     @Test func batteryFloorLeavesALidOpenSessionAlone() {
         // A closed-lid guard: with the lid open the session runs on (user's call, 2026-11-29).
-        let (c, e, _) = controller(ClamStopSettings(hibernateDelayMinutes: 10, batteryFloorPercent: 20),
+        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, batteryFloorPercent: 20),
                                    context: PowerContext(onPowerAdapter: false, batteryPercent: 50))
         c.startSession(until: nil)
         e.context.batteryPercent = 19

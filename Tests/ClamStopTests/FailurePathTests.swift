@@ -29,7 +29,7 @@ private final class NoWakeEffects: PowerEffects {
 
 private func started(_ effects: PowerEffects, store: MemoryStore = MemoryStore(),
                      delayMinutes: Int = 10) -> PowerController {
-    let controller = PowerController(settings: ClamStopSettings(hibernateDelayMinutes: delayMinutes),
+    let controller = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: delayMinutes),
                                      effects: effects, store: store)
     controller.start()
     return controller
@@ -100,12 +100,12 @@ private func started(_ effects: PowerEffects, store: MemoryStore = MemoryStore()
         e.setSleepDisabledFails = true
         c.stopSession()
         #expect(e.sleepDisabled)
-        // Still ClamStop's: the next start or the uninstall sets it back.
-        #expect(store.state.sleepDisabledByClamStop == true)
+        // Still Sleep Steward's: the next start or the uninstall sets it back.
+        #expect(store.state.sleepDisabledBySleepSteward == true)
 
         e.setSleepDisabledFails = false
         c.restoreDefaults()
         #expect(!e.sleepDisabled)
-        #expect(store.state.sleepDisabledByClamStop == nil)
+        #expect(store.state.sleepDisabledBySleepSteward == nil)
     }
 }

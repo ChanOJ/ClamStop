@@ -6,7 +6,7 @@ import Foundation
 /// symbolic links (settings kept in a dotfiles folder), never overwrites a file it cannot read,
 /// and keeps a backup next to it only while the hook is installed.
 public enum AgentHookFile {
-    public static let backupExtension = "clamstop-backup"
+    public static let backupExtension = "sleepsteward-backup"
 
     /// nil when missing or not a JSON object.
     public static func read(_ file: URL) -> [String: Any]? {

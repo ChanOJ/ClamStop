@@ -1,10 +1,10 @@
-// ClamStop privileged daemon: sleep on lid close, delayed hibernation, XPC service for the app.
+// Sleep Steward privileged daemon: sleep on lid close, delayed hibernation, XPC service for the app.
 //
 // Normally started by launchd (registered by the app with SMAppService.daemon).
 // For manual testing, run it as root in a terminal:
-//   sudo ClamStopDaemon --foreground [--delay-seconds N] [--simulate-agent SECONDS]
+//   sudo SleepStewardDaemon --foreground [--delay-seconds N] [--simulate-agent SECONDS]
 // (--simulate-agent: pretend an AI agent works for that long, to test keep-awake without hooks.)
-// Other commands: --restore-defaults (undo hibernatemode, cancel ClamStop wakes, delete its files),
+// Other commands: --restore-defaults (undo hibernatemode, cancel Sleep Steward wakes, delete its files),
 // --status.
 
 import Foundation
@@ -20,7 +20,7 @@ final class DaemonService {
     let controller: PowerController
     let agents = AgentMonitor()
     let apps = AppMonitor()
-    private(set) var settings: ClamStopSettings
+    private(set) var settings: SleepStewardSettings
     private(set) var sleepLog: [SleepEvent]
     /// Boot, stop and app starts, kept between runs (`BootHistory`).
     private var journalState: JournalState
@@ -44,7 +44,7 @@ final class DaemonService {
         controller = PowerController(settings: settings, effects: power, store: store, log: Log.info)
         controller.delayOverride = delayOverride
         controller.record = { [unowned self] kind, detail in self.record(kind, detail) }
-        power.onSetHibernateMode = { [unowned self] mode in self.hibernateModes.setByClamStop(mode) }
+        power.onSetHibernateMode = { [unowned self] mode in self.hibernateModes.setBySleepSteward(mode) }
         controller.onAppUnresponsive = { [unowned self] in self.updateApps() }
         agents.onChange = { [unowned self] working in
             self.controller.agentsChanged(working: working)
@@ -56,7 +56,7 @@ final class DaemonService {
         }
     }
 
-    /// Watch the chosen apps only while ClamStop is on and the app runs.
+    /// Watch the chosen apps only while Sleep Steward is on and the app runs.
     func updateApps() {
         apps.update(watched: settings.watchedApps, active: settings.enabled && controller.appRunning)
     }
@@ -141,7 +141,7 @@ final class DaemonService {
         }
     }
 
-    /// Only the watched app counts. A stuck app that reports again makes ClamStop active.
+    /// Only the watched app counts. A stuck app that reports again makes Sleep Steward active.
     func appHeartbeat(pid: pid_t) {
         guard pid > 0, pid == appPID else { return }
         let wasRunning = controller.appRunning
@@ -274,10 +274,10 @@ final class DaemonService {
             sleepPreventedNoted = false
             return
         }
-        // ClamStop itself keeps the Mac awake, or the lid is closed (ClamStop's own decision).
+        // Sleep Steward itself keeps the Mac awake, or the lid is closed (Sleep Steward's own decision).
         guard !sleepPreventedNoted, idle >= delay + 60, controller.appRunning, !power.isLidClosed(),
               !controller.idleSleepPrevented, !controller.keepingAwake,
-              controller.state.sleepDisabledByClamStop != true else { return }
+              controller.state.sleepDisabledBySleepSteward != true else { return }
         let apps = SystemPower.appsPreventingIdleSleep(except: [getpid(), appPID])
         guard !apps.isEmpty else { return }
         sleepPreventedNoted = true
@@ -298,7 +298,7 @@ final class DaemonService {
                 let pids = Set(self.power.sleepNowPIDs + [getpid()])
                 let complete = PowerLogAnnotation.apply(to: &self.sleepLog, lines: lines, since: since,
                                                         hasLid: HibernateMode.isPortable) {
-                    SleepCause.from($0, clamStopPIDs: pids, processPath: SystemPower.processPath)
+                    SleepCause.from($0, sleepStewardPIDs: pids, processPath: SystemPower.processPath)
                 }
                 self.store.saveSleepLog(self.sleepLog)
                 if !complete, attempt < 3 {
@@ -310,7 +310,7 @@ final class DaemonService {
         }
     }
 
-    func apply(_ newSettings: ClamStopSettings) {
+    func apply(_ newSettings: SleepStewardSettings) {
         guard newSettings != settings else { return }
         settings = newSettings
         store.saveSettings(newSettings)
@@ -334,12 +334,12 @@ final class DaemonService {
     func status() -> DaemonStatus {
         let context = power.powerContext()
         return DaemonStatus(
-            version: ClamStopVersion.current, settings: settings, phase: controller.state.phase,
+            version: SleepStewardVersion.current, settings: settings, phase: controller.state.phase,
             pendingWake: controller.state.pendingWake, lidClosed: power.isLidClosed(),
             sleepDisabled: power.sleepDisabled,
             // The power settings store, read without a process; `pmset -g` only if it is missing.
             hibernateMode: Self.powerSetting("Hibernate Mode") ?? power.currentHibernateMode(),
-            sleepDisabledByClamStop: controller.state.sleepDisabledByClamStop == true,
+            sleepDisabledBySleepSteward: controller.state.sleepDisabledBySleepSteward == true,
             agents: agents.tracker.sessions, keepingAwake: controller.keepingAwake,
             onPowerAdapter: context.onPowerAdapter, batteryPercent: context.batteryPercent,
             lastLidDecision: controller.lastLidDecision, appRunning: controller.appRunning, session: controller.session,
@@ -359,7 +359,7 @@ let foreground = arguments.contains("--foreground")
 Log.mirrorToStdout = foreground || arguments.contains("--restore-defaults") || arguments.contains("--status")
 
 guard getuid() == 0 else {
-    FileHandle.standardError.write(Data("ClamStopDaemon must run as root (sudo).\n".utf8))
+    FileHandle.standardError.write(Data("SleepStewardDaemon must run as root (sudo).\n".utf8))
     exit(1)
 }
 
@@ -379,7 +379,7 @@ if arguments.contains("--status") {
 
 // The build of the enclosing app, to tell which one launchd runs after an update.
 let build = XPCServer.containingAppURL().flatMap { Bundle(url: $0)?.infoDictionary?["CFBundleVersion"] as? String }
-Log.info("ClamStopDaemon \(ClamStopVersion.current) (build \(build ?? "?")) starting (pid \(getpid()), foreground=\(foreground))")
+Log.info("SleepStewardDaemon \(SleepStewardVersion.current) (build \(build ?? "?")) starting (pid \(getpid()), foreground=\(foreground))")
 Log.info("settings: enabled=\(service.settings.enabled) delay=\(service.settings.hibernateDelayMinutes) min"
          + " agents=\(service.controller.settings.keepAwakeForAgents)"
          + (delayOverride.map { ", delay override \(Int($0)) s" } ?? ""))
@@ -435,7 +435,7 @@ let thermalObserver = NotificationCenter.default.addObserver(
 }
 
 // `pmset` settings (hibernatemode changed by someone else).
-let powerSettingsStore = SCDynamicStoreCreate(nil, "ClamStopDaemon" as CFString, { _, _, _ in
+let powerSettingsStore = SCDynamicStoreCreate(nil, "SleepStewardDaemon" as CFString, { _, _, _ in
     DispatchQueue.main.async { service.powerSettingsChanged() }
 }, nil)
 if let powerSettingsStore {

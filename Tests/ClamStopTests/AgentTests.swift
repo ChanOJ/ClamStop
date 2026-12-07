@@ -5,7 +5,7 @@ import Testing
 
 /// The agents beyond Claude Code. Hook inputs follow each agent's documentation (read
 /// 2026-12-01) and, for Codex, Mistral Vibe and Kiro CLI, what a test hook received that day;
-/// ClamStop itself has not been tried with any of them.
+/// Sleep Steward itself has not been tried with any of them.
 private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> AgentHookMessage? {
     AgentHookMessage.fromHookInput(Data(json.utf8), agent: agent, event: event)
 }
@@ -93,7 +93,7 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
 }
 
 @Suite struct AgentHookTargetTests {
-    private let executable = "/Applications/ClamStop.app/Contents/MacOS/ClamStop"
+    private let executable = "/Applications/SleepSteward.app/Contents/MacOS/SleepSteward"
 
     private func merged(_ target: AgentHookTarget, into settings: [String: Any], path: String? = nil) -> [String: Any] {
         AgentHookSettings.merging(into: settings, layout: target.layout, events: target.events) {
@@ -132,7 +132,7 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
 
     @Test(arguments: jsonAgents) func anotherCopyIsOutdated(agent: AgentKind) {
         let target = target(agent)
-        let old = merged(target, into: [:], path: "/tmp/ClamStop.app/Contents/MacOS/ClamStop")
+        let old = merged(target, into: [:], path: "/tmp/SleepSteward.app/Contents/MacOS/SleepSteward")
         #expect(state(target, old) == .outdated)
         #expect(state(target, merged(target, into: old)) == .installed)
     }
@@ -170,7 +170,7 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
 
     /// Kiro blocks a prompt whose hook fails: the command must succeed without the app.
     @Test func kiroCommandSucceedsWithoutTheApp() throws {
-        let command = target(.kiro).command(executable: "/nowhere/ClamStop.app/x", event: "Stop")
+        let command = target(.kiro).command(executable: "/nowhere/SleepSteward.app/x", event: "Stop")
         #expect(command.hasSuffix(" --agent-hook kiro || true"))
         let shell = Process()
         shell.executableURL = URL(fileURLWithPath: "/bin/sh")

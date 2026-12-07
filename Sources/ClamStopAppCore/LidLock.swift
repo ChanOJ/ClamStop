@@ -1,4 +1,4 @@
-// "Lock the screen when the lid closes" (spec F2): while ClamStop keeps the Mac awake, macOS does
+// "Lock the screen when the lid closes" (spec F2): while Sleep Steward keeps the Mac awake, macOS does
 // not necessarily lock it. App only.
 
 /// When to lock: once for each time the lid is closed.

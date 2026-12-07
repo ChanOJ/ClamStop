@@ -70,7 +70,7 @@ final class MemoryStore: StateStore {
 private func makeController(delayMinutes: Int = 10, enabled: Bool = true,
                             store: MemoryStore = MemoryStore()) -> (PowerController, FakeEffects, MemoryStore) {
     let effects = FakeEffects()
-    let controller = PowerController(settings: ClamStopSettings(enabled: enabled, hibernateDelayMinutes: delayMinutes),
+    let controller = PowerController(settings: SleepStewardSettings(enabled: enabled, hibernateDelayMinutes: delayMinutes),
                                      effects: effects, store: store)
     controller.start()
     return (controller, effects, store)
@@ -108,7 +108,7 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
     @Test func lidAlreadyClosedAtStartDoesNotSleep() {
         let effects = FakeEffects()
         effects.lidClosed = true
-        let c = PowerController(settings: ClamStopSettings(), effects: effects, store: MemoryStore())
+        let c = PowerController(settings: SleepStewardSettings(), effects: effects, store: MemoryStore())
         c.start()
         c.lidChanged(closed: true)
         #expect(effects.sleepRequests == 0)
@@ -126,7 +126,7 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func noWakeWhenHibernationIsNever() {
-        let (c, e, _) = makeController(delayMinutes: ClamStopSettings.never)
+        let (c, e, _) = makeController(delayMinutes: SleepStewardSettings.never)
         closeLidAndSleep(c, e)
         #expect(e.sleepRequests == 1)
         #expect(e.scheduled.isEmpty)
@@ -367,7 +367,7 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         let effects = FakeEffects()
         effects.hibernateMode = 25
         effects.scheduled = [Date(timeIntervalSince1970: 1_800_000_500)]
-        let c = PowerController(settings: ClamStopSettings(), effects: effects, store: store)
+        let c = PowerController(settings: SleepStewardSettings(), effects: effects, store: store)
         c.start()
         #expect(effects.hibernateMode == 3)
         #expect(effects.scheduled.isEmpty)
@@ -377,8 +377,8 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
     @Test func startLeavesUserModeAlone() {
         let store = MemoryStore()
         let effects = FakeEffects()
-        effects.hibernateMode = 25  // set by the user, not by ClamStop
-        let c = PowerController(settings: ClamStopSettings(), effects: effects, store: store)
+        effects.hibernateMode = 25  // set by the user, not by Sleep Steward
+        let c = PowerController(settings: SleepStewardSettings(), effects: effects, store: store)
         c.start()
         #expect(effects.hibernateMode == 25)
         #expect(effects.cancelAllCount == 1)
@@ -392,7 +392,7 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         #expect(s.state == PersistedState())
     }
 
-    @Test func restoreDefaultsKeepsTheModeClamStopDidNotChange() {
+    @Test func restoreDefaultsKeepsTheModeSleepStewardDidNotChange() {
         let (c, e, _) = makeController()
         e.hibernateMode = 25  // the person's choice (seen on a Mac mini)
         c.restoreDefaults()
@@ -412,7 +412,7 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
     @Test func disablingWhileAwaitingDropsPlan() {
         let (c, e, _) = makeController(delayMinutes: 10)
         closeLidAndSleep(c, e)
-        c.apply(settings: ClamStopSettings(enabled: false, hibernateDelayMinutes: 10))
+        c.apply(settings: SleepStewardSettings(enabled: false, hibernateDelayMinutes: 10))
         #expect(e.scheduled.isEmpty)
         #expect(c.state.phase == .idle)
     }
@@ -420,14 +420,14 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
 
 @Suite struct ModelTests {
     @Test func delayIsClamped() {
-        #expect(ClamStopSettings(hibernateDelayMinutes: -5).hibernateDelayMinutes == ClamStopSettings.never)
-        #expect(ClamStopSettings(hibernateDelayMinutes: ClamStopSettings.never).hibernateDelay == nil)
-        #expect(ClamStopSettings(hibernateDelayMinutes: 0).hibernateDelay == 0)
-        #expect(ClamStopSettings(hibernateDelayMinutes: 100_000).hibernateDelayMinutes == ClamStopSettings.maxDelayMinutes)
+        #expect(SleepStewardSettings(hibernateDelayMinutes: -5).hibernateDelayMinutes == SleepStewardSettings.never)
+        #expect(SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never).hibernateDelay == nil)
+        #expect(SleepStewardSettings(hibernateDelayMinutes: 0).hibernateDelay == 0)
+        #expect(SleepStewardSettings(hibernateDelayMinutes: 100_000).hibernateDelayMinutes == SleepStewardSettings.maxDelayMinutes)
     }
 
     @Test func defaults() {
-        let s = ClamStopSettings()
+        let s = SleepStewardSettings()
         #expect(s.enabled)
         #expect(s.hibernateDelayMinutes == 60)
         #expect(s.keepAwakeForAgents)
@@ -435,7 +435,7 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func statusRoundTrip() {
-        let status = DaemonStatus(version: "1", settings: ClamStopSettings(), phase: .awaitingHibernation,
+        let status = DaemonStatus(version: "1", settings: SleepStewardSettings(), phase: .awaitingHibernation,
                                   pendingWake: Date(timeIntervalSince1970: 1_800_000_000), lidClosed: true,
                                   sleepDisabled: false, hibernateMode: 3)
         #expect(DaemonStatus.decode(status.encoded()) == status)
@@ -443,20 +443,20 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
 
     /// The daemon has no bundle of its own: its version is the app's, not a constant.
     @Test func versionComesFromTheAppBundle() throws {
-        let app = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString)/ClamStop.app")
+        let app = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString)/SleepSteward.app")
         let macOS = app.appendingPathComponent("Contents/MacOS")
         try FileManager.default.createDirectory(at: macOS, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: app.deletingLastPathComponent()) }
         let info: NSDictionary = ["CFBundleShortVersionString": "0.2.0"]
         try info.write(to: app.appendingPathComponent("Contents/Info.plist"))
-        #expect(ClamStopVersion.version(ofExecutable: macOS.appendingPathComponent("ClamStopDaemon")) == "0.2.0")
-        #expect(ClamStopVersion.version(ofExecutable: URL(fileURLWithPath: "/usr/bin/true")) == nil)
+        #expect(SleepStewardVersion.version(ofExecutable: macOS.appendingPathComponent("SleepStewardDaemon")) == "0.2.0")
+        #expect(SleepStewardVersion.version(ofExecutable: URL(fileURLWithPath: "/usr/bin/true")) == nil)
     }
 
     /// Apps and daemons of other versions talk to each other, and the journal file outlives them:
     /// renamed Swift names keep their first JSON names.
     @Test func storedNamesDoNotChange() throws {
-        var status = DaemonStatus(version: "1", settings: ClamStopSettings(), phase: .idle, pendingWake: nil,
+        var status = DaemonStatus(version: "1", settings: SleepStewardSettings(), phase: .idle, pendingWake: nil,
                                   lidClosed: true, sleepDisabled: true, hibernateMode: 3)
         status.keepingAwake = true
         let json = try #require(String(data: status.encoded(), encoding: .utf8))

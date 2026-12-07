@@ -6,7 +6,7 @@ import ClamStopShared
 
 /// Binding to one setting, sent to the daemon on change.
 @MainActor
-func setting<Value>(_ model: AppModel, _ keyPath: WritableKeyPath<ClamStopSettings, Value>) -> Binding<Value> {
+func setting<Value>(_ model: AppModel, _ keyPath: WritableKeyPath<SleepStewardSettings, Value>) -> Binding<Value> {
     Binding(get: { model.settings[keyPath: keyPath] },
             set: { value in model.changeSettings { $0[keyPath: keyPath] = value } })
 }
@@ -44,7 +44,7 @@ struct StayAwakeTab: View {
                                 .toggleStyle(.switch)
                         }
                     }
-                    // Like the watched apps: agents keep nothing awake while ClamStop is off.
+                    // Like the watched apps: agents keep nothing awake while Sleep Steward is off.
                     .disabled(!model.serviceRunning || !model.settings.enabled)
                     // Always there, so the hooks can be removed with the switch off too (spec I5).
                     OptionRow(title: "AI agent hooks", note: hooksNote) {
@@ -68,7 +68,7 @@ struct StayAwakeTab: View {
                                 .accessibilityHidden(true)
                             Text(verbatim: agent.displayName)
                             if agent == .codex {
-                                HelpButton(model.heardFromCodex ? "About the Codex hook" : "ClamStop has not heard from Codex yet.",
+                                HelpButton(model.heardFromCodex ? "About the Codex hook" : "Sleep Steward has not heard from Codex yet.",
                                            isPresented: $model.showCodexHelp, warning: !model.heardFromCodex) {
                                     CodexHookHelpView(heard: model.heardFromCodex)
                                 }
@@ -87,8 +87,8 @@ struct StayAwakeTab: View {
 
     private var hooksNote: LocalizedStringKey {
         if model.agentsFound.isEmpty { return "No supported AI agent was found on this Mac." }
-        if model.agentsMissingHooks.isEmpty { return "Installed: your AI agents tell ClamStop when they work." }
-        return "The agents need them to tell ClamStop when they work. You see the change first."
+        if model.agentsMissingHooks.isEmpty { return "Installed: your AI agents tell Sleep Steward when they work." }
+        return "The agents need them to tell Sleep Steward when they work. You see the change first."
     }
 
     /// "Idle", "Working now" or "Finishing", as for the watched apps.
@@ -132,7 +132,7 @@ struct SafetyTab: View {
                 OptionRow(title: "Longest time to stay awake",
                           note: "Ends staying awake with the lid closed after this time.") {
                     Picker("Longest time to stay awake", selection: setting(model, \.maxAwakeHours)) {
-                        ForEach(ClamStopSettings.maxAwakeHourChoices, id: \.self) { hours in
+                        ForEach(SleepStewardSettings.maxAwakeHourChoices, id: \.self) { hours in
                             Text(hoursTitle(hours)).tag(hours)
                         }
                     }
@@ -148,10 +148,10 @@ struct SafetyTab: View {
             if Edition.current == .full {
                 Section {
                     ToggleRow(title: "Lock the screen when your Mac sleeps",
-                              note: "Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first.",
+                              note: "Whatever puts it to sleep, Sleep Steward or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first.",
                               isOn: $lockBeforeSleep)
                     ToggleRow(title: "Lock the screen when the lid closes",
-                              note: "While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
+                              note: "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
                               isOn: $lockOnLidClose)
                 } header: {
                     Text("Screen lock")
@@ -197,13 +197,13 @@ private struct BatteryLevelSection: View {
                       note: "Ends staying awake with the lid closed, to keep enough battery.",
                       recommended: true) {
                 HStack(spacing: 6) {
-                    if model.settings.batteryFloorPercent != ClamStopSettings.noBatteryFloor {
+                    if model.settings.batteryFloorPercent != SleepStewardSettings.noBatteryFloor {
                         NotificationWarning(model: model, id: "batteryFloor",
-                                            message: "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications.")
+                                            message: "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows Sleep Steward’s notifications.")
                     }
                     Picker("Sleep when the battery falls below", selection: setting(model, \.batteryFloorPercent)) {
-                        Text("Disabled").tag(ClamStopSettings.noBatteryFloor)
-                        ForEach(ClamStopSettings.batteryFloorChoices, id: \.self) { Text(verbatim: $0.formatted(.percent)).tag($0) }
+                        Text("Disabled").tag(SleepStewardSettings.noBatteryFloor)
+                        ForEach(SleepStewardSettings.batteryFloorChoices, id: \.self) { Text(verbatim: $0.formatted(.percent)).tag($0) }
                     }
                     .labelsHidden()
                     .fixedSize()
@@ -239,7 +239,7 @@ struct AgentHelpView: View {
                 .font(.headline)
             Text("Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual.")
             Text("Supported: \(AgentKind.allCases.map(\.displayName).formatted(.list(type: .and))).")
-            Text("With your agreement, ClamStop adds a small hook to each agent’s settings: the agent tells ClamStop when a task starts and ends. ClamStop also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
+            Text("With your agreement, Sleep Steward adds a small hook to each agent’s settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
             Text("For Aider, add it under “Stay awake while these apps work”.")
             Text("With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time.")
             Text("Based on ideas from clamshut by Ishaan Chamoli (MIT license).")
@@ -265,9 +265,9 @@ struct CodexHookHelpView: View {
             Text("About the Codex hook")
                 .font(.headline)
             if !heard {
-                Text("ClamStop has not heard from Codex yet. This warning goes away at the first Codex task.")
+                Text("Sleep Steward has not heard from Codex yet. This warning goes away at the first Codex task.")
             }
-            Text("Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the ClamStop hooks; on the command line, type /hooks.")
+            Text("Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the Sleep Steward hooks; on the command line, type /hooks.")
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(width: 320, alignment: .leading)

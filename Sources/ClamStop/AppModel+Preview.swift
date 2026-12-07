@@ -7,7 +7,7 @@ extension AppModel {
     static let previewSettings = CommandLine.arguments.contains("--preview-settings")
 
     func startSettingsPreview() {
-        let settings = ClamStopSettings(hibernateDelayMinutes: 60, separateBatterySettings: true,
+        let settings = SleepStewardSettings(hibernateDelayMinutes: 60, separateBatterySettings: true,
                                         battery: PowerSourceProfile(enabled: true, hibernateDelayMinutes: 15),
                                         lowBatteryHibernation: true, lowBatteryPercent: 10, rules: [
                                             Rule(power: .adapter, display: .connected, action: .stayAwake),
@@ -22,8 +22,8 @@ extension AppModel {
         let session = CommandLine.arguments.contains("--preview-session")
             ? StayAwakeSession(started: Date() - 600, until: Date() + 1800) : nil
         var status = DaemonStatus(
-            version: ClamStopVersion.current, settings: settings, phase: .idle, pendingWake: nil, lidClosed: false,
-            sleepDisabled: true, hibernateMode: 3, sleepDisabledByClamStop: true,
+            version: SleepStewardVersion.current, settings: settings, phase: .idle, pendingWake: nil, lidClosed: false,
+            sleepDisabled: true, hibernateMode: 3, sleepDisabledBySleepSteward: true,
             agents: [AgentSessionInfo(agent: .claude, since: Date(), finishing: false, subagents: 0)],
             keepingAwake: false, onPowerAdapter: !onBattery, batteryPercent: 76, lastLidDecision: nil,
             lidPlan: settings.lidPlan(for: PowerContext(onPowerAdapter: !onBattery, externalDisplay: !onBattery)),
@@ -66,12 +66,12 @@ extension AppModel {
         }
         sleepLog = [
             event(140_000, .startup, 66),
-            event(139_970, .appLaunched, 66, SleepLog.updated, names: [ClamStopVersion.current]),
+            event(139_970, .appLaunched, 66, SleepLog.updated, names: [SleepStewardVersion.current]),
             event(136_000, .lidClosed, 64),
             event(135_990, .keptAwake, 64, KeepAwakeReason.agents.rawValue),
             event(133_000, .thermalChanged, 42, ThermalLevel.heavy.rawValue, nil, .heavy),
             event(130_000, .keepAwakeEnded, 19, KeepAwakeEnd.batteryFloor.rawValue, nil, .heavy),
-            event(129_990, .sleep, 19, cause: .clamStop),
+            event(129_990, .sleep, 19, cause: .sleepSteward),
             event(100_000, .lidOpened, 18),
             event(99_999, .wake, 18, SleepLog.wakeLidOpen, .lid, fromDisk: false, darkWakes: 4),
             event(99_990, .screenUnlocked, 18),
@@ -91,7 +91,7 @@ extension AppModel {
             event(3_000, .displayConnected, 76, names: ["DELL S2719DM"]),
             event(1_900, .displaysOff, 75),
             event(1_805, .sleepRequested, 75),
-            event(1_800, .sleep, 75, cause: .clamStop),
+            event(1_800, .sleep, 75, cause: .sleepSteward),
             event(600, .wake, 75, SleepLog.wakeLidOpen, .user, fromDisk: false, darkWakes: 1),
             event(598, .displaysOn, 75),
             event(590, .screenUnlocked, 75),
@@ -100,7 +100,7 @@ extension AppModel {
         // closed only with a screen and the adapter, and says when it cannot.
         if !Edition.current.hasBackgroundService {
             sleepLog = [
-                event(139_970, .appLaunched, 66, names: [ClamStopVersion.current]),
+                event(139_970, .appLaunched, 66, names: [SleepStewardVersion.current]),
                 event(136_000, .lidClosed, 64),
                 event(135_990, .keptAwake, 64, KeepAwakeReason.session.rawValue),
                 event(130_000, .keepAwakeEnded, 64, KeepAwakeEnd.sessionEnded.rawValue),

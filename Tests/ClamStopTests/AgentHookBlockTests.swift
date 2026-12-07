@@ -3,9 +3,9 @@
 import Foundation
 import Testing
 
-/// ClamStop's block in Mistral Vibe's `hooks.toml`.
+/// Sleep Steward's block in Mistral Vibe's `hooks.toml`.
 @Suite struct AgentHookBlockTests {
-    private let executable = "/Applications/ClamStop.app/Contents/MacOS/ClamStop"
+    private let executable = "/Applications/SleepSteward.app/Contents/MacOS/SleepSteward"
     private let vibe = AgentHookTarget.all.first { $0.agent == .vibe }!
     private let fm = FileManager.default
     private let user = """
@@ -21,7 +21,7 @@ import Testing
 
     @Test func oneTablePerEvent() {
         #expect(block.components(separatedBy: "[[hooks]]").count - 1 == vibe.events.count)
-        #expect(block.contains(#"command = "\"/Applications/ClamStop.app/Contents/MacOS/ClamStop\" --agent-hook vibe""#))
+        #expect(block.contains(#"command = "\"/Applications/SleepSteward.app/Contents/MacOS/SleepSteward\" --agent-hook vibe""#))
         #expect(block.contains("type = \"notification\"\nmatch = \"turn_failed\""))
         #expect(!block.contains("strict"))
     }
@@ -45,7 +45,7 @@ import Testing
     }
 
     @Test func anotherCopyIsOutdated() throws {
-        let old = try AgentHookBlock.merging(into: user, block: vibe.block(executable: "/tmp/ClamStop.app/x"))
+        let old = try AgentHookBlock.merging(into: user, block: vibe.block(executable: "/tmp/SleepSteward.app/x"))
         #expect(AgentHookBlock.state(of: old, block: block) == .outdated)
         #expect(AgentHookBlock.state(of: user, block: block) == .notInstalled)
         let new = try AgentHookBlock.merging(into: old, block: block)
@@ -53,8 +53,8 @@ import Testing
         #expect(!new.contains("/tmp/"))
     }
 
-    @Test(arguments: ["hooks = []\n", "[hooks]\n", "[hooks.extra]\n", "# >>> ClamStop hooks (managed by ClamStop, do not edit) >>>\n",
-                      "# <<< ClamStop hooks <<<\n", "command = \"/x/ClamStop --agent-hook vibe\"\n"])
+    @Test(arguments: ["hooks = []\n", "[hooks]\n", "[hooks.extra]\n", "# >>> Sleep Steward hooks (managed by Sleep Steward, do not edit) >>>\n",
+                      "# <<< Sleep Steward hooks <<<\n", "command = \"/x/SleepSteward --agent-hook vibe\"\n"])
     func filesThatCannotBeChangedSafely(text: String) {
         #expect(throws: AgentHookBlock.Unsafe.self) { try AgentHookBlock.merging(into: text, block: block) }
     }

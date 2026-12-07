@@ -28,16 +28,16 @@ struct SettingsRootView: View {
             }
         }
         .frame(width: 640)
-        .confirmationDialog("Uninstall ClamStop?", isPresented: $model.confirmUninstall) {
+        .confirmationDialog("Uninstall Sleep Steward?", isPresented: $model.confirmUninstall) {
             Button("Uninstall", role: .destructive) { model.uninstall() }
         } message: {
-            Text("ClamStop restores the default sleep settings, removes its background service and login item, then quits. To finish, move ClamStop from the Applications folder to the Trash.")
+            Text("Sleep Steward restores the default sleep settings, removes its background service and login item, then quits. To finish, move Sleep Steward from the Applications folder to the Trash.")
         }
-        .alert("ClamStop could not restore the sleep settings", isPresented: $model.confirmUninstallWithoutRestore) {
+        .alert("Sleep Steward could not restore the sleep settings", isPresented: $model.confirmUninstallWithoutRestore) {
             Button("Uninstall Anyway", role: .destructive) { model.uninstall(anyway: true) }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("The background service is not responding: the hibernation mode and sleep may stay as ClamStop set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving ClamStop to the Trash:\n\n\(model.restoreDefaultsCommand)")
+            Text("The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving Sleep Steward to the Trash:\n\n\(model.restoreDefaultsCommand)")
         }
         .sheet(isPresented: $model.confirmAgentHooks) { HooksConfirmView(model: model) }
         .alert(Text(verbatim: Edition.current.appName), isPresented: Binding(
@@ -202,7 +202,7 @@ struct GeneralTab: View {
     @AppStorage(DefaultsKey.showTimeLeft) private var showTimeLeft = false
     @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
 
-    private var settings: ClamStopSettings { model.settings }
+    private var settings: SleepStewardSettings { model.settings }
 
     /// With separate battery settings, this delay applies on power adapter only.
     private var hibernateTitle: LocalizedStringKey {
@@ -225,11 +225,11 @@ struct GeneralTab: View {
                             Text("Sleep, even with a screen plugged in").tag(true)
                             Text("Do what macOS does").tag(false)
                         }
-                        HelpButton("Why ClamStop?", isPresented: $model.showLidHelp) { LidHelpView() }
+                        HelpButton("Why Sleep Steward?", isPresented: $model.showLidHelp) { LidHelpView() }
                     }
                     Footnote(settings.enabled
                              ? "Like a MacBook with nothing connected: close the lid and it sleeps."
-                             : "ClamStop does nothing when you close the lid.")
+                             : "Sleep Steward does nothing when you close the lid.")
                 }
                 .disabled(!model.serviceRunning)
                 if Edition.current.hasBackgroundService {
@@ -276,7 +276,7 @@ struct GeneralTab: View {
                 Text("Menu bar")
             } footer: {
                 if !showMenuBarIcon {
-                    Footnote("To change these settings later, open ClamStop again from the Applications folder.")
+                    Footnote("To change these settings later, open Sleep Steward again from the Applications folder.")
                 }
             }
         }
@@ -303,7 +303,7 @@ struct TabHeader: View {
     }
 }
 
-/// App: how ClamStop itself starts and runs (login, language, shortcuts), updates and the
+/// App: how Sleep Steward itself starts and runs (login, language, shortcuts), updates and the
 /// background service, with the donation link.
 struct AppTab: View {
     @ObservedObject var model: AppModel
@@ -332,10 +332,10 @@ struct AppTab: View {
                     }
                     if model.appLanguage != model.launchLanguage {
                         HStack {
-                            Footnote("ClamStop uses this language after a restart.")
+                            Footnote("Sleep Steward uses this language after a restart.")
                             Spacer()
                             if Edition.current.hasBackgroundService {
-                                Button("Restart ClamStop") { AppLanguage.restart() }
+                                Button("Restart Sleep Steward") { AppLanguage.restart() }
                             }
                         }
                     }
@@ -362,7 +362,7 @@ struct AppTab: View {
 private struct BatterySection: View {
     @ObservedObject var model: AppModel
 
-    private var settings: ClamStopSettings { model.settings }
+    private var settings: SleepStewardSettings { model.settings }
 
     var body: some View {
         Section {
@@ -409,13 +409,13 @@ private struct ServiceSection: View {
             }
             switch model.serviceState {
             case .requiresApproval:
-                Footnote("Allow ClamStop in System Settings > General > Login Items & Extensions: turn the ClamStop switch on.")
+                Footnote("Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on.")
                 ApprovalIllustration()
                 HStack {
                     Button("Open Login Items Settings…") { model.openLoginItemsSettings() }
                     Button("Reinstall Background Service") { model.reinstallService() }
                 }
-                Footnote("Already turned on? After an update, use Reinstall Background Service, then turn ClamStop on again if asked.")
+                Footnote("Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked.")
             case .notRegistered:
                 Button("Install Background Service") { model.installService() }
             case .notResponding:
@@ -428,11 +428,11 @@ private struct ServiceSection: View {
             }
             HStack {
                 Spacer()
-                Button("Uninstall ClamStop…", role: .destructive) { model.confirmUninstall = true }
+                Button("Uninstall Sleep Steward…", role: .destructive) { model.confirmUninstall = true }
             }
         } footer: {
             if Edition.current == .full {
-                DonationLink(text: "ClamStop is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it.")
+                DonationLink(text: "Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it.")
                     .padding(.top, 4)
             }
         }
@@ -462,7 +462,7 @@ struct DonationLink: View {
 
 /// Hibernation delays offered, plus the current value if it was set some other way; "Never" last.
 func delayChoices(current: Int) -> [Int] {
-    var choices = ClamStopSettings.delayChoices
+    var choices = SleepStewardSettings.delayChoices
     if !choices.contains(current) {
         choices.insert(current, at: choices.firstIndex { $0 > current } ?? choices.count - 1)
     }
@@ -537,10 +537,10 @@ struct HelpButton<Content: View>: View {
 struct LidHelpView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Why ClamStop?")
+            Text("Why Sleep Steward?")
                 .font(.headline)
             Text("When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off.")
-            Text("ClamStop can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it.")
+            Text("Sleep Steward can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it.")
             if Edition.current.hasBackgroundService {
                 Text("After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer.")
             }

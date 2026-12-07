@@ -36,7 +36,7 @@ private let macMiniLog = """
 
 @Suite struct PowerLogTests {
     @Test func wakeFromMemory() {
-        // ClamStop hears of the sleep a few seconds before macOS logs it.
+        // Sleep Steward hears of the sleep a few seconds before macOS logs it.
         let wake = PowerLog.wake(after: date("2026-12-04 12:19:55 +0100"), in: lines(powerLog))
         #expect(wake == PowerLog.Wake(fromDisk: false, darkWakes: 0, cause: "RTP.keyboard/UserActivity Assertion"))
     }
@@ -72,7 +72,7 @@ private let macMiniLog = """
         #expect(sleep == PowerLog.Sleep(date: date("2026-12-05 21:23:07 +0100"), cause: "Idle Sleep"))
     }
 
-    @Test func clamStopSleepEntersDarkWakeFirst() {
+    @Test func sleepStewardSleepEntersDarkWakeFirst() {
         let log = """
             2026-12-05 21:06:40 +0100 Sleep               \tEntering DarkWake state due to 'Software Sleep pid=3312': Using AC
             2026-12-05 21:06:46 +0100 Sleep               \tEntering Sleep state due to 'Software Sleep pid=3312': Using AC
@@ -110,10 +110,10 @@ private let macMiniLog = """
         let paths: [Int32: String] = [176: "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
                                       500: "/Applications/Amphetamine.app/Contents/MacOS/Amphetamine"]
         func cause(_ text: String) -> (SleepCause, String?) {
-            SleepCause.from(text, clamStopPIDs: [3312]) { paths[$0] }
+            SleepCause.from(text, sleepStewardPIDs: [3312]) { paths[$0] }
         }
         #expect(cause("Software Sleep pid=176") == (.appleMenu, nil))
-        #expect(cause("Software Sleep pid=3312") == (.clamStop, nil))
+        #expect(cause("Software Sleep pid=3312") == (.sleepSteward, nil))
         #expect(cause("Software Sleep pid=500") == (.app, "Amphetamine"))
         #expect(cause("Software Sleep pid=9999") == (.other, nil))
         #expect(cause("Idle Sleep") == (.idle, nil))
@@ -135,7 +135,7 @@ private let macMiniLog = """
         ]
         events[0].darkWakes = 0  // already read
         let complete = PowerLogAnnotation.apply(to: &events, lines: lines(macMiniLog), since: .distantPast) {
-            SleepCause.from($0, clamStopPIDs: []) { _ in nil }
+            SleepCause.from($0, sleepStewardPIDs: []) { _ in nil }
         }
         #expect(complete)
         #expect(events.map(\.kind) == [.wake, .displaysOff, .screenLocked, .sleep, .wake, .displaysOn])
@@ -237,11 +237,11 @@ private let macMiniLog = """
 }
 
 @Suite struct HibernateModeWatchTests {
-    @Test func clamStopsOwnChangesAreQuiet() {
+    @Test func sleepStewardsOwnChangesAreQuiet() {
         var watch = HibernateModeWatch(known: 3)
-        watch.setByClamStop(25)
+        watch.setBySleepSteward(25)
         #expect(watch.observed(25) == nil)
-        watch.setByClamStop(3)
+        watch.setBySleepSteward(3)
         #expect(watch.observed(3) == nil)
         #expect(watch.observed(3) == nil)
     }
@@ -257,8 +257,8 @@ private let macMiniLog = """
 
     @Test func aMissedOwnChangeIsForgotten() {
         var watch = HibernateModeWatch(known: 3)
-        watch.setByClamStop(25)
-        watch.setByClamStop(3)
+        watch.setBySleepSteward(25)
+        watch.setBySleepSteward(3)
         // macOS reported only the last one: the change to 25 after it is someone else's.
         #expect(watch.observed(3) == nil)
         #expect(watch.observed(25).map { [$0.0, $0.1] } == [3, 25])
@@ -354,7 +354,7 @@ private let macMiniLog = """
     }
 
     @Test func realSleepIsKept() {
-        // The kernel sleeps a few seconds after ClamStop hears "will sleep".
+        // The kernel sleeps a few seconds after Sleep Steward hears "will sleep".
         let events = [at(0, .wake), at(600, .sleep)]
         #expect(KernelSleep.unslept(in: events, lastSleep: start.addingTimeInterval(603)) == nil)
     }

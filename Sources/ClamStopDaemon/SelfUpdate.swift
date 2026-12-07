@@ -22,7 +22,7 @@ enum SelfUpdate {
     static func isValidDaemon(at url: URL?, team: String) -> Bool {
         guard let code = staticCode(url) else { return false }
         var requirement: SecRequirement?
-        let text = ClientRequirement.developerID(appID: ClamStopID.daemonLabel, team: team)
+        let text = ClientRequirement.developerID(appID: SleepStewardID.daemonLabel, team: team)
         guard SecRequirementCreateWithString(text as CFString, [], &requirement) == errSecSuccess,
               let requirement else { return false }
         let flags = SecCSFlags(rawValue: kSecCSCheckAllArchitectures | kSecCSStrictValidate)

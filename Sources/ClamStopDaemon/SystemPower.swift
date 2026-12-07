@@ -21,7 +21,7 @@ final class SystemPower: PowerEffects {
     /// A screen other than the built-in one is connected, as the app reports it: a root daemon
     /// has no window server connection to ask.
     var externalDisplay = false
-    /// Called with each `hibernatemode` ClamStop sets, before setting it (journal).
+    /// Called with each `hibernatemode` Sleep Steward sets, before setting it (journal).
     var onSetHibernateMode: (Int) -> Void = { _ in }
     /// The last `pmset sleepnow` processes: `pmset -g log` names them as the sleep's cause.
     private(set) var sleepNowPIDs: [Int32] = []
@@ -69,7 +69,7 @@ final class SystemPower: PowerEffects {
     }
 
     func scheduleWake(at date: Date) -> Bool {
-        let kr = IOPMSchedulePowerEvent(date as CFDate, ClamStopID.daemonLabel as CFString, kAutoWakeType as CFString)
+        let kr = IOPMSchedulePowerEvent(date as CFDate, SleepStewardID.daemonLabel as CFString, kAutoWakeType as CFString)
         if kr != kIOReturnSuccess {
             Log.error("IOPMSchedulePowerEvent failed: \(String(format: "0x%08x", kr))")
         }
@@ -77,21 +77,21 @@ final class SystemPower: PowerEffects {
     }
 
     func cancelWake(at date: Date) {
-        let kr = IOPMCancelScheduledPowerEvent(date as CFDate, ClamStopID.daemonLabel as CFString, kAutoWakeType as CFString)
+        let kr = IOPMCancelScheduledPowerEvent(date as CFDate, SleepStewardID.daemonLabel as CFString, kAutoWakeType as CFString)
         Log.info("cancel wake at \(date): \(kr == kIOReturnSuccess ? "ok" : String(format: "0x%08x", kr))")
     }
 
     func cancelAllOwnWakes() {
         for event in Self.ownScheduledEvents() {
             guard let time = event["time"] as? Date, let type = event["eventtype"] as? String else { continue }
-            let kr = IOPMCancelScheduledPowerEvent(time as CFDate, ClamStopID.daemonLabel as CFString, type as CFString)
+            let kr = IOPMCancelScheduledPowerEvent(time as CFDate, SleepStewardID.daemonLabel as CFString, type as CFString)
             Log.info("cancel stray \(type) at \(time): \(kr == kIOReturnSuccess ? "ok" : String(format: "0x%08x", kr))")
         }
     }
 
     static func ownScheduledEvents() -> [[String: Any]] {
         guard let events = IOPMCopyScheduledPowerEvents()?.takeRetainedValue() as? [[String: Any]] else { return [] }
-        return events.filter { $0["scheduledby"] as? String == ClamStopID.daemonLabel }
+        return events.filter { $0["scheduledby"] as? String == SleepStewardID.daemonLabel }
     }
 
     func currentHibernateMode() -> Int? {
@@ -167,7 +167,7 @@ final class SystemPower: PowerEffects {
         return nil
     }
 
-    /// An assertion of another process stops idle sleep (ClamStop's own are left out).
+    /// An assertion of another process stops idle sleep (Sleep Steward's own are left out).
     func othersPreventIdleSleep() -> Bool {
         var byProcess: Unmanaged<CFDictionary>?
         guard IOPMCopyAssertionsByProcess(&byProcess) == kIOReturnSuccess,
@@ -190,7 +190,7 @@ final class SystemPower: PowerEffects {
 
     private static func hold(_ assertion: inout IOPMAssertionID?, _ reason: IdleSleepReason?, type: String,
                              name: String) {
-        let title = reason.map { "ClamStop: \($0.rawValue)" as CFString }
+        let title = reason.map { "Sleep Steward: \($0.rawValue)" as CFString }
         if let title, let id = assertion {
             IOPMAssertionSetProperty(id, kIOPMAssertionNameKey as CFString, title)
         } else if let title {
@@ -259,7 +259,7 @@ final class SystemPower: PowerEffects {
         return result
     }
 
-    /// Apps whose power assertions stop macOS's idle sleep (ClamStop's own left out), by app
+    /// Apps whose power assertions stop macOS's idle sleep (Sleep Steward's own left out), by app
     /// name: assertion names can hold window titles or file names, so they are not kept.
     static func appsPreventingIdleSleep(except excluded: Set<Int32>) -> [String] {
         var byProcess: Unmanaged<CFDictionary>?

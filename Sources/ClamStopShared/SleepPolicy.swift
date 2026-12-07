@@ -24,7 +24,7 @@ public struct PowerContext: Equatable, Sendable {
 
 /// What to do when the lid closes (or when re-evaluating while the lid is closed).
 public enum LidDecision: Equatable, Sendable {
-    /// Leave the Mac alone: ClamStop is off on this power source.
+    /// Leave the Mac alone: Sleep Steward is off on this power source.
     case leaveAlone(reason: String)
     /// Stay awake: an AI agent or a watched app is working, a "Stay awake" session runs or a
     /// rule asks for it.
@@ -49,10 +49,10 @@ public enum SleepPolicy {
     ///   - appsWorking: a watched app works (spec C5).
     ///   - agentTimeUp: the longest time to stay awake (`maxAwakeHours`) has passed.
     ///   - mayStayAwake: false when the Mac is going to sleep anyway: only the delay is wanted.
-    public static func decide(settings: ClamStopSettings, context: PowerContext, agentsWorking: Bool,
+    public static func decide(settings: SleepStewardSettings, context: PowerContext, agentsWorking: Bool,
                               sessionActive: Bool = false, agentTimeUp: Bool = false,
                               mayStayAwake: Bool = true, appsWorking: Bool = false) -> LidDecision {
-        guard settings.enabled else { return .leaveAlone(reason: "ClamStop off") }
+        guard settings.enabled else { return .leaveAlone(reason: "Sleep Steward off") }
         let plan = settings.lidPlan(for: context)
         guard plan.action != .macOS else {
             if plan.rule != nil { return .leaveAlone(reason: "rule: do what macOS does") }

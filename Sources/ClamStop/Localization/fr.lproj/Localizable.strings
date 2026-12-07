@@ -16,15 +16,15 @@
 "+30 min" = "+30 min";
 "1 hour" = "1 heure";
 "1. Click Open System Settings." = "1. Cliquez sur « Ouvrir les Réglages Système ».";
-"2. Under Background App Activity, turn on ClamStop:" = "2. Sous « Activité des apps en arrière-plan », activez ClamStop :";
+"2. Under Background App Activity, turn on Sleep Steward:" = "2. Sous « Activité des apps en arrière-plan », activez Sleep Steward :";
 "A rule applies now." = "Une règle s’applique.";
 "A rule says to stay awake" = "Une règle demande de rester en éveil";
 "A setting stops your Mac from sleeping" = "Un réglage empêche votre Mac de se mettre en veille";
-"A wake-up planned by ClamStop is left over" = "Un réveil programmé par ClamStop est resté en place";
+"A wake-up planned by Sleep Steward is left over" = "Un réveil programmé par Sleep Steward est resté en place";
 /* “Hook” kept in English, as in the agents’ own documentation. */
 "AI agent hooks" = "Hooks des agents IA";
 "AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "La prise en charge des agents IA s’inspire de [clamshut](https://github.com/IshaanChamoli/clamshut), d’Ishaan Chamoli (licence MIT).";
-"AI agents without ClamStop’s hook" = "Agents IA sans le hook de ClamStop";
+"AI agents without Sleep Steward’s hook" = "Agents IA sans le hook de Sleep Steward";
 /* Invariable state wording “en activité”: the literal “au travail” reads as a person at work. */
 "AI agents working" = "Agents IA en activité";
 "About" = "À propos";
@@ -46,10 +46,10 @@
 "After that, your Mac can sleep again." = "Ensuite, votre Mac pourra de nouveau se mettre en veille.";
 "After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Après le délai de votre choix, le Mac peut passer en hibernation : le contenu de sa mémoire est enregistré sur le disque et il ne consomme plus rien, ce qui préserve la batterie. Le réveil prend alors quelques secondes de plus.";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "Après ce temps de veille, votre Mac enregistre sa mémoire sur le disque et n’utilise plus du tout la batterie (hibernation).";
-"Allow ClamStop in System Settings" = "Autorisez ClamStop dans Réglages Système";
+"Allow Sleep Steward in System Settings" = "Autorisez Sleep Steward dans Réglages Système";
 /* “Ouverture et extensions” is the System Settings pane name in French. */
-"Allow ClamStop in System Settings > General > Login Items & Extensions: turn the ClamStop switch on." = "Autorisez ClamStop dans Réglages Système > Général > Ouverture et extensions : activez le bouton ClamStop.";
-"Already turned on? After an update, use Reinstall Background Service, then turn ClamStop on again if asked." = "Déjà activé ? Après une mise à jour, utilisez « Réinstaller le service », puis réactivez ClamStop si on vous le demande.";
+"Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on." = "Autorisez Sleep Steward dans Réglages Système > Général > Ouverture et extensions : activez le bouton Sleep Steward.";
+"Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "Déjà activé ? Après une mise à jour, utilisez « Réinstaller le service », puis réactivez Sleep Steward si on vous le demande.";
 /* Defines the “En activité” state of the list; avoids the literal “travaille”. */
 "An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "Une app est considérée en activité quand elle maintient d’elle-même votre Mac en éveil ou utilise le processeur. Capot fermé, les protections de l’onglet Sécurité s’appliquent.";
 "Animate the icon while staying awake" = "Animer l’icône pendant le maintien en éveil";
@@ -59,7 +59,7 @@
 "Automatically check for updates" = "Rechercher automatiquement les mises à jour";
 "Back" = "Retour";
 "Background App Activity" = "Activité des apps en arrière-plan";
-"Background service missing: run ClamStop from the Applications folder" = "Service en arrière-plan introuvable : lancez ClamStop depuis le dossier Applications";
+"Background service missing: run Sleep Steward from the Applications folder" = "Service en arrière-plan introuvable : lancez Sleep Steward depuis le dossier Applications";
 "Background service not installed" = "Service en arrière-plan non installé";
 "Background service not responding" = "Le service en arrière-plan ne répond pas";
 "Background service running" = "Service en arrière-plan actif";
@@ -82,30 +82,30 @@
 "Choose at least one condition." = "Choisissez au moins une condition.";
 "Choose at least one day." = "Choisissez au moins un jour.";
 "Clam" = "Palourde";
-"ClamStop" = "ClamStop";
-"ClamStop Settings" = "Réglages ClamStop";
-"ClamStop has not heard from Codex yet." = "ClamStop n’a pas encore eu de nouvelles de Codex.";
-"ClamStop has not heard from Codex yet. This warning goes away at the first Codex task." = "ClamStop n’a pas encore eu de nouvelles de Codex. Cet avertissement disparaît à la première tâche Codex.";
-"ClamStop adds a small hook to the agents’ settings so they can tell it when they work." = "ClamStop ajoute un petit hook aux réglages des agents pour qu’ils lui signalent quand ils travaillent.";
-"ClamStop cannot know when these work: %@." = "ClamStop ne peut pas savoir quand ceux-ci travaillent : %@.";
-"ClamStop checks GitHub once a day. Nothing about this Mac is sent." = "ClamStop consulte GitHub une fois par jour. Aucune information sur ce Mac n’est envoyée.";
-"ClamStop does not open at login" = "ClamStop ne s’ouvre pas avec la session";
-"ClamStop does nothing until it does. Quit ClamStop, then open it again." = "D’ici là, ClamStop ne fait rien. Quittez ClamStop, puis rouvrez-le.";
-"ClamStop does nothing when you close the lid." = "ClamStop ne fait rien quand vous fermez le capot.";
-"ClamStop is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "ClamStop est gratuit et open source. Vous pouvez aider à financer les comptes Apple Developer et les comptes d’IA, et me remercier du temps passé à le créer.";
-"ClamStop is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "ClamStop est gratuit. Vous pouvez aider à financer les comptes Apple Developer et les comptes d’IA, et me remercier du temps passé à le créer.";
-"ClamStop is in the Applications folder" = "ClamStop est dans le dossier Applications";
-"ClamStop is not in the Applications folder" = "ClamStop n’est pas dans le dossier Applications";
-"ClamStop needs your approval" = "ClamStop a besoin de votre autorisation";
-"ClamStop only works while it runs." = "ClamStop ne fonctionne que lorsqu’il est ouvert.";
-"ClamStop opens at login" = "ClamStop s’ouvre avec la session";
+"Sleep Steward" = "Sleep Steward";
+"Sleep Steward Settings" = "Réglages Sleep Steward";
+"Sleep Steward has not heard from Codex yet." = "Sleep Steward n’a pas encore eu de nouvelles de Codex.";
+"Sleep Steward has not heard from Codex yet. This warning goes away at the first Codex task." = "Sleep Steward n’a pas encore eu de nouvelles de Codex. Cet avertissement disparaît à la première tâche Codex.";
+"Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work." = "Sleep Steward ajoute un petit hook aux réglages des agents pour qu’ils lui signalent quand ils travaillent.";
+"Sleep Steward cannot know when these work: %@." = "Sleep Steward ne peut pas savoir quand ceux-ci travaillent : %@.";
+"Sleep Steward checks GitHub once a day. Nothing about this Mac is sent." = "Sleep Steward consulte GitHub une fois par jour. Aucune information sur ce Mac n’est envoyée.";
+"Sleep Steward does not open at login" = "Sleep Steward ne s’ouvre pas avec la session";
+"Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "D’ici là, Sleep Steward ne fait rien. Quittez Sleep Steward, puis rouvrez-le.";
+"Sleep Steward does nothing when you close the lid." = "Sleep Steward ne fait rien quand vous fermez le capot.";
+"Sleep Steward is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Steward est gratuit et open source. Vous pouvez aider à financer les comptes Apple Developer et les comptes d’IA, et me remercier du temps passé à le créer.";
+"Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Steward est gratuit. Vous pouvez aider à financer les comptes Apple Developer et les comptes d’IA, et me remercier du temps passé à le créer.";
+"Sleep Steward is in the Applications folder" = "Sleep Steward est dans le dossier Applications";
+"Sleep Steward is not in the Applications folder" = "Sleep Steward n’est pas dans le dossier Applications";
+"Sleep Steward needs your approval" = "Sleep Steward a besoin de votre autorisation";
+"Sleep Steward only works while it runs." = "Sleep Steward ne fonctionne que lorsqu’il est ouvert.";
+"Sleep Steward opens at login" = "Sleep Steward s’ouvre avec la session";
 /* Journal event as a noun, like “Mise en veille” and “Réveil”. */
-"ClamStop quit" = "Fermeture de ClamStop";
-"ClamStop restores the default sleep settings, removes its background service and login item, then quits. To finish, move ClamStop from the Applications folder to the Trash." = "ClamStop rétablit les réglages de veille par défaut, supprime son service en arrière-plan et son ouverture automatique, puis se ferme. Pour terminer, placez ClamStop du dossier Applications dans la Corbeille.";
+"Sleep Steward quit" = "Fermeture de Sleep Steward";
+"Sleep Steward restores the default sleep settings, removes its background service and login item, then quits. To finish, move Sleep Steward from the Applications folder to the Trash." = "Sleep Steward rétablit les réglages de veille par défaut, supprime son service en arrière-plan et son ouverture automatique, puis se ferme. Pour terminer, placez Sleep Steward du dossier Applications dans la Corbeille.";
 /* Journal event: passé composé for a dated event. */
-"ClamStop stopped responding" = "ClamStop a cessé de répondre";
-"ClamStop works while it runs: look for its icon in the menu bar." = "ClamStop agit tant qu’il est ouvert : son icône se trouve dans la barre des menus.";
-"ClamStop’s background service is not responding." = "Le service en arrière-plan de ClamStop ne répond pas.";
+"Sleep Steward stopped responding" = "Sleep Steward a cessé de répondre";
+"Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Steward agit tant qu’il est ouvert : son icône se trouve dans la barre des menus.";
+"Sleep Steward’s background service is not responding." = "Le service en arrière-plan de Sleep Steward ne répond pas.";
 "Claude Code, Codex, Cursor and others. Your Mac sleeps about %lld seconds after they are all done, in case one starts again." = "Claude Code, Codex, Cursor et d’autres. Votre Mac se met en veille environ %lld secondes après qu’ils ont tous terminé, au cas où l’un d’eux reprendrait.";
 "Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual." = "Fermez le capot pendant qu’un agent IA travaille : votre Mac reste en éveil jusqu’à la fin de la tâche, puis se met en veille comme d’habitude.";
 "Collecting the diagnostics" = "Collecte du diagnostic";
@@ -131,7 +131,7 @@
 "Does not matter" = "Peu importe";
 "Donate…" = "Faire un don…";
 "Done" = "Terminé";
-"Done: ClamStop is allowed." = "Terminé : ClamStop est autorisé.";
+"Done: Sleep Steward is allowed." = "Terminé : Sleep Steward est autorisé.";
 "Edit Rule" = "Modifier la règle";
 "Edit rule: %@" = "Modifier la règle : %@";
 "Edit…" = "Modifier…";
@@ -145,7 +145,7 @@
 "For %lld Hours" = "Pendant %lld heures";
 "For %lld Minutes" = "Pendant %lld minutes";
 "For 1 Hour" = "Pendant 1 heure";
-"Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the ClamStop hooks; on the command line, type /hooks." = "Codex n’exécute un nouveau hook qu’après votre approbation : dans l’app ChatGPT, ouvrez Settings > Hooks et approuvez les hooks de ClamStop ; en ligne de commande, saisissez /hooks.";
+"Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the Sleep Steward hooks; on the command line, type /hooks." = "Codex n’exécute un nouveau hook qu’après votre approbation : dans l’app ChatGPT, ouvrez Settings > Hooks et approuvez les hooks de Sleep Steward ; en ligne de commande, saisissez /hooks.";
 "For Aider, add it under “Stay awake while these apps work”." = "Pour Aider, ajoutez-le sous « Rester en éveil pendant que ces apps travaillent ».";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "Pour Claude Code, Codex, Cursor et d’autres : votre Mac continue de travailler, même capot fermé, et se met en veille quand ils ont terminé.";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "Pour « Maintenir en éveil » depuis le menu. Capot fermé, l’écran intégré s’éteint toujours.";
@@ -162,17 +162,17 @@
 "Hibernate when the battery is low" = "Hiberner quand la batterie est faible";
 "Hibernated" = "Hibernation";
 "Hibernation mode as expected" = "Mode d’hibernation conforme";
-"ClamStop did not put the hibernation mode back" = "ClamStop n’a pas rétabli le mode d’hibernation";
+"Sleep Steward did not put the hibernation mode back" = "Sleep Steward n’a pas rétabli le mode d’hibernation";
 /* Invariable state, shared by apps and AI agents. */
 "Idle" = "En attente";
-"If ClamStop quits when you turn it on, open it again from the Applications folder." = "Si ClamStop se ferme lorsque vous l’activez, rouvrez-le depuis le dossier Applications.";
-"ClamStop changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "ClamStop a changé « hibernatemode » pour hiberner et n’a pas pu le rétablir. Rétablissez-le dans Terminal : %@";
+"If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "Si Sleep Steward se ferme lorsque vous l’activez, rouvrez-le depuis le dossier Applications.";
+"Sleep Steward changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward a changé « hibernatemode » pour hiberner et n’a pas pu le rétablir. Rétablissez-le dans Terminal : %@";
 "Immediately" = "Immédiatement";
 "Install Background Service" = "Installer le service en arrière-plan";
 "Install Hooks" = "Installer les hooks";
 "Install Hooks…" = "Installer les hooks…";
 "Install the AI agent hooks?" = "Installer les hooks des agents IA ?";
-"Installed: your AI agents tell ClamStop when they work." = "Installés : vos agents IA signalent à ClamStop quand ils travaillent.";
+"Installed: your AI agents tell Sleep Steward when they work." = "Installés : vos agents IA signalent à Sleep Steward quand ils travaillent.";
 "Installing it again often helps." = "Le réinstaller aide souvent.";
 "It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "Il est resté en éveil capot fermé pendant la durée maximale réglée dans Sécurité (%lld h).";
 "It was getting too hot with the lid closed." = "La température montait trop, capot fermé.";
@@ -228,7 +228,7 @@
 "On battery" = "Sur batterie";
 "On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake." = "Sur batterie, à ce niveau ou en dessous, votre Mac n’utilise plus du tout la batterie une fois le capot fermé, même s’il restait en éveil.";
 "On battery, when I close the lid" = "Sur batterie, à la fermeture du capot";
-"On battery, when you close the lid, macOS decides, as if ClamStop were not installed." = "Sur batterie, quand vous fermez le capot, macOS décide, comme si ClamStop n’était pas installé.";
+"On battery, when you close the lid, macOS decides, as if Sleep Steward were not installed." = "Sur batterie, quand vous fermez le capot, macOS décide, comme si Sleep Steward n’était pas installé.";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "Sur batterie, quand vous fermez le capot, votre Mac se met en veille, même avec un écran branché.";
 "On battery, your Mac still goes to sleep: “Sleep when the power adapter is unplugged” is on in the Safety tab." = "Sur batterie, votre Mac se met quand même en veille : « Veille au débranchement de l’adaptateur » est activé dans l’onglet Sécurité.";
 "On battery: stops using the battery after %lld hours asleep" = "Sur batterie : plus aucune consommation après %lld heures de veille";
@@ -255,8 +255,8 @@
 "Problem" = "Problème";
 "Quick wake-ups during the day, a full battery the next morning." = "Réveil rapide dans la journée, batterie pleine le lendemain matin.";
 "Quit" = "Quitter";
-"Quit ClamStop" = "Quitter ClamStop";
-"Quit ClamStop and turn off Stay Awake?" = "Quitter ClamStop et désactiver le maintien en éveil ?";
+"Quit Sleep Steward" = "Quitter Sleep Steward";
+"Quit Sleep Steward and turn off Stay Awake?" = "Quitter Sleep Steward et désactiver le maintien en éveil ?";
 /* VoiceOver label while the list loads; “Lecture” alone suggests playback. */
 "Reading" = "Lecture en cours";
 "Recommended" = "Recommandé";
@@ -334,44 +334,44 @@
 "Temperature back to normal" = "Température revenue à la normale";
 "Temperature changed" = "La température a changé";
 "The AI agent settings could not be changed: %@" = "Impossible de modifier les réglages des agents IA : %@";
-"The ClamStop switch to turn on in System Settings" = "Le bouton ClamStop à activer dans Réglages Système";
+"The Sleep Steward switch to turn on in System Settings" = "Le bouton Sleep Steward à activer dans Réglages Système";
 "The General tab is set to “Do what macOS does”: rules are not used." = "L’onglet Général est réglé sur « Comme macOS » : les règles ne sont pas utilisées.";
-"The agents need them to tell ClamStop when they work. You see the change first." = "Les agents en ont besoin pour signaler à ClamStop quand ils travaillent. Vous voyez d’abord la modification.";
+"The agents need them to tell Sleep Steward when they work. You see the change first." = "Les agents en ont besoin pour signaler à Sleep Steward quand ils travaillent. Vous voyez d’abord la modification.";
 "The apps and services that stop your Mac from sleeping on its own, and since when." = "Les apps et services qui empêchent votre Mac de se mettre en veille de lui-même, et depuis quand.";
 "The background service could not be installed: %@" = "Impossible d’installer le service en arrière-plan : %@";
 "The background service does not see the app" = "Le service en arrière-plan ne voit pas l’app";
-"The background service is from another version of ClamStop" = "Le service en arrière-plan provient d’une autre version de ClamStop";
+"The background service is from another version of Sleep Steward" = "Le service en arrière-plan provient d’une autre version de Sleep Steward";
 "The background service removes it when it starts." = "Le service en arrière-plan le supprime à son démarrage.";
 "The background service sees the app" = "Le service en arrière-plan voit l’app";
 "The battery fell below %lld %%." = "La batterie est passée sous %lld %%.";
 "The battery fell to %lld %%, so your Mac hibernated." = "La batterie est descendue à %lld %% : votre Mac est passé en hibernation.";
 "The diagnostics are attached." = "Le diagnostic est en pièce jointe.";
-"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "Le diagnostic contient vos réglages (avec les noms des apps et commandes surveillées), les vérifications ci-dessus, les apps qui maintiennent votre Mac en éveil, le journal de veille et le journal système de ClamStop pour la dernière heure. ClamStop n’envoie rien de lui-même : vous lisez le rapport et vous l’envoyez.";
-"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it." = "Le diagnostic contient vos réglages, les vérifications ci-dessus, les apps qui maintiennent votre Mac en éveil, le journal de veille et le journal système de ClamStop pour la dernière heure. ClamStop n’envoie rien de lui-même : vous lisez le rapport et vous l’envoyez.";
+"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Le diagnostic contient vos réglages (avec les noms des apps et commandes surveillées), les vérifications ci-dessus, les apps qui maintiennent votre Mac en éveil, le journal de veille et le journal système de Sleep Steward pour la dernière heure. Sleep Steward n’envoie rien de lui-même : vous lisez le rapport et vous l’envoyez.";
+"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Le diagnostic contient vos réglages, les vérifications ci-dessus, les apps qui maintiennent votre Mac en éveil, le journal de veille et le journal système de Sleep Steward pour la dernière heure. Sleep Steward n’envoie rien de lui-même : vous lisez le rapport et vous l’envoyez.";
 "The power adapter was disconnected while the lid was closed." = "L’adaptateur secteur a été débranché capot fermé.";
 "Then" = "Alors";
-"These stop your Mac from sleeping on its own. Closing the lid still follows your ClamStop settings." = "Ces éléments empêchent votre Mac de se mettre en veille de lui-même. La fermeture du capot suit toujours vos réglages ClamStop.";
+"These stop your Mac from sleeping on its own. Closing the lid still follows your Sleep Steward settings." = "Ces éléments empêchent votre Mac de se mettre en veille de lui-même. La fermeture du capot suit toujours vos réglages Sleep Steward.";
 "Time" = "Heure";
 "Time Machine backup" = "Sauvegarde Time Machine";
 "To" = "À";
-"To change these settings later, open ClamStop again from the Applications folder." = "Pour modifier ces réglages plus tard, rouvrez ClamStop depuis le dossier Applications.";
+"To change these settings later, open Sleep Steward again from the Applications folder." = "Pour modifier ces réglages plus tard, rouvrez Sleep Steward depuis le dossier Applications.";
 "To do this, it saves its memory to disk and turns itself off (this is called hibernation), so the battery is still charged days later. Waking up then takes a few seconds longer." = "Pour cela, il enregistre sa mémoire sur le disque et s’éteint (c’est l’hibernation) : la batterie est encore chargée des jours plus tard. Le réveil prend alors quelques secondes de plus.";
-"To open the settings, open ClamStop from the Applications folder." = "Pour ouvrir les réglages, lancez ClamStop depuis le dossier Applications.";
-/* The Mac’s battery use stops; ClamStop must not read as the subject of “ne plus utiliser”. */
-"To put your Mac to sleep and stop it using the battery, ClamStop uses a small background service. macOS asks you to allow it once." = "Pour mettre votre Mac en veille et couper sa consommation de batterie, ClamStop utilise un petit service en arrière-plan. macOS vous demande une fois de l’autoriser.";
+"To open the settings, open Sleep Steward from the Applications folder." = "Pour ouvrir les réglages, lancez Sleep Steward depuis le dossier Applications.";
+/* The Mac’s battery use stops; Sleep Steward must not read as the subject of “ne plus utiliser”. */
+"To put your Mac to sleep and stop it using the battery, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Pour mettre votre Mac en veille et couper sa consommation de batterie, Sleep Steward utilise un petit service en arrière-plan. macOS vous demande une fois de l’autoriser.";
 "Today" = "Aujourd’hui";
 "Tomorrow" = "Demain";
-"Turn ClamStop on in System Settings > General > Login Items & Extensions, so that it can work." = "Activez ClamStop dans Réglages Système > Général > Ouverture et extensions pour qu’il puisse fonctionner.";
-"Turn ClamStop on in System Settings > General > Login Items & Extensions." = "Activez ClamStop dans Réglages Système > Général > Ouverture et extensions.";
+"Turn Sleep Steward on in System Settings > General > Login Items & Extensions, so that it can work." = "Activez Sleep Steward dans Réglages Système > Général > Ouverture et extensions pour qu’il puisse fonctionner.";
+"Turn Sleep Steward on in System Settings > General > Login Items & Extensions." = "Activez Sleep Steward dans Réglages Système > Général > Ouverture et extensions.";
 "Turn Off Stay Awake" = "Désactiver le maintien en éveil";
 "Type the name of the program, as in Terminal. Your Mac stays awake while it works." = "Saisissez le nom du programme, comme dans Terminal. Votre Mac reste en éveil tant qu’il travaille.";
 "Uninstall" = "Désinstaller";
-"Uninstall ClamStop?" = "Désinstaller ClamStop ?";
-"Uninstall ClamStop…" = "Désinstaller ClamStop…";
+"Uninstall Sleep Steward?" = "Désinstaller Sleep Steward ?";
+"Uninstall Sleep Steward…" = "Désinstaller Sleep Steward…";
 "Until %@" = "Jusqu’à %@";
 "Until I Turn It Off" = "Jusqu’à ce que je l’arrête";
-"Until you open ClamStop again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in." = "Tant que ClamStop n’est pas rouvert, votre Mac se met en veille selon macOS, y compris capot fermé avec un écran branché.";
-"Until you open ClamStop again, your Mac sleeps as macOS decides: no sleep with the lid closed when a screen is plugged in, no hibernation, no staying awake for AI agents or apps." = "Tant que ClamStop n’est pas rouvert, votre Mac se met en veille selon macOS : pas de veille capot fermé avec un écran branché, pas d’hibernation, pas de maintien en éveil pour les agents IA ou les apps.";
+"Until you open Sleep Steward again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in." = "Tant que Sleep Steward n’est pas rouvert, votre Mac se met en veille selon macOS, y compris capot fermé avec un écran branché.";
+"Until you open Sleep Steward again, your Mac sleeps as macOS decides: no sleep with the lid closed when a screen is plugged in, no hibernation, no staying awake for AI agents or apps." = "Tant que Sleep Steward n’est pas rouvert, votre Mac se met en veille selon macOS : pas de veille capot fermé avec un écran branché, pas d’hibernation, pas de maintien en éveil pour les agents IA ou les apps.";
 "Until you turn it off" = "Jusqu’à ce que vous l’arrêtiez";
 "Until…" = "Jusqu’à…";
 "Update Available…" = "Mise à jour disponible…";
@@ -389,10 +389,10 @@
 "Watched apps working" = "Apps surveillées en activité";
 "Website" = "Site web";
 "Weekends" = "Week-ends";
-"Welcome to ClamStop" = "Bienvenue dans ClamStop";
+"Welcome to Sleep Steward" = "Bienvenue dans Sleep Steward";
 "Went to sleep" = "Mise en veille";
 "What Keeps My Mac Awake?" = "Qu’est-ce qui maintient mon Mac en éveil ?";
-"What could stop ClamStop from working on this Mac." = "Ce qui pourrait empêcher ClamStop de fonctionner sur ce Mac.";
+"What could stop Sleep Steward from working on this Mac." = "Ce qui pourrait empêcher Sleep Steward de fonctionner sur ce Mac.";
 "What did you expect?" = "Qu’attendiez-vous ?";
 "What happened?" = "Que s’est-il passé ?";
 "What keeps my Mac awake?" = "Qu’est-ce qui maintient mon Mac en éveil ?";
@@ -401,7 +401,7 @@
 "When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "Quand un MacBook est branché sur secteur et relié à un écran externe, macOS le maintient allumé après la fermeture du capot (mode clamshell). Réglages Système ne propose aucune option pour désactiver ce comportement.";
 "When all of these are true" = "Quand tout ceci est vrai";
 "When no rule matches, the settings of the General tab apply." = "Quand aucune règle ne correspond, les réglages de l’onglet Général s’appliquent.";
-"When you close the lid, macOS decides, as if ClamStop were not installed." = "Quand vous fermez le capot, macOS décide, comme si ClamStop n’était pas installé.";
+"When you close the lid, macOS decides, as if Sleep Steward were not installed." = "Quand vous fermez le capot, macOS décide, comme si Sleep Steward n’était pas installé.";
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "Quand vous fermez le capot, votre Mac se met en veille, même avec un écran branché.";
 "When you close the lid, your Mac stays awake." = "Quand vous fermez le capot, votre Mac reste en éveil.";
 "When your Mac has been asleep for a while, should it stop using the battery completely?" = "Quand votre Mac est en veille depuis un moment, doit-il cesser complètement d’utiliser la batterie ?";
@@ -409,23 +409,23 @@
 "While AI agents or your chosen apps work, it stays awake." = "Pendant que les agents IA ou les apps choisies travaillent, il reste en éveil.";
 "While AI agents work, it stays awake with the lid open." = "Pendant que les agents IA travaillent, il reste en éveil capot ouvert.";
 "While AI agents work, it stays awake." = "Pendant que les agents IA travaillent, il reste en éveil.";
-"While ClamStop keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "Pendant que ClamStop maintient votre Mac en éveil capot fermé. Pas avec un écran externe : vous l’utilisez peut-être.";
+"While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "Pendant que Sleep Steward maintient votre Mac en éveil capot fermé. Pas avec un écran externe : vous l’utilisez peut-être.";
 "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Tant que l’une d’elles est occupée, votre Mac reste en éveil, même capot fermé. Il se met en veille comme d’habitude environ %lld secondes après qu’elles ont toutes terminé, au cas où l’une d’elles reprendrait.";
 "While your Mac slept" = "Pendant la veille de votre Mac";
 "While your chosen apps work, it stays awake with the lid open." = "Pendant que les apps choisies travaillent, il reste en éveil capot ouvert.";
 "While your chosen apps work, it stays awake." = "Pendant que les apps choisies travaillent, il reste en éveil.";
-"Why ClamStop?" = "Pourquoi ClamStop ?";
+"Why Sleep Steward?" = "Pourquoi Sleep Steward ?";
 "Widgets and app extensions" = "Widgets et extensions d’apps";
-"ClamStop can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it." = "ClamStop peut mettre le Mac en veille dès la fermeture du capot, comme lorsque rien n’est branché. Ouvrez le capot ou appuyez sur une touche pour le réveiller.";
+"Sleep Steward can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it." = "Sleep Steward peut mettre le Mac en veille dès la fermeture du capot, comme lorsque rien n’est branché. Ouvrez le capot ou appuyez sur une touche pour le réveiller.";
 "With an external screen" = "Avec un écran externe";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "Capot fermé, un Mac très chaud se met en veille pour refroidir.";
 "With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "Capot fermé, les protections de l’onglet Sécurité s’appliquent : batterie faible, chaleur, adaptateur débranché, durée maximale.";
 "With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "Capot fermé, votre Mac ne peut rester en éveil qu’avec l’adaptateur secteur et un écran externe branchés.";
-"With the lid closed, ClamStop can keep your Mac awake only with the power adapter and an external screen plugged in: this rule applies only then." = "Capot fermé, ClamStop ne peut garder votre Mac en éveil qu’avec l’adaptateur secteur et un écran externe branchés : cette règle ne s’applique que dans ce cas.";
+"With the lid closed, Sleep Steward can keep your Mac awake only with the power adapter and an external screen plugged in: this rule applies only then." = "Capot fermé, Sleep Steward ne peut garder votre Mac en éveil qu’avec l’adaptateur secteur et un écran externe branchés : cette règle ne s’applique que dans ce cas.";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "Si cette option est désactivée, votre Mac reste en éveil capot fermé même quand il chauffe trop.";
-"With your agreement, ClamStop adds a small hook to each agent’s settings: the agent tells ClamStop when a task starts and ends. ClamStop also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "Avec votre accord, ClamStop ajoute un petit hook aux réglages de chaque agent : l’agent signale à ClamStop le début et la fin de chaque tâche. ClamStop vérifie aussi que l’agent est toujours occupé, pour qu’un agent planté ne maintienne pas votre Mac en éveil.";
+"With your agreement, Sleep Steward adds a small hook to each agent’s settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "Avec votre accord, Sleep Steward ajoute un petit hook aux réglages de chaque agent : l’agent signale à Sleep Steward le début et la fin de chaque tâche. Sleep Steward vérifie aussi que l’agent est toujours occupé, pour qu’un agent planté ne maintienne pas votre Mac en éveil.";
 "Without an external screen" = "Sans écran externe";
-"Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the ClamStop menu." = "Sans à la fois un écran et l’adaptateur secteur, votre Mac ne se met pas en veille de lui-même tant que cette règle s’applique, même capot ouvert, et menu Pomme > Suspendre l’activité ne fait rien. Utilisez « Suspendre l’activité » dans le menu ClamStop.";
+"Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "Sans à la fois un écran et l’adaptateur secteur, votre Mac ne se met pas en veille de lui-même tant que cette règle s’applique, même capot ouvert, et menu Pomme > Suspendre l’activité ne fait rien. Utilisez « Suspendre l’activité » dans le menu Sleep Steward.";
 "Without them, you are not told when a safety guard lets your Mac sleep." = "Sans elles, rien ne vous signale qu’une protection a laissé votre Mac se mettre en veille.";
 "Woke up" = "Réveil";
 "Woke up with the lid closed" = "Réveil capot fermé";
@@ -477,12 +477,12 @@
 "Reset…" = "Réinitialiser…";
 "Reset all settings?" = "Réinitialiser tous les réglages ?";
 "Reset" = "Réinitialiser";
-"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les apps surveillées, les limites de sécurité, les options de la barre des menus, « Ouvrir avec la session » et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop retire ses hooks d’agents IA et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
-"Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les limites de sécurité, les options de la barre des menus et tous les autres réglages reviennent à leurs valeurs par défaut. ClamStop désactive « Ouvrir avec la session » et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. Sleep Steward removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les apps surveillées, les limites de sécurité, les options de la barre des menus, « Ouvrir avec la session » et tous les autres réglages reviennent à leurs valeurs par défaut. Sleep Steward retire ses hooks d’agents IA et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
+"Rules, safety limits, menu bar options and every other setting go back to their defaults. Sleep Steward turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "Les règles, les limites de sécurité, les options de la barre des menus et tous les autres réglages reviennent à leurs valeurs par défaut. Sleep Steward désactive « Ouvrir avec la session » et met fin à toute session « Maintenir en éveil ». Le journal de veille est conservé. L’assistant de bienvenue s’ouvre ensuite.";
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
 "Step %lld of %lld" = "Étape %lld sur %lld";
-"With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep." = "Capot fermé, votre Mac peut chauffer, surtout dans un sac. S’il chauffe trop, ClamStop le met en veille.";
+"With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, Sleep Steward puts it to sleep." = "Capot fermé, votre Mac peut chauffer, surtout dans un sac. S’il chauffe trop, Sleep Steward le met en veille.";
 "With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "Capot fermé, votre Mac peut chauffer : l’onglet Sécurité le met en veille s’il chauffe trop.";
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les agents IA ou les apps choisies travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "Pendant que les agents IA travaillent, il reste en éveil ; capot fermé, seulement sur secteur.";
@@ -495,7 +495,7 @@
 /* “En éveil” as everywhere else; avoids the agreeing adjective “éveillé”. */
 "Stay awake when a screen is plugged in" = "Rester en éveil si un écran est branché";
 /* “En éveil” as everywhere else; avoids the agreeing adjective “éveillé”. */
-"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake." = "Avec un écran branché, votre Mac continue de travailler capot fermé, même sur batterie. Il se met quand même en veille après le délai d’inactivité réglé dans macOS, sauf si une app ou ClamStop le maintient en éveil.";
+"With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or Sleep Steward keeps it awake." = "Avec un écran branché, votre Mac continue de travailler capot fermé, même sur batterie. Il se met quand même en veille après le délai d’inactivité réglé dans macOS, sauf si une app ou Sleep Steward le maintient en éveil.";
 
 /* Global keyboard shortcuts */
 "Keyboard shortcuts" = "Raccourcis clavier";
@@ -506,13 +506,13 @@
 /* Battery warning */
 "Don't Sleep" = "Ne pas suspendre";
 /* “En éveil” as everywhere else; avoids the agreeing adjective “éveillé”. */
-"The battery is close to %lld %%: ClamStop then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "La batterie approche de %lld %% : ClamStop laissera alors votre Mac se mettre en veille. Choisissez « Ne pas suspendre » pour le maintenir en éveil jusqu’à ce que vous branchiez l’adaptateur secteur.";
+"The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "La batterie approche de %lld %% : Sleep Steward laissera alors votre Mac se mettre en veille. Choisissez « Ne pas suspendre » pour le maintenir en éveil jusqu’à ce que vous branchiez l’adaptateur secteur.";
 "Your Mac will sleep soon (at %lld %% battery)" = "Votre Mac va bientôt se mettre en veille (à %lld %% de batterie)";
 "Menu bar" = "Barre des menus";
 "Language" = "Langue";
 "System Language" = "Langue du système";
-"ClamStop uses this language after a restart." = "ClamStop utilise cette langue après un redémarrage.";
-"Restart ClamStop" = "Redémarrer ClamStop";
+"Sleep Steward uses this language after a restart." = "Sleep Steward utilise cette langue après un redémarrage.";
+"Restart Sleep Steward" = "Redémarrer Sleep Steward";
 "App" = "Application";
 "Hibernate now?" = "Mettre en hibernation maintenant ?";
 "Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment." = "Votre Mac enregistre sa mémoire sur le disque, puis s’éteint. L’écran devient noir et le Mac ne répond plus jusqu’à la fin de la mise en hibernation, ce qui peut prendre un moment.";
@@ -522,7 +522,7 @@
 "The first rule that matches applies." = "La première règle qui correspond s’applique.";
 "Screen lock" = "Verrouillage de l’écran";
 "Lock the screen when your Mac sleeps" = "Verrouiller l’écran quand votre Mac se met en veille";
-"Whatever puts it to sleep, ClamStop or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "Quelle que soit la cause, ClamStop ou macOS : votre mot de passe est demandé au réveil. Avec « Suspendre l’activité » et « Mettre en hibernation », l’écran de verrouillage s’affiche d’abord une seconde.";
+"Whatever puts it to sleep, Sleep Steward or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "Quelle que soit la cause, Sleep Steward ou macOS : votre mot de passe est demandé au réveil. Avec « Suspendre l’activité » et « Mettre en hibernation », l’écran de verrouillage s’affiche d’abord une seconde.";
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "Réglez finement la mise en veille de votre MacBook quand vous fermez le capot, branchez un écran externe ou laissez tourner de longues tâches.";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Réglez finement la mise en veille de votre MacBook quand vous fermez le capot ou branchez un écran externe.";
 "Now" = "Maintenant";
@@ -531,34 +531,34 @@
 "Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "« Maintenir en éveil » et les règles ne le gardent en éveil capot fermé qu’avec l’adaptateur secteur et un écran externe branchés.";
 "Could not stay awake with the lid closed" = "Impossible de rester en éveil capot fermé";
 "Needs an external screen and the power adapter" = "Il faut un écran externe et l’adaptateur secteur";
-"Quit the apps using them or eject the disks yourself: ClamStop keeps trying." = "Quittez les apps qui les utilisent ou éjectez vous-même les disques : ClamStop continue d’essayer.";
+"Quit the apps using them or eject the disks yourself: Sleep Steward keeps trying." = "Quittez les apps qui les utilisent ou éjectez vous-même les disques : Sleep Steward continue d’essayer.";
 "Unmounted" = "Démonté";
 "Unmounting…" = "Démontage…";
 "In use by %@" = "Utilisé par %@";
 "In use" = "En cours d’utilisation";
 "About hibernation" = "À propos de l’hibernation";
-"A small hook lets each agent tell ClamStop when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "Un petit hook permet à chaque agent d’indiquer à ClamStop quand une tâche commence et se termine. Vos autres réglages ne changent pas, et une copie de sauvegarde est conservée à côté de chaque fichier existant.";
+"A small hook lets each agent tell Sleep Steward when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "Un petit hook permet à chaque agent d’indiquer à Sleep Steward quand une tâche commence et se termine. Vos autres réglages ne changent pas, et une copie de sauvegarde est conservée à côté de chaque fichier existant.";
 "What do the hooks send?" = "Qu’envoient les hooks ?";
-"Only technical details reach ClamStop: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "Seuls des détails techniques parviennent à ClamStop : l’événement (tâche commencée, terminée…), un identifiant de session, le numéro de processus de l’agent et l’emplacement de son fichier de transcription, pour voir quand il a été écrit pour la dernière fois.";
+"Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "Seuls des détails techniques parviennent à Sleep Steward : l’événement (tâche commencée, terminée…), un identifiant de session, le numéro de processus de l’agent et l’emplacement de son fichier de transcription, pour voir quand il a été écrit pour la dernière fois.";
 "Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "Vos messages et les réponses de l’agent ne sont jamais envoyés ni lus, et rien ne quitte votre Mac.";
 "Already in place" = "Déjà en place";
 "Will be added" = "Sera ajouté";
-"ClamStop cannot show the sleep report until macOS allows its notifications." = "ClamStop ne peut pas afficher le rapport de veille tant que macOS n’autorise pas ses notifications.";
-"You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows ClamStop’s notifications." = "Tant que macOS n’autorise pas les notifications de ClamStop, aucune alerte ne précède la mise en veille due à la batterie, et vous ne pouvez pas la refuser.";
+"Sleep Steward cannot show the sleep report until macOS allows its notifications." = "Sleep Steward ne peut pas afficher le rapport de veille tant que macOS n’autorise pas ses notifications.";
+"You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows Sleep Steward’s notifications." = "Tant que macOS n’autorise pas les notifications de Sleep Steward, aucune alerte ne précède la mise en veille due à la batterie, et vous ne pouvez pas la refuser.";
 "A disk was not mounted again" = "Un disque n’a pas été remonté";
 "Allow in the Background" = "Autoriser en arrière-plan";
-"2. Under Allow in the Background, turn on ClamStop:" = "2. Sous « Autoriser en arrière-plan », activez ClamStop :";
-"Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes." = "L’hibernation peut couper l’alimentation des disques externes : ClamStop les démonte donc avant, et les remonte au réveil du Mac.";
-"Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**." = "Chiffré : ClamStop le déverrouille au réveil avec le mot de passe enregistré dans votre trousseau. Si macOS le demande, saisissez le mot de passe de votre session et cliquez sur « **Toujours autoriser** ».";
+"2. Under Allow in the Background, turn on Sleep Steward:" = "2. Sous « Autoriser en arrière-plan », activez Sleep Steward :";
+"Hibernation can cut the power to external disks, so Sleep Steward unmounts them first, and mounts them again when your Mac wakes." = "L’hibernation peut couper l’alimentation des disques externes : Sleep Steward les démonte donc avant, et les remonte au réveil du Mac.";
+"Encrypted: Sleep Steward unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**." = "Chiffré : Sleep Steward le déverrouille au réveil avec le mot de passe enregistré dans votre trousseau. Si macOS le demande, saisissez le mot de passe de votre session et cliquez sur « **Toujours autoriser** ».";
 "Click to open Disk Utility and mount %@. For an encrypted disk, macOS may ask your login password." = "Cliquez pour ouvrir Utilitaire de disque et monter %@. Pour un disque chiffré, macOS peut demander le mot de passe de votre session.";
 
 /* Sleep journal events (1.1.0) */
 "Mac started up" = "Démarrage du Mac";
 "Mac shut down or restarted" = "Extinction ou redémarrage du Mac";
 "Background service restarted" = "Service en arrière-plan relancé";
-"ClamStop opened" = "Ouverture de ClamStop";
-"ClamStop updated" = "Mise à jour de ClamStop";
-"ClamStop stopped unexpectedly" = "Arrêt inattendu de ClamStop";
+"Sleep Steward opened" = "Ouverture de Sleep Steward";
+"Sleep Steward updated" = "Mise à jour de Sleep Steward";
+"Sleep Steward stopped unexpectedly" = "Arrêt inattendu de Sleep Steward";
 "Power adapter plugged in" = "Adaptateur secteur branché";
 "Power adapter unplugged" = "Adaptateur secteur débranché";
 "Hibernation mode changed" = "Mode d’hibernation modifié";
@@ -588,15 +588,15 @@
 "Session unlocked" = "Session déverrouillée";
 "What your Mac did: sleep, wake and hibernation, screens, disks, startups and shutdowns. Kept for 30 days, on this Mac only." = "Ce qu’a fait votre Mac : veille, réveil et hibernation, écrans, disques, démarrages et extinctions. Conservé 30 jours, sur ce Mac uniquement.";
 "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Ce qu’a fait votre Mac : veille et réveil, et écrans. Conservé 30 jours, sur ce Mac uniquement.";
-"ClamStop could not restore the sleep settings" = "ClamStop n’a pas pu rétablir les réglages de veille";
+"Sleep Steward could not restore the sleep settings" = "Sleep Steward n’a pas pu rétablir les réglages de veille";
 "Uninstall Anyway" = "Désinstaller quand même";
-"The background service is not responding: the hibernation mode and sleep may stay as ClamStop set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving ClamStop to the Trash:\n\n%@" = "Le service en arrière-plan ne répond pas : le mode d’hibernation et la veille peuvent rester tels que ClamStop les a réglés. Si vous désinstallez quand même, exécutez dans Terminal la commande copiée dans le presse-papiers avant de placer ClamStop dans la Corbeille :\n\n%@";
+"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving Sleep Steward to the Trash:\n\n%@" = "Le service en arrière-plan ne répond pas : le mode d’hibernation et la veille peuvent rester tels que Sleep Steward les a réglés. Si vous désinstallez quand même, exécutez dans Terminal la commande copiée dans le presse-papiers avant de placer Sleep Steward dans la Corbeille :\n\n%@";
 
 /* Sleep and wake causes (1.1.0) */
-"Sleep Now requested in ClamStop" = "« Suspendre l’activité » demandé dans ClamStop";
-"Hibernate Now requested in ClamStop" = "« Mettre en hibernation » demandé dans ClamStop";
+"Sleep Now requested in Sleep Steward" = "« Suspendre l’activité » demandé dans Sleep Steward";
+"Hibernate Now requested in Sleep Steward" = "« Mettre en hibernation » demandé dans Sleep Steward";
 "Apple menu" = "menu Pomme";
-"asked by ClamStop" = "demandée par ClamStop";
+"asked by Sleep Steward" = "demandée par Sleep Steward";
 "asked by %@" = "demandée par %@";
 "inactivity" = "inactivité";
 "lid closed" = "capot fermé";

@@ -96,7 +96,7 @@ private func dimmer() -> (ScreenDimmer, FakeScreen, MemoryLevel) {
 }
 
 @Suite struct KeepScreensOnTests {
-    private func controller(_ settings: ClamStopSettings) -> (PowerController, FakeEffects) {
+    private func controller(_ settings: SleepStewardSettings) -> (PowerController, FakeEffects) {
         let effects = FakeEffects()
         let c = PowerController(settings: settings, effects: effects, store: MemoryStore())
         c.start()
@@ -104,7 +104,7 @@ private func dimmer() -> (ScreenDimmer, FakeScreen, MemoryLevel) {
     }
 
     @Test func onlyWhileASessionRuns() {
-        let (c, e) = controller(ClamStopSettings(keepScreensOn: true))
+        let (c, e) = controller(SleepStewardSettings(keepScreensOn: true))
         c.agentsChanged(working: true)
         #expect(!e.displaySleepPrevented)
         c.startSession(until: nil)
@@ -114,15 +114,15 @@ private func dimmer() -> (ScreenDimmer, FakeScreen, MemoryLevel) {
     }
 
     @Test func screensSleepByDefault() {
-        let (c, e) = controller(ClamStopSettings())
+        let (c, e) = controller(SleepStewardSettings())
         c.startSession(until: nil)
         #expect(!e.displaySleepPrevented)
-        c.apply(settings: ClamStopSettings(keepScreensOn: true))
+        c.apply(settings: SleepStewardSettings(keepScreensOn: true))
         #expect(e.displaySleepPrevented)
     }
 
     @Test func releasedWhenTheMacSleepsOrTheAppQuits() {
-        let (c, e) = controller(ClamStopSettings(keepScreensOn: true))
+        let (c, e) = controller(SleepStewardSettings(keepScreensOn: true))
         c.startSession(until: nil)
         c.systemWillSleep()
         #expect(!e.displaySleepPrevented)
@@ -133,8 +133,8 @@ private func dimmer() -> (ScreenDimmer, FakeScreen, MemoryLevel) {
     }
 
     @Test func settingSurvivesEncoding() throws {
-        let s = ClamStopSettings(keepScreensOn: true)
-        #expect(try JSONDecoder().decode(ClamStopSettings.self, from: JSONEncoder().encode(s)) == s)
-        #expect(try JSONDecoder().decode(ClamStopSettings.self, from: Data("{}".utf8)).keepScreensOn == false)
+        let s = SleepStewardSettings(keepScreensOn: true)
+        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: JSONEncoder().encode(s)) == s)
+        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: Data("{}".utf8)).keepScreensOn == false)
     }
 }

@@ -34,7 +34,7 @@ public enum PowerLog {
         public var cause: String?
     }
 
-    /// The sleep is logged a few seconds after ClamStop is told about it.
+    /// The sleep is logged a few seconds after Sleep Steward is told about it.
     static let sleepSlack: TimeInterval = 10
     /// The longest seen between "will sleep" and the sleep line, with room.
     static let sleepWindow: TimeInterval = 120
@@ -69,7 +69,7 @@ public enum PowerLog {
     }
 
     /// The sleep that followed "will sleep" at `willSleep`: its cause from the first sleep line
-    /// ("Entering DarkWake state" may come first, as for ClamStop's `pmset sleepnow`), its date
+    /// ("Entering DarkWake state" may come first, as for Sleep Steward's `pmset sleepnow`), its date
     /// from "Entering Sleep state". nil when the log has neither before the next wake.
     public static func sleep(after willSleep: Date, in lines: [Line]) -> Sleep? {
         let start = willSleep.addingTimeInterval(-sleepSlack), end = willSleep.addingTimeInterval(sleepWindow)
@@ -317,17 +317,17 @@ public struct VolumeJournal: Sendable {
     }
 }
 
-/// `hibernatemode` changes made by others than ClamStop.
+/// `hibernatemode` changes made by others than Sleep Steward.
 public struct HibernateModeWatch: Sendable {
     public private(set) var known: Int?
-    /// Values ClamStop set and macOS has not reported yet.
+    /// Values Sleep Steward set and macOS has not reported yet.
     private var expected: [Int] = []
 
     public init(known: Int? = nil) {
         self.known = known
     }
 
-    public mutating func setByClamStop(_ mode: Int) {
+    public mutating func setBySleepSteward(_ mode: Int) {
         expected.append(mode)
     }
 

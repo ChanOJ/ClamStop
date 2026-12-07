@@ -1,4 +1,4 @@
-/// After an update (Sparkle replaces `ClamStop.app`), launchd keeps the old daemon process
+/// After an update (Sparkle replaces `SleepSteward.app`), launchd keeps the old daemon process
 /// running until a reboot or a service reinstall, so the new daemon's fixes would not apply.
 /// The daemon compares the code it was started from with the file now on disk and, when a new
 /// build of the same team is there, restores normal sleep and exits: launchd (`KeepAlive`)

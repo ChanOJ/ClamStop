@@ -1,4 +1,4 @@
-// Health check (spec H4): what could stop ClamStop from working, from facts the app gathers.
+// Health check (spec H4): what could stop Sleep Steward from working, from facts the app gathers.
 // A library of its own, so that the daemon stays byte-identical when it changes.
 
 import ClamStopShared
@@ -9,7 +9,7 @@ public enum ServiceHealth: String, Sendable {
     case checking, running, requiresApproval, notRegistered, notFound, notResponding
 }
 
-/// Whether macOS lets ClamStop post notifications.
+/// Whether macOS lets Sleep Steward post notifications.
 public enum NotificationAccess: String, Sendable {
     case allowed, denied, notAsked, unknown
 }
@@ -19,7 +19,7 @@ public struct SystemSleepState: Equatable, Sendable {
     /// `pmset disablesleep 1`: the Mac cannot sleep.
     public var sleepDisabled: Bool?
     public var hibernateMode: Int?
-    /// Wakes scheduled by ClamStop's daemon.
+    /// Wakes scheduled by Sleep Steward's daemon.
     public var scheduledWakes: [Date]
     /// A portable Mac: its default `hibernatemode` is 3, a desktop's 0.
     public var portable: Bool
@@ -59,7 +59,7 @@ public struct HealthFacts: Sendable {
     public var notifications: NotificationAccess
     public var openAtLogin: Bool
     public var menuBarIconShown: Bool
-    /// Names of the AI agents found on this Mac without ClamStop's hook.
+    /// Names of the AI agents found on this Mac without Sleep Steward's hook.
     public var agentsMissingHooks: [String]
     /// The app's marketing version ("0.0.0" outside a bundle).
     public var appVersion: String
@@ -67,7 +67,7 @@ public struct HealthFacts: Sendable {
     public init(service: ServiceHealth, status: DaemonStatus?, system: SystemSleepState?,
                 inApplicationsFolder: Bool, notifications: NotificationAccess, openAtLogin: Bool,
                 menuBarIconShown: Bool, agentsMissingHooks: [String],
-                appVersion: String = ClamStopVersion.current) {
+                appVersion: String = SleepStewardVersion.current) {
         self.service = service
         self.status = status
         self.system = system
@@ -128,15 +128,15 @@ public struct HealthCheck: Equatable, Sendable, Identifiable {
             checks.append(HealthCheck(.appSeen, seen ? .ok : .problem))
         }
 
-        // The service's answer first: it is as fresh, and says whether ClamStop set the value.
+        // The service's answer first: it is as fresh, and says whether Sleep Steward set the value.
         if let disabled = status?.sleepDisabled ?? facts.system?.sleepDisabled {
-            // Set by ClamStop to stay awake: expected while the service runs, and only then.
-            let ours = status?.sleepDisabledByClamStop == true
+            // Set by Sleep Steward to stay awake: expected while the service runs, and only then.
+            let ours = status?.sleepDisabledBySleepSteward == true
             checks.append(HealthCheck(.sleepDisabled, disabled && !ours ? .problem : .ok))
         }
         // While the service handles a sleep, a changed mode and a scheduled wake are expected.
         let atRest = status.map { $0.phase == .idle } ?? true
-        // Only a mode ClamStop changed and did not put back: a mode the person (or another tool)
+        // Only a mode Sleep Steward changed and did not put back: a mode the person (or another tool)
         // chose is not a fault, whatever the macOS default.
         if let mode = status?.hibernateMode ?? facts.system?.hibernateMode {
             let left = status?.hibernateModeToRestore.map { $0 != mode } ?? false

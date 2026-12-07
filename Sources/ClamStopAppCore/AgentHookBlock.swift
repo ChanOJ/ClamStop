@@ -1,11 +1,11 @@
 import Foundation
 
-/// ClamStop's hooks in a TOML file (Mistral Vibe's `hooks.toml`). Without a TOML parser, ClamStop
+/// Sleep Steward's hooks in a TOML file (Mistral Vibe's `hooks.toml`). Without a TOML parser, Sleep Steward
 /// owns one block of `[[hooks]]` tables between two comments, appended to the file and removed as
 /// a whole; every other line stays as it is. Pure functions, tested.
 public enum AgentHookBlock {
-    static let start = "# >>> ClamStop hooks (managed by ClamStop, do not edit) >>>"
-    static let end = "# <<< ClamStop hooks <<<"
+    static let start = "# >>> Sleep Steward hooks (managed by Sleep Steward, do not edit) >>>"
+    static let end = "# <<< Sleep Steward hooks <<<"
     private static let timeoutSeconds = 5
 
     /// The file cannot be changed safely: it is left as it is.
@@ -15,7 +15,7 @@ public enum AgentHookBlock {
     public static func block(events: [String], matches: [String: String] = [:],
                              command: (String) -> String) -> String {
         let tables = events.map { event in
-            var lines = ["[[hooks]]", "name = \(quoted("clamstop-" + event))", "type = \(quoted(event))"]
+            var lines = ["[[hooks]]", "name = \(quoted("sleepsteward-" + event))", "type = \(quoted(event))"]
             if let match = matches[event] { lines.append("match = \(quoted(match))") }
             lines += ["command = \(quoted(command(event)))", "timeout = \(timeoutSeconds)"]
             return lines.joined(separator: "\n")
@@ -26,7 +26,7 @@ public enum AgentHookBlock {
     /// `text` with `block` at its end, in place of any earlier one.
     public static func merging(into text: String, block: String) throws -> String {
         var rest = try removing(from: text)
-        // `[[hooks]]` cannot follow `hooks = …` or a `[hooks]` table. Hooks of ClamStop's outside
+        // `[[hooks]]` cannot follow `hooks = …` or a `[hooks]` table. Hooks of Sleep Steward's outside
         // the block (comments removed by hand) would be duplicated.
         let taken = rest.range(of: #"(?m)^[ \t]*(hooks[ \t]*=|\[[ \t]*hooks[ \t]*[\].])"#,
                                options: .regularExpression) != nil
@@ -36,7 +36,7 @@ public enum AgentHookBlock {
         return rest + "\n" + block
     }
 
-    /// `text` without ClamStop's block and the blank line added before it.
+    /// `text` without Sleep Steward's block and the blank line added before it.
     public static func removing(from text: String) throws -> String {
         var lines = text.components(separatedBy: "\n")
         while let first = lines.firstIndex(where: { isMarker($0, start) }) {

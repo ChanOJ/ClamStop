@@ -1,19 +1,19 @@
 import Foundation
 
-/// XPC interface of the daemon (Mach service `ClamStopID.machServiceName`).
+/// XPC interface of the daemon (Mach service `SleepStewardID.machServiceName`).
 /// Every reply carries a JSON-encoded `DaemonStatus` (empty `Data` on error).
-@objc public protocol ClamStopDaemonXPC {
+@objc public protocol SleepStewardDaemonXPC {
     func getStatus(reply: @escaping (Data) -> Void)
     func setEnabled(_ enabled: Bool, reply: @escaping (Data) -> Void)
-    /// Minutes before hibernating: 0 = immediately, -1 (`ClamStopSettings.never`) = never.
+    /// Minutes before hibernating: 0 = immediately, -1 (`SleepStewardSettings.never`) = never.
     func setHibernateDelay(minutes: Int, reply: @escaping (Data) -> Void)
     /// For uninstall: undo a changed `hibernatemode`, cancel every wake the daemon scheduled.
     func restoreDefaults(reply: @escaping (Data) -> Void)
-    /// Replace every setting at once: JSON-encoded `ClamStopSettings`.
+    /// Replace every setting at once: JSON-encoded `SleepStewardSettings`.
     func setSettings(_ settings: Data, reply: @escaping (Data) -> Void)
     /// From the running app, every few seconds: the watchdog's heartbeat (spec E4).
     func appHeartbeat()
-    /// From `ClamStop --agent-hook`: JSON-encoded `AgentHookMessage`. Replies with the status.
+    /// From `SleepSteward --agent-hook`: JSON-encoded `AgentHookMessage`. Replies with the status.
     func agentEvent(_ message: Data, reply: @escaping (Data) -> Void)
     /// JSON-encoded `[SleepEvent]` (empty `Data` on error).
     func getSleepLog(reply: @escaping (Data) -> Void)
@@ -36,7 +36,7 @@ import Foundation
 }
 
 public extension NSXPCInterface {
-    static func clamStopDaemon() -> NSXPCInterface {
-        NSXPCInterface(with: ClamStopDaemonXPC.self)
+    static func sleepStewardDaemon() -> NSXPCInterface {
+        NSXPCInterface(with: SleepStewardDaemonXPC.self)
     }
 }

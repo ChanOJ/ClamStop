@@ -1,15 +1,15 @@
 import ClamStopShared
 import Foundation
 
-/// Takes ClamStop's hooks out of the agents' settings before the app's file is removed, and puts
-/// them back at the next launch (`ClamStop --suspend-agent-hooks`). The Homebrew cask runs it on
+/// Takes Sleep Steward's hooks out of the agents' settings before the app's file is removed, and puts
+/// them back at the next launch (`Sleep Steward --suspend-agent-hooks`). The Homebrew cask runs it on
 /// uninstall and also on every upgrade, which Homebrew cannot tell apart: hence "suspend". A hook
 /// left behind would run a command that no longer exists.
 public enum AgentHookSuspension {
     /// The agents whose hook is to be put back (their `AgentKind` raw values).
     public static let defaultsKey = "suspendedAgentHooks"
 
-    /// Remove every hook of ClamStop, whichever copy it points to, and remember the agents.
+    /// Remove every hook of Sleep Steward, whichever copy it points to, and remember the agents.
     /// One agent's failure does not stop the others.
     /// - Returns: the settings files that could not be changed.
     public static func suspend(home: URL, executable: String, defaults: UserDefaults,

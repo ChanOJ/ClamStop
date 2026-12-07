@@ -23,16 +23,16 @@ import Testing
         #expect(!report().contains("Agents without hook"))
     }
 
-    @Test func everyClamStopReasonHasALine() {
+    @Test func everySleepStewardReasonHasALine() {
         let tenMinutesAgo = now.addingTimeInterval(-600)
-        let awake = AwakeList(clamStop: [.session(since: tenMinutesAgo, until: nil),
+        let awake = AwakeList(sleepSteward: [.session(since: tenMinutesAgo, until: nil),
                                          .agents(names: ["Claude Code"], since: tenMinutesAgo),
                                          .apps(names: ["HandBrake"]),
                                          .rule],
                               sleepDisabledElsewhere: true)
         let text = report(awake: awake)
-        for line in ["ClamStop session for 10 min", "ClamStop agents Claude Code for 10 min",
-                     "ClamStop watched apps HandBrake", "ClamStop rule", "disablesleep on"] {
+        for line in ["Sleep Steward session for 10 min", "Sleep Steward agents Claude Code for 10 min",
+                     "Sleep Steward watched apps HandBrake", "Sleep Steward rule", "disablesleep on"] {
             #expect(text.contains(line), "missing \(line)")
         }
     }

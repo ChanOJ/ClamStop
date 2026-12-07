@@ -11,7 +11,7 @@ private let processes: [Int32: ProcessIdentity] = [
     3: ProcessIdentity(name: "backupd", path: "/System/Library/CoreServices/TimeMachine/backupd"),
     4: ProcessIdentity(name: "backupd-helper", path: "/System/Library/CoreServices/TimeMachine/backupd-helper"),
     5: ProcessIdentity(name: "caffeinate", path: "/usr/bin/caffeinate"),
-    6: ProcessIdentity(name: "ClamStopDaemon", path: "/Applications/ClamStop.app/Contents/MacOS/ClamStopDaemon"),
+    6: ProcessIdentity(name: "SleepStewardDaemon", path: "/Applications/SleepSteward.app/Contents/MacOS/SleepStewardDaemon"),
     7: ProcessIdentity(name: "Safari", path: "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/MacOS/Safari"),
     8: ProcessIdentity(name: "unknown", path: nil),
 ]
@@ -25,11 +25,11 @@ private func list(_ assertions: [PowerAssertion], status: DaemonStatus? = nil, s
     AwakeList(assertions: assertions, status: status, sleepDisabled: sleepDisabled) { processes[$0]! }
 }
 
-private func status(session: StayAwakeSession? = nil, sleepDisabled: Bool = false, byClamStop: Bool = false,
+private func status(session: StayAwakeSession? = nil, sleepDisabled: Bool = false, bySleepSteward: Bool = false,
                     agents: [AgentSessionInfo] = [], apps: [WatchedAppActivity] = [],
-                    settings: ClamStopSettings = ClamStopSettings()) -> DaemonStatus {
+                    settings: SleepStewardSettings = SleepStewardSettings()) -> DaemonStatus {
     DaemonStatus(version: "0.1.0", settings: settings, phase: .idle, pendingWake: nil, lidClosed: false,
-                 sleepDisabled: sleepDisabled, hibernateMode: 3, sleepDisabledByClamStop: byClamStop,
+                 sleepDisabled: sleepDisabled, hibernateMode: 3, sleepDisabledBySleepSteward: bySleepSteward,
                  agents: agents, session: session, apps: apps)
 }
 
@@ -65,21 +65,21 @@ private func status(session: StayAwakeSession? = nil, sleepDisabled: Bool = fals
         #expect(result.isEmpty)
     }
 
-    @Test func clamStopReasons() {
+    @Test func sleepStewardReasons() {
         let since = start
         let agent = AgentSessionInfo(agent: .claude, since: since, finishing: false, subagents: 0)
         let busy = WatchedAppActivity(id: UUID(), name: "HandBrake", state: .working)
         let idle = WatchedAppActivity(id: UUID(), name: "ffmpeg", state: .idle)
         let holding = status(session: StayAwakeSession(started: since, until: nil), sleepDisabled: true,
-                             byClamStop: true, agents: [agent, agent], apps: [busy, idle])
-        #expect(list([], status: holding).clamStop == [
+                             bySleepSteward: true, agents: [agent, agent], apps: [busy, idle])
+        #expect(list([], status: holding).sleepSteward == [
             .session(since: since, until: nil), .agents(names: ["Claude Code"], since: since),
             .apps(names: ["HandBrake"]),
         ])
         #expect(!list([], status: holding).sleepDisabledElsewhere)
-        #expect(list([], status: status(sleepDisabled: true, byClamStop: true)).clamStop == [.rule])
+        #expect(list([], status: status(sleepDisabled: true, bySleepSteward: true)).sleepSteward == [.rule])
         // Agents work, but nothing is held (a safety guard, or agents are not kept awake for).
-        #expect(list([], status: status(agents: [agent])).clamStop.isEmpty)
+        #expect(list([], status: status(agents: [agent])).sleepSteward.isEmpty)
     }
 
     @Test func sleepDisabledByAnotherTool() {

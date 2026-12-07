@@ -12,7 +12,7 @@ enum AppLanguage {
         ("fr", "Français"), ("ja", "日本語"), ("zh-Hans", "简体中文"),
     ]
 
-    /// The language chosen in ClamStop, nil for the system language. Read from the app's own
+    /// The language chosen in Sleep Steward, nil for the system language. Read from the app's own
     /// domain only: `UserDefaults.standard` would also return the global list.
     static var chosen: String? {
         guard let domain = Bundle.main.bundleIdentifier,

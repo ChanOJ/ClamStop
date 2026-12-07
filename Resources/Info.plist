@@ -10,17 +10,17 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>ClamStop</string>
+	<string>Sleep Steward</string>
 	<key>CFBundleExecutable</key>
-	<string>ClamStop</string>
+	<string>SleepSteward</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.chanoj.clamstop</string>
+	<string>io.github.chanoj.sleepsteward</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>ClamStop</string>
+	<string>Sleep Steward</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

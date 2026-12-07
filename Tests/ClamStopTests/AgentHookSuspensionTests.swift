@@ -4,14 +4,14 @@ import Foundation
 import Testing
 
 @Suite struct AgentHookSuspensionTests {
-    private let executable = "/Applications/ClamStop.app/Contents/MacOS/ClamStop"
+    private let executable = "/Applications/SleepSteward.app/Contents/MacOS/SleepSteward"
     private let fm = FileManager.default
 
     /// A home folder and preferences of its own.
     private final class Sandbox {
         let home: URL
         let defaults: UserDefaults
-        private let suite = "ClamStopTests.\(UUID().uuidString)"
+        private let suite = "SleepStewardTests.\(UUID().uuidString)"
 
         init() throws {
             home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -37,7 +37,7 @@ import Testing
         AgentHookFile.state(target(agent), at: file(agent, in: box), executable: executable)
     }
 
-    /// The agent's folder, then ClamStop's hook in it.
+    /// The agent's folder, then Sleep Steward's hook in it.
     private func install(_ agent: AgentKind, in box: Sandbox, executable path: String? = nil) throws {
         try fm.createDirectory(at: file(agent, in: box).deletingLastPathComponent(), withIntermediateDirectories: true)
         try AgentHookFile.install(target(agent), at: file(agent, in: box), executable: path ?? executable)
@@ -79,7 +79,7 @@ import Testing
 
     @Test func aHookOfAnotherCopyGoesTooAndComesBackForThisOne() throws {
         let box = try Sandbox()
-        try install(.claude, in: box, executable: "/Users/someone/ClamStop.app/Contents/MacOS/ClamStop")
+        try install(.claude, in: box, executable: "/Users/someone/SleepSteward.app/Contents/MacOS/SleepSteward")
         #expect(suspend(box).isEmpty)
         #expect(state(.claude, in: box) == .notInstalled)
         _ = restore(box)
@@ -95,7 +95,7 @@ import Testing
         #expect(AgentHookSuspension.suspended(in: box.defaults) == [.claude])
     }
 
-    /// After "Uninstall ClamStop…", the cask finds nothing and writes no preference.
+    /// After "Uninstall Sleep Steward…", the cask finds nothing and writes no preference.
     @Test func nothingToSuspendWritesNothing() throws {
         let box = try Sandbox()
         #expect(suspend(box).isEmpty)

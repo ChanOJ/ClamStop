@@ -4,7 +4,7 @@ import Testing
 import ClamStopShared
 
 @Suite struct StoreEditionTests {
-    private let everything = ClamStopSettings(
+    private let everything = SleepStewardSettings(
         hibernateDelayMinutes: 0, keepAwakeForAgents: true, separateBatterySettings: true,
         battery: PowerSourceProfile(enabled: true, hibernateDelayMinutes: 15),
         lowBatteryHibernation: true, lowBatteryPercent: 30, onlyWhileCharging: false,
@@ -40,8 +40,8 @@ import ClamStopShared
     }
 
     @Test func forcesNothingBeforeTheUserChooses() {
-        let settings = ClamStopSettings.storeEditionFirstLaunch
+        let settings = SleepStewardSettings.storeEditionFirstLaunch
         #expect(!settings.enabled)
-        #expect(settings.hibernateDelayMinutes == ClamStopSettings.never)
+        #expect(settings.hibernateDelayMinutes == SleepStewardSettings.never)
     }
 }

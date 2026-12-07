@@ -4,15 +4,15 @@ import Foundation
 import os
 import Security
 
-private let logger = Logger(subsystem: ClamStopID.appBundleID, category: "disks")
+private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "disks")
 
 /// Mounts again a volume unmounted before "Hibernate Now" (full edition only: the Store edition
 /// does not hibernate).
 ///
 /// An unmounted FileVault volume locks at once, and `diskutil mount` or DiskArbitration cannot
 /// unlock it (seen 2026-12-03 on macOS 15.8.3). Its passphrase, when macOS saved it, is a generic
-/// password of the login keychain whose service and account are the volume's UUID: ClamStop reads
-/// it (macOS asks once for the login password; "Always Allow" adds ClamStop to the item's access
+/// password of the login keychain whose service and account are the volume's UUID: Sleep Steward reads
+/// it (macOS asks once for the login password; "Always Allow" adds Sleep Steward to the item's access
 /// list) and hands it to `diskutil apfs unlockVolume` through a pipe, without keeping or logging it.
 enum DiskMount {
     nonisolated static func mount(_ volume: ExternalDisks.Volume) -> ExternalDisks.MountOutcome {

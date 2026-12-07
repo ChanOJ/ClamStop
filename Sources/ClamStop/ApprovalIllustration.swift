@@ -4,7 +4,7 @@ import SwiftUI
 /// Drawing of the row to turn on in System Settings > General > Login Items & Extensions >
 /// Background App Activity ("Allow in the Background" before macOS 26). Drawn rather than a screenshot so that it follows the light or dark
 /// appearance, the app icon and the app's language. `README.md` uses PNG exports of it
-/// (`ClamStop --export-illustration <png> [--appearance light|dark]`).
+/// (`Sleep Steward --export-illustration <png> [--appearance light|dark]`).
 struct ApprovalIllustration: View {
     /// macOS 15 names the section otherwise (seen on 15.8.3).
     static var usesOldSectionName: Bool {
@@ -21,7 +21,7 @@ struct ApprovalIllustration: View {
                     .frame(width: 32, height: 32)
                 VStack(alignment: .leading, spacing: 1) {
                     // Without ".app": Finder hides extensions by default, and so does System Settings then.
-                    Text(verbatim: "ClamStop")
+                    Text(verbatim: "Sleep Steward")
                     Text("Not running in background")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -37,7 +37,7 @@ struct ApprovalIllustration: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityAddTraits(.isImage)  // otherwise announced as "unknown"
-        .accessibilityLabel("The ClamStop switch to turn on in System Settings")
+        .accessibilityLabel("The Sleep Steward switch to turn on in System Settings")
     }
 }
 

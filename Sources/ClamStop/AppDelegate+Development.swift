@@ -86,7 +86,7 @@ extension AppDelegate {
         return args[i + 1]
     }
 
-    /// Development aid: `ClamStop --snapshot /path/to/file.png [--tab name]
+    /// Development aid: `Sleep Steward --snapshot /path/to/file.png [--tab name]
     /// [--show-help [agent|codex]] [--welcome step] [--until] [--journal] [--awake] [--edit-rule]` renders
     /// a window to a PNG file and quits (no Screen Recording permission needed), for docs and
     /// reviews. Nothing shows on screen (`OffScreenWindow`). A development run

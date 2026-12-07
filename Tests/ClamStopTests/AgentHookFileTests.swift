@@ -4,7 +4,7 @@ import Foundation
 import Testing
 
 @Suite struct AgentHookFileTests {
-    private let executable = "/Applications/ClamStop.app/Contents/MacOS/ClamStop"
+    private let executable = "/Applications/SleepSteward.app/Contents/MacOS/SleepSteward"
     private let claude = AgentHookTarget.all.first { $0.agent == .claude }!
     private let fm = FileManager.default
 
@@ -84,11 +84,11 @@ import Testing
     @Test func onlyAnInstalledCopyRepointsHooks() {
         let home = "/Users/someone"
         func may(_ path: String) -> Bool { AgentHookTarget.mayRepointHooks(toAppAt: path, home: home) }
-        #expect(may("/Applications/ClamStop.app"))
-        #expect(may("/Users/someone/Applications/ClamStop.app"))
-        #expect(!may("/Volumes/ClamStop/ClamStop.app"))
-        #expect(!may("/Users/someone/Downloads/ClamStop.app"))
-        #expect(!may("/private/var/folders/x/AppTranslocation/y/d/ClamStop.app"))
+        #expect(may("/Applications/SleepSteward.app"))
+        #expect(may("/Users/someone/Applications/SleepSteward.app"))
+        #expect(!may("/Volumes/SleepSteward/SleepSteward.app"))
+        #expect(!may("/Users/someone/Downloads/SleepSteward.app"))
+        #expect(!may("/private/var/folders/x/AppTranslocation/y/d/SleepSteward.app"))
     }
 
     @Test func claudePausesOnlyForTheToolsThatWaitForAnAnswer() throws {

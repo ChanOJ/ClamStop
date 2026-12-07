@@ -75,7 +75,7 @@ private func event(_ seconds: TimeInterval, _ kind: SleepEvent.Kind, battery: In
 
     private func setUp() -> (PowerController, FakeEffects, Log) {
         let effects = FakeEffects()
-        let controller = PowerController(settings: ClamStopSettings(keepAwakeForAgents: true), effects: effects,
+        let controller = PowerController(settings: SleepStewardSettings(keepAwakeForAgents: true), effects: effects,
                                          store: MemoryStore())
         controller.start()
         let log = Log()

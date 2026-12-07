@@ -49,15 +49,15 @@ struct WelcomeView: View {
                 ChoiceCard(
                     symbol: "display",
                     title: "Stay awake when a screen is plugged in",
-                    detail: "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or ClamStop keeps it awake.",
+                    detail: "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or Sleep Steward keeps it awake.",
                     isSelected: model.firstRunChoice == .screen
                 ) { model.firstRunChoice = .screen }
                 ChoiceCard(
                     symbol: "sparkles",
                     title: "Stay awake while AI agents work, then sleep",
                     detail: "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done.",
-                    info: "ClamStop adds a small hook to the agents’ settings so they can tell it when they work.",
-                    warning: "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, ClamStop puts it to sleep.",
+                    info: "Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work.",
+                    warning: "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, Sleep Steward puts it to sleep.",
                     isSelected: model.firstRunChoice == .agents
                 ) { model.firstRunChoice = .agents }
             }
@@ -88,11 +88,11 @@ struct WelcomeView: View {
                 ChoiceCard(
                     symbol: "laptopcomputer",
                     title: "Do what macOS does",
-                    detail: "ClamStop does nothing when you close the lid.",
+                    detail: "Sleep Steward does nothing when you close the lid.",
                     isSelected: model.firstRunChoice == .macOS
                 ) { model.firstRunChoice = .macOS }
             }
-            Text("ClamStop works while it runs: look for its icon in the menu bar.")
+            Text("Sleep Steward works while it runs: look for its icon in the menu bar.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             HStack {
@@ -114,20 +114,20 @@ struct WelcomeView: View {
 
     private var approvalStep: some View {
         VStack(alignment: .leading, spacing: 16) {
-            heading("Allow ClamStop in System Settings",
-                    detail: "To put your Mac to sleep and stop it using the battery, ClamStop uses a small background service. macOS asks you to allow it once.")
+            heading("Allow Sleep Steward in System Settings",
+                    detail: "To put your Mac to sleep and stop it using the battery, Sleep Steward uses a small background service. macOS asks you to allow it once.")
             VStack(alignment: .leading, spacing: 6) {
                 Text("1. Click Open System Settings.")
                 ApprovalIllustration.usesOldSectionName
-                    ? Text("2. Under Allow in the Background, turn on ClamStop:")
-                    : Text("2. Under Background App Activity, turn on ClamStop:")
+                    ? Text("2. Under Allow in the Background, turn on Sleep Steward:")
+                    : Text("2. Under Background App Activity, turn on Sleep Steward:")
             }
             ApprovalIllustration()
             HStack(spacing: 12) {
                 Button("Open System Settings") { model.openLoginItemsSettings() }
                     .disabled(model.serviceRunning)
                 if model.serviceRunning {
-                    Label("Done: ClamStop is allowed.", systemImage: "checkmark.circle.fill")
+                    Label("Done: Sleep Steward is allowed.", systemImage: "checkmark.circle.fill")
                         .foregroundStyle(.green)
                 } else {
                     ProgressView()
@@ -137,7 +137,7 @@ struct WelcomeView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            Text("If ClamStop quits when you turn it on, open it again from the Applications folder.")
+            Text("If Sleep Steward quits when you turn it on, open it again from the Applications folder.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             HStack {
@@ -151,7 +151,7 @@ struct WelcomeView: View {
         // VoiceOver hears the wait end, as the screen shows it.
         .onChange(of: model.serviceRunning) { _, running in
             guard running else { return }
-            AccessibilityNotification.Announcement(String(localized: "Done: ClamStop is allowed.")).post()
+            AccessibilityNotification.Announcement(String(localized: "Done: Sleep Steward is allowed.")).post()
         }
     }
 
@@ -166,14 +166,14 @@ struct WelcomeView: View {
                     symbol: "battery.100",
                     title: "After 1 hour",
                     detail: "Quick wake-ups during the day, a full battery the next morning.",
-                    isSelected: model.firstRunDelay == ClamStopSettings.defaultDelayMinutes
-                ) { model.firstRunDelay = ClamStopSettings.defaultDelayMinutes }
+                    isSelected: model.firstRunDelay == SleepStewardSettings.defaultDelayMinutes
+                ) { model.firstRunDelay = SleepStewardSettings.defaultDelayMinutes }
                 ChoiceCard(
                     symbol: "moon",
                     title: "Never",
                     detail: "Your Mac only sleeps. It wakes up at once, but the battery slowly runs down.",
-                    isSelected: model.firstRunDelay == ClamStopSettings.never
-                ) { model.firstRunDelay = ClamStopSettings.never }
+                    isSelected: model.firstRunDelay == SleepStewardSettings.never
+                ) { model.firstRunDelay = SleepStewardSettings.never }
             }
             Text("You can choose another delay in Settings, from immediately to 4 hours.")
                 .font(.footnote)
@@ -204,7 +204,7 @@ struct WelcomeView: View {
 struct AboutTab: View {
     private var version: String {
         let info = Bundle.main.infoDictionary
-        let short = info?["CFBundleShortVersionString"] as? String ?? ClamStopVersion.current
+        let short = info?["CFBundleShortVersionString"] as? String ?? SleepStewardVersion.current
         guard let build = info?["CFBundleVersion"] as? String, build != short else { return short }
         return "\(short) (\(build))"
     }
@@ -239,7 +239,7 @@ struct AboutTab: View {
             }
             .padding(.top, 4)
             if Edition.current == .full {
-                DonationLink(text: "ClamStop is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it.")
+                DonationLink(text: "Sleep Steward is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it.")
                     .padding(.top, 4)
                 Text("AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license).")
                     .font(.footnote)

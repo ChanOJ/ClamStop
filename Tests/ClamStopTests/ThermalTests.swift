@@ -11,7 +11,7 @@ import Testing
 
     private func setUp() -> (PowerController, FakeEffects, Journal) {
         let effects = FakeEffects()
-        let controller = PowerController(settings: ClamStopSettings(), effects: effects, store: MemoryStore())
+        let controller = PowerController(settings: SleepStewardSettings(), effects: effects, store: MemoryStore())
         let journal = Journal()
         controller.record = { journal.events.append(($0, $1)) }
         controller.start()

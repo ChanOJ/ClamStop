@@ -5,7 +5,7 @@ import ClamStopAppCore
 import ClamStopShared
 import os
 
-private let logger = Logger(subsystem: ClamStopID.appBundleID, category: "service")
+private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "service")
 
 /// State of the background service as seen by the app.
 enum ServiceState: Equatable {
@@ -15,7 +15,7 @@ enum ServiceState: Equatable {
     /// Registered, waiting for approval in System Settings > General > Login Items.
     case requiresApproval
     case notRegistered
-    /// The daemon plist is missing: the app does not run from a complete ClamStop.app bundle.
+    /// The daemon plist is missing: the app does not run from a complete SleepSteward.app bundle.
     case notFound
     /// Registered and approved but not answering.
     case notResponding
@@ -32,7 +32,7 @@ enum DefaultsKey {
     static let skipQuitConfirmation = "skipQuitConfirmation"
     static let showTimeLeft = "showTimeLeftInMenuBar"
     static let animateBadge = "animateMenuBarBadge"
-    /// Brightness of the built-in screen to put back, while ClamStop has it off.
+    /// Brightness of the built-in screen to put back, while Sleep Steward has it off.
     static let savedScreenBrightness = "savedScreenBrightness"
     /// "Sleep report" is on (off by default).
     static let sleepReport = "sleepReport"
@@ -77,7 +77,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var status: DaemonStatus? {
         didSet { updateAwakeSince() }
     }
-    /// Since when ClamStop holds sleep off (menu header), nil while it does not.
+    /// Since when Sleep Steward holds sleep off (menu header), nil while it does not.
     @Published var awakeSince: Date?
     @Published var launchAtLogin = false
     /// The "Hibernate now?" alert is on screen.
@@ -127,7 +127,7 @@ final class AppModel: ObservableObject {
     // First run (see WelcomeView.swift)
     @Published var firstRunStep = 1
     @Published var firstRunChoice = FirstRunChoice.sleep
-    @Published var firstRunDelay = ClamStopSettings.defaultDelayMinutes
+    @Published var firstRunDelay = SleepStewardSettings.defaultDelayMinutes
     /// The service was already allowed when screen 1 was left: no approval screen.
     @Published var firstRunSkipsApproval = false
     /// Choices made in the first-run assistant, sent once the background service answers.
@@ -142,7 +142,7 @@ final class AppModel: ObservableObject {
     #if APPSTORE
     private let daemonService = BuiltInService()
     #else
-    private let daemonService = SMAppService.daemon(plistName: ClamStopID.daemonPlistName)
+    private let daemonService = SMAppService.daemon(plistName: SleepStewardID.daemonPlistName)
     #endif
     private var timer: Timer?
     private var heartbeatTimer: Timer?
@@ -168,7 +168,7 @@ final class AppModel: ObservableObject {
     var disksToMountAtWake: ExternalDisks?
 
     var enabled: Bool { status?.settings.enabled ?? false }
-    var delayMinutes: Int { status?.settings.hibernateDelayMinutes ?? ClamStopSettings.defaultDelayMinutes }
+    var delayMinutes: Int { status?.settings.hibernateDelayMinutes ?? SleepStewardSettings.defaultDelayMinutes }
 
     /// Development aid (`--preview-approval`, with `--snapshot`): show the approval state
     /// without touching the real registration.
@@ -230,9 +230,9 @@ final class AppModel: ObservableObject {
     private func beat() {
         guard serviceState == .running else { return }
         client.heartbeat()
-        // While ClamStop holds sleep off, macOS must not slow the app down (App Nap).
+        // While Sleep Steward holds sleep off, macOS must not slow the app down (App Nap).
         let holding = status.map {
-            $0.sleepDisabledByClamStop == true || $0.keepingAwake == true || $0.session != nil
+            $0.sleepDisabledBySleepSteward == true || $0.keepingAwake == true || $0.session != nil
         } ?? false
         if holding, awakeActivity == nil {
             awakeActivity = ProcessInfo.processInfo.beginActivity(
@@ -375,7 +375,7 @@ final class AppModel: ObservableObject {
                 status = try await body(client)
                 serviceState = .running
             } catch {
-                errorMessage = String(localized: "ClamStop’s background service is not responding.")
+                errorMessage = String(localized: "Sleep Steward’s background service is not responding.")
                 refresh()
             }
         }
@@ -394,14 +394,14 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// The LaunchDaemon plist ships inside the app bundle (false when run outside ClamStop.app).
+    /// The LaunchDaemon plist ships inside the app bundle (false when run outside SleepSteward.app).
     static var daemonPlistInBundle: Bool {
         #if APPSTORE
         false  // no daemon in the Store bundle
         #else
         let url = Bundle.main.bundleURL
             .appendingPathComponent("Contents/Library/LaunchDaemons")
-            .appendingPathComponent(ClamStopID.daemonPlistName)
+            .appendingPathComponent(SleepStewardID.daemonPlistName)
         return FileManager.default.fileExists(atPath: url.path)
         #endif
     }
@@ -429,7 +429,7 @@ final class AppModel: ObservableObject {
         registrationDenied = false
     }
 
-    /// Unregister then register again. Needed after replacing an ad-hoc signed ClamStop.app:
+    /// Unregister then register again. Needed after replacing an ad-hoc signed SleepSteward.app:
     /// launchd pins the daemon's code signature at registration and refuses the new binary
     /// (exit reason OS_REASON_CODESIGNING, verified on macOS 27.2).
     func reinstallService() {
@@ -450,7 +450,7 @@ final class AppModel: ObservableObject {
 
     // MARK: Quit
 
-    /// "Quit ClamStop" from the menu. Once the app has quit the daemon does nothing (it watches the
+    /// "Quit Sleep Steward" from the menu. Once the app has quit the daemon does nothing (it watches the
     /// app's process), so a running session ends too. While Stay Awake is on, ask first (spec section 5, "Menu bar
     /// menu"), unless "Do not ask again" was checked.
     func quit() {
@@ -459,10 +459,10 @@ final class AppModel: ObservableObject {
             return
         }
         let alert = NSAlert()
-        alert.messageText = String(localized: "Quit ClamStop and turn off Stay Awake?")
+        alert.messageText = String(localized: "Quit Sleep Steward and turn off Stay Awake?")
         alert.informativeText = Edition.current.hasBackgroundService
-            ? String(localized: "Until you open ClamStop again, your Mac sleeps as macOS decides: no sleep with the lid closed when a screen is plugged in, no hibernation, no staying awake for AI agents or apps.")
-            : String(localized: "Until you open ClamStop again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in.")
+            ? String(localized: "Until you open Sleep Steward again, your Mac sleeps as macOS decides: no sleep with the lid closed when a screen is plugged in, no hibernation, no staying awake for AI agents or apps.")
+            : String(localized: "Until you open Sleep Steward again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in.")
         alert.addButton(withTitle: String(localized: "Quit"))
         alert.addButton(withTitle: String(localized: "Cancel"))
         alert.showsSuppressionButton = true
@@ -507,11 +507,11 @@ final class AppModel: ObservableObject {
         let loginDefault = Edition.current.hasBackgroundService
         if launchAtLogin != loginDefault { setLaunchAtLogin(loginDefault) }
         UpdaterModel.shared.automaticallyChecksForUpdates = true
-        let fresh = Edition.current.hasBackgroundService ? ClamStopSettings() : .storeEditionFirstLaunch
+        let fresh = Edition.current.hasBackgroundService ? SleepStewardSettings() : .storeEditionFirstLaunch
         let hadSession = status?.session != nil
         firstRunStep = 1
         firstRunChoice = .sleep
-        firstRunDelay = ClamStopSettings.defaultDelayMinutes
+        firstRunDelay = SleepStewardSettings.defaultDelayMinutes
         update { client in
             if hadSession { _ = try await client.stopSession() }
             return try await client.setSettings(fresh)
@@ -529,7 +529,7 @@ final class AppModel: ObservableObject {
     /// Restore the default power settings, remove the daemon and the login item, reveal the app, quit.
     /// The command that restores the sleep settings when the service did not (README, Uninstall).
     var restoreDefaultsCommand: String {
-        "sudo \(Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/ClamStopDaemon").path) --restore-defaults"
+        "sudo \(Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/SleepStewardDaemon").path) --restore-defaults"
     }
 
     /// - Parameter anyway: go on even though the sleep settings could not be restored; the

@@ -2,7 +2,7 @@ import Foundation
 import os
 import ClamStopShared
 
-private let logger = Logger(subsystem: ClamStopID.appBundleID, category: "lock")
+private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "lock")
 
 /// Locks the screen at once (spec F2), from the app: the root daemon is not in the user's
 /// session. macOS has no public call for this: `SACLockScreenImmediate` is private, so the Store

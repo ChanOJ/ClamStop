@@ -6,7 +6,7 @@ import os
 import ClamStopAppCore
 import ClamStopShared
 
-private let logger = Logger(subsystem: ClamStopID.appBundleID, category: "power")
+private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "power")
 
 /// The Mac App Store edition has no background service: the daemon's state machine
 /// (`PowerController`) runs in the app, with `StoreEffects`. Same interface as the full
@@ -20,7 +20,7 @@ final class DaemonClient {
     private let effects = StoreEffects()
     private let monitor = StoreEventMonitor()
     private var controller: PowerController?
-    private var settings: ClamStopSettings
+    private var settings: SleepStewardSettings
     private var sleepEvents: [SleepEvent]
     private var externalDisplay = false
     private var lastOnPowerAdapter: Bool?
@@ -30,7 +30,7 @@ final class DaemonClient {
         sleepEvents = files.loadSleepLog()
         // No service to see the app start: journal it here.
         guard !Main.isDevelopmentRun else { return }
-        let version = ClamStopVersion.current
+        let version = SleepStewardVersion.current
         let previous = UserDefaults.standard.string(forKey: Self.lastVersionKey)
         record(.appLaunched, previous != nil && previous != version ? SleepLog.updated : nil, names: [version])
         UserDefaults.standard.set(version, forKey: Self.lastVersionKey)
@@ -85,7 +85,7 @@ final class DaemonClient {
     func setHibernateDelay(minutes: Int) async throws -> DaemonStatus { snapshot() }
     func hibernateNow() async throws -> DaemonStatus { snapshot() }
 
-    func setSettings(_ newSettings: ClamStopSettings) async throws -> DaemonStatus {
+    func setSettings(_ newSettings: SleepStewardSettings) async throws -> DaemonStatus {
         let next = newSettings.limitedToStoreEdition
         let controller = start()
         if next != settings {
@@ -213,10 +213,10 @@ final class DaemonClient {
             plan?.action = .macOS
         }
         return DaemonStatus(
-            version: ClamStopVersion.current, settings: settings, phase: controller?.state.phase ?? .idle,
+            version: SleepStewardVersion.current, settings: settings, phase: controller?.state.phase ?? .idle,
             pendingWake: nil, lidClosed: effects.isLidClosed(),
             sleepDisabled: StoreEffects.rootDomainProperty("SleepDisabled") as? Bool ?? false, hibernateMode: nil,
-            sleepDisabledByClamStop: controller?.state.sleepDisabledByClamStop == true,
+            sleepDisabledBySleepSteward: controller?.state.sleepDisabledBySleepSteward == true,
             agents: [], keepingAwake: controller?.keepingAwake ?? false,
             onPowerAdapter: context.onPowerAdapter, batteryPercent: context.batteryPercent,
             lastLidDecision: controller?.lastLidDecision, appRunning: true, session: controller?.session,
@@ -242,11 +242,11 @@ private final class StoreFiles: StateStore {
     func load() -> PersistedState { read(PersistedState.self, "state.json") ?? PersistedState() }
     func save(_ state: PersistedState) { write(state, "state.json") }
 
-    func loadSettings() -> ClamStopSettings {
-        read(ClamStopSettings.self, "settings.json")?.limitedToStoreEdition ?? .storeEditionFirstLaunch
+    func loadSettings() -> SleepStewardSettings {
+        read(SleepStewardSettings.self, "settings.json")?.limitedToStoreEdition ?? .storeEditionFirstLaunch
     }
 
-    func saveSettings(_ settings: ClamStopSettings) { write(settings, "settings.json") }
+    func saveSettings(_ settings: SleepStewardSettings) { write(settings, "settings.json") }
     func loadSleepLog() -> [SleepEvent] { read([SleepEvent].self, "sleep-log.json") ?? [] }
     func saveSleepLog(_ events: [SleepEvent]) { write(events, "sleep-log.json") }
 

@@ -7,7 +7,7 @@ import notify
 import os
 import ClamStopShared
 
-private let logger = Logger(subsystem: ClamStopID.appBundleID, category: "power")
+private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "power")
 
 // IOKit message macros are not imported into Swift; values from IOMessage.h.
 private let kMsgCanSystemSleep: UInt32 = 0xE000_0270

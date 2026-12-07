@@ -5,7 +5,7 @@ import ClamStopShared
 /// Only root reads them: the journal tells when the Mac was used, the settings name the watched
 /// apps, and other accounts on the Mac have no business there.
 final class FileStore: StateStore {
-    static let defaultDirectory = URL(fileURLWithPath: "/Library/Application Support/ClamStop", isDirectory: true)
+    static let defaultDirectory = URL(fileURLWithPath: "/Library/Application Support/SleepSteward", isDirectory: true)
 
     let directory: URL
     /// Set after `removeAll()`: no more writes, so uninstall leaves nothing behind. Except a
@@ -41,11 +41,11 @@ final class FileStore: StateStore {
         write(state, to: stateURL)
     }
 
-    func loadSettings() -> ClamStopSettings {
-        read(ClamStopSettings.self, from: settingsURL) ?? ClamStopSettings()
+    func loadSettings() -> SleepStewardSettings {
+        read(SleepStewardSettings.self, from: settingsURL) ?? SleepStewardSettings()
     }
 
-    func saveSettings(_ settings: ClamStopSettings) {
+    func saveSettings(_ settings: SleepStewardSettings) {
         write(settings, to: settingsURL)
     }
 

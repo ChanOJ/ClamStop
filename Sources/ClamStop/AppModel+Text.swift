@@ -13,13 +13,13 @@ extension AppModel {
         case .notRegistered:
             return String(localized: "Background service not installed")
         case .notFound:
-            return String(localized: "Background service missing: run ClamStop from the Applications folder")
+            return String(localized: "Background service missing: run Sleep Steward from the Applications folder")
         case .notResponding:
             return String(localized: "Background service not responding")
         case .running:
             guard let status else { return String(localized: "Checking…") }
             if !status.settings.enabled { return String(localized: "Off: macOS decides when you close the lid") }
-            if status.sleepDisabled && status.sleepDisabledByClamStop != true {
+            if status.sleepDisabled && status.sleepDisabledBySleepSteward != true {
                 return String(localized: "Sleep is disabled on this Mac (pmset disablesleep)")
             }
             switch status.lidPlan?.action {
@@ -32,18 +32,18 @@ extension AppModel {
 
     var statusIsOK: Bool {
         serviceState == .running && enabled
-            && (status?.sleepDisabled == false || status?.sleepDisabledByClamStop == true)
+            && (status?.sleepDisabled == false || status?.sleepDisabledBySleepSteward == true)
     }
 
     /// Menu bar icon state (spec H1).
     var iconState: MenuBarIconState {
         // Crossed out for problems only: "Do what macOS does" is a choice and keeps the plain icon.
         guard serviceState == .running, let status,
-              status.sleepDisabled == false || status.sleepDisabledByClamStop == true else { return .inactive }
+              status.sleepDisabled == false || status.sleepDisabledBySleepSteward == true else { return .inactive }
         guard enabled else { return .active }
-        // ClamStop holds sleep off because of the work: lid closed (keepingAwake, disablesleep) or
+        // Sleep Steward holds sleep off because of the work: lid closed (keepingAwake, disablesleep) or
         // lid open (idle-sleep assertion, outside a session).
-        let holding = status.keepingAwake == true || status.sleepDisabledByClamStop == true
+        let holding = status.keepingAwake == true || status.sleepDisabledBySleepSteward == true
             || (status.idleSleepPrevented == true && status.session == nil)
         let agentsHolding = !(status.agents ?? []).isEmpty && status.settings.keepAwakeForAgents && holding
         // Same precedence as the menu lines: a Stay Awake session first, then AI agents, then apps.
@@ -59,7 +59,7 @@ extension AppModel {
     /// guards): the "Sleeps when you close the lid" line no longer applies.
     var lidLineOverridden: Bool {
         statusIsOK && status?.lidPlan?.action != .stayAwake
-            && (status?.sleepDisabledByClamStop == true || status?.keepingAwake == true)
+            && (status?.sleepDisabledBySleepSteward == true || status?.keepingAwake == true)
             // The Store edition only holds a closed lid with the adapter and a screen.
             && (Edition.current.hasBackgroundService
                 || (status?.onPowerAdapter == true && DaemonClient.externalDisplayConnected))
@@ -82,7 +82,7 @@ extension AppModel {
         return known.compactMap { $0 }.min() ?? Date()
     }
 
-    /// Menu header while ClamStop holds sleep off: "Sleep prevented for 1 h 5 min".
+    /// Menu header while Sleep Steward holds sleep off: "Sleep prevented for 1 h 5 min".
     var sleepPreventedTitle: String? {
         // Never the plain lid line while the icon says the Mac is kept awake, even before
         // `awakeSince` caught up (it follows `status` and `serviceState`).
@@ -173,7 +173,7 @@ extension AppModel {
         guard serviceRunning, let status else { return statusLine }
         let s = status.settings
         guard s.enabled else {
-            return String(localized: "When you close the lid, macOS decides, as if ClamStop were not installed.")
+            return String(localized: "When you close the lid, macOS decides, as if Sleep Steward were not installed.")
         }
         let plan = status.lidPlan
         let action = plan?.action ?? .sleep
@@ -196,8 +196,8 @@ extension AppModel {
             parts.append(String(localized: "When you close the lid, your Mac stays awake."))
         case .macOS:
             parts.append(usesBatterySettings
-                ? String(localized: "On battery, when you close the lid, macOS decides, as if ClamStop were not installed.")
-                : String(localized: "When you close the lid, macOS decides, as if ClamStop were not installed."))
+                ? String(localized: "On battery, when you close the lid, macOS decides, as if Sleep Steward were not installed.")
+                : String(localized: "When you close the lid, macOS decides, as if Sleep Steward were not installed."))
         }
         if action == .sleep {
             // "Sleep when the power adapter is unplugged" (Safety) limits all of these to the adapter.

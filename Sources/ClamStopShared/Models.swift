@@ -5,12 +5,12 @@ import IOKit.ps
 public struct PowerSourceProfile: Codable, Equatable, Sendable {
     /// Sleep when the lid closes on this power source.
     public var enabled: Bool
-    /// Minutes of sleep before hibernating: 0 = immediately, `ClamStopSettings.never` = never.
+    /// Minutes of sleep before hibernating: 0 = immediately, `SleepStewardSettings.never` = never.
     public var hibernateDelayMinutes: Int
 
-    public init(enabled: Bool = true, hibernateDelayMinutes: Int = ClamStopSettings.defaultDelayMinutes) {
+    public init(enabled: Bool = true, hibernateDelayMinutes: Int = SleepStewardSettings.defaultDelayMinutes) {
         self.enabled = enabled
-        self.hibernateDelayMinutes = ClamStopSettings.clampDelay(hibernateDelayMinutes)
+        self.hibernateDelayMinutes = SleepStewardSettings.clampDelay(hibernateDelayMinutes)
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -27,7 +27,7 @@ public struct PowerSourceProfile: Codable, Equatable, Sendable {
 
 /// User settings, owned and persisted by the daemon. Fields added after 0.1 decode with their
 /// default when missing, so older settings files keep working.
-public struct ClamStopSettings: Codable, Equatable, Sendable {
+public struct SleepStewardSettings: Codable, Equatable, Sendable {
     /// Sleep when the lid closes, even in clamshell mode (master switch).
     public var enabled: Bool
     /// Minutes of sleep before hibernating: 0 = immediately, `never` (-1) = never hibernate.
@@ -82,7 +82,7 @@ public struct ClamStopSettings: Codable, Equatable, Sendable {
         hibernateDelayMinutes < 0 ? nil : TimeInterval(hibernateDelayMinutes * 60)
     }
 
-    public init(enabled: Bool = true, hibernateDelayMinutes: Int = ClamStopSettings.defaultDelayMinutes,
+    public init(enabled: Bool = true, hibernateDelayMinutes: Int = SleepStewardSettings.defaultDelayMinutes,
                 keepAwakeForAgents: Bool = true,
                 separateBatterySettings: Bool = false, onPowerAdapterEnabled: Bool = true,
                 battery: PowerSourceProfile = PowerSourceProfile(),
@@ -91,20 +91,20 @@ public struct ClamStopSettings: Codable, Equatable, Sendable {
                 maxAwakeHours: Int = 0, rules: [Rule] = [],
                 watchedApps: [WatchedApp] = [], keepScreensOn: Bool = false) {
         self.enabled = enabled
-        self.hibernateDelayMinutes = ClamStopSettings.clampDelay(hibernateDelayMinutes)
+        self.hibernateDelayMinutes = SleepStewardSettings.clampDelay(hibernateDelayMinutes)
         self.keepAwakeForAgents = keepAwakeForAgents
         self.separateBatterySettings = separateBatterySettings
         self.onPowerAdapterEnabled = onPowerAdapterEnabled
         self.battery = battery
         self.lowBatteryHibernation = lowBatteryHibernation
-        self.lowBatteryPercent = ClamStopSettings.clampPercent(lowBatteryPercent)
-        self.batteryFloorPercent = batteryFloorPercent <= ClamStopSettings.noBatteryFloor
-            ? ClamStopSettings.noBatteryFloor : ClamStopSettings.clampPercent(batteryFloorPercent)
+        self.lowBatteryPercent = SleepStewardSettings.clampPercent(lowBatteryPercent)
+        self.batteryFloorPercent = batteryFloorPercent <= SleepStewardSettings.noBatteryFloor
+            ? SleepStewardSettings.noBatteryFloor : SleepStewardSettings.clampPercent(batteryFloorPercent)
         self.heatGuard = heatGuard
         self.onlyWhileCharging = onlyWhileCharging
-        self.maxAwakeHours = min(max(0, maxAwakeHours), ClamStopSettings.maxAwakeHoursLimit)
-        self.rules = Array(rules.prefix(ClamStopSettings.maxRules))
-        self.watchedApps = Array(watchedApps.prefix(ClamStopSettings.maxWatchedApps))
+        self.maxAwakeHours = min(max(0, maxAwakeHours), SleepStewardSettings.maxAwakeHoursLimit)
+        self.rules = Array(rules.prefix(SleepStewardSettings.maxRules))
+        self.watchedApps = Array(watchedApps.prefix(SleepStewardSettings.maxWatchedApps))
         self.keepScreensOn = keepScreensOn
     }
 
@@ -117,7 +117,7 @@ public struct ClamStopSettings: Codable, Equatable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        let d = ClamStopSettings()
+        let d = SleepStewardSettings()
         self.init(
             enabled: try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? d.enabled,
             hibernateDelayMinutes: try c.decodeIfPresent(Int.self, forKey: .hibernateDelayMinutes) ?? d.hibernateDelayMinutes,
@@ -172,15 +172,15 @@ public struct PersistedState: Codable, Equatable, Sendable {
     public var pendingWake: Date?
     /// `hibernatemode` value before the daemon changed it; nil when unchanged.
     public var savedHibernateMode: Int?
-    /// ClamStop set `pmset disablesleep 1` to stay awake for agents (nil in files from 0.1).
-    public var sleepDisabledByClamStop: Bool?
+    /// Sleep Steward set `pmset disablesleep 1` to stay awake for agents (nil in files from 0.1).
+    public var sleepDisabledBySleepSteward: Bool?
 
     public init(phase: PowerPhase = .idle, pendingWake: Date? = nil, savedHibernateMode: Int? = nil,
-                sleepDisabledByClamStop: Bool? = nil) {
+                sleepDisabledBySleepSteward: Bool? = nil) {
         self.phase = phase
         self.pendingWake = pendingWake
         self.savedHibernateMode = savedHibernateMode
-        self.sleepDisabledByClamStop = sleepDisabledByClamStop
+        self.sleepDisabledBySleepSteward = sleepDisabledBySleepSteward
     }
 }
 
@@ -199,7 +199,7 @@ public struct StayAwakeSession: Codable, Equatable, Sendable {
 /// Snapshot sent to the app over XPC.
 public struct DaemonStatus: Codable, Equatable, Sendable {
     public var version: String
-    public var settings: ClamStopSettings
+    public var settings: SleepStewardSettings
     public var phase: PowerPhase
     public var pendingWake: Date?
     public var lidClosed: Bool
@@ -207,15 +207,15 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     public var sleepDisabled: Bool
     public var hibernateMode: Int?
     // Added after 0.1; optional so that an older daemon's reply still decodes.
-    /// `sleepDisabled` was set by ClamStop itself, to stay awake for agents.
-    public var sleepDisabledByClamStop: Bool?
+    /// `sleepDisabled` was set by Sleep Steward itself, to stay awake for agents.
+    public var sleepDisabledBySleepSteward: Bool?
     /// AI agent sessions currently counted as working.
     public var agents: [AgentSessionInfo]?
     /// The lid is closed and the Mac stays awake (agents, apps, session or rule).
     public var keepingAwake: Bool?
     public var onPowerAdapter: Bool?
     public var batteryPercent: Int?
-    /// Why ClamStop did or did not force sleep the last time the lid closed.
+    /// Why Sleep Steward did or did not force sleep the last time the lid closed.
     public var lastLidDecision: String?
     /// The "Stay awake" session, if one runs.
     public var session: StayAwakeSession?
@@ -224,19 +224,19 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     /// The daemon sees the app running (it is inactive otherwise).
     public var appRunning: Bool?
     /// What closing the lid does now, sessions and agents aside, with the rule that applies
-    /// (spec D1). nil while ClamStop is off or inactive.
+    /// (spec D1). nil while Sleep Steward is off or inactive.
     public var lidPlan: LidPlan?
     /// The watched apps and whether they work (spec C5).
     public var apps: [WatchedAppActivity]?
     /// An idle-sleep assertion is held (session, or agents and apps with the lid open).
     public var idleSleepPrevented: Bool?
-    /// The `hibernatemode` ClamStop saved before changing it and must put back; nil when
-    /// ClamStop has not changed it (a mode the person chose is theirs).
+    /// The `hibernatemode` Sleep Steward saved before changing it and must put back; nil when
+    /// Sleep Steward has not changed it (a mode the person chose is theirs).
     public var hibernateModeToRestore: Int?
 
-    public init(version: String, settings: ClamStopSettings, phase: PowerPhase, pendingWake: Date?,
+    public init(version: String, settings: SleepStewardSettings, phase: PowerPhase, pendingWake: Date?,
                 lidClosed: Bool, sleepDisabled: Bool, hibernateMode: Int?,
-                sleepDisabledByClamStop: Bool? = nil, agents: [AgentSessionInfo]? = nil,
+                sleepDisabledBySleepSteward: Bool? = nil, agents: [AgentSessionInfo]? = nil,
                 keepingAwake: Bool? = nil, onPowerAdapter: Bool? = nil, batteryPercent: Int? = nil,
                 lastLidDecision: String? = nil, appRunning: Bool? = nil, session: StayAwakeSession? = nil,
                 notices: [Notice]? = nil, lidPlan: LidPlan? = nil,
@@ -249,7 +249,7 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
         self.lidClosed = lidClosed
         self.sleepDisabled = sleepDisabled
         self.hibernateMode = hibernateMode
-        self.sleepDisabledByClamStop = sleepDisabledByClamStop
+        self.sleepDisabledBySleepSteward = sleepDisabledBySleepSteward
         self.agents = agents
         self.keepingAwake = keepingAwake
         self.onPowerAdapter = onPowerAdapter
@@ -268,7 +268,7 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     // its first name.
     private enum CodingKeys: String, CodingKey {
         case version, settings, phase, pendingWake, lidClosed, sleepDisabled, hibernateMode,
-             sleepDisabledByClamStop, agents, onPowerAdapter, batteryPercent, lastLidDecision,
+             sleepDisabledBySleepSteward, agents, onPowerAdapter, batteryPercent, lastLidDecision,
              session, notices, appRunning, lidPlan, apps, idleSleepPrevented, hibernateModeToRestore
         case keepingAwake = "keepingAwakeForAgents"
     }
@@ -282,10 +282,10 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     }
 }
 
-public enum ClamStopVersion {
+public enum SleepStewardVersion {
     /// Marketing version of the running build (`VERSION` in scripts/build-app.sh), read from
     /// the app bundle that holds this executable: the app and the daemon both run from
-    /// `ClamStop.app/Contents/MacOS`. "0.0.0" outside a bundle (development runs, tests).
+    /// `SleepSteward.app/Contents/MacOS`. "0.0.0" outside a bundle (development runs, tests).
     public static let current = version(ofExecutable: Bundle.main.executableURL) ?? "0.0.0"
 
     static func version(ofExecutable executable: URL?) -> String? {
@@ -296,7 +296,7 @@ public enum ClamStopVersion {
     }
 }
 
-/// macOS `hibernatemode` values used by ClamStop.
+/// macOS `hibernatemode` values used by Sleep Steward.
 public enum HibernateMode {
     /// macOS default: 3 on portables (sleep to RAM, write a hibernation image as a backup), 0 on
     /// desktops (no image), per `man pmset`.
@@ -314,7 +314,7 @@ public enum HibernateMode {
     public static let hibernate = 25
 }
 
-extension ClamStopSettings {
+extension SleepStewardSettings {
     /// The settings for the unified log, which other accounts may read: every value but the
     /// watched apps, whose names and paths are replaced by their count.
     public var logDescription: String {

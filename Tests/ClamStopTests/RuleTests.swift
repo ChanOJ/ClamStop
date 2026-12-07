@@ -18,7 +18,7 @@ private let nightRule = Rule(time: TimeWindow(start: 23 * 60, end: 7 * 60), acti
 private let desk = PowerContext(onPowerAdapter: true, externalDisplay: true)
 private let onBattery = PowerContext(onPowerAdapter: false, batteryPercent: 80)
 
-private func controller(_ settings: ClamStopSettings,
+private func controller(_ settings: SleepStewardSettings,
                         context: PowerContext = PowerContext()) -> (PowerController, FakeEffects) {
     let effects = FakeEffects()
     effects.context = context
@@ -70,7 +70,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 }
 
 @Suite struct RulePolicyTests {
-    private func decide(_ s: ClamStopSettings, _ context: PowerContext) -> LidDecision {
+    private func decide(_ s: SleepStewardSettings, _ context: PowerContext) -> LidDecision {
         SleepPolicy.decide(settings: s, context: context, agentsWorking: false)
     }
 
@@ -91,7 +91,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 
     @Test func firstMatchingRuleWins() {
         let sleepAtDesk = Rule(display: .connected, action: .macOS)
-        let s = ClamStopSettings(rules: [deskRule, sleepAtDesk])
+        let s = SleepStewardSettings(rules: [deskRule, sleepAtDesk])
         #expect(decide(s, desk) == .keepAwake)
         #expect(decide(s, PowerContext(onPowerAdapter: false, externalDisplay: true))
             == .leaveAlone(reason: "rule: do what macOS does"))
@@ -99,26 +99,26 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
     }
 
     @Test func ruleWinsOverTheBatterySettings() {
-        let s = ClamStopSettings(separateBatterySettings: true,
+        let s = SleepStewardSettings(separateBatterySettings: true,
                                  battery: PowerSourceProfile(enabled: false),
                                  rules: [Rule(power: .battery, action: .sleep, hibernateDelayMinutes: 5)])
         #expect(decide(s, onBattery) == .sleep(hibernateAfter: 300, reason: "lid closed"))
     }
 
     @Test func masterSwitchOffIgnoresRules() {
-        let s = ClamStopSettings(enabled: false, rules: [deskRule])
-        #expect(decide(s, desk) == .leaveAlone(reason: "ClamStop off"))
+        let s = SleepStewardSettings(enabled: false, rules: [deskRule])
+        #expect(decide(s, desk) == .leaveAlone(reason: "Sleep Steward off"))
     }
 
     @Test func safetyGuardsWinOverStayAwake() {
         let stay = Rule(display: .connected, action: .stayAwake)
         let battery = PowerContext(onPowerAdapter: false, batteryPercent: 80, externalDisplay: true)
-        #expect(decide(ClamStopSettings(onlyWhileCharging: true, rules: [stay]), battery) == .sleep(hibernateAfter: 3600, reason: "on battery"))
-        #expect(decide(ClamStopSettings(onlyWhileCharging: false, rules: [stay]), battery) == .keepAwake)
+        #expect(decide(SleepStewardSettings(onlyWhileCharging: true, rules: [stay]), battery) == .sleep(hibernateAfter: 3600, reason: "on battery"))
+        #expect(decide(SleepStewardSettings(onlyWhileCharging: false, rules: [stay]), battery) == .keepAwake)
         var hot = desk
         hot.thermalPressure = true
-        #expect(decide(ClamStopSettings(rules: [stay]), hot) == .sleep(hibernateAfter: 3600, reason: "Mac too hot"))
-        let low = ClamStopSettings(lowBatteryHibernation: true, lowBatteryPercent: 30, onlyWhileCharging: false,
+        #expect(decide(SleepStewardSettings(rules: [stay]), hot) == .sleep(hibernateAfter: 3600, reason: "Mac too hot"))
+        let low = SleepStewardSettings(lowBatteryHibernation: true, lowBatteryPercent: 30, onlyWhileCharging: false,
                                    rules: [stay])
         var empty = battery
         empty.batteryPercent = 20
@@ -129,7 +129,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
     /// the low battery hibernation, menu sessions and agents.
     @Test func macOSRuleComesBeforeLowBatteryAndSessions() {
         let hands = Rule(power: .battery, action: .macOS)
-        let s = ClamStopSettings(lowBatteryHibernation: true, lowBatteryPercent: 30, onlyWhileCharging: false,
+        let s = SleepStewardSettings(lowBatteryHibernation: true, lowBatteryPercent: 30, onlyWhileCharging: false,
                                  rules: [hands])
         let empty = PowerContext(onPowerAdapter: false, batteryPercent: 10)
         #expect(SleepPolicy.decide(settings: s, context: empty, agentsWorking: true, sessionActive: true)
@@ -137,17 +137,17 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
     }
 
     @Test func rulesSurviveEncoding() throws {
-        let s = ClamStopSettings(rules: [deskRule, nightRule])
+        let s = SleepStewardSettings(rules: [deskRule, nightRule])
         let data = try JSONEncoder().encode(s)
-        #expect(try JSONDecoder().decode(ClamStopSettings.self, from: data) == s)
-        #expect(try JSONDecoder().decode(ClamStopSettings.self, from: Data("{}".utf8)).rules.isEmpty)
+        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: data) == s)
+        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: Data("{}".utf8)).rules.isEmpty)
     }
 }
 
 @Suite struct RuleKeepAwakeTests {
     @Test func theCurrentPlanSaysWhatTheGuardsLeave() {
         let stay = Rule(display: .connected, action: .stayAwake)
-        let (c, e) = controller(ClamStopSettings(hibernateDelayMinutes: 5, onlyWhileCharging: true, rules: [stay]), context: desk)
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 5, onlyWhileCharging: true, rules: [stay]), context: desk)
         #expect(c.currentPlan?.action == .stayAwake)
         e.context = PowerContext(onPowerAdapter: false, batteryPercent: 80, externalDisplay: true)
         #expect(c.currentPlan?.action == .sleep)
@@ -158,7 +158,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
     }
 
     @Test func screenAndPowerNeedNoSleepPrevention() {
-        let (c, e) = controller(ClamStopSettings(rules: [deskRule]), context: desk)
+        let (c, e) = controller(SleepStewardSettings(rules: [deskRule]), context: desk)
         #expect(!e.sleepDisabled)  // macOS stays awake by itself
         closeLid(c, e)
         #expect(e.sleepRequests == 0)
@@ -168,7 +168,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 
     @Test func withoutScreenSleepIsPreventedBeforeTheLidCloses() {
         let rule = Rule(power: .adapter, action: .stayAwake)
-        let (c, e) = controller(ClamStopSettings(rules: [rule]))
+        let (c, e) = controller(SleepStewardSettings(rules: [rule]))
         c.setAppRunning(false)
         #expect(!e.sleepDisabled)
         c.setAppRunning(true)
@@ -180,7 +180,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 
     @Test func unpluggingTheScreenSleepsAfterItSettled() {
         let rule = Rule(display: .connected, action: .stayAwake)
-        let (c, e) = controller(ClamStopSettings(rules: [rule]), context: desk)
+        let (c, e) = controller(SleepStewardSettings(rules: [rule]), context: desk)
         closeLid(c, e)
         e.context = PowerContext()
         c.conditionsChanged(trigger: "test")
@@ -194,7 +194,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 
     @Test func aScreenThatComesBackChangesNothing() {
         let rule = Rule(display: .connected, action: .stayAwake)
-        let (c, e) = controller(ClamStopSettings(rules: [rule]), context: desk)
+        let (c, e) = controller(SleepStewardSettings(rules: [rule]), context: desk)
         closeLid(c, e)
         e.context = PowerContext()
         c.conditionsChanged(trigger: "gone")
@@ -208,7 +208,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 
     @Test func leftToMacOSThenUnpluggedSleeps() {
         let rule = Rule(power: .adapter, action: .macOS)
-        let (c, e) = controller(ClamStopSettings(rules: [rule]), context: desk)
+        let (c, e) = controller(SleepStewardSettings(rules: [rule]), context: desk)
         closeLid(c, e)
         #expect(e.sleepRequests == 0)
         change(c, e, PowerContext(onPowerAdapter: false, batteryPercent: 80, externalDisplay: true))
@@ -216,7 +216,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
     }
 
     @Test func pluggingInWhileAwakeAndForcedToSleepOnceIsNotRepeated() {
-        let (c, e) = controller(ClamStopSettings(rules: [deskRule]), context: onBattery)
+        let (c, e) = controller(SleepStewardSettings(rules: [deskRule]), context: onBattery)
         closeLid(c, e)
         #expect(e.sleepRequests == 1)
         c.systemWillSleep()
@@ -227,7 +227,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 
     @Test func endOfTheTimeWindowSleeps() {
         let rule = Rule(time: TimeWindow(start: 8 * 60, end: 8 * 60 + 2), action: .stayAwake)
-        let (c, e) = controller(ClamStopSettings(rules: [rule]))
+        let (c, e) = controller(SleepStewardSettings(rules: [rule]))
         c.reevaluate(trigger: "app connected")
         #expect(e.sleepDisabled)
         closeLid(c, e)
@@ -241,7 +241,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 
     @Test func startOfTheTimeWindowPreventsSleep() {
         let rule = Rule(time: TimeWindow(start: 8 * 60 + 1, end: 9 * 60), action: .stayAwake)
-        let (c, e) = controller(ClamStopSettings(rules: [rule]))
+        let (c, e) = controller(SleepStewardSettings(rules: [rule]))
         #expect(!e.sleepDisabled)
         e.advance(60)
         #expect(e.sleepDisabled)
@@ -251,7 +251,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 
     @Test func heatEndsItAndNotifies() {
         let rule = Rule(power: .adapter, action: .stayAwake)
-        let (c, e) = controller(ClamStopSettings(rules: [rule]))
+        let (c, e) = controller(SleepStewardSettings(rules: [rule]))
         closeLid(c, e)
         e.context.thermalPressure = true
         e.advance(60)
@@ -265,7 +265,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 
     @Test func noSleepPreventionDuringADarkWake() {
         let rule = Rule(power: .adapter, action: .stayAwake)
-        let (c, e) = controller(ClamStopSettings(rules: [rule]), context: onBattery)
+        let (c, e) = controller(SleepStewardSettings(rules: [rule]), context: onBattery)
         closeLid(c, e)
         c.systemWillSleep()
         e.context = PowerContext()  // plugged in while asleep
@@ -276,7 +276,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 
     @Test func sleepNowThenWakeWithTheLidOpenAppliesTheRuleAgain() {
         let rule = Rule(power: .adapter, action: .stayAwake)
-        let (c, e) = controller(ClamStopSettings(rules: [rule]))
+        let (c, e) = controller(SleepStewardSettings(rules: [rule]))
         c.sleepNow()
         #expect(!e.sleepDisabled)
         c.systemWillSleep()
@@ -286,7 +286,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
     }
 
     @Test func appleMenuSleepWithTheLidClosedStillHibernates() {
-        let (c, e) = controller(ClamStopSettings(hibernateDelayMinutes: 10, rules: [deskRule]), context: desk)
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, rules: [deskRule]), context: desk)
         closeLid(c, e)
         c.systemWillSleep()
         #expect(e.scheduled == [e.clock.addingTimeInterval(600)])
@@ -294,7 +294,7 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 
     @Test func restoringDefaultsDropsTheRules() {
         let rule = Rule(power: .adapter, action: .stayAwake)
-        let (c, e) = controller(ClamStopSettings(rules: [rule]))
+        let (c, e) = controller(SleepStewardSettings(rules: [rule]))
         c.restoreDefaults()
         e.advance(120)
         c.conditionsChanged(trigger: "test")
@@ -303,9 +303,9 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
     }
 
     @Test func changingSettingsWithTheLidClosedDoesNotForceSleepLater() {
-        let (c, e) = controller(ClamStopSettings(rules: [Rule(power: .adapter, action: .macOS)]), context: desk)
+        let (c, e) = controller(SleepStewardSettings(rules: [Rule(power: .adapter, action: .macOS)]), context: desk)
         closeLid(c, e)
-        c.apply(settings: ClamStopSettings())
+        c.apply(settings: SleepStewardSettings())
         change(c, e, desk)
         #expect(e.sleepRequests == 0)
     }
