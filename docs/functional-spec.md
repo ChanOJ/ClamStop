@@ -1,4 +1,4 @@
-# ClamStop functional specification
+# Sleep Steward functional specification
 
 Version 2, 2026-11-26 (everything free, donation links; version 1 had a Pro tier). Built from a survey of about 120 macOS tools that deal with sleep, the lid
 and clamshell mode (GitHub projects, Mac App Store and Setapp apps, command line tools; list in the
@@ -25,7 +25,7 @@ developer alike.
 
 ### Positioning
 
-What sets ClamStop apart:
+What sets Sleep Steward apart:
 
 1. **One app instead of many.** It replaces the tools that manage what the lid does (sleep despite
    a screen, stay awake on battery) and the tools that block sleep by hand (KeepingYouAwake,
@@ -133,14 +133,14 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 | E4 | Crash recovery: a watchdog in the daemon restores normal sleep within seconds if the app quits, crashes or hangs; the next launch undoes leftovers | F | M | Daemon heartbeat | Lidless, double-shot, Insomnia (krishhgg), ClamshellToggle, StayAwake, PeachPocket, Lidwork |
 | E5 | Maximum session length (option, off by default) | F+S | 1 | | ClamshellToggle |
 | E6 | ~~"Mac in a bag" warning~~ dropped after the mockup review (2026-11-26): a bag cannot be told from a desk, and the heat guard (E2) and battery floor (E1) already cover the risk | - | - | | double-shot |
-| E7 | Restore every system setting the app changed (`hibernatemode`, `disablesleep`, Low Power Mode, scheduled wakes) on quit, uninstall and reboot | F | M (exists) | Persisted state | ClamStop, ClamDown, Insomnia (krishhgg) |
+| E7 | Restore every system setting the app changed (`hibernatemode`, `disablesleep`, Low Power Mode, scheduled wakes) on quit, uninstall and reboot | F | M (exists) | Persisted state | Sleep Steward, ClamDown, Insomnia (krishhgg) |
 
 ### F. Actions on lid close, sleep and wake
 
 | ID | Feature | Ed. | Prio | Tech | Seen in |
 |---|---|---|---|---|---|
-| F1 | Pause audio and video while the Mac sleeps, resume on wake: automatic and hidden (no setting), only to avoid the half second of sound during the wake that leads to hibernation | F | M (exists) | MediaRemote (private) | ClamStop, Insomnia (krishhgg, mute), Latch |
-| F2 | Lock the screen when the lid closes while ClamStop keeps the Mac awake (option, off by default; not with an external screen) | F+S | 1 | Private lock call, fallback display sleep | ClamshellToggle, ClamDown, SleeperX, mac-autolock, Lockpaw |
+| F1 | Pause audio and video while the Mac sleeps, resume on wake: automatic and hidden (no setting), only to avoid the half second of sound during the wake that leads to hibernation | F | M (exists) | MediaRemote (private) | Sleep Steward, Insomnia (krishhgg, mute), Latch |
+| F2 | Lock the screen when the lid closes while Sleep Steward keeps the Mac awake (option, off by default; not with an external screen) | F+S | 1 | Private lock call, fallback display sleep | ClamshellToggle, ClamDown, SleeperX, mac-autolock, Lockpaw |
 | F3 | Run a Shortcut or a script on lid close, lid open, sleep, wake | F+S | 1 | Shortcuts; scripts sandbox-limited | sleepwatcher, Latch, clamshell (treydempsey), Fermata |
 | F4 | Disconnect chosen Bluetooth devices on sleep, reconnect on wake | F | L | | BlueBed |
 
@@ -157,7 +157,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 |---|---|---|---|---|---|
 | H1 | Menu bar icon with clear states (normal, staying awake, lid hold, paused), optional remaining time; can be hidden | F+S | M (exists) | | all |
 | H2 | "What keeps my Mac awake?": apps and processes holding sleep off now, and since when | F+S | 1 | `IOPMCopyAssertionsByProcess` | Sleep Expert (Sleep Inspector), LidSleepToggle (Awake Radar) |
-| H3 | Sleep journal: lid opened and closed, slept, woke (with reason, from disk or memory, dark wakes), hibernated, battery used, thermal level; since 1.1.0 startups and shutdowns, screens, session lock, Sleep Now and Hibernate Now requested or cancelled, sleep and wake causes, power adapter, external disks, `hibernatemode` changes, ClamStop starts, updates and crashes, sleep prevented by apps | F+S | M | Unified log + own records | Latch, LidSleepToggle, LidAwake (Vladimir-Podgornyi) |
+| H3 | Sleep journal: lid opened and closed, slept, woke (with reason, from disk or memory, dark wakes), hibernated, battery used, thermal level; since 1.1.0 startups and shutdowns, screens, session lock, Sleep Now and Hibernate Now requested or cancelled, sleep and wake causes, power adapter, external disks, `hibernatemode` changes, Sleep Steward starts, updates and crashes, sleep prevented by apps | F+S | M | Unified log + own records | Latch, LidSleepToggle, LidAwake (Vladimir-Podgornyi) |
 | H4 | Health check, "Copy diagnostics" and "Report a problem" (prefilled GitHub issue or e-mail, sent by the user) for support (service state, settings, recent events) | F+S | 1 | | MacMiniMode |
 | H5 | Notifications: session ended, safety stop and why, background service needs approval | F+S | M | | double-shot, Insomnio, clamshut |
 | H6 | Phone notifications through ntfy, Pushover or a webhook | F+S | L | Network | Lockpaw, LidSleepToggle, continuity-control, turnintoserver |
@@ -167,8 +167,8 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 | ID | Feature | Ed. | Prio | Tech | Seen in |
 |---|---|---|---|---|---|
 | I1 | Global keyboard shortcuts: start or stop a session, sleep now | F+S | 1 | | Clapet, InsomniaZ, Insomnio, PeachPocket, turnintoserver |
-| I2 | URL scheme: `clamstop://awake?minutes=30`, `clamstop://sleep`, `clamstop://off` | F+S | 1 | | Tazzina, Lidwork |
-| I3 | Command line: `clamstop status`, `clamstop sleep`, `clamstop awake --for 30m`, `clamstop hook claude` | F | 1 | App binary as CLI (exists for hooks) | MacMiniMode, adrafinil, Insomnia (krishhgg) |
+| I2 | URL scheme: `sleep-steward://awake?minutes=30`, `sleep-steward://sleep`, `sleep-steward://off` | F+S | 1 | | Tazzina, Lidwork |
+| I3 | Command line: `sleep-steward status`, `sleep-steward sleep`, `sleep-steward awake --for 30m`, `sleep-steward hook claude` | F | 1 | App binary as CLI (exists for hooks) | MacMiniMode, adrafinil, Insomnia (krishhgg) |
 | I4 | Shortcuts actions, Siri, Spotlight, Control Center control | F+S | 1 | App Intents | Insomnio, Latch, No Sleep for AI, Lockpaw |
 | I5 | One-click installation of agent hooks (Claude Code, Codex...), with a preview of the change | F | M | | double-shot, agent-lid-closed, No Sleep for AI |
 
@@ -178,7 +178,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 |---|---|---|---|
 | J1 | First-run assistant (section 5) and background service approval with an illustrated step | F+S | M (exists, extend) |
 | J2 | Open at login; reopening the app shows the window when the icon is hidden | F+S | M (exists) |
-| J3 | Menu bar icon styles (ClamStop app icon by default, laptop, clam) | F+S | M (exists) |
+| J3 | Menu bar icon styles (Sleep Steward app icon by default, laptop, clam) | F+S | M (exists) |
 | J4 | Languages: English, Simplified Chinese, Japanese, German, French, Spanish | F+S | 1 |
 | J5 | Automatic updates (Sparkle) | F | M |
 | J6 | "Buy me a coffee" link in the About tab and at the bottom of the first settings tab, "Donate…" in the menu bar menu; never a pop-up or a reminder. A donation gives nothing in return (no feature, no support priority, no listing) and no tax receipt: said next to the link in the app's windows (the menu item opens the donation page without it, decided 2026-11-27), and in full in the website's Support section and the README | F | M |
@@ -196,14 +196,14 @@ screen offers both directions instead of assuming one.
    explanation:
    - *Sleep, even when a screen is plugged in*;
    - *Stay awake when a screen is plugged in*, on battery too (a "stay awake" rule on the external
-     screen; macOS's idle delay still applies, so ClamStop
+     screen; macOS's idle delay still applies, so Sleep Steward
      sleeps the Mac itself after it while it holds `disablesleep`; full edition only). Most
      clamshell apps do this by default;
    - *Stay awake while AI agents work, then sleep* (Claude Code, Codex...).
    The choice becomes the lid action (A2) or a preset (D5).
    One-off needs ("stay awake for 2 hours while this runs") are not asked here: they live in the
    menu bar (C1).
-2. "Allow ClamStop in System Settings": illustration of the switch, button that opens the right
+2. "Allow Sleep Steward in System Settings": illustration of the switch, button that opens the right
    pane, automatic detection when it is done. **Full edition only** (the Store edition has no
    background service).
 3. "When the Mac has been asleep for a while, should it save everything to disk to keep the
@@ -226,7 +226,7 @@ screen offers both directions instead of assuming one.
 
 Status line, *Stay awake* submenu (Until I turn it off, 5, 10, 15, 30 min, 1, 2, 5, 8 h,
 Until..., While an app runs...), *Sleep now*, *What keeps my Mac awake...*, *Settings...*, *Donate...* (full edition),
-*Quit ClamStop*. Optional: left-click on the icon starts or stops a session with the default duration, as in KeepingYouAwake. Remaining time shown when a session
+*Quit Sleep Steward*. Optional: left-click on the icon starts or stops a session with the default duration, as in KeepingYouAwake. Remaining time shown when a session
 runs. Quitting while a session or lid hold is active asks once and restores normal sleep.
 
 ### Wording and accessibility
@@ -259,7 +259,7 @@ runs. Quitting while a session or lid hold is active asks once and restores norm
 - Every root-level change goes through the daemon, which persists what it changed and restores it.
 - Network: update check (Sparkle, signed appcast) only; listed in the
   privacy page and the README.
-- Logs in the unified log (subsystem `io.github.chanoj.clamstop`); journal kept locally, 30 days.
+- Logs in the unified log (subsystem `io.github.chanoj.sleep-steward`); journal kept locally, 30 days.
 - Tests: pure decision logic (lid action, rules, guards, sessions) in the shared target with fake
   clock and effects; real-Mac verification for each new system interaction.
 
@@ -271,7 +271,7 @@ runs. Quitting while a session or lid hold is active asks once and restores norm
 | Amphetamine, InsomniaZ, Sleep Control Centre | Fake mouse movement, "look active in Teams" | Misleads presence tools; not about sleep |
 | Latch, Softclose, bendd, ClamShell (nthanhtin), Dimmer | Lid animations, blur, privacy veil | Cosmetic, unrelated |
 | Lockpaw | Lock screen replacement with Touch ID | Security-sensitive, separate product |
-| detach, muxbar, claude-code-server-syncer, iroowu/lid-closed-awake | Agent dashboards, tmux, file sync, remote control | Separate products; ClamStop only keeps the Mac awake for them |
+| detach, muxbar, claude-code-server-syncer, iroowu/lid-closed-awake | Agent dashboards, tmux, file sync, remote control | Separate products; Sleep Steward only keeps the Mac awake for them |
 | turnintoserver, continuity-control, Insomnia (kbortov-oss), mac-wifi-sleep-fix | Network routing, Wi-Fi recovery, hotspot | Networking, not power |
 | mac-clamshell-iphone-mic | Switch microphone in clamshell mode | Audio routing; could be a Shortcut via F3 |
 | agent-lid-closed | Switch AI accounts at usage limits | Unrelated to power |
@@ -280,7 +280,7 @@ runs. Quitting while a session or lid hold is active asks once and restores norm
 
 ## Appendix: tools surveyed (2026-11-26)
 
-Stars are GitHub stars on 2026-11-26. "Force sleep" tools solve ClamStop's core problem; most
+Stars are GitHub stars on 2026-11-26. "Force sleep" tools solve Sleep Steward's core problem; most
 others do the opposite (stay awake).
 
 ### Force sleep on lid close (direct competitors)

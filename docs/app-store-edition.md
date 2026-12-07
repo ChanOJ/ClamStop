@@ -1,6 +1,6 @@
 # Mac App Store edition
 
-**ClamStop Lite**: a reduced, sandboxed edition built from the same sources as ClamStop. Version 1.0.0 (build 81) was
+**ClamStop Lite**: a reduced, sandboxed edition built from the same sources as Sleep Steward. Version 1.0.0 (build 81) was
 submitted for review on 2026-11-30, with manual release. Both editions are free (decided 2026-11-26): the Store edition brings discovery and
 trust (Store search, no download warning), not more features.
 
@@ -22,7 +22,7 @@ sandbox-safe effects (`Sources/ClamStop/Store/`).
 - With the lid closed, "stay awake" works only where macOS does it by itself (power adapter and
   external screen): ClamStop Lite then does not force sleep. The interface says so.
 - The first-run window is one screen. Nothing is forced until the user chooses "Sleep" there or
-  in the settings (`ClamStopSettings.storeEditionFirstLaunch`).
+  in the settings (`SleepStewardSettings.storeEditionFirstLaunch`).
 - ClamStop Lite acts only while it runs. macOS releases its assertions if it quits or crashes.
 - Settings, state and journal are JSON files in the app's container.
 
@@ -35,7 +35,7 @@ scripts/build-appstore.sh
 It writes `dist/appstore/ClamStop Lite.app` (universal) and a `.pkg`, ad-hoc signed and sandboxed
 without certificates, then runs `scripts/verify-appstore.sh`: one executable, no daemon, no
 framework, no Sparkle keys, no private framework or command in the binary, sandbox entitlement
-only. `dist/ClamStop.app` (full edition) is left alone, and nothing needs installing: open the
+only. `dist/SleepSteward.app` (full edition) is left alone, and nothing needs installing: open the
 app from `dist/appstore/`.
 
 Without `VERSION`, the version comes from the latest `v*` tag. For a release candidate:
@@ -107,21 +107,21 @@ steps are in [test-plans/manual-lite.md](test-plans/manual-lite.md) (passed on 2
 
 ## Name
 
-The Store edition is **ClamStop Lite**; the full edition stays **ClamStop** (decided 2026-11-29).
+The Store edition is **ClamStop Lite**; the full edition stays **Sleep Steward** (decided 2026-11-29).
 Bundle, Finder and menu names come from `STORE_NAME` (`scripts/lib.sh`) and `Edition.appName`. The
-strings of the code and the translations keep saying "ClamStop": `scripts/store-strings.py`
+strings of the code and the translations keep saying "Sleep Steward": `scripts/store-strings.py`
 renames them in the assembled bundle, English included, and `verify-appstore.sh` checks it. The
-executable, the preferences and the web addresses keep "ClamStop".
+executable, the preferences and the web addresses keep "Sleep Steward".
 
 ## Bundle identifier
 
 **`io.github.chanoj.clamstop.appstore`**, distinct from the full edition's
-`io.github.chanoj.clamstop` (the default of the build script). Separate preferences, login item and
+`io.github.chanoj.sleep-steward` (the default of the build script). Separate preferences, login item and
 signature; both can be installed and tested; Sparkle can never touch the Store copy. It cannot be
 changed after the first upload.
 
 With its own file name, a copy installed from the Store or TestFlight sits next to
-`/Applications/ClamStop.app` (not tried).
+`/Applications/SleepSteward.app` (not tried).
 
 ## Publication plan
 
@@ -149,7 +149,7 @@ in Proton Pass; commit none.
    double-click the file (login keychain).
 4. Same with **Mac Installer Distribution**.
 5. **Profiles > +** > Distribution: **Mac App Store Connect** > profile type **Mac** > the App ID
-   of step 1 > the Apple Distribution certificate > name `ClamStop Mac App Store` > **Download**.
+   of step 1 > the Apple Distribution certificate > name `Sleep Steward Mac App Store` > **Download**.
 6. Keychain Access > **My Certificates**: select both new certificates, **File > Export Items…**,
    `.p12`, name `AppStore.p12`, new password. Save file, password and profile in Proton Pass.
 
@@ -225,7 +225,7 @@ Not planned for 1.0.0, which is tested on the local build ([above](#testing-a-re
 To check the uploaded build as installed by Apple's tools:
 
 1. **TestFlight > Internal Testing > +**: a group with yourself; add the build.
-2. Install it with the TestFlight app. Quit ClamStop first: both would act on the lid.
+2. Install it with the TestFlight app. Quit Sleep Steward first: both would act on the lid.
 3. Run the [release candidate tests](#testing-a-release-candidate-local-build) on it.
 4. External testers need a short Beta App Review; not required for submission.
 

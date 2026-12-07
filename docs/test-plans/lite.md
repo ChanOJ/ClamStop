@@ -25,7 +25,7 @@ wherever it offers to stay awake.
 ## Global checks (every image, every language)
 
 - **L-G-1** Wherever the app's name shows (window titles, texts, menu bar icon name, health
-  check, help), it is "ClamStop Lite", never "ClamStop" alone. Exception: the clamshut credit is
+  check, help), it is "ClamStop Lite", never "Sleep Steward" alone. Exception: the clamshut credit is
   absent anyway; "© 2026 ChanOJ · MIT License" stays.
 - **L-G-2** No text cut short: no label, value, button or note ending in "…" where the English
   text has none, no text clipped at a window or card edge. Buttons that open a dialog end in "…"
@@ -116,7 +116,7 @@ Flags: `--preview-settings --tab rules --edit-rule`
 - **L-RED-3** MUST: a note with the lid-closed limit (the Mac stays awake with the lid closed only
   with the power adapter and an external screen plugged in).
 - **L-RED-4** MUST NOT: Power "Battery" or External screen "Does not matter"; a "Hibernate" picker;
-  the full edition's notes ("Do not put it in a bag", "Use Sleep Now in the ClamStop menu").
+  the full edition's notes ("Do not put it in a bag", "Use Sleep Now in the Sleep Steward menu").
 - **L-RED-5** MUST: "Cancel" and "Save" (default) buttons.
 
 ## Safety tab
@@ -157,8 +157,8 @@ Flags: `--preview-settings --journal`
   low".
 - **L-JRN-3** MUST: an entry "Could not stay awake with the lid closed" with "Needs an external
   screen and the power adapter" (what Lite writes when a closed Mac is put to sleep by macOS).
-- **L-JRN-4** MUST: "ClamStop opened", "Power adapter plugged in", "Session locked", "Session
-  unlocked", "Screens turned off", "Screens turned on", "Sleep Now requested in ClamStop"; MUST NOT: "Mac started up", "Disk …",
+- **L-JRN-4** MUST: "Sleep Steward opened", "Power adapter plugged in", "Session locked", "Session
+  unlocked", "Screens turned off", "Screens turned on", "Sleep Now requested in Sleep Steward"; MUST NOT: "Mac started up", "Disk …",
   "Sleep prevented", "resumed from disk".
 - **L-JRN-5** MUST: ⚠️ before "Could not stay awake with the lid closed"; no sign on the other
   entries.
@@ -181,7 +181,7 @@ Flags: `--preview-settings --tab app`
 - **L-APP-1** MUST: "App": "Open at login" (Recommended), "Language", "Keyboard shortcuts" whose
   note lists Sleep Now only.
 - **L-APP-2** MUST NOT: "Hibernate Now", the "Updates" section, "Check for Updates…",
-  "Background service running", "Uninstall ClamStop…", "Buy me a coffee".
+  "Background service running", "Uninstall Sleep Steward…", "Buy me a coffee".
 
 ## About tab
 
@@ -223,7 +223,7 @@ shortcuts in brackets, "(disabled)" when greyed. Read them like the images, in e
 - **L-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;
   the header says until when it stays awake.
 - **L-MNU-3** MUST NOT: Hibernate Now, Donate…, Check for Updates… or Update Available…, AI agents
-  in the header, the name "ClamStop" without "Lite".
+  in the header, the name "Sleep Steward" without "Lite".
 - **L-MNU-4** MUST: every item translated (no English left in de, es, fr, ja, zh-Hans), no item
   disabled.
 

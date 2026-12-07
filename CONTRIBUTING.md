@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. ClamStop is a small project: please open an issue or an idea before a large
+Thank you for helping. Sleep Steward is a small project: please open an issue or an idea before a large
 change, so that we can agree on it first.
 
 - **Bugs**: [Issues](https://github.com/ChanOJ/ClamStop/issues). The app fills one for you:

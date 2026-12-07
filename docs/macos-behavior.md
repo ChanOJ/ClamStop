@@ -1,6 +1,6 @@
 # macOS behavior seen on real Macs
 
-What ClamStop relies on, as observed. Unless stated otherwise: MacBook Pro M5 Pro, macOS 27.2.1.
+What Sleep Steward relies on, as observed. Unless stated otherwise: MacBook Pro M5 Pro, macOS 27.2.1.
 The probes are in [`spike/`](../spike/README.md). Facts about one feature's design are in
 [architecture.md](architecture.md); about the Mac App Store edition in
 [app-store-edition.md](app-store-edition.md).
@@ -42,7 +42,7 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
 - `sysctl kern.sleeptime` (readable by anyone) is the kernel's last sleep, updated at every
   sleep including the return to sleep after a dark wake: 23:40:00 here for a pmset "Sleep" line
   at 23:39:57. `kern.waketime` is the last wake, dark ones included.
-- With `disablesleep 1` (ClamStop holding sleep for an agent), macOS sends "will sleep" when the
+- With `disablesleep 1` (Sleep Steward holding sleep for an agent), macOS sends "will sleep" when the
   screens turn off, then "did wake" (full) with no sleep: `pmset -g log` has no Sleep or Wake
   line between them, only display and assertion lines (Intel Mac mini 2018, macOS 15.8.3,
   2026-12-05, rc.3). `kern.sleeptime` does not move then (deduced from the kernel's behavior
@@ -51,7 +51,7 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
   - "will sleep" comes when the screens turn off, the "Entering Sleep state" line up to 16 s
     later (21:22:51 / 21:23:07, 21:06:31 / 21:06:46). The app's "screens did sleep" came 14 s
     after the "Display is turned off" line once (21:03:19 / 21:03:33).
-  - Sleep causes, in quotes: Apple menu "Software Sleep pid=176" (176 = loginwindow); ClamStop's
+  - Sleep causes, in quotes: Apple menu "Software Sleep pid=176" (176 = loginwindow); Sleep Steward's
     Sleep Now "Entering DarkWake state due to 'Software Sleep pid=3312'" then "Entering Sleep
     state" with the same short-lived pid (its `pmset sleepnow`); idle "Idle Sleep"; back to sleep
     after maintenance "Maintenance Sleep". ⇧⌃⏏ only turns the screens off; a short press of the
@@ -104,7 +104,7 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
   sleep: seen 2026-12-04 on a Mac mini 2018 (macOS 15.8.3) each time the display turned off, with
   no Sleep or Wake line in `pmset -g log` (only the display and assertion lines).
 - Under `disablesleep`, with the lid closed, macOS leaves the built-in panel lit (2026-11-28):
-  ClamStop sets its brightness to 0 itself.
+  Sleep Steward sets its brightness to 0 itself.
 
 ## Thermal levels (2026-11-28)
 

@@ -22,7 +22,7 @@ SRC = Path(__file__).resolve().parent
 SITE = SRC.parent
 ICNS = SITE.parent / "Resources" / "AppIcon.icns"
 APP_SOURCES = SITE.parent / "Sources" / "ClamStop"
-# The tagline of the app's About tab: one for ClamStop, one for ClamStop Lite.
+# The tagline of the app's About tab: one for Sleep Steward, one for ClamStop Lite.
 ABOUT_VIEW = APP_SOURCES / "WelcomeView.swift"
 ABOUT_TAGLINES = re.compile(
     r'Text\(Edition\.current\.hasBackgroundService\s*\?\s*"([^"\\]+)"\s*:\s*"([^"\\]+)"\)')
@@ -79,7 +79,7 @@ def extract_icons():
 
 def about_taglines(lang):
     """The page strings taken from the app, so that both always say the same: the lead of the home
-    page (ClamStop) and the introduction of the help page (ClamStop Lite)."""
+    page (Sleep Steward) and the introduction of the help page (ClamStop Lite)."""
     found = ABOUT_TAGLINES.findall(ABOUT_VIEW.read_text(encoding="utf-8"))
     if len(found) != 1:
         fail(f"the About taglines were not found in {ABOUT_VIEW}: update ABOUT_TAGLINES")
@@ -164,7 +164,7 @@ def structured_data(strings, lang, variables, screenshot_path):
     data = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "ClamStop",
+        "name": "Sleep Steward",
         "description": strings["meta.description"],
         "url": variables["@url"],
         "inLanguage": lang,

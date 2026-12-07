@@ -6,7 +6,7 @@ When each test runs, unit tests, CI and code scanning: [../testing.md](../testin
 
 Screenshot-based checks of every window, one plan per edition:
 
-- [full.md](full.md): ClamStop, the Developer ID edition (website, background service).
+- [full.md](full.md): Sleep Steward, the Developer ID edition (website, background service).
 - [lite.md](lite.md): ClamStop Lite, the Mac App Store edition (sandboxed, no background service).
 
 Run them before a release, after a change to the UI or its texts, and after any change that

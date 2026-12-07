@@ -1,4 +1,4 @@
-# UI test plan: ClamStop (Developer ID edition)
+# UI test plan: Sleep Steward (Developer ID edition)
 
 How to run and report: [README.md](README.md). Capture:
 
@@ -10,7 +10,7 @@ Each section names its shot. The image is `<folder>/<lang>/<shot>-<appearance>.p
 alone is captured with:
 
 ```bash
-scripts/screenshots.sh --app dist/ClamStop.app --all tmp/ui-test/full --lang en --appearance light --shots general
+scripts/screenshots.sh --app dist/SleepSteward.app --all tmp/ui-test/full --lang en --appearance light --shots general
 ```
 
 The flags under each shot are what `scripts/screenshots.sh` passes to the app (with
@@ -18,13 +18,13 @@ The flags under each shot are what `scripts/screenshots.sh` passes to the app (w
 
 ## Global checks (every image, every language)
 
-- **F-G-1** Window titles and texts name the app "ClamStop", never "ClamStop Lite".
+- **F-G-1** Window titles and texts name the app "Sleep Steward", never "ClamStop Lite".
 - **F-G-2** No text cut short: no label, value, button or note ending in "…" where the English
   text has none, no text clipped at a window or card edge. Buttons that open a dialog end in "…"
   by design ("Add Rule…", "Install Hooks…").
 - **F-G-3** Nothing overlaps: texts, switches, pop-up buttons and icons each keep their own space.
 - **F-G-4** In de, es, fr, ja and zh-Hans every interface text is translated. English stays only
-  in names: ClamStop, ChanOJ, the agents (Claude Code, Codex, Gemini CLI, Antigravity, Cursor,
+  in names: Sleep Steward, ChanOJ, the agents (Claude Code, Codex, Gemini CLI, Antigravity, Cursor,
   GitHub Copilot CLI, Mistral Vibe, Kiro CLI), Aider, ChatGPT, HandBrake, ffmpeg, Music, Safari,
   Time Machine, Handoff, caffeinate, GitHub, macOS, MacBook, MIT License, clamshut and its author,
   the "©" line, "Settings > Hooks" and "/hooks" (Codex help), and the sample sleep reasons
@@ -38,7 +38,7 @@ The flags under each shot are what `scripts/screenshots.sh` passes to the app (w
 
 Flags: `--preview-settings --on-battery --tab general`
 
-- **F-GEN-1** MUST: title "ClamStop Settings"; seven tabs: General, Stay Awake, Rules, Safety,
+- **F-GEN-1** MUST: title "Sleep Steward Settings"; seven tabs: General, Stay Awake, Rules, Safety,
   Diagnostics, App, About.
 - **F-GEN-2** MUST: summary card says that on battery the lid puts the Mac to sleep even with a
   screen, that it hibernates after 15 minutes asleep, and that it stays awake while AI agents or
@@ -49,7 +49,7 @@ Flags: `--preview-settings --on-battery --tab general`
   the hibernation delay), "On battery, when I close the lid", "Hibernate on battery" set to
   "After 15 minutes".
 - **F-GEN-5** MUST: "Menu bar" section: "Show in the menu bar" (Recommended), "Menu bar icon"
-  showing the icon and "ClamStop", "Show the time left of Stay Awake", "Animate the icon while
+  showing the icon and "Sleep Steward", "Show the time left of Stay Awake", "Animate the icon while
   staying awake".
 - **F-GEN-6** MUST NOT: the Lite sentence "Stay Awake and rules keep it awake with the lid closed
   only with the power adapter and an external screen plugged in".
@@ -65,8 +65,8 @@ Flags: `--preview-settings --tab general`
 
 Flags: `--preview-settings --tab general --show-help`
 
-- **F-LID-1** MUST: window title "ClamStop"; heading "Why ClamStop?"; three paragraphs: clamshell
-  mode with no option in System Settings, ClamStop can put the Mac to sleep, and hibernation after
+- **F-LID-1** MUST: window title "Sleep Steward"; heading "Why Sleep Steward?"; three paragraphs: clamshell
+  mode with no option in System Settings, Sleep Steward can put the Mac to sleep, and hibernation after
   the chosen delay.
 - **F-LID-2** MUST NOT: a mention of a macOS version.
 
@@ -108,7 +108,7 @@ Flags: `--preview-settings --tab sessions --show-help agent`
 
 Flags: `--preview-settings --tab sessions --show-help codex`
 
-- **F-CDX-1** MUST: heading "About the Codex hook"; "ClamStop has not heard from Codex yet. This
+- **F-CDX-1** MUST: heading "About the Codex hook"; "Sleep Steward has not heard from Codex yet. This
   warning goes away at the first Codex task."; the trust note naming "Settings > Hooks" and "/hooks".
 
 ### F-HKS: `hooks-confirm` ("Install Hooks…")
@@ -125,7 +125,7 @@ Flags: `--preview-settings --hibernate-confirm` (sample disks)
 
 - **F-HIB-1** MUST: "Hibernate now?" with an ⓘ button; the note that hibernation can cut the power to
   external disks; two rows with an icon: "Photos" in use by Capture One, Finder, HandBrake and
-  Photos (warning sign), "Backup" unmounted (check mark) with an orange warning sign before "Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**."; the note to quit the apps or eject.
+  Photos (warning sign), "Backup" unmounted (check mark) with an orange warning sign before "Encrypted: Sleep Steward unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**."; the note to quit the apps or eject.
 - **F-HIB-3** Without any disk (add `no-disk` to the flags; no shot): no ⓘ, the explanation is
   written under the title.
 - **F-HIB-2** MUST: "Cancel" and a greyed "Hibernate" button without a countdown.
@@ -161,14 +161,14 @@ Flags: `--preview-settings --tab rules`
 
 Flags: `--preview-settings --tab rules --edit-rule`
 
-- **F-RED-1** MUST: window title "ClamStop"; "New Rule"; "When all of these are true" with Power
+- **F-RED-1** MUST: window title "Sleep Steward"; "New Rule"; "When all of these are true" with Power
   "Battery", External screen "Does not matter", Time "Between two times", From, To, the seven day
   buttons all selected, and the "Ends the next day" note. Power and External screen are enabled
   (not greyed).
 - **F-RED-2** MUST: "Then": "When I close the lid" set to "Stay awake"; the note "Your Mac stays
   awake with the lid closed. Do not put it in a bag…"; the orange warning that without both a
   screen and the power adapter the Mac does not sleep by itself and to use Sleep Now in the
-  ClamStop menu.
+  Sleep Steward menu.
 - **F-RED-3** MUST: "Cancel" and "Save" (default) buttons.
 - **F-RED-4** MUST NOT: the Lite note "your Mac stays awake only with the power adapter and an
   external screen plugged in".
@@ -195,10 +195,10 @@ Flags: `--preview-settings --tab diagnostics`
 
 - **F-DIA-0** MUST: on the Diagnostics tab's icon, the sign of the worst row (here the orange
   warning); none on the other tabs' shots (the `approval` shot aside: the service waits there).
-- **F-DIA-1** MUST: "Health check" with "Check Again"; green rows "ClamStop is in the Applications
+- **F-DIA-1** MUST: "Health check" with "Check Again"; green rows "Sleep Steward is in the Applications
   folder", "Background service running", "No leftover setting blocks sleep", "Hibernation mode as
-  expected", "No leftover wake-up", "Notifications allowed", "ClamStop opens at login", "Menu bar
-  icon shown"; an orange row "AI agents without ClamStop's hook" naming Cursor, with "Install
+  expected", "No leftover wake-up", "Notifications allowed", "Sleep Steward opens at login", "Menu bar
+  icon shown"; an orange row "AI agents without Sleep Steward's hook" naming Cursor, with "Install
   Hooks…".
 - **F-DIA-2** MUST: "What keeps my Mac awake?" with "Show…"; "Sleep journal" (note mentions
   hibernation) with "Show…"; "Sleep report" with a switch.
@@ -217,11 +217,11 @@ Flags: `--preview-settings --journal`
   briefly 1 time" in its details, another with "resumed from memory", "Staying awake with the lid
   closed" with "AI agents working", "Mac hot", "Stopped staying awake" with "Battery too low · Mac
   hot".
-- **F-JRN-3** MUST: "Mac started up", "ClamStop updated" with "Version …", "Power adapter plugged
+- **F-JRN-3** MUST: "Mac started up", "Sleep Steward updated" with "Version …", "Power adapter plugged
   in", "Hibernation cancelled", "Disk mounted" and "Disk removed without being ejected" with
   "Backup", "Sleep prevented" with "Kept awake by Transmission and VLC", "Session locked",
   "Session unlocked", "Screens turned off", "Screens turned on", "External screen connected" with
-  "DELL S2719DM", "Sleep Now requested in ClamStop", "Went to sleep" with "Asked by ClamStop" and
+  "DELL S2719DM", "Sleep Now requested in Sleep Steward", "Went to sleep" with "Asked by Sleep Steward" and
   with "Lid closed", "Woke up" with "Keyboard, mouse or trackpad". Times have seconds. Every entry
   is visible without scrolling.
 - **F-JRN-4** MUST: ⚠️ before "Stopped staying awake", "Mac hot" and "Sleep prevented"; 🛑 before
@@ -231,8 +231,8 @@ Flags: `--preview-settings --journal`
 
 Flags: `--preview-settings --awake`
 
-- **F-AWK-1** MUST: title "What Keeps My Mac Awake?"; intro naming "your ClamStop settings";
-  section "ClamStop" with "Stay Awake from the menu" and "AI agents working" (Claude Code); section
+- **F-AWK-1** MUST: title "What Keeps My Mac Awake?"; intro naming "your Sleep Steward settings";
+  section "Sleep Steward" with "Stay Awake from the menu" and "AI agents working" (Claude Code); section
   "Apps" with Music, Safari, caffeinate and their durations; a collapsed "macOS (2)" row.
 
 ## App tab
@@ -244,8 +244,8 @@ Flags: `--preview-settings --tab app`
 - **F-APP-1** MUST: "App": "Open at login" (Recommended), "Language" ("System Language"),
   "Keyboard shortcuts" whose note lists Sleep Now and Hibernate Now.
 - **F-APP-2** MUST: "Updates": "Automatically check for updates" (Recommended), "Version x.y.z (n)",
-  "Check for Updates…", footnote that ClamStop checks GitHub once a day.
-- **F-APP-3** MUST: "Background service running" (green) and "Uninstall ClamStop…".
+  "Check for Updates…", footnote that Sleep Steward checks GitHub once a day.
+- **F-APP-3** MUST: "Background service running" (green) and "Uninstall Sleep Steward…".
 - **F-APP-4** MUST: donation footnote and the "Buy me a coffee" link.
 
 ## About tab
@@ -254,7 +254,7 @@ Flags: `--preview-settings --tab app`
 
 Flags: `--preview-settings --tab about`
 
-- **F-ABT-1** MUST: app icon; "ClamStop"; "Version x.y.z (n)"; tagline ending with "or leave long
+- **F-ABT-1** MUST: app icon; "Sleep Steward"; "Version x.y.z (n)"; tagline ending with "or leave long
   tasks running".
 - **F-ABT-2** MUST: links "Website", "Source code", "Vote for features"; donation text with "Buy me
   a coffee"; clamshut credit; "© 2026 ChanOJ · MIT License".
@@ -266,7 +266,7 @@ Flags: `--preview-settings --tab about`
 
 Flags: `--preview-settings --welcome 1 agents`
 
-- **F-WEL1-1** MUST: title "Welcome to ClamStop"; "Step 1 of 2" (the preview's service already
+- **F-WEL1-1** MUST: title "Welcome to Sleep Steward"; "Step 1 of 2" (the preview's service already
   runs, so the approval step is skipped); "What should happen when you close the lid?".
 - **F-WEL1-2** MUST: three choices: "Sleep, even when a screen is plugged in", "Stay awake when a
   screen is plugged in", "Stay awake while AI agents work, then sleep" (selected, with the hook
@@ -276,9 +276,9 @@ Flags: `--preview-settings --welcome 1 agents`
 
 Flags: `--preview-approval --welcome 2`
 
-- **F-WEL2-1** MUST: "Step 2 of 3"; "Allow ClamStop in System Settings"; the two numbered steps;
+- **F-WEL2-1** MUST: "Step 2 of 3"; "Allow Sleep Steward in System Settings"; the two numbered steps;
   the drawn "Background App Activity" row ("Allow in the
-  Background" on macOS 15, in step 2 too) with the ClamStop icon and a switch circled in orange;
+  Background" on macOS 15, in step 2 too) with the Sleep Steward icon and a switch circled in orange;
   "Open System Settings" and "Waiting for you to turn it on…"; "Back" and a greyed "Continue".
 - **F-WEL2-2** MUST: in other languages the drawn row uses the System Settings wording of that
   language.
@@ -304,7 +304,7 @@ The icon itself is drawn by `--export-icons` and checked by eye in the menu bar 
 - **F-MNU-1** MUST: a bold header (sleep prevented, the working agent, the rule) then items in
   this order: Stay Awake (submenu: Until I Turn It Off, durations from 5 minutes to 8 hours,
   Until…), Sleep Now [⌃⌘S], Hibernate Now [⌃⇧⌘S], Donate…, Settings… [⌘,], Check for Updates…,
-  "Quit ClamStop" [⌘Q].
+  "Quit Sleep Steward" [⌘Q].
 - **F-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;
   the header says until when it stays awake.
 - **F-MNU-3** MUST: every item translated (no English left in de, es, fr, ja, zh-Hans), no item

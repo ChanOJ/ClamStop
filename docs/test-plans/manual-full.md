@@ -1,4 +1,4 @@
-# Manual tests: ClamStop (full edition)
+# Manual tests: Sleep Steward (full edition)
 
 What screenshots ([full.md](full.md)) and unit tests cannot check: the lid, sleep, hibernation,
 the background service, notifications, installs and updates. Built to take little of the
@@ -21,7 +21,7 @@ pmset -g log | grep -E "Entering Sleep|Wake from|DarkWake" | tail -4
 ```
 
 ```bash
-/usr/bin/log show --last 10m --predicate 'subsystem == "io.github.chanoj.clamstop"' --style compact
+/usr/bin/log show --last 10m --predicate 'subsystem == "io.github.chanoj.sleep-steward"' --style compact
 ```
 
 ```bash
@@ -32,13 +32,13 @@ pmset -g
 pmset -g sched
 ```
 
-End of every run: `hibernatemode 3`, `SleepDisabled 0`, no ClamStop wake in `pmset -g sched`,
+End of every run: `hibernatemode 3`, `SleepDisabled 0`, no Sleep Steward wake in `pmset -g sched`,
 the person's settings back.
 
 ## A. The assistant alone (no hands)
 
 - Signed build: `spctl -a -vv` says "Notarized Developer ID"; `codesign --verify --strict --deep`.
-- `launchctl print system/io.github.chanoj.clamstop.daemon`: running; the log has the app
+- `launchctl print system/io.github.chanoj.sleep-steward.daemon`: running; the log has the app
   connected and the daemon's version equal to the app's.
 - Diagnostics report (`--export-diagnostics`, installed copy): every health line OK or explained.
 - Agent hooks: the hook command is in the settings file of each installed agent
@@ -85,16 +85,16 @@ plugged in" chosen, and some audio playing (Music).
 - **External disks and Hibernate Now** (`ExternalDisks`, `HibernateConfirm`, `DiskMount` changed;
   an external disk plugged in). Hibernate Now: the alert lists the disk, unmounted, then counts
   down (a click in the window, outside the buttons, pauses it, another resumes it); after wake
-  ClamStop has mounted it again and macOS shows no "Disk Not Ejected Properly". That alert
+  Sleep Steward has mounted it again and macOS shows no "Disk Not Ejected Properly". That alert
   proves something only after a power cut: without one the disk keeps its power through the
   hibernation. On a desktop Mac, cut the power once the power light is off (in `hibernatemode`
   25 it takes more than 20 s: the image is being written), then plug it back and wake it.
   Again with a file of the disk open in an app: the app is named, "Hibernate" stays off until it
   quits; Cancel mounts the other disks again at once.
   With an encrypted disk whose password is saved in the keychain: after wake (and after Cancel),
-  macOS asks for the login password naming ClamStop; note the dialog's text and how many come.
+  macOS asks for the login password naming Sleep Steward; note the dialog's text and how many come.
   "Always Allow": the disk is unlocked and mounted; next time, no dialog. Deny: a notification
-  at once, which opens Disk Utility. Afterwards, remove ClamStop from the item's access list in
+  at once, which opens Disk Utility. Afterwards, remove Sleep Steward from the item's access list in
   Keychain Access if the person wants.
 
 - **Install and approval** (daemon changed, ad-hoc builds): the switch in System Settings >
@@ -116,7 +116,7 @@ plugged in" chosen, and some audio playing (Music).
   1. Settings > Stay Awake: Remove Hooks, then Install Hooks…. The Codex row shows the Codex icon
      and an orange warning sign.
   2. Ask `Answer only: done`: no `agent codex` line, the sign stays (untrusted hooks are skipped).
-  3. ChatGPT > Settings > Hooks: **Trust** each hook whose command contains `ClamStop`.
+  3. ChatGPT > Settings > Hooks: **Trust** each hook whose command contains `Sleep Steward`.
   4. Ask `Run the shell command "sleep 30", then answer only: done`: "turn started", "turn ended,
      grace period", then "done" about 90 s later; the sign is gone.
   5. Same with `sleep 60`, and click the stop button after 15 s: "turn ended, grace period" at
@@ -127,12 +127,12 @@ plugged in" chosen, and some audio playing (Music).
      `hooks.json` by itself, the sign appears, and Codex asks to trust the new hook.
 
   **Due at the next release candidate.** Seen on 2026-12-01 (ChatGPT 26.1120) with a test hook:
-  untrusted hooks skipped, trust, and the events of steps 4 to 6. Never run with ClamStop's own
+  untrusted hooks skipped, trust, and the events of steps 4 to 6. Never run with Sleep Steward's own
   hook; no subagent could be started.
 - **Mistral Vibe hooks** (Vibe hooks, agent tracking or process matching changed; Vibe 3.1.3 or
   later, free plan, on an empty test folder). The assistant reads the log lines
   `agent vibe session …`.
-  1. Settings > Stay Awake: Install Hooks…. `~/.vibe/hooks.toml` ends with ClamStop's block; Vibe
+  1. Settings > Stay Awake: Install Hooks…. `~/.vibe/hooks.toml` ends with Sleep Steward's block; Vibe
      starts without a hook warning.
   2. Ask `Run the shell command "sleep 30", then answer only: done`: "turn started", "turn ended,
      grace period", then "done" about 90 s later. The assistant checks that the daemon found the
@@ -143,32 +143,32 @@ plugged in" chosen, and some audio playing (Music).
   6. Remove Hooks: the block is gone, the rest of the file unchanged, no backup left.
 
   **Due at the next release candidate.** Seen on 2026-12-01 (Vibe 3.1.5) with a test hook: the
-  events of steps 2 to 5; Vibe's own loader accepts ClamStop's block. Never run with ClamStop's
+  events of steps 2 to 5; Vibe's own loader accepts Sleep Steward's block. Never run with Sleep Steward's
   installed hook.
 - **Kiro CLI hooks** (Kiro hooks, agent tracking or process matching changed; Kiro CLI 3, free
   plan, `kiro-cli --v3` in an empty test folder). The assistant reads the log lines
   `agent kiro session …`.
-  1. Settings > Stay Awake: Install Hooks…: `~/.kiro/hooks/clamstop.json` exists.
+  1. Settings > Stay Awake: Install Hooks…: `~/.kiro/hooks/sleep-steward.json` exists.
   2. Ask `Run the shell command "sleep 30", then answer only: done`: "turn started", "turn ended,
      grace period", then "done" about 90 s later; `disablesleep 1` while it runs, no "process gone".
   3. Delegate the same command to a subagent: one session only.
   4. Same with `sleep 60`, Esc after 15 s: no line; the session stays until the idle timeout.
   5. `/quit`: "session ended".
-  6. Rename `/Applications/ClamStop.app` while Kiro runs: a prompt still goes through (the hook
+  6. Rename `/Applications/SleepSteward.app` while Kiro runs: a prompt still goes through (the hook
      fails silently). Rename it back.
   7. Remove Hooks: the file is gone.
 
   **Due at the next release candidate.** Seen on 2026-12-01 (Kiro CLI 3.8.0) with a test hook: the
-  events of steps 2 to 5. Never run with ClamStop's own hook; step 6 never run.
+  events of steps 2 to 5. Never run with Sleep Steward's own hook; step 6 never run.
 - **Hooks around a Homebrew removal** (`AgentHookSuspension`, `Main.swift` or the cask changed;
   installed copy, hooks of at least one agent). The assistant does it all; the app restarts, which
   ends a Stay Awake session.
-  1. Quit ClamStop, then run `/Applications/ClamStop.app/Contents/MacOS/ClamStop
+  1. Quit Sleep Steward, then run `/Applications/SleepSteward.app/Contents/MacOS/SleepSteward
      --suspend-agent-hooks`: it ends at once with status 0, shows nothing, no hook command left in
      the agents' files, no backup left, other settings unchanged.
-  2. Open ClamStop: the hooks are back, the Codex row shows its warning, the menu bar icon is there.
-  3. With the cask: `brew reinstall --cask clamstop` leaves the hooks installed once the app runs;
-     `brew uninstall --cask clamstop` leaves none.
+  2. Open Sleep Steward: the hooks are back, the Codex row shows its warning, the menu bar icon is there.
+  3. With the cask: `brew reinstall --cask sleep-steward` leaves the hooks installed once the app runs;
+     `brew uninstall --cask sleep-steward` leaves none.
 
   **Due at the next release candidate.** Never run on a real installation.
 - **Accounts** (XPC callers changed): a second account (fast user switching) reads the status but
@@ -176,19 +176,19 @@ plugged in" chosen, and some audio playing (Music).
 - **Menu bar icon hidden** (changed): turn "Show in the menu bar" off, open the app again from
   Applications: the settings open.
 - **Open at login and language** (changed): restart the Mac; change the language in the App tab,
-  then "Restart ClamStop".
-- **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall ClamStop…; the
+  then "Restart Sleep Steward".
+- **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall Sleep Steward…; the
   assistant checks `hibernatemode` as before the install, no scheduled wake, `disablesleep 0`, hooks
   removed, service gone; then reinstalls.
-  With the service stopped first (`sudo launchctl bootout system/io.github.chanoj.clamstop.daemon`),
-  Uninstall ClamStop… stops on the alert "ClamStop could not restore the sleep settings";
+  With the service stopped first (`sudo launchctl bootout system/io.github.chanoj.sleep-steward.daemon`),
+  Uninstall Sleep Steward… stops on the alert "Sleep Steward could not restore the sleep settings";
   Uninstall Anyway copies the `--restore-defaults` command to the clipboard.
 - **Sleep journal sources** (journal changed): with the journal window open after each action,
   check its line: plug and unplug the adapter; lock and unlock the screen; let the screens turn
   off; plug in an external screen; mount, eject and unplug an external disk, then pull one out
   while mounted ("Disk removed without being ejected", not seen yet); `sudo pmset -a hibernatemode
-  0` then back ("Hibernation mode changed", from 3 to 0); quit ClamStop from its menu ("ClamStop
-  quit") and with `kill -9` ("ClamStop stopped unexpectedly"); restart the Mac ("Mac shut down or
+  0` then back ("Hibernation mode changed", from 3 to 0); quit Sleep Steward from its menu ("Sleep Steward
+  quit") and with `kill -9` ("Sleep Steward stopped unexpectedly"); restart the Mac ("Mac shut down or
   restarted", "Mac started up"); after a lid-close sleep of a few minutes, the wake line says
   "resumed from memory" and, after a hibernation, "resumed from disk".
 - **VoiceOver** (layout changed): `--dump-accessibility` (AGENTS.md) read by the assistant; by ear
@@ -219,10 +219,10 @@ Never run there before. Note `pmset -g` first: a desktop's default `hibernatemod
    and the `HibernateStats` and `Wake` lines of `pmset -g log`. If one differs reliably, use it
    in `PowerLog` (or the daemon) so that the journal says it as on the MacBook.
    Causes: "Went to sleep" says "Apple menu" after Apple menu > Sleep, "Asked by
-   ClamStop" after step 4 (with "Sleep Now requested in ClamStop" just before), "Inactivity"
+   Sleep Steward" after step 4 (with "Sleep Now requested in Sleep Steward" just before), "Inactivity"
    after the idle delay; its time is that of `pmset -g log`'s "Entering Sleep state" line, not of
    the screens turning off. "Woke up" says "Keyboard, mouse or trackpad" for a key or a click
    (two clicks: "woke briefly 1 time" too), "Power button" for the power button.
-8. Uninstall ClamStop…: `pmset -g` as noted before the install (not only `hibernatemode 3`), no
+8. Uninstall Sleep Steward…: `pmset -g` as noted before the install (not only `hibernatemode 3`), no
    scheduled wake, service gone.
 

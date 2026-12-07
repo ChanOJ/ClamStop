@@ -2,7 +2,7 @@
 
 ## clamshut
 
-ClamStop's AI agent keep-awake feature adapts the design and rules of clamshut: one lease per
+Sleep Steward's AI agent keep-awake feature adapts the design and rules of clamshut: one lease per
 agent session opened and closed by the agents' lifecycle hooks; leases kept by independent
 evidence of work (live subagents, transcript and subagent transcript writes, CPU used by the
 agent's process tree) and released on positive evidence that nothing runs (process gone, 90 s
@@ -183,7 +183,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 ## DigUp
 
-ClamStop's menu bar menu follows DigUp's status menu: an AppKit `NSStatusItem` whose menu is
+Sleep Steward's menu bar menu follows DigUp's status menu: an AppKit `NSStatusItem` whose menu is
 rebuilt each time it opens, a SwiftUI header view (bold status line over smaller grey details),
 and the small helper that runs a closure from a menu item (`MenuAction`). Adapted in
 `Sources/ClamStop/StatusMenu.swift`.
