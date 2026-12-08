@@ -39,6 +39,15 @@ everything:
   When the service cannot restore the sleep settings at uninstall (not running, or the call fails), the app
   stops and says so; Uninstall Anyway copies the `--restore-defaults` command (README) to the
   clipboard.
+- **Desktop Mac** (`PowerEffects.hasLid` false, from `HibernateMode.isPortable`: no internal
+  battery; there is no lid, `AppleClamshellState` stays false): delayed hibernation follows any
+  sleep, not a lid-close one, with `SleepStewardSettings.hibernateDelay` (no lid plan). A full
+  wake before the deadline cancels the plan (on a laptop, only opening the lid does); a dark wake
+  keeps it. When the published mode (`Hibernate Mode` in SCDynamicStore, no `pmset` call while
+  going to sleep) is already 25, no wake is scheduled: the Mac would be restored from disk only to
+  hibernate again (ClamStop 1.x on the Mac mini left mode 25). The master switch still applies;
+  the app turns it on once on a desktop (`AppModel.turnOnWithoutLid`), since there is no lid
+  setting to turn off.
 - **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
   recorded in `PersistedState.sleepDisabledBySleepSteward`.
 - **Inactive without the app**: the app's status poll is the XPC call `appStatus`; the daemon
@@ -153,6 +162,9 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
 - Test without hooks: `SleepStewardDaemon --foreground --simulate-agent SECONDS`.
 
 ### Watched apps (spec C5)
+
+GPU runners (Ollama, LM Studio) stay under the CPU threshold while they generate: field data
+and the decision to watch GPU use in [research/watched-apps-gpu.md](research/watched-apps-gpu.md).
 
 `WatchedApps.swift`, `AppMonitor.swift`, `WatchedAppsView.swift`. Busy = a power assertion
 (`IOPMCopyAssertionsByProcess`, "AssertionTrueType", the on-behalf PID for audio) or over 5 % of a
@@ -299,7 +311,7 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   sending (decided 2026-12-04).
 - Sleep report (app only): on `didWakeNotification` and on lid open, 5 s and 30 s later,
   `SleepReport.latest` reads the journal (newest sleep of 4 h or more, ended less than 1 h ago,
-  once). On a desktop Mac (`HibernateMode.isPortable` false: no internal battery) the report says
+  once). On a desktop Mac (`Mac.hasLid` false: no internal battery) the report says
   neither the power adapter nor the battery: `SleepReport` takes the Mac's kind and leaves both
   out. Try it with a 2-minute minimum, then delete the key:
 
@@ -358,9 +370,26 @@ every 5 s (every second again after "Open Login Items Settings…").
 
 `WelcomeView` opens at first launch; its choices reach the daemon once the service answers
 (`AppModel.applyPendingFirstRun`). The app tells a desktop Mac from a portable the same way the
-daemon does, `HibernateMode.isPortable` (an internal battery in `IOPSCopyPowerSourcesList`): there
-is no lid to ask about, so the welcome skips the lid screen (approval, then hibernation), and the
-texts shown on a desktop never mention a lid.
+daemon does, `HibernateMode.isPortable` (an internal battery in `IOPSCopyPowerSourcesList`),
+through `Mac.hasLid` (`Mac.swift`). The welcome has three screens on every Mac: on a desktop the
+first asks about AI agents instead of the lid (default: stay awake for them), then approval, then
+hibernation (no battery wording, 5 minutes to 4 hours).
+
+### Desktop Mac (Mac mini, Mac Studio, iMac, Mac Pro)
+
+- Texts name the Mac: `Mac.name` is the family from the IOKit `product-name` of
+  `IOPlatformExpertDevice` on Apple silicon ("Mac mini (2024)" -> "Mac mini"), or from the
+  `hw.model` prefix on Intel (`MacModel.familyName`, tested; fallback "Mac"). The About tagline
+  uses it on a desktop; the website and the App Store stay generic.
+- Hidden: the Rules and Safety tabs (their settings are about the lid, battery and heat with the
+  lid closed), the lid picker, the battery section, "Immediately" among the hibernation delays,
+  the journal's Battery column. "Lock the screen when your Mac sleeps" moves to General.
+- Menu header: "Sleeps after the idle time set in macOS" and "Hibernates after …".
+- Development runs: `--desktop` shows the desktop variant (name "Mac mini"); other previews show a
+  laptop ("MacBook"). `--export-diagnostics` reads the real Mac.
+- Not done yet: ClamStop Lite on a desktop (after Apple approves Lite).
+- The keychain warning is posted when a lock or disk switch is turned on, not at the lock (the
+  Mac sleeps at once, so nobody saw it on the Mac mini).
 
 ## App and UI
 

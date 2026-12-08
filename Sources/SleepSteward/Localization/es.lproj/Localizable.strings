@@ -618,3 +618,33 @@
 "ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash." = "ClamStop y Sleep Steward actuarían los dos sobre el reposo. Abre ClamStop, haz clic en “Desinstalar ClamStop…” en su pestaña “App” y luego mueve ClamStop a la papelera.";
 "Open ClamStop" = "Abrir ClamStop";
 "Not Now" = "Ahora no";
+
+/* Desktop Mac (2.0.0) */
+"After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "Tras %lld horas en reposo, guarda la memoria en el disco y se apaga (hibernación).";
+"After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "Tras %lld minutos en reposo, guarda la memoria en el disco y se apaga (hibernación).";
+"After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "Tras 1 hora en reposo, guarda la memoria en el disco y se apaga (hibernación).";
+"After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "Tras un reposo de 4 horas o más, una notificación indica cuándo y cuánto tiempo ha estado en reposo tu Mac, y si ha hibernado.";
+"After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "Pasado este tiempo en reposo, tu %@ guarda la memoria en el disco y se apaga (hibernación). Al reactivarlo, tarda un poco más.";
+"An app works when it keeps your Mac awake on its own or uses the processor." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador.";
+"Copy" = "Copiar";
+"Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "Ajusta con precisión cómo tu %@ entra en reposo, hiberna y se mantiene activo durante las tareas largas.";
+"For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "Para Claude Code, Codex, Cursor y otros: tu %@ sigue trabajando hasta que terminan y después entra en reposo como siempre.";
+"For Stay Awake from the menu." = "Para “Mantener activo” desde el menú.";
+"Hibernates after %lld hours asleep" = "Hiberna tras %lld horas en reposo";
+"Hibernates after %lld minutes asleep" = "Hiberna tras %lld minutos en reposo";
+"Hibernates after 1 hour asleep" = "Hiberna tras 1 hora en reposo";
+"Journal copied" = "Registro copiado";
+"Quick wake-ups during the day, no power used overnight." = "Reactivación rápida durante el día y ningún consumo por la noche.";
+"Should your %@ stay awake while AI agents work?" = "¿Debe tu %@ mantenerse activo mientras trabajan los agentes de IA?";
+"Sleep as usual" = "Reposo como siempre";
+"Sleeps after the idle time set in macOS" = "Entra en reposo tras el tiempo de inactividad definido en macOS";
+"To do this, it saves its memory to disk and turns itself off (this is called hibernation): it then uses no power, and your work survives a power cut. Waking up then takes a few seconds longer." = "Para ello, guarda la memoria en el disco y se apaga (es la hibernación): así no consume nada y tu trabajo sobrevive a un corte de luz. Al reactivarlo, tarda unos segundos más.";
+"To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Para poner tu %@ en reposo e hibernarlo, Sleep Steward usa un pequeño servicio en segundo plano. macOS te pide permiso una sola vez.";
+"Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Hasta que vuelvas a abrir Sleep Steward, tu %@ entra en reposo según macOS: sin hibernación y sin mantenerse activo para agentes de IA o apps.";
+"When your %@ has been asleep for a while, should it turn itself off?" = "Cuando tu %@ lleva un rato en reposo, ¿debe apagarse?";
+"While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "Mientras trabaja un agente de IA, tu %@ se mantiene activo hasta que termina la tarea y después entra en reposo como siempre.";
+"You can choose another delay in Settings, from 5 minutes to 4 hours." = "En los ajustes puedes elegir otro tiempo, de 5 minutos a 4 horas.";
+"Your %@ only sleeps. It wakes up at once, but keeps drawing a little power." = "Tu %@ solo está en reposo. Se reactiva al instante, pero sigue consumiendo un poco de energía.";
+"Your %@ sleeps after the idle time set in macOS, even while an agent works." = "Tu %@ entra en reposo tras el tiempo de inactividad definido en macOS, incluso mientras trabaja un agente.";
+"Your %@ sleeps after the idle time set in macOS." = "Tu %@ entra en reposo tras el tiempo de inactividad definido en macOS.";
+"While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Mientras alguna de ellas esté ocupada, tu Mac se mantiene activo. Entra en reposo como siempre unos %lld segundos después de que todas terminen, por si alguna vuelve a empezar.";

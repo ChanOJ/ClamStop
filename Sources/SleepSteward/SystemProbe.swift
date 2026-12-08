@@ -34,7 +34,7 @@ enum SystemProbe {
         let wakes = events.filter { $0["scheduledby"] as? String == SleepStewardID.daemonLabel }
             .compactMap { $0["time"] as? Date }
         return SystemSleepState(pmsetOutput: (try? output.get()) ?? "", scheduledWakes: wakes,
-                                portable: HibernateMode.isPortable)
+                                portable: Mac.hasLid)
     }
 
     /// Sleep Steward's lines of the unified log. Only administrator accounts can read it.

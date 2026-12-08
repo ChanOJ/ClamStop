@@ -608,3 +608,33 @@
 "ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash." = "ClamStopとSleep Stewardの両方がスリープを制御してしまいます。ClamStopを開き、「アプリ」タブで「ClamStopをアンインストール…」をクリックしてから、ClamStopをゴミ箱に入れてください。";
 "Open ClamStop" = "ClamStopを開く";
 "Not Now" = "今はしない";
+
+/* Desktop Mac (2.0.0) */
+"After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "スリープから%lld時間後、メモリの内容をディスクに保存して電源を切ります（ハイバネーション）。";
+"After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "スリープから%lld分後、メモリの内容をディスクに保存して電源を切ります（ハイバネーション）。";
+"After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "スリープから1時間後、メモリの内容をディスクに保存して電源を切ります（ハイバネーション）。";
+"After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "4時間以上スリープすると、Macがいつからどれだけスリープしたか、ハイバネーションしたかを通知でお知らせします。";
+"After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "この時間スリープすると、%@はメモリの内容をディスクに保存して電源を切ります（ハイバネーション）。そのぶん、復帰に少し時間がかかります。";
+"An app works when it keeps your Mac awake on its own or uses the processor." = "アプリが自分でMacのスリープを防いでいるか、プロセッサを使っている間は、作業中とみなします。";
+"Copy" = "コピー";
+"Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "%@のスリープ、ハイバネーション、時間のかかる処理中のスリープ防止を細かく設定できます。";
+"For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "Claude Code、Codex、Cursorなど向け。作業が終わるまで%@は動作を続け、終わると通常どおりスリープします。";
+"For Stay Awake from the menu." = "メニューの“スリープ防止”に適用されます。";
+"Hibernates after %lld hours asleep" = "スリープから%lld時間後にハイバネーション";
+"Hibernates after %lld minutes asleep" = "スリープから%lld分後にハイバネーション";
+"Hibernates after 1 hour asleep" = "スリープから1時間後にハイバネーション";
+"Journal copied" = "履歴をコピーしました";
+"Quick wake-ups during the day, no power used overnight." = "日中はすばやく復帰し、夜間は電力を使いません。";
+"Should your %@ stay awake while AI agents work?" = "AIエージェントの作業中、%@をスリープさせないようにしますか？";
+"Sleep as usual" = "通常どおりスリープ";
+"Sleeps after the idle time set in macOS" = "macOSで設定したアイドル時間後にスリープ";
+"To do this, it saves its memory to disk and turns itself off (this is called hibernation): it then uses no power, and your work survives a power cut. Waking up then takes a few seconds longer." = "そのために、メモリの内容をディスクに保存して電源を切ります（ハイバネーション）。電力を使わず、停電しても作業内容は失われません。そのぶん、復帰には数秒長くかかります。";
+"To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "%@をスリープさせてハイバネーションするために、Sleep Stewardは小さなバックグラウンドサービスを使います。macOSが一度だけ許可を求めます。";
+"Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Sleep Stewardをもう一度開くまで、%@のスリープはmacOSに従います。ハイバネーションも、AIエージェントやアプリのためのスリープ防止も行われません。";
+"When your %@ has been asleep for a while, should it turn itself off?" = "%@がしばらくスリープしたら、電源を切りますか？";
+"While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "AIエージェントの作業中は、タスクが終わるまで%@はスリープせず、終わると通常どおりスリープします。";
+"You can choose another delay in Settings, from 5 minutes to 4 hours." = "“設定”では、5分から4時間まで、ほかの時間も選べます。";
+"Your %@ only sleeps. It wakes up at once, but keeps drawing a little power." = "%@はスリープするだけです。すぐに復帰しますが、少し電力を使い続けます。";
+"Your %@ sleeps after the idle time set in macOS, even while an agent works." = "%@はmacOSで設定したアイドル時間後にスリープします。エージェントの作業中も同じです。";
+"Your %@ sleeps after the idle time set in macOS." = "%@はmacOSで設定したアイドル時間後にスリープします。";
+"While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "どれかが作業している間は、Macはスリープしません。すべて終わってから約%lld秒後に通常どおりスリープします（再開に備えるためです）。";

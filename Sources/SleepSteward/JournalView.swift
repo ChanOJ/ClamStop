@@ -35,9 +35,14 @@ struct JournalView: View {
                 }
             }
             Divider()
-            Text("Kept for 30 days, on this Mac only.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            HStack {
+                Text("Kept for 30 days, on this Mac only.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("Copy") { copy(days) }
+                    .disabled(days.isEmpty)
+            }
                 .padding(8)
         }
         .frame(minWidth: 420, minHeight: 300)
@@ -54,7 +59,8 @@ struct JournalView: View {
                 .frame(width: JournalRow.timeWidth, alignment: .leading)
             Text("Activity")
             Spacer(minLength: 8)
-            Text("Battery")
+            // A desktop Mac has no battery: its rows never show a level.
+            if Mac.hasLid { Text("Battery") }
         }
         .font(.subheadline.weight(.semibold))
         .padding(.horizontal, 16)  // as the rows
@@ -71,6 +77,16 @@ struct JournalView: View {
             .padding(.top, 12)
             .padding(.bottom, 6)
             .accessibilityAddTraits(.isHeader)
+    }
+
+    /// The journal as shown, as text (to paste in a message rather than send screenshots).
+    private func copy(_ days: [JournalDay]) {
+        let text = days.map { day in
+            ([title(day.date)] + day.entries.map { JournalRow(entry: $0).plainText }).joined(separator: "\n")
+        }.joined(separator: "\n\n")
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+        VoiceOver.say(String(localized: "Journal copied"))
     }
 
     private func title(_ day: Date) -> String {
@@ -121,6 +137,14 @@ private struct JournalRow: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// "07:42:10  Woke up · Keyboard, mouse or trackpad  85 %".
+    var plainText: String {
+        var line = entry.event.date.formatted(date: .omitted, time: .standard) + "  " + title
+        if let summary { line += " · " + summary }
+        if let percent = entry.event.batteryPercent { line += "  " + percent.formatted(.percent) }
+        return line
     }
 
     private var title: String {

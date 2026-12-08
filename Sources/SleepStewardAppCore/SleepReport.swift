@@ -53,14 +53,19 @@ public struct SleepReport: Equatable, Sendable {
 
     public static var title: String { String(localized: "While your Mac slept") }
 
-    /// "8 h 19 min asleep · battery 80 % → 78 % (−2 %) · hibernated". A desktop Mac has no battery:
+    /// "23:12–07:31", in the person's time format.
+    public var timeRange: String {
+        start.formatted(date: .omitted, time: .shortened) + "–" + end.formatted(date: .omitted, time: .shortened)
+    }
+
+    /// "8 h 19 min asleep · 23:12–07:31 · battery 80 % → 78 % (−2 %) · hibernated". A desktop Mac has no battery:
     /// neither the adapter nor the battery is mentioned there.
     public var body: String {
         let minutes = Int(end.timeIntervalSince(start) / 60)
         let duration = minutes < 60 ? String(localized: "\(minutes) min")
             : minutes % 60 == 0 ? String(localized: "\(minutes / 60) h")
             : String(localized: "\(minutes / 60) h \(minutes % 60) min")
-        var parts = [String(localized: "\(duration) asleep")]
+        var parts = [String(localized: "\(duration) asleep"), timeRange]
         if onPowerAdapter, portable {
             parts.append(batteryAfter.map { String(localized: "on power adapter, battery \($0) %") }
                 ?? String(localized: "on power adapter"))

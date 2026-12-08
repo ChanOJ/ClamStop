@@ -46,7 +46,8 @@ case $EDITION in
         APP="$DIST/$APP_NAME.app"
         SHOTS="general general-adapter sessions rules rule-editor safety diagnostics app about
             lid-help agent-help codex-help hooks-confirm hibernate-confirm welcome-1 welcome-2 welcome-3 approval until journal awake menu
-            menu-session"
+            menu-session general-desktop sessions-desktop diagnostics-desktop about-desktop welcome-1-desktop
+            welcome-3-desktop journal-desktop menu-desktop"
         ;;
     lite)
         APP="$DIST/appstore/$STORE_NAME.app"

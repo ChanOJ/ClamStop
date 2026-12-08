@@ -17,6 +17,9 @@ final class FakeEffects: PowerEffects {
     var idleTime: TimeInterval?
     var idleSleepDelay: TimeInterval?
     var othersPreventIdle = false
+    var hasLid = true
+    var publishedMode: Int?
+    func publishedHibernateMode() -> Int? { publishedMode }
 
     func userIdleTime() -> TimeInterval? { idleTime }
     func systemIdleSleepDelay() -> TimeInterval? { idleSleepDelay }

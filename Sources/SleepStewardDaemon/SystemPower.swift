@@ -167,6 +167,13 @@ final class SystemPower: PowerEffects {
         return nil
     }
 
+    /// Read once: a Mac does not change kind.
+    let hasLid = HibernateMode.isPortable
+
+    func publishedHibernateMode() -> Int? {
+        DaemonService.powerSetting("Hibernate Mode")
+    }
+
     /// An assertion of another process stops idle sleep (Sleep Steward's own are left out).
     func othersPreventIdleSleep() -> Bool {
         var byProcess: Unmanaged<CFDictionary>?

@@ -606,3 +606,33 @@
 "ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash." = "ClamStop 和 Sleep Steward 会同时控制睡眠。打开 ClamStop，在其“App”标签页中点按“卸载 ClamStop…”，然后将 ClamStop 移到废纸篓。";
 "Open ClamStop" = "打开 ClamStop";
 "Not Now" = "以后";
+
+/* Desktop Mac (2.0.0) */
+"After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "睡眠 %lld 小时后，它会将内存存储到磁盘并关机（休眠）。";
+"After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "睡眠 %lld 分钟后，它会将内存存储到磁盘并关机（休眠）。";
+"After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "睡眠 1 小时后，它会将内存存储到磁盘并关机（休眠）。";
+"After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "睡眠 4 小时或更久后，会有通知显示你的 Mac 何时睡眠、睡眠了多久以及是否进入了休眠。";
+"After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "睡眠超过这段时间后，你的 %@ 会将内存存储到磁盘并关机（休眠）。唤醒时会稍慢一些。";
+"An app works when it keeps your Mac awake on its own or uses the processor." = "当某个 App 自行阻止 Mac 睡眠或占用处理器时，即视为正在工作。";
+"Copy" = "拷贝";
+"Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "精细调整你的 %@ 如何睡眠、休眠，以及在耗时任务运行时保持唤醒。";
+"For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "适用于 Claude Code、Codex、Cursor 等：你的 %@ 会继续工作直到它们完成，然后照常睡眠。";
+"For Stay Awake from the menu." = "用于菜单中的“保持唤醒”。";
+"Hibernates after %lld hours asleep" = "睡眠 %lld 小时后休眠";
+"Hibernates after %lld minutes asleep" = "睡眠 %lld 分钟后休眠";
+"Hibernates after 1 hour asleep" = "睡眠 1 小时后休眠";
+"Journal copied" = "日志已拷贝";
+"Quick wake-ups during the day, no power used overnight." = "白天唤醒迅速，夜间不耗电。";
+"Should your %@ stay awake while AI agents work?" = "AI 代理工作时，你的 %@ 是否应保持唤醒？";
+"Sleep as usual" = "照常睡眠";
+"Sleeps after the idle time set in macOS" = "在 macOS 设定的闲置时间后睡眠";
+"To do this, it saves its memory to disk and turns itself off (this is called hibernation): it then uses no power, and your work survives a power cut. Waking up then takes a few seconds longer." = "为此，它会将内存存储到磁盘并关机（即休眠）：此时不耗电，即使断电也不会丢失你的工作。唤醒时会多花几秒钟。";
+"To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "为了让你的 %@ 睡眠并休眠，Sleep Steward 使用一个小型后台服务。macOS 只会请你允许一次。";
+"Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "在你重新打开 Sleep Steward 之前，你的 %@ 按 macOS 默认方式睡眠：不休眠，也不会为 AI 代理或 App 保持唤醒。";
+"When your %@ has been asleep for a while, should it turn itself off?" = "当你的 %@ 睡眠一段时间后，是否让它关机？";
+"While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "AI 代理工作时，你的 %@ 会保持唤醒直到任务结束，然后照常睡眠。";
+"You can choose another delay in Settings, from 5 minutes to 4 hours." = "你可以在设置中选择其他延迟时间，从 5 分钟到 4 小时。";
+"Your %@ only sleeps. It wakes up at once, but keeps drawing a little power." = "你的 %@ 仅睡眠。唤醒很快，但仍会消耗少量电量。";
+"Your %@ sleeps after the idle time set in macOS, even while an agent works." = "你的 %@ 会在 macOS 设定的闲置时间后睡眠，即使代理正在工作。";
+"Your %@ sleeps after the idle time set in macOS." = "你的 %@ 会在 macOS 设定的闲置时间后睡眠。";
+"While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "只要其中一个仍在忙碌，你的 Mac 就保持唤醒。全部完成约 %lld 秒后照常睡眠，以防有任务再次开始。";

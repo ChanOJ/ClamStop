@@ -6,8 +6,8 @@ import UserNotifications
 private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "keychain")
 
 /// Warns once, before the first dialog macOS shows asking Sleep Steward for the keychain (the passphrase
-/// of an encrypted disk read at wake, DiskArbitration while unmounting one, the screen lock): in that
-/// dialog, "Always Allow" is the answer that makes macOS never ask again (a plain "Allow" asks twice
+/// of an encrypted disk read at wake, DiskArbitration while unmounting one, the screen lock). Posted
+/// when such a setting is turned on, not at the lock itself (the Mac sleeps at once). In that dialog, "Always Allow" is the answer that makes macOS never ask again (a plain "Allow" asks twice
 /// at every wake).
 enum KeychainWarning {
     private static let notificationID = "keychain-warning"
