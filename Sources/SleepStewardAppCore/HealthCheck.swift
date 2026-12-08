@@ -63,11 +63,13 @@ public struct HealthFacts: Sendable {
     public var agentsMissingHooks: [String]
     /// The app's marketing version ("0.0.0" outside a bundle).
     public var appVersion: String
+    /// ClamStop 1.x is installed too (`FormerApp`).
+    public var formerAppInstalled: Bool
 
     public init(service: ServiceHealth, status: DaemonStatus?, system: SystemSleepState?,
                 inApplicationsFolder: Bool, notifications: NotificationAccess, openAtLogin: Bool,
                 menuBarIconShown: Bool, agentsMissingHooks: [String],
-                appVersion: String = SleepStewardVersion.current) {
+                appVersion: String = SleepStewardVersion.current, formerAppInstalled: Bool = false) {
         self.service = service
         self.status = status
         self.system = system
@@ -77,12 +79,13 @@ public struct HealthFacts: Sendable {
         self.menuBarIconShown = menuBarIconShown
         self.agentsMissingHooks = agentsMissingHooks
         self.appVersion = appVersion
+        self.formerAppInstalled = formerAppInstalled
     }
 }
 
 public struct HealthCheck: Equatable, Sendable, Identifiable {
     public enum Kind: String, Sendable {
-        case appLocation, service, serviceVersion, appSeen, sleepDisabled, hibernateMode, scheduledWake, notifications,
+        case appLocation, formerApp, service, serviceVersion, appSeen, sleepDisabled, hibernateMode, scheduledWake, notifications,
              agentHooks, openAtLogin, menuBarIcon
     }
 
@@ -113,6 +116,8 @@ public struct HealthCheck: Equatable, Sendable, Identifiable {
         let status = running ? facts.status : nil
 
         checks.append(HealthCheck(.appLocation, facts.inApplicationsFolder ? .ok : .warning))
+        // Shown only when it is there: two root daemons would act on every sleep.
+        if facts.formerAppInstalled { checks.append(HealthCheck(.formerApp, .problem)) }
         switch facts.service {
         case .running: checks.append(HealthCheck(.service, .ok))
         case .checking: checks.append(HealthCheck(.service, .info))

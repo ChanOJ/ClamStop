@@ -16,7 +16,43 @@ extension AppModel {
                 || path.hasPrefix(home + "/Applications/"),
             notifications: notificationAccess, openAtLogin: launchAtLogin,
             menuBarIconShown: defaults.object(forKey: DefaultsKey.showMenuBarIcon) as? Bool ?? true,
-            agentsMissingHooks: agentsMissingHooks.map(\.displayName))
+            agentsMissingHooks: agentsMissingHooks.map(\.displayName),
+            formerAppInstalled: formerAppURL != nil)
+    }
+
+    /// ClamStop 1.x installed in an Applications folder (`FormerApp`); full edition only.
+    /// Development aid: `--former-app` shows the check in previews.
+    var formerAppURL: URL? {
+        guard Edition.current.hasBackgroundService else { return nil }
+        if Self.previewSettings {
+            return CommandLine.arguments.contains("--former-app") ? URL(fileURLWithPath: "/Applications/ClamStop.app") : nil
+        }
+        return FormerApp.installedCopy(
+            among: NSWorkspace.shared.urlsForApplications(withBundleIdentifier: FormerApp.bundleID),
+            home: FileManager.default.homeDirectoryForCurrentUser.path)
+    }
+
+    /// What to do about ClamStop 1.x, in the health check and the alert at launch.
+    static var formerAppAdvice: String {
+        String(localized: "ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash.")
+    }
+
+    func openFormerApp() {
+        guard let url = formerAppURL else { return }
+        NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
+    }
+
+    /// At launch, while ClamStop 1.x is installed (not in development runs).
+    func warnAboutFormerAppIfNeeded() {
+        guard !Main.isDevelopmentRun, formerAppURL != nil else { return }
+        NSApp.activate(ignoringOtherApps: true)
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = String(localized: "ClamStop is still installed")
+        alert.informativeText = Self.formerAppAdvice
+        alert.addButton(withTitle: String(localized: "Open ClamStop"))
+        alert.addButton(withTitle: String(localized: "Not Now"))
+        if alert.runModal() == .alertFirstButtonReturn { openFormerApp() }
     }
 
     var healthChecks: [HealthCheck] {

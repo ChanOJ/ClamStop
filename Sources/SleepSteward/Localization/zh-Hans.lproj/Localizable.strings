@@ -600,3 +600,9 @@
 "back to sleep after a maintenance wake" = "维护唤醒后重新睡眠";
 "keyboard, mouse or trackpad" = "键盘、鼠标或触控板";
 "maintenance" = "维护";
+
+/* ClamStop 1.x installed too (FormerApp) */
+"ClamStop is still installed" = "ClamStop 仍已安装";
+"ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash." = "ClamStop 和 Sleep Steward 会同时控制睡眠。打开 ClamStop，在其“App”标签页中点按“卸载 ClamStop…”，然后将 ClamStop 移到废纸篓。";
+"Open ClamStop" = "打开 ClamStop";
+"Not Now" = "以后";

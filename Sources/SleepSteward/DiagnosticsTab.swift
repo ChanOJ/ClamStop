@@ -177,6 +177,8 @@ private struct HealthRow: View {
         case .appLocation:
             return ok ? String(localized: "Sleep Steward is in the Applications folder")
                 : String(localized: "Sleep Steward is not in the Applications folder")
+        case .formerApp:
+            return String(localized: "ClamStop is still installed")
         case .service:
             return ok ? String(localized: "Background service running") : model.statusLine
         case .serviceVersion:
@@ -215,6 +217,8 @@ private struct HealthRow: View {
         switch check.kind {
         case .appLocation:
             return String(localized: "Move it there, then open it again.")
+        case .formerApp:
+            return AppModel.formerAppAdvice
         case .service:
             switch model.serviceState {
             case .requiresApproval:
@@ -275,6 +279,8 @@ private struct HealthRow: View {
             Button("Install Hooks…") { model.confirmAgentHooks = true }
         case .openAtLogin:
             Button("Open at Login") { model.setLaunchAtLogin(true) }
+        case .formerApp:
+            Button("Open ClamStop") { model.openFormerApp() }
         default:
             EmptyView()
         }

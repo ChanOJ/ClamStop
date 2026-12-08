@@ -1,6 +1,6 @@
 #!/bin/bash
 # Checks that an assembled ClamStop.app follows the bundle contract (see AGENTS.md).
-# Usage: scripts/verify-app.sh [path/to/ClamStop.app]
+# Usage: scripts/verify-app.sh [path/to/SleepSteward.app]
 
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"

@@ -129,6 +129,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             showSettings()
         }
         snapshotIfRequested()
+        // After the welcome or settings window, so that the alert stays in front.
+        DispatchQueue.main.async { [model] in model.warnAboutFormerAppIfNeeded() }
     }
 
     /// The built-in screen goes off while the Mac stays awake with the lid closed, and comes back

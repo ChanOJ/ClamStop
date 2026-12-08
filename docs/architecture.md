@@ -335,6 +335,13 @@ The `hibernatemode` check warns only when the daemon still has a mode to put bac
 a mode the person or another tool chose is never a fault, whatever the macOS default (3 on
 portables, 0 on desktops; decided 2026-12-04 after the Mac mini test).
 
+ClamStop 1.x installed too (`FormerApp`, full edition only): Sleep Steward is a separate app, not
+its update (decided 2026-12-08), so both could run, each with its own root daemon acting on every
+sleep. A ClamStop copy (bundle id `io.github.chanoj.clamstop`) in an Applications folder adds a
+red row "ClamStop is still installed" with "Open ClamStop", and an alert at each launch says to
+uninstall it from ClamStop's App tab. Copies in the Trash or a build folder do not count; the Mac
+App Store edition (`.appstore`) is not ClamStop 1.x. Preview: `--former-app`.
+
 ### Notifications (spec H5)
 
 The root daemon cannot post them: `PowerController.notify` keeps the last `Notice`s in

@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "Sources"
-LOCALIZATION = SOURCES / "ClamStop" / "Localization"
+LOCALIZATION = SOURCES / "SleepSteward" / "Localization"
 SCRATCH = ROOT / ".build" / "localization"
 # English needs no table (the keys are the strings), only its plurals.
 DEVELOPMENT = "en"

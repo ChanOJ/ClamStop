@@ -602,3 +602,9 @@
 "back to sleep after a maintenance wake" = "メンテナンス後に再スリープ";
 "keyboard, mouse or trackpad" = "キーボード、マウス、またはトラックパッド";
 "maintenance" = "メンテナンス";
+
+/* ClamStop 1.x installed too (FormerApp) */
+"ClamStop is still installed" = "ClamStopがまだインストールされています";
+"ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash." = "ClamStopとSleep Stewardの両方がスリープを制御してしまいます。ClamStopを開き、「アプリ」タブで「ClamStopをアンインストール…」をクリックしてから、ClamStopをゴミ箱に入れてください。";
+"Open ClamStop" = "ClamStopを開く";
+"Not Now" = "今はしない";

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Packs dist/ClamStop.app and an Applications link into dist/ClamStop-<version>.dmg, which opens
+# Packs dist/SleepSteward.app and an Applications link into dist/SleepSteward-<version>.dmg, which opens
 # as a designed install window (background drawn by scripts/make-dmg-background.swift, layout in
 # scripts/dmg-settings.py). Prints the DMG path on standard output.
 #

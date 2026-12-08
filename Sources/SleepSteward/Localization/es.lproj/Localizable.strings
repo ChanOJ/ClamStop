@@ -612,3 +612,9 @@
 "back to sleep after a maintenance wake" = "vuelta al reposo tras una reactivación de mantenimiento";
 "keyboard, mouse or trackpad" = "teclado, ratón o trackpad";
 "maintenance" = "mantenimiento";
+
+/* ClamStop 1.x installed too (FormerApp) */
+"ClamStop is still installed" = "ClamStop sigue instalado";
+"ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash." = "ClamStop y Sleep Steward actuarían los dos sobre el reposo. Abre ClamStop, haz clic en “Desinstalar ClamStop…” en su pestaña “App” y luego mueve ClamStop a la papelera.";
+"Open ClamStop" = "Abrir ClamStop";
+"Not Now" = "Ahora no";
