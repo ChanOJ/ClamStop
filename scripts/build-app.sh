@@ -65,16 +65,18 @@ CONTENTS="$APP/Contents"
 log "Assembling $APP"
 rm -rf "$APP"
 mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources"
-executables=("$APP_NAME")
+executables=("$APP_NAME:$BIN_APP")
 if [ -z "$appstore" ]; then
     mkdir -p "$CONTENTS/Library/LaunchDaemons" "$CONTENTS/Frameworks"
-    executables+=("$DAEMON_NAME")
+    executables+=("$DAEMON_NAME:$BIN_DAEMON")
 fi
 
 SDK_VERSION=$(xcrun --sdk macosx --show-sdk-version)
-for name in "${executables[@]}"; do
+for pair in "${executables[@]}"; do
+    name="${pair%%:*}"
+    src="${pair##*:}"
     binary="$CONTENTS/MacOS/$name"
-    cp "$BIN/$name" "$binary"
+    cp "$BIN/$src" "$binary"
     # Some Command Line Tools releases record the deployment target as the SDK version, which
     # makes macOS run the app in compatibility mode (old look). Restore the real SDK version.
     recorded=$(vtool -show-build "$binary" | awk '$1 == "sdk" { print $2 }' | sort -u)
