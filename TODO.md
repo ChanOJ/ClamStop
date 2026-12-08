@@ -41,8 +41,6 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 - Raised hand badge when another app keeps the Mac awake (done 2026-12-08; Handoff and Contacts
   sync left out): check on the MacBook that no other macOS service shows it all the time; add any
   such one to `AwakeList.notBlocking`.
-- Stay Awake tab with one button that sets up every installed AI agent and engine (hooks and
-  watched apps) at once.
 - Sleep journal (done 2026-12-08, check on a real Mac with the next ad-hoc build): screen times
   match `pmset -g log`; a power button wake comes before "Session unlocked"; "Hibernate Now
   requested" is dated when asked, followed by "Hibernation cancelled" when cancelled.
