@@ -451,7 +451,8 @@ hibernation (no battery wording, 5 minutes to 4 hours).
 - Badge (`AwakeReason`), first that applies: Stay Awake session (cup), AI agents (sparkles), a
   watched app (hourglass) while Sleep Steward holds sleep off, then any other app or service that
   keeps the Mac itself awake (raised hand, 2026-12-08). Left out: screen-only assertions and the
-  macOS services of `AwakeList.notBlocking` (powerd, bluetoothd, sharingd, Contacts sync). The app
+  macOS services of `AwakeList.notBlocking` (powerd, bluetoothd, sharingd and
+  useractivityd for Handoff, Contacts sync). The app
   reads the assertions at most every 5 s on its status refresh. The menu header then says "Sleep
   prevented for …" (since the oldest assertion) and "Kept awake by …", whatever Sleep Steward
   does; on a desktop Mac that line replaces "Sleeps when its screen turns off". With the lid, the

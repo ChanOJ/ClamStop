@@ -118,8 +118,10 @@ public struct AwakeList: Equatable, Sendable {
 
     /// Processes that hold sleep off as part of their normal work, left out of `blockers` (still
     /// listed in the window): powerd while a screen is on, bluetoothd while a device is connected,
-    /// sharingd for Handoff, AddressBookSourceSync for Contacts sync (owner's choice, 2026-12-08).
-    static let notBlocking: Set<String> = ["powerd", "bluetoothd", "sharingd", "AddressBookSourceSync"]
+    /// sharingd and useractivityd for Handoff, AddressBookSourceSync for Contacts sync (owner's
+    /// choice, 2026-12-08).
+    static let notBlocking: Set<String> = ["powerd", "bluetoothd", "sharingd", "useractivityd",
+                                           "AddressBookSourceSync"]
 
     /// Sleep Steward's processes: their assertions show as Sleep Steward's reasons instead.
     static let ownProcesses: Set<String> = ["Sleep Steward", "SleepStewardDaemon"]
