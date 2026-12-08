@@ -58,7 +58,7 @@ truncated or overlapping text. They cannot check behavior: see "Manual checklist
 ### Writing checks
 
 - The screenshots come from the development flags (`--preview-settings` and others, see
-  `scripts/screenshots.sh` and `Sources/ClamStop/AppDelegate+Development.swift`): sample settings,
+  `scripts/screenshots.sh` and `Sources/SleepSteward/AppDelegate+Development.swift`): sample settings,
   a running service (full edition), one working agent, sample journal and "What keeps my Mac
   awake" entries. Checks describe that sample state, not a fresh installation.
 - Check meaning and presence, not exact wording, unless the wording is the point (edition name,

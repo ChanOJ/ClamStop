@@ -1,0 +1,266 @@
+import Foundation
+import SleepStewardShared
+
+/// The plain-words sentences of the menu, the menu bar icon and the settings window.
+extension AppModel {
+    /// One-line status for the menu and the settings window.
+    var statusLine: String {
+        switch serviceState {
+        case .checking:
+            return String(localized: "Checking…")
+        case .requiresApproval:
+            return String(localized: "Waiting for approval in System Settings")
+        case .notRegistered:
+            return String(localized: "Background service not installed")
+        case .notFound:
+            return String(localized: "Background service missing: run Sleep Steward from the Applications folder")
+        case .notResponding:
+            return String(localized: "Background service not responding")
+        case .running:
+            guard let status else { return String(localized: "Checking…") }
+            if !status.settings.enabled { return String(localized: "Off: macOS decides when you close the lid") }
+            if status.sleepDisabled && status.sleepDisabledBySleepSteward != true {
+                return String(localized: "Sleep is disabled on this Mac (pmset disablesleep)")
+            }
+            switch status.lidPlan?.action {
+            case .stayAwake: return String(localized: "Rule: stays awake when you close the lid")
+            case .macOS: return String(localized: "macOS decides when you close the lid, for now")
+            case .sleep, nil: return String(localized: "Sleeps when you close the lid")
+            }
+        }
+    }
+
+    var statusIsOK: Bool {
+        serviceState == .running && enabled
+            && (status?.sleepDisabled == false || status?.sleepDisabledBySleepSteward == true)
+    }
+
+    /// Menu bar icon state (spec H1).
+    var iconState: MenuBarIconState {
+        // Crossed out for problems only: "Do what macOS does" is a choice and keeps the plain icon.
+        guard serviceState == .running, let status,
+              status.sleepDisabled == false || status.sleepDisabledBySleepSteward == true else { return .inactive }
+        guard enabled else { return .active }
+        // Sleep Steward holds sleep off because of the work: lid closed (keepingAwake, disablesleep) or
+        // lid open (idle-sleep assertion, outside a session).
+        let holding = status.keepingAwake == true || status.sleepDisabledBySleepSteward == true
+            || (status.idleSleepPrevented == true && status.session == nil)
+        let agentsHolding = !(status.agents ?? []).isEmpty && status.settings.keepAwakeForAgents && holding
+        // Same precedence as the menu lines: a Stay Awake session first, then AI agents, then apps.
+        if status.session != nil { return .awake(.session) }
+        if agentsHolding { return .awake(.agents) }
+        if !workingApps.isEmpty, holding {
+            return .awake(.app)
+        }
+        return .active
+    }
+
+    /// Closing the lid would keep the Mac awake now (a session or AI agents, within the Safety
+    /// guards): the "Sleeps when you close the lid" line no longer applies.
+    var lidLineOverridden: Bool {
+        statusIsOK && status?.lidPlan?.action != .stayAwake
+            && (status?.sleepDisabledBySleepSteward == true || status?.keepingAwake == true)
+            // The Store edition only holds a closed lid with the adapter and a screen.
+            && (Edition.current.hasBackgroundService
+                || (status?.onPowerAdapter == true && DaemonClient.externalDisplayConnected))
+    }
+
+    /// Keeps `awakeSince` while the icon says the Mac is kept awake: the session's or the first
+    /// agent's start when known, else the first status that showed it.
+    func updateAwakeSince() {
+        guard case .awake = iconState else {
+            if awakeSince != nil { awakeSince = nil }
+            return
+        }
+        guard awakeSince == nil else { return }
+        awakeSince = awakeStart
+    }
+
+    /// The session's or the first agent's start when known, else now.
+    private var awakeStart: Date {
+        let known = [status?.session?.started] + (status?.agents ?? []).map { Optional($0.since) }
+        return known.compactMap { $0 }.min() ?? Date()
+    }
+
+    /// Menu header while Sleep Steward holds sleep off: "Sleep prevented for 1 h 5 min".
+    var sleepPreventedTitle: String? {
+        // Never the plain lid line while the icon says the Mac is kept awake, even before
+        // `awakeSince` caught up (it follows `status` and `serviceState`).
+        guard case .awake = iconState else { return nil }
+        let since = awakeSince ?? awakeStart
+        let minutes = max(1, Int(Date().timeIntervalSince(since) / 60))
+        switch minutes {
+        case ..<60: return String(localized: "Sleep prevented for \(minutes) min")
+        case let m where m % 60 == 0: return String(localized: "Sleep prevented for \(m / 60) h")
+        case let m: return String(localized: "Sleep prevented for \(m / 60) h \(m % 60) min")
+        }
+    }
+
+    /// Watched apps that hold the Mac awake.
+    private var workingApps: [WatchedAppActivity] {
+        (status?.apps ?? []).filter(\.holdsTheMac)
+    }
+
+    /// Grey menu line saying why the Mac stays awake when AI agents or watched apps hold it:
+    /// "Staying awake while Claude Code works". nil otherwise (a session has its own line).
+    var awakeLine: String? {
+        let names: [String]
+        let finishing: Bool
+        switch iconState {
+        case .awake(.agents):
+            let sessions = status?.agents ?? []
+            names = Set(sessions.map(\.agent.displayName)).sorted()
+            finishing = sessions.allSatisfy(\.finishing)
+        case .awake(.app):
+            names = workingApps.map(\.name)
+            finishing = workingApps.allSatisfy { $0.state == .finishing }
+        default:
+            return nil
+        }
+        guard !names.isEmpty else { return nil }
+        let list = names.formatted(.list(type: .and))
+        switch (names.count > 1, finishing) {
+        case (false, false): return String(localized: "Staying awake while \(list) works")
+        case (false, true): return String(localized: "Staying awake while \(list) finishes")
+        case (true, false): return String(localized: "Staying awake while \(list) work")
+        case (true, true): return String(localized: "Staying awake while \(list) finish")
+        }
+    }
+
+    /// Short time left next to the icon: "25m", "1h 20m" (nil without an end time).
+    var sessionTimeLeft: String? {
+        guard serviceRunning, let until = status?.session?.until else { return nil }
+        let minutes = max(1, Int((until.timeIntervalSinceNow / 60).rounded(.up)))
+        if minutes < 60 { return String(localized: "\(minutes)m", comment: "Time left in the menu bar") }
+        if minutes % 60 == 0 { return String(localized: "\(minutes / 60)h", comment: "Time left in the menu bar") }
+        return String(localized: "\(minutes / 60)h \(minutes % 60)m", comment: "Time left in the menu bar")
+    }
+
+    /// "Staying awake until 15:30 (25 min left)" or "Staying awake until you turn it off".
+    var sessionLine: String? {
+        guard serviceRunning, let session = status?.session else { return nil }
+        guard let until = session.until else { return String(localized: "Staying awake until you turn it off") }
+        let time = until.formatted(date: .omitted, time: .shortened)
+        let minutes = max(1, Int((until.timeIntervalSinceNow / 60).rounded(.up)))
+        let left: String
+        switch minutes {
+        case ..<60: left = String(localized: "\(minutes) min left")
+        case let m where m % 60 == 0: left = String(localized: "\(m / 60) h left")
+        case let m: left = String(localized: "\(m / 60) h \(m % 60) min left")
+        }
+        return String(localized: "Staying awake until \(time) (\(left))")
+    }
+
+    /// "Immediately", "After 5 minutes", "After 1 hour", "Never".
+    static func delayTitle(_ minutes: Int) -> String {
+        switch minutes {
+        case ..<0: String(localized: "Never")
+        case 0: String(localized: "Immediately")
+        case 60: String(localized: "After 1 hour")
+        case let m where m % 60 == 0: String(localized: "After \(m / 60) hours")
+        default: String(localized: "After \(minutes) minutes")
+        }
+    }
+
+    /// The separate battery settings apply now, not those for the power adapter.
+    var usesBatterySettings: Bool {
+        status?.settings.separateBatterySettings == true && status?.onPowerAdapter == false
+            && status?.lidPlan?.rule == nil
+    }
+
+    /// The live sentence at the top of the General tab (spec section 5).
+    var summary: String {
+        guard serviceRunning, let status else { return statusLine }
+        let s = status.settings
+        guard s.enabled else {
+            return String(localized: "When you close the lid, macOS decides, as if Sleep Steward were not installed.")
+        }
+        let plan = status.lidPlan
+        let action = plan?.action ?? .sleep
+        var parts: [String] = []
+        if plan?.rule != nil { parts.append(String(localized: "A rule applies now.")) }
+        switch action {
+        case .sleep:
+            parts.append(usesBatterySettings
+                ? String(localized: "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in.")
+                : String(localized: "When you close the lid, your Mac goes to sleep, even with a screen plugged in."))
+            switch plan?.hibernateDelayMinutes ?? s.hibernateDelayMinutes {
+            case ..<0: break
+            case 0: parts.append(String(localized: "Right away, it stops using the battery completely (hibernation)."))
+            case 60: parts.append(String(localized: "After 1 hour asleep, it stops using the battery completely (hibernation)."))
+            case let m where m % 60 == 0:
+                parts.append(String(localized: "After \(m / 60) hours asleep, it stops using the battery completely (hibernation)."))
+            case let m: parts.append(String(localized: "After \(m) minutes asleep, it stops using the battery completely (hibernation)."))
+            }
+        case .stayAwake:
+            parts.append(String(localized: "When you close the lid, your Mac stays awake."))
+        case .macOS:
+            parts.append(usesBatterySettings
+                ? String(localized: "On battery, when you close the lid, macOS decides, as if Sleep Steward were not installed.")
+                : String(localized: "When you close the lid, macOS decides, as if Sleep Steward were not installed."))
+        }
+        if action == .sleep {
+            // "Sleep when the power adapter is unplugged" (Safety) limits all of these to the adapter.
+            let adapterOnly = s.onlyWhileCharging
+            switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
+            case (true, true): parts.append(adapterOnly
+                ? String(localized: "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter.")
+                : String(localized: "While AI agents or your chosen apps work, it stays awake."))
+            case (true, false): parts.append(adapterOnly
+                ? String(localized: "While AI agents work, it stays awake; with the lid closed, only on the power adapter.")
+                : String(localized: "While AI agents work, it stays awake."))
+            case (false, true): parts.append(adapterOnly
+                ? String(localized: "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter.")
+                : String(localized: "While your chosen apps work, it stays awake."))
+            case (false, false): break
+            }
+        } else if action == .macOS {
+            // The lid closed is left to macOS, but agents and apps still hold the lid open.
+            switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
+            case (true, true): parts.append(String(localized: "While AI agents or your chosen apps work, it stays awake with the lid open."))
+            case (true, false): parts.append(String(localized: "While AI agents work, it stays awake with the lid open."))
+            case (false, true): parts.append(String(localized: "While your chosen apps work, it stays awake with the lid open."))
+            case (false, false): break
+            }
+        }
+        if !Edition.current.hasBackgroundService, action != .macOS {
+            // Without a root service, macOS sleeps a closed Mac on its own unless both are plugged in.
+            parts.append(String(localized: "Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in."))
+        }
+        // No space after a Chinese or Japanese full stop.
+        return parts.reduce(into: "") { text, sentence in
+            if !text.isEmpty, !text.hasSuffix("。") { text += " " }
+            text += sentence
+        }
+    }
+
+    /// Grey line in the menu header while Sleep Steward holds `disablesleep 1`: macOS then greys
+    /// out the Sleep item of the Apple menu, so Sleep Now in this menu is the way to sleep.
+    var sleepMenuLine: String? {
+        guard serviceRunning, status?.sleepDisabledBySleepSteward == true else { return nil }
+        return String(localized: "Apple menu > Sleep is greyed out: use Sleep Now")
+    }
+
+    /// Second line of the menu status, nil when there is nothing to add.
+    var menuDetail: String? {
+        guard serviceRunning, let s = status?.settings, s.enabled else { return nil }
+        let plan = status?.lidPlan
+        guard plan == nil || plan?.action == .sleep else { return nil }
+        let battery = usesBatterySettings
+        switch plan?.hibernateDelayMinutes ?? s.hibernateDelayMinutes {
+        case ..<0: return nil
+        case 0:
+            return battery ? String(localized: "On battery: stops using the battery right away")
+                : String(localized: "Stops using the battery right away")
+        case 60:
+            return battery ? String(localized: "On battery: stops using the battery after 1 hour asleep")
+                : String(localized: "Stops using the battery after 1 hour asleep")
+        case let m where m % 60 == 0:
+            return battery ? String(localized: "On battery: stops using the battery after \(m / 60) hours asleep")
+                : String(localized: "Stops using the battery after \(m / 60) hours asleep")
+        case let m:
+            return battery ? String(localized: "On battery: stops using the battery after \(m) minutes asleep")
+                : String(localized: "Stops using the battery after \(m) minutes asleep")
+        }
+    }
+}

@@ -11,8 +11,8 @@ STORE_NAME="ClamStop Lite"
 DAEMON_NAME=SleepStewardDaemon
 # Names of the SwiftPM executable targets in Package.swift; swift build produces binaries under
 # these names, copied into the bundle as APP_NAME / DAEMON_NAME.
-BIN_APP=ClamStop
-BIN_DAEMON=ClamStopDaemon
+BIN_APP=SleepSteward
+BIN_DAEMON=SleepStewardDaemon
 MIN_MACOS=14.0
 
 # Base delay between two attempts of retry_transient, in seconds.
@@ -25,7 +25,7 @@ die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 identifier() {
     local value
     value=$(sed -n "s/.*static let $1 = \"\([^\"]*\)\".*/\1/p" \
-        "$ROOT/Sources/ClamStopShared/Identifiers.swift")
+        "$ROOT/Sources/SleepStewardShared/Identifiers.swift")
     [ -n "$value" ] || die "identifier $1 not found in Identifiers.swift"
     printf '%s\n' "$value"
 }

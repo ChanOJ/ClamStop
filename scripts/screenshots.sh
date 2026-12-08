@@ -10,7 +10,7 @@
 #   scripts/screenshots.sh --all <folder>   every window, into <folder>/<lang>/ (review, store)
 #
 # Options: --lang "fr ja", --appearance "light", --shots "general about" (with --all),
-#          --app path/to/ClamStop.app (default: dist/ClamStop.app, see scripts/build-app.sh).
+#          --app path/to/SleepSteward.app (default: dist/SleepSteward.app, see scripts/build-app.sh).
 
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"

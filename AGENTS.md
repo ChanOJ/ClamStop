@@ -1,8 +1,11 @@
-# ClamStop: project notes
+# Sleep Steward (formerly ClamStop): project notes
 
 Open source (MIT) macOS menu bar app: on lid close, force sleep even in clamshell mode, then
 hibernate after a configurable delay. GitHub: `ChanOJ/ClamStop` (public). Minimum macOS 14 Sonoma.
-Two editions: ClamStop (Developer ID, root daemon) and ClamStop Lite (Mac App Store, sandboxed).
+Two editions: Sleep Steward (Developer ID, root daemon) and ClamStop Lite (Mac App Store,
+sandboxed, keeps its name until Apple approves it). Renamed from ClamStop on 2026-12-08 as a
+separate app: no migration from ClamStop 1.1.0 (other bundle id, daemon, preferences, hooks); a
+Mac must not run both (two root daemons).
 
 ## Where to read first
 
@@ -26,13 +29,13 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 
 ## Map (what to change where)
 
-- `Sources/ClamStop`: menu bar app, entry `Main.swift` / `ClamStopApp.swift`; UI, `AppModel*` (all
+- `Sources/SleepSteward`: menu bar app, entry `Main.swift` / `SleepStewardApp.swift`; UI, `AppModel*` (all
   view state), `DaemonClient`, `Store/` (Lite edition), `Localization/<lang>.lproj`.
-- `Sources/ClamStopAppCore`: app-only logic (hooks, health check, reports, journal); tested.
-- `Sources/ClamStopShared`: what the daemon links (XPC protocol, identifiers, settings, power
+- `Sources/SleepStewardAppCore`: app-only logic (hooks, health check, reports, journal); tested.
+- `Sources/SleepStewardShared`: what the daemon links (XPC protocol, identifiers, settings, power
   logic, `SleepPolicy`); any change here changes the daemon.
-- `Sources/ClamStopDaemon`: root LaunchDaemon (`XPCServer`, `PowerController`, `SelfUpdate`).
-- `Tests/ClamStopTests`: run with `scripts/test.sh`. `scripts/`: build, package, CI helpers.
+- `Sources/SleepStewardDaemon`: root LaunchDaemon (`XPCServer`, `PowerController`, `SelfUpdate`).
+- `Tests/SleepStewardTests`: run with `scripts/test.sh`. `scripts/`: build, package, CI helpers.
 - `site/`: website, sources in `site/src` (`build.py`). `docs/`: design, tests, releases.
 - `TODO.md`: open work, by version; update it when something is done or found.
 
@@ -51,17 +54,17 @@ Before changing, read:
 ## Texts that must stay in step
 
 - Public text (README, code comments, UI strings) uses neutral, inclusive wording.
-- `docs/brand.md` is the source of every public text about ClamStop (website, README, app,
+- `docs/brand.md` is the source of every public text about Sleep Steward (website, README, app,
   App Store, GitHub, Homebrew tap, mach73.eu, directories): read it before writing one, and change
   it first when the message changes. Surfaces not aligned yet are noted at its top.
 - Never reuse the retired claim "Since macOS 26 Tahoe, there is no longer a setting": say that
   macOS keeps a MacBook awake on the power adapter with an external display, and that System
   Settings has no option to turn this off. Keep the power adapter condition in any such claim.
 - Public text does not promote the audio pause option (seen as a fix for unwanted behavior).
-- Website style: that of mach73.eu with ClamStop's colors; straight apostrophe `'` everywhere,
+- Website style: that of mach73.eu with Sleep Steward's colors; straight apostrophe `'` everywhere,
   never the curly one; no pause button on the rotating titles. Check the mobile width first.
 - `README.md` opens with the lead and the summary of `docs/brand.md`; the ⓘ help popover
-  (`LidHelpView` in `Sources/ClamStop/SettingsView.swift`) opens with its lid explanation.
+  (`LidHelpView` in `Sources/SleepSteward/SettingsView.swift`) opens with its lid explanation.
 - The About tagline (`WelcomeView.swift`, full and Lite variants, every language) is also the lead
   of the website's home page and Lite help page. `site/src/build.py` reads it from the app: never
   copy it into `site/src/strings/`; after changing it, run `python3 site/src/build.py` and commit
@@ -70,14 +73,14 @@ Before changing, read:
 ## Layout and identifiers (shared contract, do not rename without updating every user)
 
 - SwiftPM package (`swift build`, no Xcode project), targets in `docs/architecture.md`. App-only
-  code goes in `ClamStopAppCore`, not `ClamStopShared`: the daemon does not link it.
-- Identifiers: `Sources/ClamStopShared/Identifiers.swift`. App bundle id
+  code goes in `SleepStewardAppCore`, not `SleepStewardShared`: the daemon does not link it.
+- Identifiers: `Sources/SleepStewardShared/Identifiers.swift`. App bundle id
   `io.github.chanoj.clamstop`; daemon label `io.github.chanoj.clamstop.daemon`; XPC Mach service
   `io.github.chanoj.clamstop.daemon.xpc`.
 - App bundle (assembled by `scripts/build-app.sh`, templates in `Resources/`):
-  `ClamStop.app/Contents/MacOS/ClamStop`, `Contents/MacOS/ClamStopDaemon`,
+  `SleepSteward.app/Contents/MacOS/SleepSteward`, `Contents/MacOS/SleepStewardDaemon`,
   `Contents/Library/LaunchDaemons/io.github.chanoj.clamstop.daemon.plist`
-  (`BundleProgram` = `Contents/MacOS/ClamStopDaemon`, `MachServices` = the XPC name),
+  (`BundleProgram` = `Contents/MacOS/SleepStewardDaemon`, `MachServices` = the XPC name),
   `Contents/Info.plist` with `LSUIElement` = true, `LSMinimumSystemVersion` = 14.0.
 
 ## Build and test with the Command Line Tools
@@ -88,45 +91,45 @@ Catalog either (see "Localization").
 
 ## Defaults to restore on uninstall
 
-Undo only what ClamStop changed: the saved `hibernatemode`
-(`PersistedState.savedHibernateMode`; a desktop Mac or the person may use another than 3), cancel any wake the daemon scheduled, `disablesleep 0` only if ClamStop set it
-(`PersistedState.sleepDisabledByClamStop`), and remove the agent hooks from every file of
+Undo only what Sleep Steward changed: the saved `hibernatemode`
+(`PersistedState.savedHibernateMode`; a desktop Mac or the person may use another than 3), cancel any wake the daemon scheduled, `disablesleep 0` only if Sleep Steward set it
+(`PersistedState.sleepDisabledBySleepSteward`), and remove the agent hooks from every file of
 `AgentHookTarget.all` (done by the app). Do not write `standbydelay*` (no effect on Apple silicon);
 on Intel Macs restore `standbydelayhigh 86400`, `standbydelaylow 10800`.
 
 ## Installing a new build on this Mac (ad-hoc signed)
 
-First `codesign -dv --verbose=2 /Applications/ClamStop.app`: when a Developer ID release is there
+First `codesign -dv --verbose=2 /Applications/SleepSteward.app`: when a Developer ID release is there
 (the case since 2026-11-28), ask the user before replacing it, whatever the daemon comparison says.
 An ad-hoc build is signed differently, so expect the "Different" case below the first time (not
 tried). Signing local builds with `SIGN_IDENTITY` (`docs/signing.md`) has not been tried either.
 
 After `scripts/build-app.sh`, compare the daemons first:
-`cmp dist/ClamStop.app/Contents/MacOS/ClamStopDaemon /Applications/ClamStop.app/Contents/MacOS/ClamStopDaemon`.
-Any change in `ClamStopShared` changes the daemon.
+`cmp dist/SleepSteward.app/Contents/MacOS/SleepStewardDaemon /Applications/SleepSteward.app/Contents/MacOS/SleepStewardDaemon`.
+Any change in `SleepStewardShared` changes the daemon.
 
-- Identical: quit the app, `ditto dist/ClamStop.app /Applications/ClamStop.app`,
-  `open /Applications/ClamStop.app`. No approval needed.
+- Identical: quit the app, `ditto dist/SleepSteward.app /Applications/SleepSteward.app`,
+  `open /Applications/SleepSteward.app`. No approval needed.
 - Same code, other bytes: a build from another folder changes the debug paths in the daemon.
   When `otool -arch <arch> -tv` and the `uuid` load command match for both architectures, copy the
-  installed daemon into `dist/ClamStop.app/Contents/MacOS/`, sign the bundle again
-  (`codesign --force --sign - --identifier io.github.chanoj.clamstop dist/ClamStop.app`) and
+  installed daemon into `dist/SleepSteward.app/Contents/MacOS/`, sign the bundle again
+  (`codesign --force --sign - --identifier io.github.chanoj.sleepsteward dist/SleepSteward.app`) and
   install as for an identical daemon.
-- Different: same, with `open /Applications/ClamStop.app --args --reinstall-service` (always quit
+- Different: same, with `open /Applications/SleepSteward.app --args --reinstall-service` (always quit
   first: `open --args` passes nothing to a running app), then the user turns the switch on once
   (README "Updating an unsigned build"). The app registers a silent service again by itself
   (`ServiceWait`). Every such install needs the user's approval again, so batch daemon changes.
 
 A signed (Developer ID) app cannot be overwritten from the agent's shell: macOS App Management
 refuses `ditto` ("Operation not permitted", the app stays intact; never ask to grant it). Quit
-ClamStop, `open` the DMG, ask the user to drag ClamStop to Applications > Replace, then
-`open /Applications/ClamStop.app --args --reinstall-service` (v0.1.0 to rc.1 needed no switch).
+Sleep Steward, `open` the DMG, ask the user to drag Sleep Steward to Applications > Replace, then
+`open /Applications/SleepSteward.app --args --reinstall-service` (v0.1.0 to rc.1 needed no switch).
 
-Check with `launchctl print system/io.github.chanoj.clamstop.daemon` and the log
-(`/usr/bin/log show --predicate 'subsystem == "io.github.chanoj.clamstop"'`; the app's `service`
+Check with `launchctl print system/io.github.chanoj.sleepsteward.daemon` and the log
+(`/usr/bin/log show --predicate 'subsystem == "io.github.chanoj.sleepsteward"'`; the app's `service`
 lines are `notice`, kept; `info` lines disappear within minutes). Do not run `sfltool dumpbtm`
 (administrator prompt at every call). End real-Mac tests with `hibernatemode 3` and no stray
-ClamStop wake (`pmset -g`, `pmset -g sched`). Quitting the app to install ends a running
+Sleep Steward wake (`pmset -g`, `pmset -g sched`). Quitting the app to install ends a running
 "Stay Awake" session and releases `disablesleep`.
 
 ## Pull requests
@@ -184,14 +187,14 @@ Start the next branch from `origin/main`.
 - Sparkle 2, exact pin in `Package.swift`, full edition only. Feed: the `appcast.xml` asset of the
   latest GitHub Release, written and signed by `scripts/make-appcast.sh` for Developer ID builds
   only. Never edit a published or generated feed.
-- Daemon takeover (`DaemonTakeover`, `Sources/ClamStopDaemon/SelfUpdate.swift`): a Developer ID
+- Daemon takeover (`DaemonTakeover`, `Sources/SleepStewardDaemon/SelfUpdate.swift`): a Developer ID
   daemon exits when a valid build of its team with another cdhash is on disk; launchd starts the
   new one. Ad-hoc daemons never do.
 
 ## Localization
 
 - Keys are the English strings of the code, one table per language in
-  `Sources/ClamStop/Localization/<lang>.lproj` (`.strings`; `.stringsdict` for counts that can be
+  `Sources/SleepSteward/Localization/<lang>.lproj` (`.strings`; `.stringsdict` for counts that can be
   1; `InfoPlist.strings`). No String Catalog: the Command Line Tools cannot compile one.
 - `scripts/localization.py` builds, reads the keys the compiler writes and reports missing,
   unused or broken translations. CI fails on any of them: every string change carries its
@@ -218,7 +221,7 @@ Start the next branch from `origin/main`.
   to a `--snapshot` run to print what VoiceOver gets.
 - Menu: `--export-menu-header <png>`; `--preview-settings [--preview-session] --dump-menu <txt>`
   writes the whole menu as text.
-- README images in `docs/images/`: `dist/ClamStop.app/Contents/MacOS/ClamStop --appearance
+- README images in `docs/images/`: `dist/SleepSteward.app/Contents/MacOS/SleepSteward --appearance
   light|dark --export-illustration <png>`.
 - UI test plans: `scripts/ui-test.sh full|lite <folder>`, reviewed by another session
   on a cheaper model (`docs/test-plans/README.md`). A UI or text change that alters what an edition
@@ -232,16 +235,16 @@ Start the next branch from `origin/main`.
 ## Mac App Store edition (1.0.0 build 81 submitted for review 2026-11-30)
 
 - Named "ClamStop Lite", bundle id `io.github.chanoj.clamstop.appstore`. Code and translations
-  keep writing "ClamStop": `scripts/store-strings.py` renames the Store bundle's string tables. A
+  write "Sleep Steward": `scripts/store-strings.py` renames the Store bundle's string tables. A
   name shown from a plain `String` or `Text(verbatim:)` must use `Edition.current.appName`.
 - `scripts/build-appstore.sh` writes `dist/appstore/`. Upload: `appstore.yml` or Transporter
   (`altool` is not in the Command Line Tools). Product page: `appstore-metadata.yml`. One App Manager team key in the `appstore` environment
   does both. The person
   submits in App Store Connect. Release manually once approved, then set `APP_STORE_URL` in
   `site/src/build.py` and publish the site.
-- `Sources/ClamStop/Store/`: `PowerController` runs in the app behind a `DaemonClient` with the
+- `Sources/SleepSteward/Store/`: `PowerController` runs in the app behind a `DaemonClient` with the
   same interface as the XPC one; changing a call there means changing both clients.
-  `ClamStopSettings.limitedToStoreEdition` (AppCore) removes hibernation, battery lid hold,
+  `SleepStewardSettings.limitedToStoreEdition` (AppCore) removes hibernation, battery lid hold,
   agents and watched apps.
 - UI: gate with `Edition.current.hasBackgroundService`; use `#if APPSTORE` for private API,
   commands and links, which must not be in the Store binary (`verify-appstore.sh` greps it).

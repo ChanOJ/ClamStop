@@ -11,12 +11,12 @@ SwiftPM package, no Xcode project.
 | Target | Role |
 |---|---|
 | `Sleep Steward` | Menu bar app (SwiftUI, AppKit menu) |
-| `ClamStopDaemon` | Root LaunchDaemon, registered with `SMAppService` |
-| `ClamStopShared` | What the daemon needs: XPC protocol, identifiers, settings model, power logic |
-| `ClamStopAppCore` | App-only logic, testable without the UI: health check, reports, journal, hooks, screen dimming |
-| `ClamStopTests` | Unit tests ([testing.md](testing.md)) |
+| `SleepStewardDaemon` | Root LaunchDaemon, registered with `SMAppService` |
+| `SleepStewardShared` | What the daemon needs: XPC protocol, identifiers, settings model, power logic |
+| `SleepStewardAppCore` | App-only logic, testable without the UI: health check, reports, journal, hooks, screen dimming |
+| `SleepStewardTests` | Unit tests ([testing.md](testing.md)) |
 
-The daemon does not link `ClamStopAppCore`: app-only code goes there, so that changing it leaves
+The daemon does not link `SleepStewardAppCore`: app-only code goes there, so that changing it leaves
 the daemon unchanged (a new daemon needs the user's approval again on ad-hoc builds).
 
 The Mac App Store edition (ClamStop Lite) is the same package built with
@@ -27,7 +27,7 @@ The Mac App Store edition (ClamStop Lite) is the same package built with
 The daemon decides through the pure `SleepPolicy.decide`: `SleepStewardSettings.lidPlan` (first
 matching rule, else the power-source profile), low battery hibernation, then agents, sessions and
 "stay awake" rules within the Safety guards (time limit, heat, power adapter only, battery floor).
-`PowerController` (`ClamStopShared`) applies the decision through `PowerEffects` (real in the
+`PowerController` (`SleepStewardShared`) applies the decision through `PowerEffects` (real in the
 daemon, fake in the tests) and persists its state, so that a restart or an uninstall can undo
 everything:
 
@@ -89,7 +89,7 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
 
 - The app writes a hook into each agent's settings:
   `SleepSteward.app/Contents/MacOS/SleepSteward --agent-hook <agent> [event]` (entry point
-  `Sources/ClamStop/Main.swift`). The hook sends the event to the daemon over XPC: same binary, so
+  `Sources/SleepSteward/Main.swift`). The hook sends the event to the daemon over XPC: same binary, so
   it passes the cdhash requirement.
 - The hook always exits 0 and prints only what the agent expects (`hookReply`): nothing for
   Claude Code, which adds a `UserPromptSubmit` hook's output to the conversation.
@@ -150,7 +150,7 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   versions take the option for a normal launch: never run it on them. Removal tried on
   2026-12-01 on an ad-hoc copy with a test bundle id and a temporary home folder
   (`CFFIXED_USER_HOME`); putting back only in unit tests.
-- Test without hooks: `ClamStopDaemon --foreground --simulate-agent SECONDS`.
+- Test without hooks: `SleepStewardDaemon --foreground --simulate-agent SECONDS`.
 
 ### Watched apps (spec C5)
 

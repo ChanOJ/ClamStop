@@ -2,7 +2,7 @@
 # Captures every screenshot of a UI test plan (docs/test-plans/), so that a review session only
 # reads the plan and the images. Builds the edition first, then calls scripts/screenshots.sh.
 #
-#   scripts/ui-test.sh full <folder>   ClamStop (Developer ID edition), docs/test-plans/full.md
+#   scripts/ui-test.sh full <folder>   Sleep Steward (Developer ID edition), docs/test-plans/full.md
 #   scripts/ui-test.sh lite <folder>   ClamStop Lite (Mac App Store edition), docs/test-plans/lite.md
 #
 # Writes <folder>/<lang>/<shot>-<appearance>.png: every shot in English in light and dark, every

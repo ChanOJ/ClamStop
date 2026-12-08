@@ -3,7 +3,7 @@
 <!--
   Template: scripts/build-app.sh sets CFBundleShortVersionString, CFBundleVersion and
   CFBundleLocalizations, and SUPublicEDKey from Resources/sparkle-public-ed-key.txt.
-  Identifiers must match Sources/ClamStopShared/Identifiers.swift.
+  Identifiers must match Sources/SleepStewardShared/Identifiers.swift.
 -->
 <plist version="1.0">
 <dict>

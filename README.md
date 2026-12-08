@@ -293,7 +293,7 @@ hibernation mode Sleep Steward changed, cancels the wakes scheduled by Sleep Ste
 the service (the command also helps whenever the sleep settings look wrong):
 
 ```bash
-sudo /Applications/SleepSteward.app/Contents/MacOS/ClamStopDaemon --restore-defaults
+sudo /Applications/SleepSteward.app/Contents/MacOS/SleepStewardDaemon --restore-defaults
 ```
 
 ### If the app was deleted first

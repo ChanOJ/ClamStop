@@ -107,7 +107,7 @@ printf 'APPL????' >"$CONTENTS/PkgInfo"
 # InfoPlist.strings), then any SwiftPM resource bundle, which Bundle.module looks up in
 # Contents/Resources.
 shopt -s nullglob
-for lproj in "$ROOT/Sources/ClamStop/Localization"/*.lproj "$ROOT"/Resources/*.lproj; do
+for lproj in "$ROOT/Sources/SleepSteward/Localization"/*.lproj "$ROOT"/Resources/*.lproj; do
     ditto "$lproj" "$CONTENTS/Resources/$(basename "$lproj")"
 done
 for bundle in "$BIN"/*.bundle; do
