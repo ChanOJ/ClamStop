@@ -16,6 +16,12 @@ SwiftPM package, no Xcode project.
 | `SleepStewardAppCore` | App-only logic, testable without the UI: health check, reports, journal, hooks, screen dimming |
 | `SleepStewardTests` | Unit tests ([testing.md](testing.md)) |
 
+App bundle (assembled by `scripts/build-app.sh`, templates in `Resources/`):
+`SleepSteward.app/Contents/MacOS/SleepSteward`, `Contents/MacOS/SleepStewardDaemon`,
+`Contents/Library/LaunchDaemons/io.github.chanoj.sleepsteward.daemon.plist`
+(`BundleProgram` = `Contents/MacOS/SleepStewardDaemon`, `MachServices` = the XPC name),
+`Contents/Info.plist` with `LSUIElement` = true, `LSMinimumSystemVersion` = 14.0.
+
 The daemon does not link `SleepStewardAppCore`: app-only code goes there, so that changing it leaves
 the daemon unchanged (a new daemon needs the user's approval again on ad-hoc builds).
 
@@ -63,6 +69,14 @@ everything:
 - **Menu actions**: Sleep Now and Hibernate Now go through XPC (`sleepNow`, `hibernateNow`).
   Both release `disablesleep` and keep it off until the wake (`sleepPending`, not cleared by
   "will sleep", which macOS can send without sleeping), or for 30 s if no sleep comes.
+
+### Defaults restored on uninstall
+
+Undo only what Sleep Steward changed: the saved `hibernatemode`
+(`PersistedState.savedHibernateMode`; a desktop Mac or the person may use another than 3), cancel any wake the daemon scheduled, `disablesleep 0` only if Sleep Steward set it
+(`PersistedState.sleepDisabledBySleepSteward`), and remove the agent hooks from every file of
+`AgentHookTarget.all` (done by the app). Do not write `standbydelay*` (no effect on Apple silicon);
+on Intel Macs restore `standbydelayhigh 86400`, `standbydelaylow 10800`.
 
 ## XPC and who may call
 

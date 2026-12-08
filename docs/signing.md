@@ -185,7 +185,23 @@ the old daemon, still in memory, accepted the new app until `--reinstall-service
 switch, "not responding" until the app registered the service again by itself (about 45 s in
 all), and the new daemon requires the Team ID.
 
-## Troubleshooting
+## Release rules
+
+- `release.yml` signs, notarizes and writes the Sparkle appcast on `v*` tags; "Run workflow" is a
+  dry run (version 0.0.0) that publishes nothing. A tag whose commit is not on `main` is refused;
+  tags cannot be moved or deleted, releases are immutable.
+- The six secrets live in the GitHub environment `release` (none at repository level), copies in
+  Proton Pass. A release run waits for the owner's approval.
+- `ci.yml` and local builds without `SIGN_IDENTITY` are ad-hoc signed.
+- Candidates (`v<version>-rc.N`) are tested with `docs/test-plans/` before the final tag; local
+  ad-hoc test builds are `<version>-adhoc.N`. The tags list every release (`git tag -l`).
+- Before the tag: check the site's texts against the app, `scripts/build-app.sh`,
+  `scripts/screenshots.sh` (site screenshots and Open Graph images in every language, README
+  illustration), `python3 site/src/build.py`, then merge.
+- Website (<https://chanoj.github.io/ClamStop/>, variable `PUBLISH_SITE`): deployed by each final
+  release, or by hand (Pages > Run workflow on `main`); merging `site/` changes alone publishes
+  nothing.
+
 
 | Symptom | Cause and fix |
 | --- | --- |
