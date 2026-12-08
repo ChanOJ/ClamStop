@@ -239,8 +239,9 @@ sudo pmset -a hibernatemode 25
 
 1. Settings > App tab > "Uninstall Sleep Steward…", confirm. The app restores the sleep settings
    through the service, removes its hooks from every agent file, unregisters the service and the
-   login item, clears its preferences, reveals itself in the Finder and quits.
-2. Move SleepSteward.app to the Trash.
+   login item, clears its preferences, moves itself to the Trash (macOS may ask for Touch ID or
+   the password) and quits.
+2. SleepSteward.app is in the Trash; if the Finder shows it instead, move it there.
 3. The assistant checks:
 
 ```bash

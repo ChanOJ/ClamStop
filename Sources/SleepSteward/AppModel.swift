@@ -567,7 +567,8 @@ final class AppModel: ObservableObject {
 
     // MARK: Uninstall
 
-    /// Restore the default power settings, remove the daemon and the login item, reveal the app, quit.
+    /// Restore the default power settings, remove the daemon and the login item, move the app to the
+    /// Trash (or reveal it), quit.
     /// The command that restores the sleep settings when the service did not (README, Uninstall).
     var restoreDefaultsCommand: String {
         "sudo \(Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/SleepStewardDaemon").path) --restore-defaults"
@@ -604,8 +605,25 @@ final class AppModel: ObservableObject {
                 UserDefaults.standard.removePersistentDomain(forName: domain)
                 UserDefaults.standard.synchronize()
             }
-            NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL])
+            // The restore command is in the app: once on the clipboard, the app stays in place.
+            await moveToTrash(revealOnly: !restored)
             NSApp.terminate(nil)
         }
+    }
+
+    /// The installed copy moves itself to the Trash (macOS may ask for Touch ID or the
+    /// password); a copy elsewhere, or a failure, is shown in the Finder instead.
+    private func moveToTrash(revealOnly: Bool) async {
+        let app = Bundle.main.bundleURL
+        if !revealOnly, Edition.current.hasBackgroundService,
+           AgentHookTarget.mayRepointHooks(toAppAt: app.path, home: NSHomeDirectory()) {
+            let moved = await withCheckedContinuation { continuation in
+                NSWorkspace.shared.recycle([app]) { _, error in
+                    continuation.resume(returning: error == nil)
+                }
+            }
+            if moved { return }
+        }
+        NSWorkspace.shared.activateFileViewerSelecting([app])
     }
 }

@@ -121,7 +121,7 @@
   "faq.uninstall.q": "如何卸载？",
   "faq.uninstall.step1_html": "打开 Sleep Steward 设置的<strong>App</strong>标签页（菜单栏图标 &gt; <strong>设置…</strong>，或从“应用程序”文件夹再次打开 App）。",
   "faq.uninstall.step2_html": "点按<strong>卸载 Sleep Steward…</strong>，然后点按<strong>卸载</strong>。默认睡眠设置将被恢复，后台服务将被移除。",
-  "faq.uninstall.step3": "将 Sleep Steward 从“应用程序”文件夹移到废纸篓。",
+  "faq.uninstall.step3": "Sleep Steward 会将自身移到废纸篓。如果改为在访达中显示，请将它从“应用程序”文件夹移到废纸篓。",
   "faq.uninstall.more_html": "已经删除 App，或遇到问题？请参阅<a href=\"{{@repo}}#uninstall\">卸载指南</a>（英文）。",
 
   "footer.repo": "源代码",

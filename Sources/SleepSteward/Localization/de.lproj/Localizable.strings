@@ -101,7 +101,7 @@
 "Sleep Steward only works while it runs." = "Sleep Steward funktioniert nur, solange es läuft.";
 "Sleep Steward opens at login" = "Sleep Steward wird bei der Anmeldung geöffnet";
 "Sleep Steward quit" = "Sleep Steward wurde beendet";
-"Sleep Steward restores the default sleep settings, removes its background service and login item, then quits. To finish, move Sleep Steward from the Applications folder to the Trash." = "Sleep Steward stellt die Standardeinstellungen für den Ruhezustand wieder her, entfernt seinen Hintergrunddienst und das Anmeldeobjekt und beendet sich dann. Bewege zum Abschluss Sleep Steward aus dem Ordner „Programme“ in den Papierkorb.";
+"Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward stellt die Standardeinstellungen für den Ruhezustand wieder her, entfernt seinen Hintergrunddienst und das Anmeldeobjekt, legt sich dann in den Papierkorb und beendet sich.";
 "Sleep Steward stopped responding" = "Sleep Steward reagiert nicht mehr";
 "Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Steward funktioniert, solange es läuft: Sein Symbol findest du in der Menüleiste.";
 "Sleep Steward’s background service is not responding." = "Der Hintergrunddienst von Sleep Steward antwortet nicht.";

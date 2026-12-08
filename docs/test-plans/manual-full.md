@@ -187,10 +187,12 @@ plugged in" chosen, and some audio playing (Music).
   then "Restart Sleep Steward".
 - **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall Sleep Steward…; the
   assistant checks `hibernatemode` as before the install, no scheduled wake, `disablesleep 0`, hooks
-  removed, service gone; then reinstalls.
+  removed, service gone, SleepSteward.app in the Trash (macOS may ask for Touch ID or the
+  password; if the move fails, the app is shown in the Finder instead); then reinstalls.
   With the service stopped first (`sudo launchctl bootout system/io.github.chanoj.sleepsteward.daemon`),
   Uninstall Sleep Steward… stops on the alert "Sleep Steward could not restore the sleep settings";
-  Uninstall Anyway copies the `--restore-defaults` command to the clipboard.
+  Uninstall Anyway copies the `--restore-defaults` command to the clipboard and shows the app in
+  the Finder instead of moving it to the Trash (the command runs from inside the app).
 - **Sleep journal sources** (journal changed): with the journal window open after each action,
   check its line: plug and unplug the adapter; lock and unlock the screen; let the screens turn
   off; plug in an external screen; mount, eject and unplug an external disk, then pull one out

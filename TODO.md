@@ -50,7 +50,6 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   Continue CLI or Devin CLI runs it (no Claude Code process above it).
 - Hibernate Now alert: a click outside the buttons pauses the countdown ("Hibernate (6 ⏸)"),
   another resumes it.
-- Uninstall moves SleepSteward.app to the Trash itself and opens the Finder only if that fails.
 - Mac App Store edition: next build with the description and keywords of
   [docs/brand.md](docs/brand.md) section 8 (locked while 1.0.0 is in review).
 
