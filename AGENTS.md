@@ -144,6 +144,10 @@ handled by the global `ci-unstick.sh` rule):
 
 Start the next branch from `origin/main`.
 
+- Vibe Desktop only (not the other harnesses): a long wait blocks the session, and messages posted
+  during it are read only when it ends, so the person cannot talk to the agent meanwhile. Never
+  wait on CI, a merge or a child session: end the turn and let the person bring the session back.
+
 ## Releases
 
 - Developer ID signing and notarization since 2026-11-28 (Apple Developer Program, company
