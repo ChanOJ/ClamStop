@@ -97,7 +97,7 @@
 "Sleep Steward opens at login" = "Sleep Stewardはログイン時に開きます";
 /* Journal events use the plain past た form. */
 "Sleep Steward quit" = "Sleep Stewardが終了した";
-"Sleep Steward restores the default sleep settings, removes its background service and login item, then quits. To finish, move Sleep Steward from the Applications folder to the Trash." = "Sleep Stewardはスリープ設定をデフォルトに戻し、バックグラウンドサービスとログイン項目を削除してから終了します。最後に、“アプリケーション”フォルダのSleep Stewardをゴミ箱に入れてください。";
+"Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Stewardはスリープ設定をデフォルトに戻し、バックグラウンドサービスとログイン項目を削除してから、自身をゴミ箱に入れて終了します。";
 /* Journal events use the plain past た form. */
 "Sleep Steward stopped responding" = "Sleep Stewardが応答しなくなった";
 "Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Stewardは起動中にのみ機能します。アイコンはメニューバーにあります。";

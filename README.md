@@ -276,7 +276,8 @@ written `~`. Sleep Steward sends nothing by itself: you read the report and send
 2. Click **Uninstall Sleep Steward…**, then **Uninstall**. Sleep Steward restores the default sleep
    settings, deletes the files of its background service, removes that service and the login
    item, then quits.
-3. Move Sleep Steward from the Applications folder to the Trash.
+3. Sleep Steward moves itself to the Trash (macOS may ask for your password or Touch ID). If the
+   Finder shows it instead, move it from the Applications folder to the Trash.
 4. Optional: delete the app preferences that remain. An error saying the domain does not exist
    means there is nothing left.
 

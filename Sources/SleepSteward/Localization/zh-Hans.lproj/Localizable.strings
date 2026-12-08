@@ -95,7 +95,7 @@
 "Sleep Steward only works while it runs." = "Sleep Steward 仅在运行时起作用。";
 "Sleep Steward opens at login" = "Sleep Steward 会在登录时打开";
 "Sleep Steward quit" = "Sleep Steward 已退出";
-"Sleep Steward restores the default sleep settings, removes its background service and login item, then quits. To finish, move Sleep Steward from the Applications folder to the Trash." = "Sleep Steward 会恢复默认睡眠设置，移除其后台服务和登录项，然后退出。最后，请将 Sleep Steward 从“应用程序”文件夹移到废纸篓。";
+"Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward 会恢复默认睡眠设置，移除其后台服务和登录项，然后将自身移到废纸篓并退出。";
 "Sleep Steward stopped responding" = "Sleep Steward 停止响应";
 "Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Steward 仅在运行时起作用：它的图标位于菜单栏中。";
 "Sleep Steward’s background service is not responding." = "Sleep Steward 的后台服务无响应。";

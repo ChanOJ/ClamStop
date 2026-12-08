@@ -121,7 +121,7 @@
   "faq.uninstall.q": "Comment désinstaller Sleep Steward ?",
   "faq.uninstall.step1_html": "Ouvrez l'onglet <strong>Application</strong> des réglages de Sleep Steward (icône de la barre des menus &gt; <strong>Réglages…</strong>, ou rouvrez l'app depuis le dossier Applications).",
   "faq.uninstall.step2_html": "Cliquez sur <strong>Désinstaller Sleep Steward…</strong>, puis sur <strong>Désinstaller</strong>. Les réglages de veille par défaut sont rétablis et le service en arrière-plan est supprimé.",
-  "faq.uninstall.step3": "Dans le dossier Applications, placez Sleep Steward dans la Corbeille.",
+  "faq.uninstall.step3": "Sleep Steward se place lui-même dans la Corbeille. Si le Finder l'affiche à la place, placez-le du dossier Applications dans la Corbeille.",
   "faq.uninstall.more_html": "App déjà supprimée, ou un problème ? Le <a href=\"{{@repo}}#uninstall\">guide de désinstallation</a> (en anglais) explique la marche à suivre.",
 
   "footer.repo": "Code source",

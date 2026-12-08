@@ -102,7 +102,7 @@
 "Sleep Steward opens at login" = "Sleep Steward s’ouvre avec la session";
 /* Journal event as a noun, like “Mise en veille” and “Réveil”. */
 "Sleep Steward quit" = "Fermeture de Sleep Steward";
-"Sleep Steward restores the default sleep settings, removes its background service and login item, then quits. To finish, move Sleep Steward from the Applications folder to the Trash." = "Sleep Steward rétablit les réglages de veille par défaut, supprime son service en arrière-plan et son ouverture automatique, puis se ferme. Pour terminer, placez Sleep Steward du dossier Applications dans la Corbeille.";
+"Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward rétablit les réglages de veille par défaut, supprime son service en arrière-plan et son ouverture automatique, puis se place dans la Corbeille et se ferme.";
 /* Journal event: passé composé for a dated event. */
 "Sleep Steward stopped responding" = "Sleep Steward a cessé de répondre";
 "Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Steward agit tant qu’il est ouvert : son icône se trouve dans la barre des menus.";
