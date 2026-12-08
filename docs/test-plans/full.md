@@ -21,7 +21,7 @@ The flags under each shot are what `scripts/screenshots.sh` passes to the app (w
 - **F-G-1** Window titles and texts name the app "Sleep Steward", never "ClamStop Lite".
 - **F-G-2** No text cut short: no label, value, button or note ending in "…" where the English
   text has none, no text clipped at a window or card edge. Buttons that open a dialog end in "…"
-  by design ("Add Rule…", "Install Hooks…").
+  by design ("Add Rule…", "Add App…").
 - **F-G-3** Nothing overlaps: texts, switches, pop-up buttons and icons each keep their own space.
 - **F-G-4** In de, es, fr, ja and zh-Hans every interface text is translated. English stays only
   in names: Sleep Steward, ChanOJ, the agents (Claude Code, Codex, Gemini CLI, Antigravity, Cursor,
@@ -85,13 +85,13 @@ Flags: `--preview-settings --tab sessions`
 
 - **F-SES-1** MUST: "Screens while staying awake" with "Let them sleep".
 - **F-SES-2** MUST: "Stay awake while AI agents work" with an ⓘ button and a switch (on).
-- **F-SES-3** MUST: "AI agent hooks" with "Remove Hooks" and "Install Hooks…"; a "Claude Code" row
-  with its icon and "Working now"; a "Codex" row with an orange warning sign after its name and
-  "Idle".
+- **F-SES-3** MUST: a "Claude Code" row with its icon and "Working now"; a "Codex" row with an
+  orange warning sign after its name and "Idle"; an "Ollama" row ("Idle", no remove button); the
+  footnote on the hook. MUST NOT: "AI agent hooks", "Install Hooks…", "Remove Hooks".
 - **F-SES-4** MUST: footnote on heat and the Safety tab.
 - **F-SES-5** MUST: "Stay awake while these apps work" with "Add App…"; rows "HandBrake"
-  ("Working now", remove button) and "ffmpeg" ("Not running", remove button); footnote on when an
-  app works.
+  ("Working now", remove button) and "ffmpeg" ("Not running", remove button), not Ollama; footnote
+  on when an app works.
 - **F-SES-6** MUST NOT: the Lite footnote "your Mac can stay awake only with the power adapter and
   an external screen plugged in".
 
@@ -101,8 +101,8 @@ Flags: `--preview-settings --tab sessions --show-help agent`
 
 - **F-AGT-1** MUST: heading "About AI agents"; supported agents listed (Claude Code, Codex, Gemini
   CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe,
-  Kiro CLI); the hook paragraph; Aider
-  note; Safety guards paragraph; clamshut credit and the link "github.com/IshaanChamoli/clamshut".
+  Kiro CLI); the hook paragraph; the note on Aider, Ollama and LM Studio; the two privacy
+  paragraphs (technical details only, messages never read); Safety guards paragraph; clamshut credit and the link "github.com/IshaanChamoli/clamshut".
 
 ### F-CDX: `codex-help` (warning sign on the Codex row)
 
@@ -110,14 +110,6 @@ Flags: `--preview-settings --tab sessions --show-help codex`
 
 - **F-CDX-1** MUST: heading "About the Codex hook"; "Sleep Steward has not heard from Codex yet. This
   warning goes away at the first Codex task."; the trust note naming "Settings > Hooks" and "/hooks".
-
-### F-HKS: `hooks-confirm` ("Install Hooks…")
-
-Flags: `--preview-settings --tab sessions --hooks-confirm` (sample states)
-
-- **F-HKS-1** MUST: "Install the AI agent hooks?", the short note, the "What do the hooks send?"
-  link; rows Claude Code, Codex (green check marks) and Cursor (grey check mark), each with its
-  settings file; the legend "Already in place" / "Will be added"; "Cancel" and "Install Hooks".
 
 ### F-HIB: `hibernate-confirm` (Hibernate Now with external disks)
 

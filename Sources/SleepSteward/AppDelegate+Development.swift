@@ -140,9 +140,6 @@ extension AppDelegate {
             let panel = HibernateConfirm.panel(model: sample)
             panel.setFrameOrigin(NSPoint(x: -4000, y: -4000))
             panel.orderFront(nil)
-        } else if args.contains("--hooks-confirm") {
-            contentWindow = FittedWindow(title: Edition.current.appName, model: model,
-                                         rootView: HooksConfirmView(model: model))
         } else if args.contains("--edit-rule") {
             contentWindow = FittedWindow(title: Edition.current.appName, model: model,
                                          rootView: RuleEditor(model: model))

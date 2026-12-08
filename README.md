@@ -111,11 +111,13 @@ tab: Keyboard shortcuts, on by default).
 
 ### AI agents
 
-Sleep Steward keeps the Mac awake, even with the lid closed, while an AI coding agent works. Install
-the hooks in the Stay Awake tab or the first-run assistant: Sleep Steward adds a hook to the settings of
-each supported agent it finds. Your other hooks are kept, and a backup of each existing file is
-written next to it (`.sleep-steward-backup`). **Remove Hooks**, or uninstalling Sleep Steward, removes the
-hook and that backup. An agent installed later gets it with **Install Hooks**.
+Sleep Steward keeps the Mac awake, even with the lid closed, while an AI coding agent works. Turn on
+**Stay awake while AI agents work** in the Stay Awake tab or the first-run assistant: Sleep Steward adds
+a hook to the settings of each supported agent it finds, and of any agent installed later. Your
+other hooks are kept, and a backup of each existing file is written next to it
+(`.sleep-steward-backup`). Turning the switch off, or uninstalling Sleep Steward, removes the hook and
+that backup. The same switch watches AI apps that have no hook (Aider, Ollama, LM Studio, Jan,
+llama.cpp) when they are installed.
 
 | Agent | File changed |
 |---|---|

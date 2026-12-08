@@ -39,7 +39,6 @@ struct SettingsRootView: View {
         } message: {
             Text("The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving Sleep Steward to the Trash:\n\n\(model.restoreDefaultsCommand)")
         }
-        .sheet(isPresented: $model.confirmAgentHooks) { HooksConfirmView(model: model) }
         .alert(Text(verbatim: Edition.current.appName), isPresented: Binding(
             get: { model.errorMessage != nil },
             set: { if !$0 { model.errorMessage = nil } }

@@ -140,7 +140,7 @@ Flags: `--preview-settings --tab diagnostics`
   "Check Again"; rows "No leftover setting blocks sleep", "Notifications allowed", "ClamStop Lite
   opens at login", "Menu bar icon shown".
 - **L-DIA-2** MUST NOT: "Applications folder", "Background service running", "Hibernation mode",
-  "No leftover wake-up", "AI agents without … hook", "Install Hooks…".
+  "No leftover wake-up", "AI agents without … hook", "Install Hooks".
 - **L-DIA-3** MUST: "What keeps my Mac awake?" and "Sleep journal" (note without hibernation), each
   with "Show…"; "Sleep report".
 - **L-DIA-4** MUST: "Report a problem" (note names ClamStop Lite, no watched apps), "Report by

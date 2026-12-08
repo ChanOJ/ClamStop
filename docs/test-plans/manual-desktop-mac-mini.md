@@ -142,6 +142,15 @@ defaults delete io.github.chanoj.sleepsteward sleepReportMinimumMinutes
    (System Settings > Appearance): the tab badge and every row symbol stay readable in both
    (WCAG AA since #171). By eye.
 
+## 3b. AI agents switch (2.0.0-adhoc.5)
+
+1. Settings > Stay Awake: no "AI agent hooks" row and no Install or Remove Hooks button. With the
+   welcome's agents choice, Claude Code is listed with its state, and Ollama too when it is
+   installed ("Idle", no remove button); "Add App…" does not offer Ollama, LM Studio or Aider.
+2. Turn "Stay awake while AI agents work" off. The assistant checks that no agent file holds the
+   hook (the grep of section 7, step 4) and that Ollama left the list. Turn it on again: the hook
+   is back in `~/.claude/settings.json`.
+
 ## 4. Apple menu > Sleep greyed while Sleep Steward holds disablesleep
 
 1. Quit every AI agent session first: a working agent's hook holds `SleepDisabled 1` and masks

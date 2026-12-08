@@ -117,7 +117,7 @@ plugged in" chosen, and some audio playing (Music).
 - **Codex hooks** (Codex hooks, agent tracking or the Codex row changed; the ChatGPT app, free
   plan, in its Codex section, on an empty test folder). The assistant reads the log lines
   `agent codex session …` after each step.
-  1. Settings > Stay Awake: Remove Hooks, then Install Hooks…. The Codex row shows the Codex icon
+  1. Settings > Stay Awake: turn "Stay awake while AI agents work" off, then on. The Codex row shows the Codex icon
      and an orange warning sign.
   2. Ask `Answer only: done`: no `agent codex` line, the sign stays (untrusted hooks are skipped).
   3. ChatGPT > Settings > Hooks: **Trust** each hook whose command contains `Sleep Steward`.
@@ -136,7 +136,7 @@ plugged in" chosen, and some audio playing (Music).
 - **Mistral Vibe hooks** (Vibe hooks, agent tracking or process matching changed; Vibe 3.1.3 or
   later, free plan, on an empty test folder). The assistant reads the log lines
   `agent vibe session …`.
-  1. Settings > Stay Awake: Install Hooks…. `~/.vibe/hooks.toml` ends with Sleep Steward's block; Vibe
+  1. Settings > Stay Awake: turn "Stay awake while AI agents work" on. `~/.vibe/hooks.toml` ends with Sleep Steward's block; Vibe
      starts without a hook warning.
   2. Ask `Run the shell command "sleep 30", then answer only: done`: "turn started", "turn ended,
      grace period", then "done" about 90 s later. The assistant checks that the daemon found the
@@ -144,7 +144,7 @@ plugged in" chosen, and some audio playing (Music).
   3. Delegate the same command to a subagent: a second session starts and ends.
   4. Same with `sleep 60`, Esc after 15 s: no line; the session stays until the idle timeout.
   5. `/exit`: "session ended" (or "process gone" for a session left by Esc).
-  6. Remove Hooks: the block is gone, the rest of the file unchanged, no backup left.
+  6. Turn the switch off: the block is gone, the rest of the file unchanged, no backup left.
 
   **Due at the next release candidate.** Seen on 2026-12-01 (Vibe 3.1.5) with a test hook: the
   events of steps 2 to 5; Vibe's own loader accepts Sleep Steward's block. Never run with Sleep Steward's
@@ -152,7 +152,8 @@ plugged in" chosen, and some audio playing (Music).
 - **Kiro CLI hooks** (Kiro hooks, agent tracking or process matching changed; Kiro CLI 3, free
   plan, `kiro-cli --v3` in an empty test folder). The assistant reads the log lines
   `agent kiro session …`.
-  1. Settings > Stay Awake: Install Hooks…: `~/.kiro/hooks/sleep-steward.json` exists.
+  1. Settings > Stay Awake: turn "Stay awake while AI agents work" on:
+     `~/.kiro/hooks/sleep-steward.json` exists.
   2. Ask `Run the shell command "sleep 30", then answer only: done`: "turn started", "turn ended,
      grace period", then "done" about 90 s later; `disablesleep 1` while it runs, no "process gone".
   3. Delegate the same command to a subagent: one session only.
@@ -160,7 +161,7 @@ plugged in" chosen, and some audio playing (Music).
   5. `/quit`: "session ended".
   6. Rename `/Applications/SleepSteward.app` while Kiro runs: a prompt still goes through (the hook
      fails silently). Rename it back.
-  7. Remove Hooks: the file is gone.
+  7. Turn the switch off: the file is gone.
 
   **Due at the next release candidate.** Seen on 2026-12-01 (Kiro CLI 3.8.0) with a test hook: the
   events of steps 2 to 5. Never run with Sleep Steward's own hook; step 6 never run.

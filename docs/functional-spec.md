@@ -170,7 +170,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 | I2 | URL scheme: `sleep-steward://awake?minutes=30`, `sleep-steward://sleep`, `sleep-steward://off` | F+S | 1 | | Tazzina, Lidwork |
 | I3 | Command line: `sleep-steward status`, `sleep-steward sleep`, `sleep-steward awake --for 30m`, `sleep-steward hook claude` | F | 1 | App binary as CLI (exists for hooks) | MacMiniMode, adrafinil, Insomnia (krishhgg) |
 | I4 | Shortcuts actions, Siri, Spotlight, Control Center control | F+S | 1 | App Intents | Insomnio, Latch, No Sleep for AI, Lockpaw |
-| I5 | One-click installation of agent hooks (Claude Code, Codex...), with a preview of the change | F | M | | double-shot, agent-lid-closed, No Sleep for AI |
+| I5 | Agent hooks (Claude Code, Codex...) installed and removed with the "Stay awake while AI agents work" switch, which also watches AI apps without hooks (2.0.0) | F | M | | double-shot, agent-lid-closed, No Sleep for AI |
 
 ### J. App basics
 

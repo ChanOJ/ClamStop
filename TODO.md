@@ -38,11 +38,6 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   uninstall). Left: run [docs/test-plans/manual-desktop-mac-mini.md](docs/test-plans/manual-desktop-mac-mini.md)
   on `2.0.0-adhoc.4` (adhoc.3 passed on 2026-12-08 except the Mac name, fixed); ClamStop Lite on a desktop (decide after Lite's approval: 4 variants,
   full or Lite on a laptop or a desktop).
-- Next (owner's request, 2026-12-08): simpler AI agent setup. Turning on "Stay awake while AI agents
-  work" (welcome or Stay Awake tab) installs the hooks and adds the known AI apps that are installed
-  (Mistral Vibe, Codex, Ollama, LM Studio, …) to the watched apps; turning it off removes the hooks.
-  The Install Hooks and Remove Hooks buttons go; "Add App…" no longer offers the agents and
-  harnesses handled by the toggle.
 - Raised hand badge when another app keeps the Mac awake (done 2026-12-08; Handoff and Contacts
   sync left out): check on the MacBook that no other macOS service shows it all the time; add any
   such one to `AwakeList.notBlocking`.
