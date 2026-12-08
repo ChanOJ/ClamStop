@@ -5,11 +5,12 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 
 ## Next version (maybe 2.0.0)
 
-- Rename in progress: ClamStop becomes **Sleep Steward** in all public texts, the documentation
-  and the website (the Mac App Store edition keeps the name ClamStop Lite). Docs, README and site
-  strings are done on this branch; the code (bundle id, daemon label, XPC service, cask, app and
-  binary names) is renamed in a separate change. The GitHub repository keeps the name
-  ChanOJ/ClamStop for now, so links and the site URL are unchanged.
+- 2026-12-07: ClamStop Lite 1.0.0 (build 81) still "Waiting for Review" since 2026-11-30; case
+  with Apple App Review support: 103036158995 (contact form
+  <https://developer.apple.com/contact/topic/SC1103/subtopic/select>). Follow up if no answer.
+- 2026-12-08: renamed to **Sleep Steward** (code, identifiers, docs, website; #166, #167). The Mac
+  App Store edition keeps the name ClamStop Lite until Apple approves it. The GitHub repository
+  keeps the name ChanOJ/ClamStop for now, so links and the site URL are unchanged.
 - Menu bar icon that pulses whenever a process holds a sleep-preventing assertion
   (`PreventUserIdleSystemSleep`, `PreventSystemSleep`), `bluetoothd` and `powerd` excepted (for
   example a Time Machine backup blocking idle sleep); the menu header summary says so too. Name
