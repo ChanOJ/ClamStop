@@ -10,7 +10,7 @@ checks has changed, so that merges do not wait for nothing.
 | Code scanning | CodeQL: workflows, Python, Swift | `.github/workflows/codeql.yml` |
 | Website build | the generator runs, no missing or unused string | `.github/workflows/pages.yml` |
 | UI test plans | every window, both editions, six languages, from screenshots | [test-plans/](test-plans/README.md) |
-| Manual tests | lid, sleep, hibernation, service, notifications, installs, updates | [manual-full.md](test-plans/manual-full.md), [manual-lite.md](test-plans/manual-lite.md) |
+| Manual tests | lid, sleep, hibernation, service, notifications, installs, updates; desktop Macs (no lid) for 2.0.0 | [manual-full.md](test-plans/manual-full.md), [manual-lite.md](test-plans/manual-lite.md), [manual-desktop-mac-mini.md](test-plans/manual-desktop-mac-mini.md) |
 
 ## When each one runs
 

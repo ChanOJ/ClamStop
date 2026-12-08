@@ -1,0 +1,241 @@
+# Manual tests: desktop Mac (Mac mini 2018)
+
+What screenshots ([full.md](full.md)) and unit tests cannot check on a Mac with no lid and no
+internal battery: the 2.0.0 desktop detection (`HibernateMode.isPortable`, an internal battery in
+`IOPSCopyPowerSourcesList`) that removes every lid wording and lid option. Machine: the Mac mini
+2018 (Intel, macOS 15.8.3, standard non-admin account: `log show` is refused, so the evidence comes
+from `pmset`, the app's journal and the diagnostics report), see "Test machines" in
+[../testing.md](../testing.md). Run this plan on each 2.0.0 release candidate, before the final
+tag. Lid, battery and clamshell behavior stays covered on the MacBook by
+[manual-full.md](manual-full.md); section D of that plan remains for the desktop checks that predate
+2.0.0.
+
+Do one step at a time; after each, the assistant reads the evidence and says pass or fail. The
+external disk "Photos CS" is the owner's: ask before any step that touches a disk. Before
+starting, note the current state (a desktop's `hibernatemode` is the owner's choice, 25 here, not
+the portable default 3):
+
+```bash
+pmset -g
+```
+
+```bash
+pmset -g sched
+```
+
+## Evidence the assistant reads after each step
+
+```bash
+pmset -g
+```
+
+```bash
+pmset -g sched
+```
+
+```bash
+pmset -g log | grep -E "Entering Sleep|Wake from|DarkWake" | tail -4
+```
+
+End of the run: `hibernatemode` back to the value noted before the run, no `SleepDisabled`, no
+Sleep Steward wake in `pmset -g sched`.
+
+## 1. Install the 2.0.0 release candidate
+
+Replace `rc.x` below by the candidate under test (`SleepSteward-2.0.0-rc.x.dmg`).
+
+1. Quit Sleep Steward if it runs (menu bar icon > Quit Sleep Steward), open the DMG, drag
+   Sleep Steward to Applications > Replace.
+2. Check the signature (expect a successful verify and "Notarized Developer ID"):
+
+```bash
+codesign --verify --strict --deep /Applications/SleepSteward.app
+```
+
+```bash
+spctl -a -vv /Applications/SleepSteward.app
+```
+
+3. Re-register the root service (needed when the previous install was an ad-hoc build; harmless
+   with a signed one). Quit the app first: `open --args` passes nothing to a running app.
+
+```bash
+open /Applications/SleepSteward.app --args --reinstall-service
+```
+
+4. Turn the switch on once: System Settings > General > Login Items & Extensions > Background App
+   Activity > Sleep Steward, and authenticate as an administrator. Do not turn it off and on
+   again. If macOS quits Sleep Steward at that moment, open it again from the Applications folder.
+5. Check the service:
+
+```bash
+launchctl print system/io.github.chanoj.sleepsteward.daemon | grep -E "state|last exit"
+```
+
+   `state = running`. `last exit code = 78` (EX_CONFIG) means macOS refused the new build: go back
+   to step 3.
+6. In the app: the General tab shows "Background service running", the menu bar icon is not
+   crossed out, the Diagnostics health check is all OK or explained, and `pmset -g` is unchanged
+   (still 25).
+
+## 2. First run (welcome)
+
+The welcome opens at the first launch of the fresh install.
+
+1. Walk it. On a desktop it has no lid screen: with the service not approved yet, screen 1 is
+   "Allow Sleep Steward in System Settings" ("Step 1 of 2"), then the hibernation screen
+   ("Step 2 of 2"); with the service already running, one screen only ("Step 1 of 1",
+   hibernation).
+2. Checks: no screen asks "What should happen when you close the lid?"; no choice, note or warning
+   mentions the lid, a bag or clamshell mode; the approval screen has no "Back" button; the step
+   counter never says "of 3". Choose a hibernation delay (or "Never") and click Done.
+3. Note for the report: the hibernation screen's texts still speak of a battery on a desktop
+   ("stop using the battery completely"): record the exact wording seen.
+
+## 3. Windows and texts on a desktop
+
+1. Settings > Diagnostics > "What keeps my Mac awake?": the intro must NOT contain "Closing the
+   lid still follows your Sleep Steward settings." (that sentence is portable-only).
+2. Sleep report: with the app quit, lower the minimum sleep to 2 minutes:
+
+```bash
+defaults write io.github.chanoj.sleepsteward sleepReportMinimumMinutes -int 2
+```
+
+   Open Sleep Steward again, Sleep Now (⌃⌘S), wait 2-3 minutes, wake with a key. The "While your
+   Mac slept" notification says how long the Mac slept (and "hibernated" when it did) but neither
+   "on power adapter" nor "battery ... %". Then remove the test key:
+
+```bash
+defaults delete io.github.chanoj.sleepsteward sleepReportMinimumMinutes
+```
+
+3. Diagnostics report of the installed copy; read it: the journal description mentions neither
+   lid, power adapter nor battery on a desktop:
+
+```bash
+/Applications/SleepSteward.app/Contents/MacOS/SleepSteward --export-diagnostics /tmp/sleepsteward-diagnostics.txt
+```
+
+4. Settings > Diagnostics: while idle with the owner's `hibernatemode 25`, the "Hibernation mode"
+   row is OK — a mode the person chose is never a fault (2026-12-04). Whenever that row shows its
+   fix (a mode Sleep Steward could not put back), the Copy Command on this Mac proposes the
+   desktop value `sudo pmset -a hibernatemode 0` (3 on a portable; pinned by the unit test
+   `theFixProposesTheHibernatemodeOfThisMacKind`). The "disablesleep" row's message, when it
+   appears, says "your Mac cannot sleep" with no lid mention.
+5. Walk all seven settings tabs and the menu bar menu, and record every remaining lid mention (for
+   example General's "When I close the lid", Safety's "Lock the screen when the lid closes" or
+   the ⓘ help popover). Expectation for 2.0.0: none on a desktop; report what remains.
+6. Badge contrast: open Settings > Diagnostics in the light appearance, then in the dark one
+   (System Settings > Appearance): the tab badge and every row symbol stay readable in both
+   (WCAG AA since #171). By eye.
+
+## 4. Apple menu > Sleep greyed while Sleep Steward holds disablesleep
+
+1. Menu bar icon > Stay Awake > For 15 minutes. The assistant checks:
+
+```bash
+pmset -g | grep SleepDisabled
+```
+
+   `SleepDisabled 1` while the session runs.
+2. Open the Apple menu: the Sleep item is greyed out. Open the Sleep Steward menu: its header
+   carries the line "Apple menu > Sleep is greyed out: use Sleep Now".
+3. Settings > Diagnostics > "What keeps my Mac awake?": under "Sleep Steward", the note "While
+   Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the
+   Sleep Steward menu."
+4. Menu bar icon > Turn Off Stay Awake. Checks: the header line and the note are gone, and
+   `SleepDisabled` is gone from `pmset -g`. On this Mac the Apple menu's Sleep can stay greyed
+   for about 2 minutes after an agent turn: wait, then check again.
+
+## 5. Keychain warning before the first "Always Allow" dialog
+
+1. Settings > Safety > turn on "Lock the screen when your Mac sleeps".
+2. Sleep Now (⌃⌘S). Before the first keychain dialog macOS shows, a one-time notification arrives:
+   "macOS will ask for your keychain", telling to click "Always Allow" so macOS never asks again.
+   If the dialog comes, click "Always Allow".
+3. The warning was recorded (shown once ever):
+
+```bash
+defaults read io.github.chanoj.sleepsteward keychainWarningShown
+```
+
+   `1`. Trigger another lock (Sleep Now again): no second notification.
+   The disk variant of the dialog (Hibernate Now with the encrypted "Photos CS" plugged in)
+   touches the owner's disk: ask first.
+
+## 6. Sleep journal and hibernation on a desktop
+
+1. Sleep Now (⌃⌘S), then wake with a key (a first mouse click after a Bluetooth dark wake can
+   start a dark wake only: use a key).
+2. Hibernate Now (⇧⌃⌘S), confirm. In `hibernatemode 25` the power light goes off more than 20 s
+   after the sleep (the image is being written). Wake with a key.
+3. Settings > Diagnostics > Sleep journal > Show. Checks on a desktop: no lid-opened or
+   lid-closed lines ever; wake lines carry no lid detail and no "lid" reason; "Went to sleep" says
+   "Asked by Sleep Steward" after Sleep Now and Hibernate Now, "Apple menu" after Apple menu >
+   Sleep, "Inactivity" after the idle delay; `pmset -g log` says "Wake from Standby" for both
+   wakes on this Intel Mac (memory and disk alike), so the journal says neither "resumed from
+   memory" nor "resumed from disk"; no lid-restore wording anywhere.
+4. After the wake:
+
+```bash
+pmset -g | grep hibernatemode
+```
+
+```bash
+pmset -g sched
+```
+
+   `hibernatemode` back to the noted value (25), no Sleep Steward wake left.
+
+## 7. Clean uninstall
+
+1. Settings > App tab > "Uninstall Sleep Steward…", confirm. The app restores the sleep settings
+   through the service, removes its hooks from every agent file, unregisters the service and the
+   login item, clears its preferences, reveals itself in the Finder and quits.
+2. Move SleepSteward.app to the Trash.
+3. The assistant checks:
+
+```bash
+pmset -g
+```
+
+   `hibernatemode` as noted before the install (25), no `SleepDisabled`.
+
+```bash
+pmset -g sched
+```
+
+```bash
+launchctl print system/io.github.chanoj.sleepsteward.daemon
+```
+
+   "Could not find service": the service is gone.
+
+```bash
+ls /Library/LaunchDaemons/io.github.chanoj.sleepsteward.daemon.plist
+```
+
+   No such file.
+
+```bash
+defaults read io.github.chanoj.sleepsteward
+```
+
+   The domain does not exist.
+4. No Sleep Steward hook and no backup left in any agent file (no output expected):
+
+```bash
+grep -rl "SleepSteward.app/Contents/MacOS" ~/.claude ~/.codex ~/.gemini ~/.cursor ~/.vibe ~/.kiro 2>/dev/null
+```
+
+5. Reinstall the RC for the next run (back to section 1).
+
+## 8. Still to verify on a portable
+
+Everything lid or battery is covered on the MacBook by [manual-full.md](manual-full.md) (parts B
+and C) and the UI plan [full.md](full.md): the welcome's lid screen (3 steps), the lid sentence of
+"What keeps my Mac awake?", the sleep report's "on power adapter" and "battery ... %", the
+diagnostics fix proposing `hibernatemode 3`, lid-close sleep and delayed hibernation, screen
+dimming with the lid closed, the battery floor guard, and the lid lines and lid wake reasons in
+the journal.
