@@ -11,11 +11,15 @@ import Testing
     private final class Sandbox {
         let home: URL
         let defaults: UserDefaults
-        private let suite = "SleepStewardTests.\(UUID().uuidString)"
+        private let suite: String
 
         init() throws {
             home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
+            // A path as the suite: its file goes into the temporary folder, not into
+            // ~/Library/Preferences, where a named suite left one empty file per run (cfprefsd
+            // writes it after `removePersistentDomain`; 960 had piled up by 2026-12-08).
+            suite = home.appendingPathComponent("defaults").path
             defaults = try #require(UserDefaults(suiteName: suite))
         }
 
