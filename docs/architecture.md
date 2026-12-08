@@ -327,7 +327,9 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   `SleepReport.latest` reads the journal (newest sleep of 4 h or more, ended less than 1 h ago,
   once). On a desktop Mac (`Mac.hasLid` false: no internal battery) the report says
   neither the power adapter nor the battery: `SleepReport` takes the Mac's kind and leaves both
-  out. Try it with a 2-minute minimum, then delete the key:
+  out. Not while the screen is locked (macOS shows "Notification" without its text there and the
+  banner went unseen on the Mac mini): the unlock (`com.apple.screenIsUnlocked`) reports it, within
+  the hour after the wake. Try it with a 2-minute minimum, then delete the key:
 
   ```bash
   defaults write io.github.chanoj.sleepsteward sleepReportMinimumMinutes -int 2
@@ -391,14 +393,21 @@ hibernation (no battery wording, 5 minutes to 4 hours).
 
 ### Desktop Mac (Mac mini, Mac Studio, iMac, Mac Pro)
 
-- Texts name the Mac: `Mac.name` is the family from the IOKit `product-name` of
-  `IOPlatformExpertDevice` on Apple silicon ("Mac mini (2024)" -> "Mac mini"), or from the
-  `hw.model` prefix on Intel (`MacModel.familyName`, tested; fallback "Mac"). The About tagline
+- Texts name the Mac: `Mac.name` is the family from `product-name` of `IODeviceTree:/product` on
+  Apple silicon ("Mac mini (2024)" -> "Mac mini"), or from the `hw.model` prefix on Intel, whose
+  platform device gives the model identifier as `product-name` ("Macmini8,1", Mac mini 2018)
+  (`MacModel.familyName`, tested; fallback "Mac"). The diagnostics report writes it with the kind
+  ("Mac: Macmini8,1 (Mac mini, desktop)") and leaves `adapter=` out of a desktop's journal lines.
+- macOS sleeps a desktop when its screen turns off (System Settings > Lock Screen > "Turn display
+  off when inactive", `displaysleep`; Energy > "Prevent automatic sleeping when the display is
+  off" sets `sleep 0`). General says so and opens Lock Screen settings (both kinds of Mac; the
+  owner could not find the setting on the Mac mini). Sleep Steward does not write `sleep` or
+  `displaysleep`. The About tagline
   uses it on a desktop; the website and the App Store stay generic.
 - Hidden: the Rules and Safety tabs (their settings are about the lid, battery and heat with the
   lid closed), the lid picker, the battery section, "Immediately" among the hibernation delays,
   the journal's Battery column. "Lock the screen when your Mac sleeps" moves to General.
-- Menu header: "Sleeps after the idle time set in macOS" and "Hibernates after …".
+- Menu header: "Sleeps when its screen turns off" and "Hibernates after …".
 - Development runs: `--desktop` shows the desktop variant (name "Mac mini"); other previews show a
   laptop ("MacBook"). `--export-diagnostics` reads the real Mac.
 - Not done yet: ClamStop Lite on a desktop (after Apple approves Lite).

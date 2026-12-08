@@ -96,7 +96,7 @@ struct WelcomeView: View {
                 ChoiceCard(
                     symbol: "moon.zzz",
                     title: "Sleep as usual",
-                    detail: "Your \(Mac.name) sleeps after the idle time set in macOS, even while an agent works.",
+                    detail: "Your \(Mac.name) sleeps when its screen turns off, unless an app prevents it.",
                     isSelected: model.firstRunChoice == .sleep
                 ) { model.firstRunChoice = .sleep }
             }

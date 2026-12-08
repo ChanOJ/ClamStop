@@ -330,6 +330,8 @@ the shot without the suffix. The Mac is named "Mac mini" in the texts.
 - **F-DSK-4** MUST (`about-desktop`): tagline "Fine-tune how your Mac mini sleeps, hibernates, and
   stays awake while long tasks run."
 - **F-DSK-5** MUST (`journal-desktop`): no Battery column; a "Copy" button at the bottom.
+- **F-DSK-7** MUST (`general-desktop`, `general`): "Sleep when inactive" with "Open Lock Screen
+  Settings"; on a desktop its note quotes "Turn display off when inactive".
 - **F-DSK-6** MUST (`menu-desktop`): header line "Hibernates after 1 hour asleep", no lid or
   battery line.
 

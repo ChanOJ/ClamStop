@@ -36,8 +36,13 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   settings hidden, texts naming the Mac, Mac mini 2.0.0-rc.2 bugs fixed (welcome, menu header,
   journal Battery column and Copy button, sleep report times, keychain warning, Sparkle keys at
   uninstall). Left: run [docs/test-plans/manual-desktop-mac-mini.md](docs/test-plans/manual-desktop-mac-mini.md)
-  on `2.0.0-adhoc.3`; ClamStop Lite on a desktop (decide after Lite's approval: 4 variants,
+  on `2.0.0-adhoc.4` (adhoc.3 passed on 2026-12-08 except the Mac name, fixed); ClamStop Lite on a desktop (decide after Lite's approval: 4 variants,
   full or Lite on a laptop or a desktop).
+- Next (owner's request, 2026-12-08): simpler AI agent setup. Turning on "Stay awake while AI agents
+  work" (welcome or Stay Awake tab) installs the hooks and adds the known AI apps that are installed
+  (Mistral Vibe, Codex, Ollama, LM Studio, …) to the watched apps; turning it off removes the hooks.
+  The Install Hooks and Remove Hooks buttons go; "Add App…" no longer offers the agents and
+  harnesses handled by the toggle.
 - Menu bar icon that pulses whenever a process holds a sleep-preventing assertion
   (`PreventUserIdleSystemSleep`, `PreventSystemSleep`), `bluetoothd` and `powerd` excepted (for
   example a Time Machine backup blocking idle sleep); the menu header summary says so too. Name

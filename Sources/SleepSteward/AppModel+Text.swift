@@ -22,8 +22,9 @@ extension AppModel {
             if status.sleepDisabled && status.sleepDisabledBySleepSteward != true {
                 return String(localized: "Sleep is disabled on this Mac (pmset disablesleep)")
             }
-            // No lid: macOS's idle sleep, which agents, apps and sessions hold off.
-            if !Mac.hasLid { return String(localized: "Sleeps after the idle time set in macOS") }
+            // No lid: macOS sleeps a desktop when its screen turns off (Lock Screen settings), unless
+            // agents, apps or sessions hold it off.
+            if !Mac.hasLid { return String(localized: "Sleeps when its screen turns off") }
             switch status.lidPlan?.action {
             case .stayAwake: return String(localized: "Rule: stays awake when you close the lid")
             case .macOS: return String(localized: "macOS decides when you close the lid, for now")
@@ -243,7 +244,7 @@ extension AppModel {
 
     /// `summary` on a desktop Mac: no lid, no battery, no rules.
     private func desktopSummary(_ s: SleepStewardSettings) -> String {
-        var parts = [String(localized: "Your \(Mac.name) sleeps after the idle time set in macOS.")]
+        var parts = [String(localized: "Your \(Mac.name) sleeps when its screen turns off.")]
         switch s.hibernateDelayMinutes {
         case ...0: break
         case 60: parts.append(String(localized: "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)."))

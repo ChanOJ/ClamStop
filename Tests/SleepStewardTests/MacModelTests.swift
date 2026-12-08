@@ -19,6 +19,12 @@ import Testing
         #expect(MacModel.familyName(productName: nil, modelIdentifier: "MacPro7,1") == "Mac Pro")
     }
 
+    /// The Mac mini 2018 (Intel) gives its model identifier as `product-name`.
+    @Test func anIntelProductNameIsTheModelIdentifier() {
+        #expect(MacModel.familyName(productName: "Macmini8,1", modelIdentifier: "Macmini8,1") == "Mac mini")
+        #expect(MacModel.familyName(productName: "MacBookPro16,1", modelIdentifier: "MacBookPro16,1") == "MacBook Pro")
+    }
+
     @Test func unknownIsMac() {
         #expect(MacModel.familyName(productName: nil, modelIdentifier: "Mac17,8") == "Mac")
         #expect(MacModel.familyName(productName: "", modelIdentifier: "unknown") == "Mac")

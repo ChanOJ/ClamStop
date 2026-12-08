@@ -219,6 +219,10 @@ final class AppModel: ObservableObject {
                 self?.mountDisksAgain()
             }
         }
+        DistributedNotificationCenter.default().addObserver(forName: Notification.Name("com.apple.screenIsUnlocked"),
+                                                            object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.checkSleepReport() }
+        }
         timer = Timer.scheduledTimer(withTimeInterval: ServiceWait.eagerInterval, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
         }

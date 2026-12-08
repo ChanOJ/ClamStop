@@ -267,6 +267,16 @@ struct GeneralTab: View {
                               note: "Whatever puts it to sleep, Sleep Steward or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first.",
                               isOn: warnsAboutKeychain($lockBeforeSleep))
                 }
+                if Edition.current == .full {
+                    // macOS sleeps the Mac when its screen turns off; the delay is in Lock Screen
+                    // settings, which the person did not find on the Mac mini (2026-12-08).
+                    OptionRow(title: "Sleep when inactive",
+                              note: Mac.hasLid
+                                  ? "With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings."
+                                  : "Your \(Mac.name) sleeps when its screen turns off, as set in Lock Screen settings: “Turn display off when inactive”.") {
+                        Button("Open Lock Screen Settings") { model.openLockScreenSettings() }
+                    }
+                }
             }
 
             if Mac.hasLid { BatterySection(model: model) }

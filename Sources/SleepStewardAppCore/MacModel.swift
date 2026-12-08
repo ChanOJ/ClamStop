@@ -11,12 +11,14 @@ public enum MacModel {
 
     /// - Parameters:
     ///   - productName: `product-name` of the platform device ("MacBook Pro (16-inch, M5 Pro)"),
-    ///     present on Apple silicon only, where `hw.model` is generic ("Mac17,8").
+    ///     on Apple silicon, where `hw.model` is generic ("Mac17,8"); Intel Macs put their model
+    ///     identifier there ("Macmini8,1", seen on the Mac mini 2018).
     ///   - modelIdentifier: `hw.model`.
     public static func familyName(productName: String?, modelIdentifier: String) -> String {
         if let productName {
             let family = productName.prefix { $0 != "(" }.trimmingCharacters(in: .whitespaces)
-            if family.hasPrefix("Mac") || family.hasPrefix("iMac") { return family }
+            // Intel Macs give their model identifier there too ("Macmini8,1"): not a name.
+            if (family.hasPrefix("Mac") || family.hasPrefix("iMac")) && !family.contains(",") { return family }
         }
         for (prefix, name) in intelFamilies where modelIdentifier.hasPrefix(prefix) {
             // "MacBook" must not take "MacBookPro": the list is checked longest first.

@@ -88,7 +88,8 @@ The welcome opens at the first launch of the fresh install.
    awake while AI agents work?" (choices: stay awake while they work, or sleep as usual), screen
    2 is the approval ("Allow Sleep Steward in System Settings", or "already allowed"), screen 3
    the hibernation ("When your Mac mini has been asleep for a while, should it turn itself
-   off?"). When the service already runs, the approval screen is skipped ("Step 1 of 2", then
+   off?"). Screen 1's "Sleep as usual" says "sleeps when its screen turns off, unless an app
+   prevents it". When the service already runs, the approval screen is skipped ("Step 1 of 2", then
    "Step 2 of 2").
 2. Checks: no screen mentions the lid, a bag, clamshell mode or a battery; "Back" works on
    every screen after the first and keeps the choice made; the hibernation note says "from 5 minutes to
@@ -106,7 +107,7 @@ defaults write io.github.chanoj.sleepsteward sleepReportMinimumMinutes -int 2
 ```
 
    Open Sleep Steward again, Sleep Now (⌃⌘S), wait 2-3 minutes, wake with a key. The "While your
-   Mac slept" notification gives the times ("23:12–07:31") and how long the Mac slept (and
+   Mac slept" notification (after unlocking, when the screen was locked) gives the times ("23:12–07:31") and how long the Mac slept (and
    "hibernated" when it did) but neither "on power adapter" nor "battery ... %". Then remove the
    test key:
 
@@ -130,16 +131,21 @@ defaults delete io.github.chanoj.sleepsteward sleepReportMinimumMinutes
 5. Walk every settings tab and the menu bar menu. Expected on a desktop: five tabs (no Rules, no
    Safety); General has no lid picker and no battery section, "Immediately" is not among the
    hibernation delays, and "Lock the screen when your Mac sleeps" is in General; the menu header
-   says "Sleeps after the idle time set in macOS" and "Hibernates after …", no lid or battery
-   line; About's tagline names the Mac mini. Record every lid or battery mention left (ⓘ popovers
-   included).
+   says "Sleeps when its screen turns off" (with no agent working: an agent's hook replaces that
+   line) and "Hibernates after …", no lid or battery line; About's tagline and every text name the
+   "Mac mini", never "Macmini8,1". General's "Sleep when inactive" > "Open Lock Screen Settings"
+   opens System Settings > Lock Screen. Record every lid or battery mention left (ⓘ popovers
+   included). The assistant cannot check these windows itself: `--preview-settings --desktop`
+   shows the desktop layout but runs on its own Mac; Accessibility access for `osascript` is not
+   granted on the Mac mini.
 6. Badge contrast: open Settings > Diagnostics in the light appearance, then in the dark one
    (System Settings > Appearance): the tab badge and every row symbol stay readable in both
    (WCAG AA since #171). By eye.
 
 ## 4. Apple menu > Sleep greyed while Sleep Steward holds disablesleep
 
-1. Menu bar icon > Stay Awake > For 15 minutes. The assistant checks:
+1. Quit every AI agent session first: a working agent's hook holds `SleepDisabled 1` and masks
+   this check. Menu bar icon > Stay Awake > For 15 minutes. The assistant checks:
 
 ```bash
 pmset -g | grep SleepDisabled

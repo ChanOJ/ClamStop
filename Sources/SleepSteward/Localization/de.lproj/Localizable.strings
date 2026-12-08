@@ -632,7 +632,6 @@
 "Quick wake-ups during the day, no power used overnight." = "Tagsüber schnell wieder da, nachts kein Stromverbrauch.";
 "Should your %@ stay awake while AI agents work?" = "Soll dein %@ wach bleiben, während KI-Agenten arbeiten?";
 "Sleep as usual" = "Ruhezustand wie gewohnt";
-"Sleeps after the idle time set in macOS" = "Ruhezustand nach der in macOS eingestellten Inaktivitätszeit";
 "To do this, it saves its memory to disk and turns itself off (this is called hibernation): it then uses no power, and your work survives a power cut. Waking up then takes a few seconds longer." = "Dazu sichert er seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (das nennt man Tiefschlaf): Er verbraucht dann keinen Strom, und deine Arbeit übersteht einen Stromausfall. Das Aufwachen dauert dann einige Sekunden länger.";
 "To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Um deinen %@ in den Ruhezustand und den Tiefschlaf zu versetzen, nutzt Sleep Steward einen kleinen Hintergrunddienst. macOS fragt dich einmal, ob du ihn erlaubst.";
 "Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Bis du Sleep Steward wieder öffnest, richtet sich der Ruhezustand deines %@ nach macOS: kein Tiefschlaf, kein Wachbleiben für KI-Agenten oder Apps.";
@@ -640,6 +639,13 @@
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "Während ein KI-Agent arbeitet, bleibt dein %@ wach, bis die Aufgabe erledigt ist, und wechselt dann wie gewohnt in den Ruhezustand.";
 "You can choose another delay in Settings, from 5 minutes to 4 hours." = "In den Einstellungen kannst du eine andere Zeit wählen, von 5 Minuten bis 4 Stunden.";
 "Your %@ only sleeps. It wakes up at once, but keeps drawing a little power." = "Dein %@ ist nur im Ruhezustand. Er wacht sofort auf, verbraucht aber weiterhin etwas Strom.";
-"Your %@ sleeps after the idle time set in macOS, even while an agent works." = "Dein %@ wechselt nach der in macOS eingestellten Inaktivitätszeit in den Ruhezustand, auch während ein Agent arbeitet.";
-"Your %@ sleeps after the idle time set in macOS." = "Dein %@ wechselt nach der in macOS eingestellten Inaktivitätszeit in den Ruhezustand.";
 "While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Solange eine davon beschäftigt ist, bleibt dein Mac wach. Etwa %lld Sekunden, nachdem alle fertig sind, wechselt er wie gewohnt in den Ruhezustand, falls eine noch einmal loslegt.";
+
+/* Desktop Mac fixes (2.0.0-adhoc.4) */
+"Sleep when inactive" = "Ruhezustand bei Inaktivität";
+"Open Lock Screen Settings" = "Sperrbildschirm-Einstellungen öffnen";
+"With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings." = "Bei geöffnetem Deckel wechselt dein Mac in den Ruhezustand, wenn sein Display ausgeht, wie in den Einstellungen „Sperrbildschirm“ festgelegt.";
+"Your %@ sleeps when its screen turns off, as set in Lock Screen settings: “Turn display off when inactive”." = "Dein %@ wechselt in den Ruhezustand, wenn sein Display ausgeht, wie in den Einstellungen „Sperrbildschirm“ festgelegt: „Display bei Inaktivität deaktivieren“.";
+"Sleeps when its screen turns off" = "Ruhezustand, wenn das Display ausgeht";
+"Your %@ sleeps when its screen turns off." = "Dein %@ wechselt in den Ruhezustand, wenn sein Display ausgeht.";
+"Your %@ sleeps when its screen turns off, unless an app prevents it." = "Dein %@ wechselt in den Ruhezustand, wenn sein Display ausgeht, außer eine App verhindert es.";
