@@ -425,6 +425,14 @@ hibernation (no battery wording, 5 minutes to 4 hours).
   since 2026-11-30), so macOS tints them for every menu bar. The clam is drawn in code
   (`ClamGlyph`, isometric line art). Crossed-out variants mean a service problem only; "Do what
   macOS does" keeps the plain icon (user's choice, 2026-11-29).
+- Badge (`AwakeReason`), first that applies: Stay Awake session (cup), AI agents (sparkles), a
+  watched app (hourglass) while Sleep Steward holds sleep off, then any other app or service that
+  keeps the Mac itself awake (raised hand, 2026-12-08; screen-only assertions, powerd and
+  bluetoothd left out: `AwakeList.blockers`). The app reads the assertions at most every 5 s on
+  its status refresh. The menu header then says "Sleep prevented for …" (since the oldest
+  assertion) and "Kept awake by …", whatever Sleep Steward does; on a desktop Mac that line
+  replaces "Sleeps when its screen turns off". With the lid, the lid line stays: the lid still
+  puts the Mac to sleep.
 - No screenshots of System Settings in the app: `ApprovalIllustration` draws the row to turn on,
   in the current appearance and language.
 - Windows are sized with `NSHostingController.sizeThatFits` (`FittedWindow`).

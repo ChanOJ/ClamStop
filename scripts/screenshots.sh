@@ -105,11 +105,12 @@ shot() {
             cp "$WORK/shot.png" "$target"
             return
             ;;
-        menu | menu-session)
+        menu | menu-session | menu-blockers)
             # The menu bar menu as text (an open menu cannot be captured without Screen Recording):
             # <name>-<appearance>.txt next to the images.
             flags="--preview-settings"
-            [ "$name" = menu ] || flags="$flags --preview-session"
+            [ "$name" = menu-session ] && flags="$flags --preview-session"
+            [ "$name" = menu-blockers ] && flags="$flags --preview-blockers"
             rm -f "$WORK/menu.txt"
             # shellcheck disable=SC2086 # the flags are separate words
             run_app "$language" $flags $desktop --appearance "$appearance" --dump-menu "$WORK/menu.txt"

@@ -1,4 +1,5 @@
 import Foundation
+import SleepStewardAppCore
 import SleepStewardShared
 
 extension AppModel {
@@ -31,6 +32,19 @@ extension AppModel {
                 WatchedAppActivity(id: $0.id, name: $0.name, state: $1)
             })
         status.session = session
+        // `--preview-blockers`: no agent or watched app, but other apps keep the Mac awake.
+        if CommandLine.arguments.contains("--preview-blockers") {
+            status.agents = []
+            status.apps = []
+            status.sleepDisabled = false
+            status.sleepDisabledBySleepSteward = false
+            sleepBlockers = [
+                AwakeList.Holder(name: "Time Machine backup", appBundlePath: nil, keepsMac: true, keepsScreen: false,
+                                 since: Date() - 840, details: []),
+                AwakeList.Holder(name: "caffeinate", appBundlePath: nil, keepsMac: true, keepsScreen: false,
+                                 since: Date() - 300, details: []),
+            ]
+        }
         #if APPSTORE
         var shown = status
         shown.settings = settings.limitedToStoreEdition

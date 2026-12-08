@@ -98,12 +98,12 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private static func fill(_ menu: NSMenu, model: AppModel, openSettings: @escaping () -> Void,
                              openUntil: @escaping () -> Void) {
         menu.removeAllItems()
-        // Header: while Sleep Steward holds sleep off, "Sleep prevented for 12 min", then the session,
-        // the agents or apps and the lid line (left out when they override it); otherwise the
-        // lid line and hibernation.
+        // Header: while the Mac is kept awake (by Sleep Steward or another app), "Sleep prevented
+        // for 12 min", then the session, the agents or apps, the other apps and the lid line (left
+        // out when they override it); otherwise the lid line and hibernation.
         let header: MenuHeaderView
         if let title = model.sleepPreventedTitle {
-            header = MenuHeaderView(title: title, lines: [model.sessionLine, model.awakeLine,
+            header = MenuHeaderView(title: title, lines: [model.sessionLine, model.awakeLine, model.blockersLine,
                                                           model.lidLineOverridden ? nil : model.statusLine,
                                                           model.sleepMenuLine, model.menuDetail].compactMap { $0 })
         } else {

@@ -315,6 +315,7 @@
 "Staying awake while %@ finishes" = "%@の完了までスリープ防止中";
 "Staying awake while %@ work" = "%@の作業中はスリープしません";
 "Staying awake while %@ works" = "%@の作業中はスリープしません";
+"Kept awake by %@" = "%@がスリープを妨げています";
 "Staying awake with the lid closed" = "ふたを閉じた状態でスリープ防止中";
 "Stopped staying awake" = "スリープ防止を終了";
 "Stops using the battery after %lld hours asleep" = "スリープから%lld時間後にバッテリー消費を停止";

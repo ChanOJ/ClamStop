@@ -131,7 +131,7 @@ struct AwakeView: View {
 
     /// The readable names `AwakeList` gives macOS services, translated (the diagnostics keep
     /// the English ones).
-    private static func serviceName(_ name: String) -> String {
+    static func serviceName(_ name: String) -> String {
         switch name {
         case "Time Machine backup": String(localized: "Time Machine backup")
         case "Handoff and sharing": String(localized: "Handoff and sharing")

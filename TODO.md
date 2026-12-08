@@ -43,10 +43,9 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   (Mistral Vibe, Codex, Ollama, LM Studio, …) to the watched apps; turning it off removes the hooks.
   The Install Hooks and Remove Hooks buttons go; "Add App…" no longer offers the agents and
   harnesses handled by the toggle.
-- Menu bar icon that pulses whenever a process holds a sleep-preventing assertion
-  (`PreventUserIdleSystemSleep`, `PreventSystemSleep`), `bluetoothd` and `powerd` excepted (for
-  example a Time Machine backup blocking idle sleep); the menu header summary says so too. Name
-  the app, never the assertion's title.
+- Raised hand badge when another app keeps the Mac awake (done 2026-12-08): check on the MacBook
+  that Handoff (`sharingd`), Contacts sync and the Claude app's Electron assertion do not show it
+  too often; add them to `AwakeList.notBlocking` if they do.
 - Stay Awake tab with one button that sets up every installed AI agent and engine (hooks and
   watched apps) at once.
 - Sleep journal:

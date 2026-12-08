@@ -173,6 +173,9 @@ plugged in" chosen, and some audio playing (Music).
   **Due at the next release candidate.** Never run on a real installation.
 - **Accounts** (XPC callers changed): a second account (fast user switching) reads the status but
   cannot change settings.
+- **Another app keeps the Mac awake** (badge or header changed): the assistant runs
+  `caffeinate -i -t 60`; within 5 s the icon shows the raised hand (pulsing if the animation is
+  on) and the menu header says "Kept awake by caffeinate"; both go within 5 s after it ends.
 - **Menu bar icon hidden** (changed): turn "Show in the menu bar" off, open the app again from
   Applications: the settings open.
 - **Open at login and language** (changed): restart the Mac; change the language in the App tab,

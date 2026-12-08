@@ -94,8 +94,13 @@ final class AppModel: ObservableObject {
     }
     /// Asked once per launch; also set by the uninstall.
     private var turningOnWithoutLid = false
-    /// Since when Sleep Steward holds sleep off (menu header), nil while it does not.
+    /// Since when the Mac is kept awake (menu header), nil while it is not.
     @Published var awakeSince: Date?
+    /// Apps and services outside Sleep Steward that keep the Mac awake (menu bar icon, menu header).
+    @Published var sleepBlockers: [AwakeList.Holder] = [] {
+        didSet { if sleepBlockers != oldValue { updateAwakeSince() } }
+    }
+    private var sleepBlockersReadAt = Date.distantPast
     @Published var launchAtLogin = false
     /// The "Hibernate now?" alert is on screen.
     var hibernateConfirmationShown = false
@@ -288,10 +293,18 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// Read the other apps' power assertions, at most every 5 s (a few milliseconds each).
+    private func refreshSleepBlockers() {
+        guard Date().timeIntervalSince(sleepBlockersReadAt) >= 5 else { return }
+        sleepBlockersReadAt = Date()
+        sleepBlockers = AssertionReader.awakeList(status: nil, sleepDisabled: nil).blockers
+    }
+
     func refresh() {
         guard !Self.previewApproval, !Self.previewSettings else { return }
         lastRefresh = Date()
         refreshAgentHooks()
+        refreshSleepBlockers()
         launchAtLogin = SMAppService.mainApp.status == .enabled
         // Turned on in System Settings while the app kept running (macOS does not always quit
         // it): nothing registers the daemon again, so retry while waiting (seen 2026-11-26).

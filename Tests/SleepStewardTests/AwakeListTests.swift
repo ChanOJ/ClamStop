@@ -14,6 +14,8 @@ private let processes: [Int32: ProcessIdentity] = [
     6: ProcessIdentity(name: "SleepStewardDaemon", path: "/Applications/SleepSteward.app/Contents/MacOS/SleepStewardDaemon"),
     7: ProcessIdentity(name: "Safari", path: "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/MacOS/Safari"),
     8: ProcessIdentity(name: "unknown", path: nil),
+    9: ProcessIdentity(name: "powerd", path: "/System/Library/CoreServices/powerd.bundle/powerd"),
+    10: ProcessIdentity(name: "bluetoothd", path: "/usr/sbin/bluetoothd"),
 ]
 
 private func assertion(_ pid: Int32, _ type: String = "PreventUserIdleSystemSleep", _ name: String = "",
@@ -57,6 +59,16 @@ private func status(session: StayAwakeSession? = nil, sleepDisabled: Bool = fals
     @Test func commandsAndAppleAppsCountAsApps() {
         let result = list([assertion(5, after: 1), assertion(7, after: 2)])
         #expect(result.apps.map(\.name) == ["caffeinate", "Safari"])
+    }
+
+    @Test func blockersKeepTheMacAwakeOldestFirst() {
+        // The screen only (a video) is not a blocker; powerd and bluetoothd hold sleep off all
+        // the time and are left out, but still listed in the window.
+        let result = list([assertion(7, "PreventUserIdleDisplaySleep"), assertion(5, after: 20),
+                           assertion(3, after: 10), assertion(9), assertion(10), assertion(6)])
+        #expect(result.blockers.map(\.name) == ["Time Machine backup", "caffeinate"])
+        #expect(result.system.map(\.name).contains("Power management"))
+        #expect(list([assertion(1, "NoIdleSleepAssertion")]).blockers.map(\.name) == ["Claude"])
     }
 
     @Test func otherAssertionsAndOurOwnAreLeftOut() {

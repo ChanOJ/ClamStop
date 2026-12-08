@@ -55,6 +55,7 @@ extension AppModel {
         if !workingApps.isEmpty, holding {
             return .awake(.app)
         }
+        if !sleepBlockers.isEmpty { return .awake(.others) }
         return .active
     }
 
@@ -64,6 +65,7 @@ extension AppModel {
         // A desktop Mac: the idle sleep line no longer applies while anything holds it off.
         if !Mac.hasLid {
             return status?.idleSleepPrevented == true || status?.sleepDisabledBySleepSteward == true
+                || !sleepBlockers.isEmpty
         }
         return statusIsOK && status?.lidPlan?.action != .stayAwake
             && (status?.sleepDisabledBySleepSteward == true || status?.keepingAwake == true)
@@ -83,9 +85,10 @@ extension AppModel {
         awakeSince = awakeStart
     }
 
-    /// The session's or the first agent's start when known, else now.
+    /// The session's, the first agent's or the oldest other app's start when known, else now.
     private var awakeStart: Date {
-        let known = [status?.session?.started] + (status?.agents ?? []).map { Optional($0.since) }
+        var known = [status?.session?.started] + (status?.agents ?? []).map { Optional($0.since) }
+        if case .awake(.others) = iconState { known += sleepBlockers.map { Optional($0.since) } }
         return known.compactMap { $0 }.min() ?? Date()
     }
 
@@ -132,6 +135,14 @@ extension AppModel {
         case (true, false): return String(localized: "Staying awake while \(list) work")
         case (true, true): return String(localized: "Staying awake while \(list) finish")
         }
+    }
+
+    /// Grey menu line naming the other apps that hold sleep off: "Kept awake by Time Machine
+    /// backup and Safari". Shown whatever Sleep Steward does, so the header names every reason.
+    var blockersLine: String? {
+        guard !sleepBlockers.isEmpty else { return nil }
+        let list = sleepBlockers.map { AwakeView.serviceName($0.name) }.formatted(.list(type: .and))
+        return String(localized: "Kept awake by \(list)")
     }
 
     /// Short time left next to the icon: "25m", "1h 20m" (nil without an end time).
