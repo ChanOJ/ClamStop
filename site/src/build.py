@@ -21,7 +21,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 SITE = SRC.parent
 ICNS = SITE.parent / "Resources" / "AppIcon.icns"
-APP_SOURCES = SITE.parent / "Sources" / "ClamStop"
+APP_SOURCES = SITE.parent / "Sources" / "SleepSteward"
 # The tagline of the app's About tab: one for Sleep Steward, one for ClamStop Lite.
 ABOUT_VIEW = APP_SOURCES / "WelcomeView.swift"
 ABOUT_TAGLINES = re.compile(
