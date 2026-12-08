@@ -605,9 +605,21 @@ final class AppModel: ObservableObject {
                 UserDefaults.standard.removePersistentDomain(forName: domain)
                 UserDefaults.standard.synchronize()
             }
+            removeLibraryLeftovers()
             // The restore command is in the app: once on the clipboard, the app stays in place.
             await moveToTrash(revealOnly: !restored)
             NSApp.terminate(nil)
+        }
+    }
+
+    /// What macOS and Sparkle keep under the app's bundle id in ~/Library (update checks, release
+    /// notes, window state); the preferences are removed above.
+    private func removeLibraryLeftovers() {
+        guard let id = Bundle.main.bundleIdentifier else { return }
+        let library = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library")
+        for path in ["Caches/\(id)", "HTTPStorages/\(id)", "HTTPStorages/\(id).binarycookies", "WebKit/\(id)",
+                     "Saved Application State/\(id).savedState"] {
+            try? FileManager.default.removeItem(at: library.appendingPathComponent(path))
         }
     }
 

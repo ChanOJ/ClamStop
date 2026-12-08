@@ -78,7 +78,9 @@ Undo only what Sleep Steward changed: the saved `hibernatemode`
 `AgentHookTarget.all` (done by the app). Do not write `standbydelay*` (no effect on Apple silicon);
 on Intel Macs restore `standbydelayhigh 86400`, `standbydelaylow 10800`.
 
-Last, the installed copy (Applications folder, full edition) moves itself to the Trash with
+The app also deletes what macOS and Sparkle keep under its bundle id in `~/Library` (`Caches`,
+`HTTPStorages`, `WebKit`, `Saved Application State`). Last, the installed copy (Applications
+folder, full edition) moves itself to the Trash with
 `NSWorkspace.recycle` (macOS may ask for Touch ID or the password); a copy elsewhere, a failed
 move, or Uninstall Anyway (its `--restore-defaults` command runs from inside the app) shows the
 app in the Finder instead.
