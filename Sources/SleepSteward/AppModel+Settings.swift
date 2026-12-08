@@ -186,12 +186,29 @@ extension AppModel {
     /// While "Stay awake while AI agents work" is on, an agent installed later gets its hook too:
     /// the switch stands for the hooks (owner's design, 2026-12-08).
     private func installMissingAgentHooks(_ states: [AgentKind: AgentHookSettings.State]) {
+        addMissingAIApps()
         guard let status, status.settings.keepAwakeForAgents, !uninstalling, !Self.previewSettings,
               !installingMissingHooks, mayChangeAgentHooksAlone, states.values.contains(.notInstalled) else { return }
         // Once per check: a file that cannot be written is not retried in a loop.
         installingMissingHooks = true
         defer { installingMissingHooks = false }
         setAgentHooks(installed: true)
+    }
+
+    /// Likewise for the AI apps without a hook: one installed later, or found on a Mac where the
+    /// switch was on before 2.0 (only turning it on added them), is watched too.
+    private func addMissingAIApps() {
+        guard let status, status.settings.keepAwakeForAgents, !uninstalling, !Self.previewSettings,
+              mayChangeAgentHooksAlone else { return }
+        let missing = KnownApps.installed().filter(KnownApps.isAI).filter { app in
+            !status.settings.watchedApps.contains { $0.watchesTheSame(as: app) }
+        }
+        guard !missing.isEmpty else { return }
+        changeSettings { settings in
+            for app in missing where !settings.watchedApps.contains(where: { $0.watchesTheSame(as: app) }) {
+                settings.watchedApps.append(app)
+            }
+        }
     }
 
     /// "Stay awake while AI agents work": also installs or removes every agent's hook, and watches
