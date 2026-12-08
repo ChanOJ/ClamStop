@@ -11,6 +11,10 @@ public struct DiagnosticsReport: Sendable {
     public var appVersion: String
     public var macOSVersion: String
     public var model: String
+    /// Family name ("Mac mini") and kind of this Mac: a desktop has no lid and no battery, so its
+    /// journal lines leave out the power adapter, always plugged in.
+    public var macName: String?
+    public var portable = true
     public var thermalLevel: ThermalLevel?
     /// What holds sleep off (spec H2): names, kinds and durations, never the assertions' names.
     public var awake: AwakeList?
@@ -49,10 +53,10 @@ public struct DiagnosticsReport: Sendable {
                     "Date: \(Self.format(date))",
                     "\(appName): \(appVersion)",
                     "macOS: \(macOSVersion)",
-                    "Mac: \(model)"]
+                    "Mac: \(model)" + (macName.map { " (\($0), \(portable ? "portable" : "desktop"))" } ?? "")]
         let status = facts.status
         if let thermalLevel { head.append("Thermal level: \(thermalLevel.rawValue)") }
-        if let adapter = status?.onPowerAdapter {
+        if portable, let adapter = status?.onPowerAdapter {
             let battery = status?.batteryPercent.map { ", battery \($0) %" } ?? ""
             head.append("Power: \(adapter ? "adapter" : "battery")\(battery)")
         }
@@ -90,7 +94,7 @@ public struct DiagnosticsReport: Sendable {
 
         head += ["", "## Sleep journal (last \(Self.eventLimit) events)"]
         if let events {
-            head += events.suffix(Self.eventLimit).map(Self.line)
+            head += events.suffix(Self.eventLimit).map { Self.line($0, portable: portable) }
             if events.isEmpty { head.append("empty") }
         } else {
             head.append("not available")
@@ -159,7 +163,7 @@ public struct DiagnosticsReport: Sendable {
         return lines.isEmpty ? ["nothing"] : lines
     }
 
-    private static func line(_ event: SleepEvent) -> String {
+    private static func line(_ event: SleepEvent, portable: Bool) -> String {
         var parts = [format(event.date), event.kind.rawValue]
         switch event.severity {
         case .warning: parts.append("severity=1")
@@ -167,7 +171,7 @@ public struct DiagnosticsReport: Sendable {
         case .info: break
         }
         if let battery = event.batteryPercent { parts.append("battery=\(battery)") }
-        if let adapter = event.onPowerAdapter { parts.append("adapter=\(adapter)") }
+        if portable, let adapter = event.onPowerAdapter { parts.append("adapter=\(adapter)") }
         if let detail = event.detail { parts.append("detail=\"\(detail)\"") }
         if let wake = event.wakeReason { parts.append("wake=\(wake)") }
         if let thermal = event.thermal { parts.append("thermal=\(thermal)") }

@@ -149,6 +149,19 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         #expect(text.contains("diskRemoved severity=2 names=\"Backup\""))
     }
 
+    /// A desktop: the Mac's name and kind in the head, no power adapter on journal lines.
+    @Test func desktopMac() {
+        var event = SleepEvent(date: Date(timeIntervalSince1970: 0), kind: .sleep)
+        event.onPowerAdapter = true
+        var desktop = report(events: [event])
+        desktop.macName = "Mac mini"
+        desktop.portable = false
+        let text = desktop.text(home: "/Users/someone")
+        #expect(text.contains("Mac: Mac17,1 (Mac mini, desktop)"))
+        #expect(!text.contains("adapter=true"))
+        #expect(report(events: [event]).text(home: "/Users/someone").contains("sleep adapter=true"))
+    }
+
     @Test func unavailableParts() {
         let text = report(events: nil, log: .failure(.init("not an administrator")),
                           facts: facts(service: .notResponding, status: nil, system: nil))

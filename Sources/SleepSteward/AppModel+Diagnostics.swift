@@ -163,6 +163,13 @@ extension AppModel {
         }
     }
 
+    /// Where macOS sets when the screen turns off, after which the Mac sleeps.
+    func openLockScreenSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
     private var appVersionAndBuild: String {
         let info = Bundle.main.infoDictionary
         let version = info?["CFBundleShortVersionString"] as? String ?? SleepStewardVersion.current
@@ -195,6 +202,8 @@ extension AppModel {
                                  facts: healthFacts, events: events, log: log,
                                  thermalLevel: .current)
         report.awake = awakeList
+        report.macName = Mac.name
+        report.portable = Mac.hasLid
         report.appName = Edition.current.appName
         return report
     }

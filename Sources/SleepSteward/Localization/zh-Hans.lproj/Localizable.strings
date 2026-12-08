@@ -625,7 +625,6 @@
 "Quick wake-ups during the day, no power used overnight." = "白天唤醒迅速，夜间不耗电。";
 "Should your %@ stay awake while AI agents work?" = "AI 代理工作时，你的 %@ 是否应保持唤醒？";
 "Sleep as usual" = "照常睡眠";
-"Sleeps after the idle time set in macOS" = "在 macOS 设定的闲置时间后睡眠";
 "To do this, it saves its memory to disk and turns itself off (this is called hibernation): it then uses no power, and your work survives a power cut. Waking up then takes a few seconds longer." = "为此，它会将内存存储到磁盘并关机（即休眠）：此时不耗电，即使断电也不会丢失你的工作。唤醒时会多花几秒钟。";
 "To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "为了让你的 %@ 睡眠并休眠，Sleep Steward 使用一个小型后台服务。macOS 只会请你允许一次。";
 "Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "在你重新打开 Sleep Steward 之前，你的 %@ 按 macOS 默认方式睡眠：不休眠，也不会为 AI 代理或 App 保持唤醒。";
@@ -633,6 +632,13 @@
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "AI 代理工作时，你的 %@ 会保持唤醒直到任务结束，然后照常睡眠。";
 "You can choose another delay in Settings, from 5 minutes to 4 hours." = "你可以在设置中选择其他延迟时间，从 5 分钟到 4 小时。";
 "Your %@ only sleeps. It wakes up at once, but keeps drawing a little power." = "你的 %@ 仅睡眠。唤醒很快，但仍会消耗少量电量。";
-"Your %@ sleeps after the idle time set in macOS, even while an agent works." = "你的 %@ 会在 macOS 设定的闲置时间后睡眠，即使代理正在工作。";
-"Your %@ sleeps after the idle time set in macOS." = "你的 %@ 会在 macOS 设定的闲置时间后睡眠。";
 "While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "只要其中一个仍在忙碌，你的 Mac 就保持唤醒。全部完成约 %lld 秒后照常睡眠，以防有任务再次开始。";
+
+/* Desktop Mac fixes (2.0.0-adhoc.4) */
+"Sleep when inactive" = "不活跃时睡眠";
+"Open Lock Screen Settings" = "打开“锁屏”设置";
+"With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings." = "开盖时，你的 Mac 会在显示器关闭时睡眠，时间在“锁屏”设置中设定。";
+"Your %@ sleeps when its screen turns off, as set in Lock Screen settings: “Turn display off when inactive”." = "你的 %@ 会在显示器关闭时睡眠，时间在“锁屏”设置的“不活跃时关闭显示器”中设定。";
+"Sleeps when its screen turns off" = "显示器关闭时睡眠";
+"Your %@ sleeps when its screen turns off." = "你的 %@ 会在显示器关闭时睡眠。";
+"Your %@ sleeps when its screen turns off, unless an app prevents it." = "你的 %@ 会在显示器关闭时睡眠，除非有 App 阻止。";

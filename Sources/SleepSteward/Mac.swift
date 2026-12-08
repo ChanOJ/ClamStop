@@ -21,12 +21,16 @@ enum Mac {
         return MacModel.familyName(productName: productName, modelIdentifier: SystemProbe.hardwareModel)
     }()
 
-    /// `product-name` of the platform device (Apple silicon only).
+    /// `product-name` of the device tree's `product` node ("MacBook Pro (16-inch, M5 Pro)"), on Apple
+    /// silicon only; the platform device has none there, and Intel Macs give their model
+    /// identifier as theirs (handled by `MacModel`).
     private static var productName: String? {
-        let service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPlatformExpertDevice"))
-        guard service != IO_OBJECT_NULL else { return nil }
-        defer { IOObjectRelease(service) }
-        guard let data = IORegistryEntryCreateCFProperty(service, "product-name" as CFString, kCFAllocatorDefault, 0)?
+        let product = IORegistryEntryFromPath(kIOMainPortDefault, "IODeviceTree:/product")
+        let entry = product != IO_OBJECT_NULL
+            ? product : IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPlatformExpertDevice"))
+        guard entry != IO_OBJECT_NULL else { return nil }
+        defer { IOObjectRelease(entry) }
+        guard let data = IORegistryEntryCreateCFProperty(entry, "product-name" as CFString, kCFAllocatorDefault, 0)?
             .takeRetainedValue() as? Data else { return nil }
         return String(decoding: data.prefix { $0 != 0 }, as: UTF8.self)
     }

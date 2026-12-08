@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import SleepStewardAppCore
 import SleepStewardShared
@@ -7,16 +8,23 @@ private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "re
 
 /// "Sleep report" (spec B5): a notification after a long sleep, when the user asked for it.
 extension AppModel {
-    /// The Mac woke or its lid opened. The service needs a moment to record the end of the sleep,
-    /// so look twice. A sleep is reported once, whichever of the two events sees it first.
+    /// The Mac woke, its lid opened or the session was unlocked. The service needs a moment to
+    /// record the end of the sleep, so look twice. A sleep is reported once, whichever event sees it
+    /// first. Not while the screen is locked: macOS hides the text there ("Notification") and the
+    /// banner is gone before the person sees it (Mac mini, 2026-12-08); the unlock reports it.
     func checkSleepReport() {
         guard UserDefaults.standard.bool(forKey: DefaultsKey.sleepReport) else { return }
         Task {
             for delay in [5, 30] {
                 try? await Task.sleep(for: .seconds(delay))
+                if Self.screenIsLocked { return }
                 if await reportSleep() { return }
             }
         }
+    }
+
+    private static var screenIsLocked: Bool {
+        (CGSessionCopyCurrentDictionary() as? [String: Any])?["CGSSessionScreenIsLocked"] as? Bool ?? false
     }
 
     private func reportSleep() async -> Bool {

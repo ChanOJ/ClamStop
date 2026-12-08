@@ -80,6 +80,16 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
 - `notifyutil -g com.apple.iokit.hid.displayStatus` read 0 with the screen on: not used for the
   screens.
 
+### Idle sleep on a desktop Mac (2026-12-08)
+
+System Settings has no "computer sleep" delay on a desktop (macOS 14 and later): the Mac sleeps
+when its screen turns off, set in Lock Screen > "Turn display off when inactive" (`displaysleep`);
+Energy > "Prevent automatic sleeping when the display is off" sets `sleep 0`. The Mac mini 2018
+(macOS 15) had `displaysleep 10`, `sleep 1`. Its `IOPlatformExpertDevice` gives `product-name`
+"Macmini8,1" (the model identifier); Apple silicon Macs have the marketing name in
+`IODeviceTree:/product` ("MacBook Pro (16-inch, M5 Pro)") and none on the platform device. The
+strings were read from `LockScreen.appex` `Localizable.loctable`.
+
 ## External disks and hibernation
 
 1. **Hibernation cuts the power of the ports, sleep does not.** A volume still mounted when the
