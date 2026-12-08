@@ -43,6 +43,10 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
   from memory or disk alike: read as unknown); `DarkWake` lines come for each dark wake
   (up to 39 in one night here); `Notification` lines say "Display is turned on/off". No line says
   why the Mac shut down.
+  Wake causes seen here: "smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty
+  RTP.multi-touch/UserActivity Assertion" (lid opened) and "smc.sysState.Wake(0x70070000) pwrbtn
+  SMC.OutboxNotEmpty/UserActivity Assertion" (Touch ID / power button, 2026-12-08); the IOKit
+  reason of the second says only "UserActivity", read as keyboard, mouse or trackpad.
 - `sysctl kern.sleeptime` (readable by anyone) is the kernel's last sleep, updated at every
   sleep including the return to sleep after a dark wake: 23:40:00 here for a pmset "Sleep" line
   at 23:39:57. `kern.waketime` is the last wake, dark ones included.
@@ -150,7 +154,8 @@ strings were read from `LockScreen.appex` `Localizable.loctable`.
 - Over 15 s: a synthetic compute load (`gpu-load.swift` of the macos-app skill) 78 % of the GPU's
   time at 0.7 % of a core; WindowServer 7 %; the Claude desktop app streaming text 4 %; idle
   apps with a window under 0.1 %.
-- Not seen on an Intel Mac yet.
+- Intel Mac mini 2018 (macOS 15.8.3, 2026-12-08): the same counters are there (12
+  `accumulatedGPUTime`); not measured under load.
 
 ## Background service (`SMAppService`)
 

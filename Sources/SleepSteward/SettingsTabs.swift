@@ -76,7 +76,7 @@ struct StayAwakeTab: View {
                     }
                 } footer: {
                     VStack(alignment: .leading, spacing: 4) {
-                        Footnote(agentsNote)
+                        if let agentsNote { Footnote(agentsNote) }
                         if Mac.hasLid {
                             Footnote("With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot.")
                         }
@@ -87,11 +87,10 @@ struct StayAwakeTab: View {
         }
     }
 
-    private var agentsNote: LocalizedStringKey {
-        if model.agentsFound.isEmpty && model.knownApps.allSatisfy({ !KnownApps.isAI($0) }) {
-            return "No supported AI agent was found on this Mac."
-        }
-        return "Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work."
+    /// Only when nothing was found: the ⓘ popover tells about the hooks (owner's request, 2026-12-08).
+    private var agentsNote: LocalizedStringKey? {
+        guard model.agentsFound.isEmpty && model.knownApps.allSatisfy({ !KnownApps.isAI($0) }) else { return nil }
+        return "No supported AI agent was found on this Mac."
     }
 
     /// "Idle", "Working now" or "Finishing", as for the watched apps.

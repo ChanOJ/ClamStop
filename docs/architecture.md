@@ -450,9 +450,11 @@ hibernation (no battery wording, 5 minutes to 4 hours).
   macOS does" keeps the plain icon (user's choice, 2026-11-29).
 - Badge (`AwakeReason`), first that applies: Stay Awake session (cup), AI agents (sparkles), a
   watched app (hourglass) while Sleep Steward holds sleep off, then any other app or service that
-  keeps the Mac itself awake (raised hand, 2026-12-08). Left out: screen-only assertions and the
-  macOS services of `AwakeList.notBlocking` (powerd, bluetoothd, sharingd, Contacts sync). The app
-  reads the assertions at most every 5 s on its status refresh. The menu header then says "Sleep
+  keeps the Mac itself awake (raised hand, 2026-12-08). Left out: screen-only assertions and every
+  macOS service but Time Machine (`AwakeList.countedServices`; Handoff, Contacts sync,
+  background downloads and powerd came and went all the time). A macOS helper working for an
+  app counts as that app (`responsibility_get_pid_responsible_for_pid`, full edition: WebKit
+  playing a Safari web app's sound), and apps go by their Dock name. The app reads the assertions at most every 5 s on its status refresh. The menu header then says "Sleep
   prevented for …" (since the oldest assertion) and "Kept awake by …", whatever Sleep Steward
   does; on a desktop Mac that line replaces "Sleeps when its screen turns off". With the lid, the
   lid line stays: the lid still puts the Mac to sleep.

@@ -27,10 +27,14 @@ public struct PowerAssertion: Equatable, Sendable {
 public struct ProcessIdentity: Equatable, Sendable {
     public var name: String
     public var path: String?
+    /// The app's name as macOS shows it (`NSRunningApplication.localizedName`): a Safari web app
+    /// runs as "Web App" but is called after its site ("YT Music").
+    public var appName: String?
 
-    public init(name: String, path: String?) {
+    public init(name: String, path: String?, appName: String? = nil) {
         self.name = name
         self.path = path
+        self.appName = appName
     }
 
     /// The outermost app bundle around the executable: helpers belong to their app.
@@ -84,8 +88,8 @@ public struct AwakeList: Equatable, Sendable {
     public var sleepSteward: [SleepStewardReason]
     public var apps: [Holder]
     public var system: [Holder]
-    /// Apps and macOS services that keep the Mac itself awake (not only the screen), oldest
-    /// first, without `notBlocking`: the menu bar icon and the menu header name them.
+    /// Apps, and the macOS services of `countedServices`, that keep the Mac itself awake (not only
+    /// the screen), oldest first: the menu bar icon and the menu header name them.
     public var blockers: [Holder]
     /// `pmset disablesleep 1` that the service does not report as Sleep Steward's own (unknown while it
     /// does not answer).
@@ -112,10 +116,11 @@ public struct AwakeList: Equatable, Sendable {
     static let macTypes: Set<String> = ["PreventUserIdleSystemSleep", "PreventSystemSleep", "NoIdleSleepAssertion"]
     static let screenTypes: Set<String> = ["PreventUserIdleDisplaySleep", "NoDisplaySleepAssertion"]
 
-    /// Processes that hold sleep off as part of their normal work, left out of `blockers` (still
-    /// listed in the window): powerd while a screen is on, bluetoothd while a device is connected,
-    /// sharingd for Handoff, AddressBookSourceSync for Contacts sync (owner's choice, 2026-12-08).
-    static let notBlocking: Set<String> = ["powerd", "bluetoothd", "sharingd", "AddressBookSourceSync"]
+    /// The only macOS services counted in `blockers`: a Time Machine backup. The others hold
+    /// sleep off for a moment as part of their work (Handoff, Contacts sync, background
+    /// downloads, powerd while a screen is on) and stay listed in the window only (owner's
+    /// choice, 2026-12-08). A macOS helper working for an app counts as that app.
+    static let countedServices: Set<String> = ["backupd", "backupd-helper"]
 
     /// Sleep Steward's processes: their assertions show as Sleep Steward's reasons instead.
     static let ownProcesses: Set<String> = ["Sleep Steward", "SleepStewardDaemon"]
@@ -143,16 +148,20 @@ public struct AwakeList: Equatable, Sendable {
             let process = identity(assertion.pid)
             guard !Self.ownProcesses.contains(process.name) else { continue }
             let bundle = process.appBundlePath
-            let isSystem = process.isSystem
+            // An app in the Dock counts as an app even when macOS ships it (a Safari web app).
+            let isSystem = process.isSystem && process.appName == nil
             let name: String
             if isSystem {
                 name = Self.systemNames[process.name] ?? process.name
+            } else if let appName = process.appName {
+                name = appName
             } else if let bundle {
                 name = ((bundle as NSString).lastPathComponent as NSString).deletingPathExtension
             } else {
                 name = process.name
             }
-            let key = isSystem ? name : bundle ?? name
+            // Web apps share one bundle: tell them apart by name.
+            let key = isSystem ? name : process.appName.map { (bundle ?? "") + "/" + $0 } ?? bundle ?? name
             var holder = (isSystem ? system : apps)[key]
                 ?? Holder(name: name, appBundlePath: isSystem ? nil : bundle, keepsMac: false, keepsScreen: false,
                           since: assertion.since, details: [])
@@ -163,7 +172,9 @@ public struct AwakeList: Equatable, Sendable {
                 holder.details.append(assertion.name)
             }
             if isSystem { system[key] = holder } else { apps[key] = holder }
-            if mac, !Self.notBlocking.contains(process.name) { blocking.insert((isSystem ? "s:" : "a:") + key) }
+            if mac, !isSystem || Self.countedServices.contains(process.name) {
+                blocking.insert((isSystem ? "s:" : "a:") + key)
+            }
         }
         let blockers = apps.filter { blocking.contains("a:" + $0.key) }.map(\.value)
             + system.filter { blocking.contains("s:" + $0.key) }.map(\.value)

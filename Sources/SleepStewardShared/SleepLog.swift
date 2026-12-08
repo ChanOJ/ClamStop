@@ -214,13 +214,14 @@ public enum WakeReason: String, Sendable, CaseIterable {
 
     /// Seen on an Intel Mac mini (`pmset -g log`, 2026-12-05): "EC.PowerButton/User",
     /// "EC.Bluetooth/UserActivity Assertion", "HID Activity", "EC.WoL/Network", "EC.RTC/Maintenance",
-    /// "EC.Bluetooth/Maintenance", "EC.LidOpen/Lid Open".
+    /// "EC.Bluetooth/Maintenance", "EC.LidOpen/Lid Open". On a MacBook (2026-12-08), the power
+    /// button: "smc.sysState.Wake(0x70070000) pwrbtn SMC.OutboxNotEmpty/UserActivity Assertion".
     public init(reason: String, type: String = "") {
         let words = Set(reason.split { $0 == " " || $0 == "/" }.map(String.init))
         let all = "\(reason) \(type)".lowercased()
         if words.contains("lid") || all.contains("lidopen") {
             self = .lid
-        } else if all.contains("powerbutton") {
+        } else if all.contains("powerbutton") || words.contains("pwrbtn") {
             self = .powerButton
         } else if reason.contains("keyboard") {
             self = .keyboard

@@ -38,9 +38,14 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   uninstall). Left: run [docs/test-plans/manual-desktop-mac-mini.md](docs/test-plans/manual-desktop-mac-mini.md)
   on `2.0.0-adhoc.4` (adhoc.3 passed on 2026-12-08 except the Mac name, fixed); ClamStop Lite on a desktop (decide after Lite's approval: 4 variants,
   full or Lite on a laptop or a desktop).
-- Raised hand badge when another app keeps the Mac awake (done 2026-12-08; Handoff and Contacts
-  sync left out): check on the MacBook that no other macOS service shows it all the time; add any
-  such one to `AwakeList.notBlocking`.
+- Mac mini, 2.0.0-adhoc.6 (2026-12-08): the daemon would not start after the approval
+  (`launchctl`: OS_REASON_CODESIGNING, exit 78), after `--reinstall-service` and again after a
+  clean uninstall and reinstall; adhoc.3 started there the same way. A restart is being tried;
+  if it does not help, look at what changed in the daemon's build since adhoc.3. Also there: the
+  uninstall warned about the hibernate setting while the daemon was down, though nothing had
+  changed (`hibernatemode 25`).
+- Raised hand badge when another app keeps the Mac awake (done 2026-12-08; macOS services left
+  out but Time Machine): check on the MacBook that no app shows it all the time.
 - Sleep journal (done 2026-12-08, check on a real Mac with the next ad-hoc build): screen times
   match `pmset -g log`; a power button wake comes before "Session unlocked"; "Hibernate Now
   requested" is dated when asked, followed by "Hibernation cancelled" when cancelled.
