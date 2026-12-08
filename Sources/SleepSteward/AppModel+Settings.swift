@@ -198,8 +198,9 @@ extension AppModel {
     /// Likewise for the AI apps without a hook: one installed later, or found on a Mac where the
     /// switch was on before 2.0 (only turning it on added them), is watched too.
     private func addMissingAIApps() {
-        guard let status, keepAwakeForAgentsNow, !uninstalling, !Self.previewSettings,
-              mayChangeAgentHooksAlone else { return }
+        // Not while the switch's own change is on its way: these settings would be the old ones.
+        guard let status, keepAwakeForAgentsNow, requestedKeepAwakeForAgents == nil, !uninstalling,
+              !Self.previewSettings, mayChangeAgentHooksAlone else { return }
         let missing = KnownApps.installed().filter(KnownApps.isAI).filter { app in
             !status.settings.watchedApps.contains { $0.watchesTheSame(as: app) }
         }
