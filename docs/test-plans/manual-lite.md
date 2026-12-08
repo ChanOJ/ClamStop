@@ -14,7 +14,7 @@ otherwise. The run checks that the app says so where it cannot.
 
 ## A. The assistant alone (no hands)
 
-- Build the sandboxed app (not the screenshot build), quit ClamStop (full edition: both would act
+- Build the sandboxed app (not the screenshot build), quit Sleep Steward (full edition: both would act
   on the lid), open `dist/appstore/ClamStop Lite.app`:
 
   ```bash
@@ -22,7 +22,7 @@ otherwise. The run checks that the app says so where it cannot.
   ```
 
 - `scripts/verify-appstore.sh` passed in the build; no sandbox violation in the log at launch.
-- At the end: ask the tester to quit Lite from its menu (it asks to confirm), reopen ClamStop.
+- At the end: ask the tester to quit Lite from its menu (it asks to confirm), reopen Sleep Steward.
 
 ## B. Core run (the tester's hands)
 

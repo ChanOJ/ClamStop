@@ -26,7 +26,7 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
   differs makes it restore normal sleep and exit, and launchd (`KeepAlive`) starts the new one.
   Ad-hoc builds keep the old daemon (see the README, "Updating an unsigned build"). The v0.1.0
   daemon has no takeover: after that update the health check shows "The background service is
-  from another version of ClamStop" until the Mac restarts. The takeover was
+  from another version of Sleep Steward" until the Mac restarts. The takeover was
   verified between two signed builds on 2026-11-29 (rc.2 -> rc.3).
 - Settings: "Automatically check for updates" (Sparkle asks once, at the second launch) and
   "Check for Updates…", also in the menu. Background checks never pop up a window: the menu shows
@@ -34,17 +34,17 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
 
 ## Homebrew
 
-The cask `clamstop` of [ChanOJ/homebrew-tap](https://github.com/ChanOJ/homebrew-tap) installs the
+The cask `sleep-steward` of [ChanOJ/homebrew-tap](https://github.com/ChanOJ/homebrew-tap) installs the
 release DMG. After each final release, run `scripts/bump.sh` in the tap and merge its pull request
 (the tap's README). Until then, a new Homebrew install gets the previous version, which updates
 itself with Sparkle. `brew upgrade` upgrades an installed copy older than the cask; the cask then
 stops the daemon and, after 1.0.0, suspends the agent hooks ([architecture.md](architecture.md),
 AI agents).
 
-Seen on 2026-12-01 (Homebrew 7.0.18, macOS 27.2, ClamStop 1.0.0 from the public tap):
+Seen on 2026-12-01 (Homebrew 7.0.18, macOS 27.2, Sleep Steward 1.0.0 from the public tap):
 
-- `brew install --cask chanoj/tap/clamstop`, the app removed beforehand, installs it.
-- `brew reinstall --cask clamstop` asks for the administrator password and stops the daemon, which
+- `brew install --cask chanoj/tap/sleep-steward`, the app removed beforehand, installs it.
+- `brew reinstall --cask sleep-steward` asks for the administrator password and stops the daemon, which
   restores sleep. macOS says that the terminal "was prevented from modifying apps": Homebrew
   tries to write into the app, then removes and copies the whole app instead. No permission to
   grant.
@@ -53,13 +53,13 @@ Seen on 2026-12-01 (Homebrew 7.0.18, macOS 27.2, ClamStop 1.0.0 from the public 
   settings kept.
 - Not seen: `brew uninstall`.
 
-Seen on 2026-12-06 (macOS 27.2.1, tap bumped from 1.0.0 to 1.1.0, ClamStop 1.1.0 already installed by
+Seen on 2026-12-06 (macOS 27.2.1, tap bumped from 1.0.0 to 1.1.0, Sleep Steward 1.1.0 already installed by
 hand while Homebrew still recorded 1.0.0):
 
-- `brew upgrade --cask clamstop` does nothing ("no newer app version was detected"): the cask has
+- `brew upgrade --cask sleep-steward` does nothing ("no newer app version was detected"): the cask has
   `auto_updates`, so Homebrew leaves an app that is already at the cask's version (Sparkle updates
   it). Expected.
-- `brew reinstall --cask clamstop` (1.1.0) asks for the administrator password, removes the
+- `brew reinstall --cask sleep-steward` (1.1.0) asks for the administrator password, removes the
   service, quits the app and suspends the agent hooks; the reinstalled app is not reopened.
   Opened by hand, it puts the hooks back and registers the service again on its own (new daemon,
   no approval asked); health check all OK. The "prevented from modifying apps" notice appears
@@ -91,21 +91,21 @@ the GitHub environment `release` ([signing.md](signing.md), section 4).
    **Always Allow** or **Allow**. The command prints the public key:
 
    ```bash
-   .build/artifacts/sparkle/Sparkle/bin/generate_keys --account clamstop
+   .build/artifacts/sparkle/Sparkle/bin/generate_keys --account sleep-steward
    ```
 
 3. Export the private key to a file in `Downloads`:
 
    ```bash
-   .build/artifacts/sparkle/Sparkle/bin/generate_keys --account clamstop -x ~/Downloads/clamstop-sparkle-private-key.txt
+   .build/artifacts/sparkle/Sparkle/bin/generate_keys --account sleep-steward -x ~/Downloads/sleep-steward-sparkle-private-key.txt
    ```
 
-4. In Proton Pass, create a **Note** item named `ClamStop Sparkle EdDSA key pair` and paste the
+4. In Proton Pass, create a **Note** item named `Sleep Steward Sparkle EdDSA key pair` and paste the
    content of that file (one line of base64), plus the public key from step 2.
 5. Add the GitHub secret from the file:
 
    ```bash
-   gh secret set SPARKLE_ED_PRIVATE_KEY --repo ChanOJ/ClamStop --env release < ~/Downloads/clamstop-sparkle-private-key.txt
+   gh secret set SPARKLE_ED_PRIVATE_KEY --repo ChanOJ/ClamStop --env release < ~/Downloads/sleep-steward-sparkle-private-key.txt
    ```
 
 6. Check that the secret is listed:
@@ -117,14 +117,14 @@ the GitHub environment `release` ([signing.md](signing.md), section 4).
 7. Delete the exported file:
 
    ```bash
-   rm ~/Downloads/clamstop-sparkle-private-key.txt
+   rm ~/Downloads/sleep-steward-sparkle-private-key.txt
    ```
 
 8. Give the public key (step 2) to the coding agent, or write it alone in
    `Resources/sparkle-public-ed-key.txt` and commit it (it is public).
 
 The key also stays in the login keychain ("Private key for signing Sparkle updates", account
-`clamstop`): you can delete it there once Proton Pass holds it. If the private key leaks or is
+`sleep-steward`): you can delete it there once Proton Pass holds it. If the private key leaks or is
 lost, generate a new pair and ship the new public key in a release signed with the old key
 (Sparkle's key rotation); installed apps cannot be moved to a new key otherwise.
 
@@ -132,7 +132,7 @@ lost, generate a new pair and ship the new public key in a release signed with t
 
 `scripts/make-appcast.sh` accepts `DOWNLOAD_URL` and `APPCAST_ANY_SIGNATURE=1` for local tests.
 The end-to-end test of 2026-11-26 built 0.9.0 and 0.9.1 with a test bundle id
-(`io.github.chanoj.clamstop.updatetest`, no daemon plist, so the installed ClamStop is never
+(`io.github.chanoj.sleepsteward.updatetest`, no daemon plist, so the installed Sleep Steward is never
 touched), a throwaway key (`swift scripts/sparkle-key.swift generate`), a temporary self-signed
 code signing certificate (stable requirement, like Developer ID), and a local feed served on
 `http://127.0.0.1:<port>` (`SPARKLE_FEED_URL`). 0.9.0 found 0.9.1, checked the EdDSA signature

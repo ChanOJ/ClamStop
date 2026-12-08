@@ -5,6 +5,11 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 
 ## Next version (maybe 2.0.0)
 
+- Rename in progress: ClamStop becomes **Sleep Steward** in all public texts, the documentation
+  and the website (the Mac App Store edition keeps the name ClamStop Lite). Docs, README and site
+  strings are done on this branch; the code (bundle id, daemon label, XPC service, cask, app and
+  binary names) is renamed in a separate change. The GitHub repository keeps the name
+  ChanOJ/ClamStop for now, so links and the site URL are unchanged.
 - Menu bar icon that pulses whenever a process holds a sleep-preventing assertion
   (`PreventUserIdleSystemSleep`, `PreventSystemSleep`), `bluetoothd` and `powerd` excepted (for
   example a Time Machine backup blocking idle sleep); the menu header summary says so too. Name
@@ -13,7 +18,7 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   watched apps) at once.
 - Desktop Macs: no laptop wording or option. The welcome asks the lid question; the sleep report
   says "battery used"; the diagnostics fix proposes a laptop `hibernatemode`.
-- Explain why the Apple menu's Sleep is greyed while ClamStop holds `disablesleep` for an agent
+- Explain why the Apple menu's Sleep is greyed while Sleep Steward holds `disablesleep` for an agent
   ("What keeps my Mac awake?" or the menu).
 - Sleep journal:
   - Screens off and on sometimes 1 s off `pmset -g log`, not corrected.
@@ -22,7 +27,7 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   - "Hibernate Now requested" is dated at the end of the countdown (accepted for now).
 - Hibernate Now alert: a click outside the buttons pauses the countdown ("Hibernate (6 ⏸)"),
   another resumes it.
-- Uninstall moves ClamStop.app to the Trash itself and opens the Finder only if that fails.
+- Uninstall moves SleepSteward.app to the Trash itself and opens the Finder only if that fails.
 - Warn before the first keychain dialog that "Always Allow" is the answer to give.
 - The notification about a disk not mounted again opens Disk Utility on Macintosh HD, not on that
   disk.

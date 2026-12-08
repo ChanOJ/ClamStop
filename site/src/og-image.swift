@@ -44,7 +44,7 @@ func draw(_ text: String, font: NSFont, color: NSColor, bottom: CGFloat) {
               withAttributes: attributes)
 }
 
-draw("ClamStop", font: .systemFont(ofSize: 88, weight: .bold), color: .white, bottom: 160)
+draw("Sleep Steward", font: .systemFont(ofSize: 88, weight: .bold), color: .white, bottom: 160)
 draw(tagline, font: .systemFont(ofSize: 44, weight: .regular),
      color: NSColor(srgbRed: 0.72, green: 0.75, blue: 0.87, alpha: 1), bottom: 80)
 

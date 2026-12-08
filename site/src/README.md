@@ -24,7 +24,7 @@ The download buttons point to `releases/latest/download/ClamStop.dmg`, the fixed
 the DMG that `scripts/publish-release.sh` uploads with each release. v1.0.0 does not have it: do
 not publish the site by hand before the next final release is out.
 
-Before that, check that a stable release has this file. The ClamStop
+Before that, check that a stable release has this file. The Sleep Steward
 Lite button leads to the App Store's home until it is on sale: then set `APP_STORE_URL` in
 `build.py` to its product page and run the workflow.
 
@@ -45,7 +45,7 @@ Lite button leads to the App Store's home until it is on sale: then set `APP_STO
 `help/` and `privacy/` are the pages behind **Help** and **Privacy Policy** in ClamStop Lite (the
 Mac App Store edition), and its App Store support and privacy URLs: no download or donation link
 there, no link to the home page or the publisher's site, and no mention of another edition. Help for
-ClamStop itself is in the questions of the home page. Update the date of `privacy.updated` with the
+Sleep Steward itself is in the questions of the home page. Update the date of `privacy.updated` with the
 policy.
 
 ## Edit
@@ -71,7 +71,7 @@ first.
 
 ## Style
 
-Sizes, spacing and layout follow <https://www.mach73.eu/>, with ClamStop's colors (`style.css`).
+Sizes, spacing and layout follow <https://www.mach73.eu/>, with Sleep Steward's colors (`style.css`).
 Texts use the straight apostrophe of the keyboard (`'`): the build also replaces the curly ones of
 the taglines taken from the app.
 
@@ -92,7 +92,7 @@ The 404 page stays in English. UI names quoted in the texts are those of the app
 (`Sources/ClamStop/Localization`).
 
 The lead of the home page and the introduction of the help page are the taglines of the app's
-About tab (ClamStop and ClamStop Lite): the build reads them from `WelcomeView.swift` and the app's
+About tab (Sleep Steward and ClamStop Lite): the build reads them from `WelcomeView.swift` and the app's
 translations, so they have no entry in `strings/`. After changing them in the app, run the build
 and commit the pages.
 

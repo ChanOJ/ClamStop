@@ -1,6 +1,6 @@
-# ClamStop: brand messaging
+# Sleep Steward: brand messaging
 
-Validated on 2026-12-01. The single source for every public text about ClamStop: change it here
+Validated on 2026-12-01. The single source for every public text about Sleep Steward: change it here
 first, then every surface that uses it (section 10). English is the source; French is the
 reference translation. Other languages follow [localization.md](localization.md).
 
@@ -30,8 +30,8 @@ closes, 3. spare the battery and stay safe.
 
 ## 1. Browser tab title (website)
 
-- EN: `ClamStop: your MacBook awake or asleep, on your terms`
-- FR: `ClamStop : votre MacBook allumé ou en veille, à vous de choisir`
+- EN: `Sleep Steward: your MacBook awake or asleep, on your terms`
+- FR: `Sleep Steward : votre MacBook allumé ou en veille, à vous de choisir`
 
 ## 2. Headlines
 
@@ -221,7 +221,7 @@ For the in-app ⓘ help next to the lid setting and the website FAQ, never as th
 
 | Surface | Blocks |
 |---|---|
-| Website | tab title (1), slogan and headlines (2), lead (3), two lines (meta), summary in place of "Why ClamStop?" (5), feature order (6), social images (slogan) |
+| Website | tab title (1), slogan and headlines (2), lead (3), two lines (meta), summary in place of "Why Sleep Steward?" (5), feature order (6), social images (slogan) |
 | App | lead in About (already done), lid explanation in the ⓘ help (9) |
 | README | lead (3), summary (5); no longer identical to the ⓘ help |
 | GitHub | two lines (description), keywords (topics) |

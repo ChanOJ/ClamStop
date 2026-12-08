@@ -1,4 +1,4 @@
-# ClamStop
+# Sleep Steward
 
 <!-- The lead and the summary of docs/brand.md (sections 3 and 5): change them there first. -->
 Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave
@@ -24,7 +24,7 @@ Website: <https://chanoj.github.io/ClamStop/>.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/img/settings-en-dark.png">
   <img src="site/img/settings-en-light.png" width="480"
-       alt="ClamStop settings, General tab: the Mac sleeps when the lid closes, even with a screen plugged in, then hibernates after a delay set for power adapter and for battery">
+       alt="Sleep Steward settings, General tab: the Mac sleeps when the lid closes, even with a screen plugged in, then hibernates after a delay set for power adapter and for battery">
 </picture>
 
 - [Install](#install) · [Features](#features) · [Uninstall](#uninstall) ·
@@ -33,47 +33,47 @@ Website: <https://chanoj.github.io/ClamStop/>.
 
 ## Install
 
-With [Homebrew](https://brew.sh), from the [ClamStop tap](https://github.com/ChanOJ/homebrew-tap):
+With [Homebrew](https://brew.sh), from the [Sleep Steward tap](https://github.com/ChanOJ/homebrew-tap):
 
 ```bash
-brew install --cask chanoj/tap/clamstop
+brew install --cask chanoj/tap/sleep-steward
 ```
 
 Then continue from step 4. Or install by hand:
 
-1. Download `ClamStop-<version>.dmg` from the
+1. Download `SleepSteward-<version>.dmg` from the
    [latest release](https://github.com/ChanOJ/ClamStop/releases/latest).
 2. Optional: download the `.sha256` file next to it and check the download:
 
    ```bash
-   cd ~/Downloads && shasum -a 256 -c ClamStop-*.dmg.sha256
+   cd ~/Downloads && shasum -a 256 -c SleepSteward-*.dmg.sha256
    ```
 
-3. Open the DMG and drag **ClamStop** onto **Applications**. Eject the DMG.
-4. Open ClamStop from the Applications folder. Releases are signed and notarized, so macOS opens
+3. Open the DMG and drag **Sleep Steward** onto **Applications**. Eject the DMG.
+4. Open Sleep Steward from the Applications folder. Releases are signed and notarized, so macOS opens
    them normally; for a build of your own, see [Opening an unsigned build](#opening-an-unsigned-build).
 5. [Allow the background service](#allow-the-background-service).
-6. Turn on **Open at login** (App tab): ClamStop works only while the app runs.
+6. Turn on **Open at login** (App tab): Sleep Steward works only while the app runs.
 
 ### Allow the background service
 
-Putting the Mac into hibernation needs administrator rights, so ClamStop installs a small
+Putting the Mac into hibernation needs administrator rights, so Sleep Steward installs a small
 background service, which macOS asks you to approve.
 
-1. At first launch, ClamStop registers the service. The settings window shows
+1. At first launch, Sleep Steward registers the service. The settings window shows
    "Waiting for approval in System Settings".
 2. Click **Open Login Items Settings…**, or open **System Settings > General > Login Items &
    Extensions** (**Login Items** on macOS 14).
 3. Under **Background App Activity** (**Allow in the Background** on older macOS versions),
-   turn the **ClamStop** switch on, so that it turns blue, and authenticate as an administrator:
+   turn the **Sleep Steward** switch on, so that it turns blue, and authenticate as an administrator:
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="docs/images/allow-background-service-dark.png">
      <img src="docs/images/allow-background-service-light.png" width="444"
-          alt="The ClamStop switch to turn on in System Settings">
+          alt="The Sleep Steward switch to turn on in System Settings">
    </picture>
 
-4. macOS may quit ClamStop at that moment: open it again from the Applications folder.
+4. macOS may quit Sleep Steward at that moment: open it again from the Applications folder.
    The status then shows "On" within a few seconds.
 
 ## Features
@@ -88,7 +88,7 @@ layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About.
 - Different settings on battery: sleep or not, and another delay.
 - The menu bar icon.
 
-While the Mac sleeps with hibernation planned, ClamStop pauses audio and video and resumes them
+While the Mac sleeps with hibernation planned, Sleep Steward pauses audio and video and resumes them
 on wake, so the short wake before hibernation stays silent.
 
 ### Stay Awake
@@ -111,10 +111,10 @@ tab: Keyboard shortcuts, on by default).
 
 ### AI agents
 
-ClamStop keeps the Mac awake, even with the lid closed, while an AI coding agent works. Install
-the hooks in the Stay Awake tab or the first-run assistant: ClamStop adds a hook to the settings of
+Sleep Steward keeps the Mac awake, even with the lid closed, while an AI coding agent works. Install
+the hooks in the Stay Awake tab or the first-run assistant: Sleep Steward adds a hook to the settings of
 each supported agent it finds. Your other hooks are kept, and a backup of each existing file is
-written next to it (`.clamstop-backup`). **Remove Hooks**, or uninstalling ClamStop, removes the
+written next to it (`.sleep-steward-backup`). **Remove Hooks**, or uninstalling Sleep Steward, removes the
 hook and that backup. An agent installed later gets it with **Install Hooks**.
 
 | Agent | File changed |
@@ -124,25 +124,25 @@ hook and that backup. An agent installed later gets it with **Install Hooks**.
 | Gemini CLI | `~/.gemini/settings.json` |
 | Antigravity (command line and app) | `~/.gemini/config/hooks.json` |
 | Cursor | `~/.cursor/hooks.json` |
-| GitHub Copilot CLI | `~/.copilot/hooks/clamstop.json` (a file of ClamStop's own) |
-| Mistral Vibe (3.1.3 or later) | `~/.vibe/hooks.toml` (a block between two ClamStop comments) |
-| Kiro CLI (3.0 or later, V3 engine) | `~/.kiro/hooks/clamstop.json` (a file of ClamStop's own) |
+| GitHub Copilot CLI | `~/.copilot/hooks/sleep-steward.json` (a file of Sleep Steward's own) |
+| Mistral Vibe (3.1.3 or later) | `~/.vibe/hooks.toml` (a block between two Sleep Steward comments) |
+| Kiro CLI (3.0 or later, V3 engine) | `~/.kiro/hooks/sleep-steward.json` (a file of Sleep Steward's own) |
 
 Aider has no hook for the start of a task: add it under *Stay awake while these apps work*. OpenCode
 is not supported yet.
 
 Codex runs a new or changed hook only once you trust it: in the ChatGPT app, open
-*Settings > Hooks* and trust the ClamStop hooks; on the command line, type `/hooks`. Until then,
-ClamStop does not hear from Codex: its row in the Stay Awake tab shows a warning sign that says so,
+*Settings > Hooks* and trust the Sleep Steward hooks; on the command line, type `/hooks`. Until then,
+Sleep Steward does not hear from Codex: its row in the Stay Awake tab shows a warning sign that says so,
 until a first Codex task is reported.
 
-Mistral Vibe and Kiro CLI say nothing when a task is interrupted (Esc): ClamStop then lets go after
+Mistral Vibe and Kiro CLI say nothing when a task is interrupted (Esc): Sleep Steward then lets go after
 30 minutes without any sign of work. Kiro's V2 engine, which headless runs (`--no-interactive`) use
 by default, is not supported.
 
 How it works:
 
-- The agent runs the hook when a task starts and ends; the hook passes the event to ClamStop's
+- The agent runs the hook when a task starts and ends; the hook passes the event to Sleep Steward's
   background service.
 - While a task runs, the service sets `pmset disablesleep 1`, the only setting that also stops the
   lid-close sleep of a Mac without external display, and sets it back to `0` as soon as no task
@@ -169,7 +169,7 @@ Blender, Aider, ffmpeg, Xcode builds, Ollama and LM Studio, any other app, or a 
 of its program (`rsync`) or of its Python or Node.js script.
 
 - An app works while it, or a process it started, keeps the Mac from sleeping on its own (a power
-  assertion) or uses more than 5 % of a processor core. ClamStop checks every 15 seconds while the
+  assertion) or uses more than 5 % of a processor core. Sleep Steward checks every 15 seconds while the
   list is not empty.
 - The Mac then stays awake: with the lid open in any case, with the lid closed within the Safety
   guards. It goes to sleep 90 seconds after the work ends.
@@ -192,9 +192,9 @@ and power changes after 5 seconds, time windows at the start of the minute). A r
 sleeping Mac.
 
 A **stay awake** rule costs nothing with both an external screen and the power adapter: macOS then
-stays awake by itself. In any other case ClamStop has to block sleep (`pmset disablesleep`) as
+stays awake by itself. In any other case Sleep Steward has to block sleep (`pmset disablesleep`) as
 long as the rule applies, even with the lid open: the Mac does not sleep when idle and Apple menu
-> Sleep does nothing. **Sleep Now** in the ClamStop menu works.
+> Sleep does nothing. **Sleep Now** in the Sleep Steward menu works.
 
 ### Safety
 
@@ -213,10 +213,10 @@ Also in this tab:
 - Hibernate at once on battery below a level, when the lid closes or while the Mac stays awake
   with the lid closed.
 - Lock the screen when the Mac sleeps (off by default).
-- Lock the screen when the lid closes (off by default): while ClamStop keeps the Mac awake with
+- Lock the screen when the lid closes (off by default): while Sleep Steward keeps the Mac awake with
   the lid closed, the screen locks, unless an external screen is plugged in.
 
-If the app stops responding while ClamStop keeps the Mac awake, the background service lets go
+If the app stops responding while Sleep Steward keeps the Mac awake, the background service lets go
 after 30 seconds, and puts a Mac with its lid closed to sleep unless macOS would keep it awake on
 its own (external screen and power adapter).
 
@@ -235,10 +235,10 @@ its own (external screen and power adapter).
   notification says how long it lasted, the battery used and whether it hibernated. A click opens
   the journal.
 - **What keeps my Mac awake?** (**Show…**): what stops the Mac, or its screen, from sleeping on its
-  own, and since when: ClamStop's reasons (Stay Awake, AI agents, watched apps, rule), one line per
+  own, and since when: Sleep Steward's reasons (Stay Awake, AI agents, watched apps, rule), one line per
   app with its helpers, and macOS's own services folded away. Closing the lid still follows the
-  ClamStop settings.
-- **Health check**: what could stop ClamStop from working: where the app is, the background
+  Sleep Steward settings.
+- **Health check**: what could stop Sleep Steward from working: where the app is, the background
   service, a leftover macOS sleep setting or wake-up, notifications, AI agent hooks, opening at
   login and the menu bar icon. A check that fails says what to do.
 
@@ -254,46 +254,46 @@ To report a problem:
 
 The diagnostics are plain text: versions, the Mac model, the checks, the settings (with the names
 of watched apps and commands), the apps keeping the Mac awake, the last 50 journal events and
-ClamStop's log of the last hour (readable by administrator accounts only). The home folder is
-written `~`. ClamStop sends nothing by itself: you read the report and send it.
+Sleep Steward's log of the last hour (readable by administrator accounts only). The home folder is
+written `~`. Sleep Steward sends nothing by itself: you read the report and send it.
 
 ### App and notifications
 
 - App tab: opening at login, the language, the keyboard shortcuts, updates and the background
   service. About tab: version, links and credits.
-- ClamStop works only while the app runs. Once you quit it (it asks first while Stay Awake is on),
-  your Mac sleeps as macOS decides, as if ClamStop were not installed, until you open it again.
+- Sleep Steward works only while the app runs. Once you quit it (it asks first while Stay Awake is on),
+  your Mac sleeps as macOS decides, as if Sleep Steward were not installed, until you open it again.
 - Notifications: when a Stay Awake session ends on its own, when a Safety guard puts the Mac to
   sleep (shown when it wakes), and when the background service needs your approval. Turn them off
   in System Settings > Notifications.
 
 ## Uninstall
 
-1. Open the ClamStop settings (menu bar icon > **Settings…**, or open the app again from the
+1. Open the Sleep Steward settings (menu bar icon > **Settings…**, or open the app again from the
    Applications folder).
-2. Click **Uninstall ClamStop…**, then **Uninstall**. ClamStop restores the default sleep
+2. Click **Uninstall Sleep Steward…**, then **Uninstall**. Sleep Steward restores the default sleep
    settings, deletes the files of its background service, removes that service and the login
    item, then quits.
-3. Move ClamStop from the Applications folder to the Trash.
+3. Move Sleep Steward from the Applications folder to the Trash.
 4. Optional: delete the app preferences that remain. An error saying the domain does not exist
    means there is nothing left.
 
    ```bash
-   defaults delete io.github.chanoj.clamstop
+   defaults delete io.github.chanoj.sleepsteward
    ```
 
 Installed with Homebrew: after step 2, run this instead of steps 3 and 4.
 
 ```bash
-brew uninstall --zap --cask clamstop
+brew uninstall --zap --cask sleep-steward
 ```
 
 If the background service was not responding during step 2, run this before step 3. It puts back the
-hibernation mode ClamStop changed, cancels the wakes scheduled by ClamStop and deletes the files of
+hibernation mode Sleep Steward changed, cancels the wakes scheduled by Sleep Steward and deletes the files of
 the service (the command also helps whenever the sleep settings look wrong):
 
 ```bash
-sudo /Applications/ClamStop.app/Contents/MacOS/ClamStopDaemon --restore-defaults
+sudo /Applications/SleepSteward.app/Contents/MacOS/ClamStopDaemon --restore-defaults
 ```
 
 ### If the app was deleted first
@@ -301,7 +301,7 @@ sudo /Applications/ClamStop.app/Contents/MacOS/ClamStopDaemon --restore-defaults
 1. Stop the background service. An error saying it cannot be found means it is already gone.
 
    ```bash
-   sudo launchctl bootout system/io.github.chanoj.clamstop.daemon
+   sudo launchctl bootout system/io.github.chanoj.sleepsteward.daemon
    ```
 
 2. Only if `pmset -g` shows `hibernatemode 25` and you did not choose it, restore a MacBook's
@@ -318,24 +318,24 @@ sudo /Applications/ClamStop.app/Contents/MacOS/ClamStopDaemon --restore-defaults
    sudo pmset -a disablesleep 0
    ```
 
-   Then remove the ClamStop entries (commands containing `ClamStop` and `--agent-hook`) from the
-   files listed in [AI agents](#ai-agents) (in Vibe's file, the whole block between the two ClamStop
-   comments), and delete the `.clamstop-backup` files next to them.
+   Then remove the Sleep Steward entries (commands containing `Sleep Steward` and `--agent-hook`) from the
+   files listed in [AI agents](#ai-agents) (in Vibe's file, the whole block between the two Sleep Steward
+   comments), and delete the `.sleep-steward-backup` files next to them.
 
 4. Delete the files of the background service:
 
    ```bash
-   sudo rm -rf "/Library/Application Support/ClamStop"
+   sudo rm -rf "/Library/Application Support/Sleep Steward"
    ```
 
-5. Check that no wake scheduled by ClamStop remains in the list (a leftover one only wakes the
+5. Check that no wake scheduled by Sleep Steward remains in the list (a leftover one only wakes the
    Mac once):
 
    ```bash
    pmset -g sched
    ```
 
-6. If ClamStop is still listed in **Login Items & Extensions**, turn it off there.
+6. If Sleep Steward is still listed in **Login Items & Extensions**, turn it off there.
 
 ## Build from source
 
@@ -346,7 +346,7 @@ if they ship Swift 6.4 or later (earlier ones cannot build the universal app):
 xcode-select --install
 ```
 
-Build the universal app into `dist/ClamStop.app`, signed ad-hoc:
+Build the universal app into `dist/SleepSteward.app`, signed ad-hoc:
 
 ```bash
 scripts/build-app.sh
@@ -392,9 +392,9 @@ build of your own.
 
 On macOS 15 Sequoia or later:
 
-1. Open ClamStop once. In the warning, click **Done** (not "Move to Trash").
+1. Open Sleep Steward once. In the warning, click **Done** (not "Move to Trash").
 2. Open **System Settings > Privacy & Security** and scroll down to **Security**.
-3. Next to the message about ClamStop, click **Open Anyway**, then authenticate.
+3. Next to the message about Sleep Steward, click **Open Anyway**, then authenticate.
 4. Confirm with **Open Anyway** in the last dialog.
 
 On macOS 14 Sonoma, Control-click the app in Finder, choose **Open**, then **Open** again.
@@ -402,30 +402,30 @@ On macOS 14 Sonoma, Control-click the app in Finder, choose **Open**, then **Ope
 Alternative, in Terminal: remove the quarantine attribute, then open the app as usual.
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/ClamStop.app
+xattr -dr com.apple.quarantine /Applications/SleepSteward.app
 ```
 
 ### Updating an unsigned build
 
 At registration, macOS records the exact code signature of the background service. Every
-unsigned (ad-hoc) build has a different one, so after replacing ClamStop.app macOS refuses to
+unsigned (ad-hoc) build has a different one, so after replacing SleepSteward.app macOS refuses to
 start the new service, and turning the switch off and on again does not help. Register the
 service again instead:
 
-1. Quit ClamStop (menu bar icon > **Quit ClamStop**) and quit System Settings.
-2. Replace `/Applications/ClamStop.app` with the new version.
-3. Open ClamStop and register the service again: in **General**, click **Reinstall Background
+1. Quit Sleep Steward (menu bar icon > **Quit Sleep Steward**) and quit System Settings.
+2. Replace `/Applications/SleepSteward.app` with the new version.
+3. Open Sleep Steward and register the service again: in **General**, click **Reinstall Background
    Service**, or start it from Terminal with:
 
    ```bash
-   open /Applications/ClamStop.app --args --reinstall-service
+   open /Applications/SleepSteward.app --args --reinstall-service
    ```
 
-   The old registration is removed and the ClamStop switch in System Settings is now off.
-4. Open **System Settings > General > Login Items & Extensions** and turn the **ClamStop** switch
+   The old registration is removed and the Sleep Steward switch in System Settings is now off.
+4. Open **System Settings > General > Login Items & Extensions** and turn the **Sleep Steward** switch
    on **once**. Do not turn it off and on again: that brings the old registration back.
    If the switch already looks on, System Settings shows an old state: quit it and open it again.
-5. If ClamStop does not quit and still shows "Waiting for approval" after 15 seconds, quit it and
+5. If Sleep Steward does not quit and still shows "Waiting for approval" after 15 seconds, quit it and
    open it again.
 6. **General** shows "Background service running".
 
@@ -433,7 +433,7 @@ To check the service from Terminal (`state = running`; `last exit code = 78: EX_
 macOS refused the new build, start again at step 1):
 
 ```bash
-launchctl print system/io.github.chanoj.clamstop.daemon | grep -E "state|last exit"
+launchctl print system/io.github.chanoj.sleepsteward.daemon | grep -E "state|last exit"
 ```
 
 Builds signed with a Developer ID keep the same signature from one version to the next and do
@@ -452,13 +452,13 @@ issues to a private report ([SECURITY.md](SECURITY.md)). The app links to the sa
 
 ## Support
 
-ClamStop is free, with every feature, and stays free. If it is useful to you, you can
+Sleep Steward is free, with every feature, and stays free. If it is useful to you, you can
 [buy its developer a coffee](https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200) (also **Donate…** in
 the app's menu).
 
 - A donation is a gift: it unlocks no feature and gives no priority support, listing or other
   benefit in return.
-- Donations go to MACH 73, the company of ClamStop's developer, and help pay for the Apple
+- Donations go to MACH 73, the company of Sleep Steward's developer, and help pay for the Apple
   developer and AI accounts, and thank them for the time spent on the app.
 - No tax receipt is issued: donations are not tax-deductible.
 - Payments are handled by Stripe, under its own terms. To ask for a refund, use the contact

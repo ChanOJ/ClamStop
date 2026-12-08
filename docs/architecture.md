@@ -1,6 +1,6 @@
 # Architecture
 
-How ClamStop is built, for contributors. What users see is in the [README](../README.md); the
+How Sleep Steward is built, for contributors. What users see is in the [README](../README.md); the
 design goals in [functional-spec.md](functional-spec.md) (spec IDs such as C1 below); what macOS
 was seen doing in [macos-behavior.md](macos-behavior.md).
 
@@ -10,7 +10,7 @@ SwiftPM package, no Xcode project.
 
 | Target | Role |
 |---|---|
-| `ClamStop` | Menu bar app (SwiftUI, AppKit menu) |
+| `Sleep Steward` | Menu bar app (SwiftUI, AppKit menu) |
 | `ClamStopDaemon` | Root LaunchDaemon, registered with `SMAppService` |
 | `ClamStopShared` | What the daemon needs: XPC protocol, identifiers, settings model, power logic |
 | `ClamStopAppCore` | App-only logic, testable without the UI: health check, reports, journal, hooks, screen dimming |
@@ -24,7 +24,7 @@ The Mac App Store edition (ClamStop Lite) is the same package built with
 
 ## Decisions: `SleepPolicy` and `PowerController`
 
-The daemon decides through the pure `SleepPolicy.decide`: `ClamStopSettings.lidPlan` (first
+The daemon decides through the pure `SleepPolicy.decide`: `SleepStewardSettings.lidPlan` (first
 matching rule, else the power-source profile), low battery hibernation, then agents, sessions and
 "stay awake" rules within the Safety guards (time limit, heat, power adapter only, battery floor).
 `PowerController` (`ClamStopShared`) applies the decision through `PowerEffects` (real in the
@@ -33,14 +33,14 @@ everything:
 
 - **Delayed hibernation**: on a lid-close sleep, a wake is scheduled after the delay; on that
   wake, `hibernatemode 25` and sleep again; the mode saved before comes back on a user wake, after
-  hibernation or at uninstall, which leaves a mode ClamStop did not change. When the current mode
+  hibernation or at uninstall, which leaves a mode Sleep Steward did not change. When the current mode
   cannot be read (two `pmset -g` failures), the Mac sleeps normally and the mode is left alone:
-  ClamStop never guesses a mode to put back.
+  Sleep Steward never guesses a mode to put back.
   When the service cannot restore the sleep settings at uninstall (not running, or the call fails), the app
   stops and says so; Uninstall Anyway copies the `--restore-defaults` command (README) to the
   clipboard.
 - **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
-  recorded in `PersistedState.sleepDisabledByClamStop`.
+  recorded in `PersistedState.sleepDisabledBySleepSteward`.
 - **Inactive without the app**: the app's status poll is the XPC call `appStatus`; the daemon
   watches that process (`DaemonService.appConnected`, `DispatchSource` exit), and
   `PowerController.appRunning` makes `decide` return `leaveAlone` while no app runs (also after a
@@ -63,10 +63,10 @@ everything:
   other accounts read the status, and get an empty sleep journal (`getSleepLog`). New XPC methods
   go behind `XPCServer.control`.
 - The daemon keeps its settings, state and journal as JSON files (`FileStore`) in
-  `/Library/Application Support/ClamStop`: folder 0700, files 0600, root only (after 1.0.0;
+  `/Library/Application Support/Sleep Steward`: folder 0700, files 0600, root only (after 1.0.0;
   earlier versions left them readable by every account, fixed at the next daemon start).
 - The unified log can be read by other accounts: a settings change is logged with every value but
-  the watched apps, replaced by their count (`ClamStopSettings.logDescription`, since 1.1.0). The
+  the watched apps, replaced by their count (`SleepStewardSettings.logDescription`, since 1.1.0). The
   diagnostics report still holds them all.
 - Limits: settings and agent message sizes, `AgentTracker.maxLeases`, only the sender's files count
   as transcript activity, and decoded settings are clamped in their `init(from:)`.
@@ -88,7 +88,7 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
 `THIRD_PARTY_NOTICES.md`, copied into the app; never reuse its Noto Emoji logo).
 
 - The app writes a hook into each agent's settings:
-  `ClamStop.app/Contents/MacOS/ClamStop --agent-hook <agent> [event]` (entry point
+  `SleepSteward.app/Contents/MacOS/SleepSteward --agent-hook <agent> [event]` (entry point
   `Sources/ClamStop/Main.swift`). The hook sends the event to the daemon over XPC: same binary, so
   it passes the cdhash requirement.
 - The hook always exits 0 and prints only what the agent expects (`hookReply`): nothing for
@@ -111,7 +111,7 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   hook until the person trusts it (seen on 2026-12-01 with a test hook in the ChatGPT app 26.1120,
   free plan: untrusted hooks are skipped silently; once trusted, `SessionStart`,
   `UserPromptSubmit`, `Stop`, `Interrupt` on the stop button and `SessionEnd` on a full quit arrive
-  from the `codex app-server` process; no subagent could be started; ClamStop's own hook not
+  from the `codex app-server` process; no subagent could be started; Sleep Steward's own hook not
   tried): the Codex row carries a warning with the steps until the app sees a Codex session in the
   status (`heardFromCodex`, cleared when the hook is added, changed or removed). Gemini CLI,
   Antigravity, Cursor and Copilot CLI follow their documentation only (none tried). Cursor
@@ -121,15 +121,15 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   not supported. Qoder CLI: not supported (its test of 2026-12-01 stopped there, model requests
   stayed queued). A scheduled task checks the agents' documentation monthly.
 - Mistral Vibe (seen on 2026-12-01 with a test hook, 3.1.5, free plan): its `hooks.toml` has no
-  parser here, so ClamStop appends one block between two comments and removes it as a whole
+  parser here, so Sleep Steward appends one block between two comments and removes it as a whole
   (`AgentHookBlock`; a file where that would break TOML is refused). `pre_agent` and `pre_llm`
   (before each model call, the sign of work of a long turn) start or refresh the lease;
   `post_agent`, a `turn_failed` notification and `session_end` end it. Each subagent has its own
   `session_id`, followed as a session of its own: no counter that an interrupted turn could leave
   up. No hook at all on Esc: the idle timeout applies. `transcript_path` is a folder written mostly
-  at tool and turn boundaries: ignored. Not seen: `turn_failed`, `/clear`, Vibe Desktop; ClamStop's
+  at tool and turn boundaries: ignored. Not seen: `turn_failed`, `/clear`, Vibe Desktop; Sleep Steward's
   own hook not tried.
-- Kiro CLI (seen on 2026-12-01 with a test hook, 3.8.0, V3 engine, free plan): a file of ClamStop's
+- Kiro CLI (seen on 2026-12-01 with a test hook, 3.8.0, V3 engine, free plan): a file of Sleep Steward's
   own in `~/.kiro/hooks/`, run with the default agent. `UserPromptSubmit` starts the lease,
   `PostToolUse` refreshes it, `Stop` and `SessionEnd` end it; a subagent shares the session's
   `session_id` (no start event). The command ends with `|| true`: by Kiro's documentation a failing
@@ -137,16 +137,16 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   Kiro (its code runs the command through a shell; not tried in a session). The hook prints
   nothing: Kiro adds its output to the conversation. No hook on Esc. Process anchor: the Node.js
   server (`kiro-cli/kas/`), never `kiro-cli`, whose interface uses the processor while idle. Not
-  seen: the V2 engine, Kiro IDE; ClamStop's own hook not tried.
+  seen: the V2 engine, Kiro IDE; Sleep Steward's own hook not tried.
 - `AgentHookFile` writes through symbolic links and deletes its backup when the hook is removed.
   Only a copy in an Applications folder repoints outdated hooks on its own.
-- `ClamStop --suspend-agent-hooks` (full edition, after 1.0.0) removes ClamStop's hooks from
+- `SleepSteward --suspend-agent-hooks` (full edition, after 1.0.0) removes Sleep Steward's hooks from
   every file of `AgentHookTarget.all`, keeps the list of agents in the app's preferences
   (`AgentHookSuspension`) and exits without starting the app; non-zero when a file could not be
   changed. The next launch from an Applications folder puts them back, and Codex shows its warning
   again. For the Homebrew cask, which runs it on uninstall and on every upgrade (Homebrew cannot
   tell them apart): a plain uninstall leaves no hook behind, a reinstall brings them back.
-  **Install Hooks**, **Remove Hooks** and **Uninstall ClamStop…** forget the list. Earlier
+  **Install Hooks**, **Remove Hooks** and **Uninstall Sleep Steward…** forget the list. Earlier
   versions take the option for a normal launch: never run it on them. Removal tried on
   2026-12-01 on an ad-hoc copy with a test bundle id and a temporary home folder
   (`CFFIXED_USER_HOME`); putting back only in unit tests.
@@ -243,7 +243,7 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
     - the real date of a sleep: its "Entering Sleep state" line, up to 16 s after "will sleep"
       (sent when the screens turn off), and its cause from the first sleep line's quotes
       (`SleepCause`): "Idle Sleep", "Clamshell Sleep", "Maintenance Sleep" / "… Back to Sleep",
-      "Software Sleep pid=N": ClamStop when N is one of its `pmset sleepnow` processes
+      "Software Sleep pid=N": Sleep Steward when N is one of its `pmset sleepnow` processes
       (`SystemPower.sleepNowPIDs`) or the daemon, the Apple menu when N is `loginwindow`, else
       the app of that process if it still runs;
     - for a full wake: the first "Wake from …" or "DarkWake to FullWake from …" line ("Hibernate"
@@ -256,11 +256,11 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
       notification came 14 s late once).
     A date within 2 s of the log's is kept (the log has whole seconds). ClamStop Lite cannot run
     `pmset`: its sleeps keep the "will sleep" time and have no cause.
-  - "Sleep Now requested in ClamStop" / "Hibernate Now requested in ClamStop": the XPC
+  - "Sleep Now requested in Sleep Steward" / "Hibernate Now requested in Sleep Steward": the XPC
     `sleepNow` / `hibernateNow` (menu or shortcut; Lite: its own `sleepNow`).
   - power adapter plugged in or unplugged: `kIOPSNotifyPowerSource`, only when the state changes.
   - `hibernatemode` changed by others: the SCDynamicStore key
-    `State:/IOKit/PowerManagement/CurrentSettings` ("Hibernate Mode"); the values ClamStop sets
+    `State:/IOKit/PowerManagement/CurrentSettings` ("Hibernate Mode"); the values Sleep Steward sets
     are left out (`HibernateModeWatch`).
   - external volumes (`DiskMonitor`, DiskArbitration, `ExternalVolume.isExternal`): mounted,
     unmounted (an encrypted one "and locked"), removed while mounted ("not ejected properly",
@@ -268,7 +268,7 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   - the app's starts (version, "updated" when it changed), quits, and ends without its quit
     message (`appEvent(.appQuit)` from `applicationWillTerminate`): a crash or a forced quit.
   - sleep prevented: every minute, once macOS's idle delay ("System Sleep Timer") plus a minute
-    has passed with the lid open and ClamStop not keeping the Mac awake, the apps whose
+    has passed with the lid open and Sleep Steward not keeping the Mac awake, the apps whose
     assertions stop idle sleep, by app name (`ProcessNames.appName`, never assertion names).
   - seen by the app (`JournalObserver`) and sent with the XPC `appEvent`, limited to
     `SleepEvent.appJournalKinds`: screens off and on (`NSWorkspace.screensDidSleep/Wake`: macOS
@@ -295,7 +295,7 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   once). Try it with a 2-minute minimum, then delete the key:
 
   ```bash
-  defaults write io.github.chanoj.clamstop sleepReportMinimumMinutes -int 2
+  defaults write io.github.chanoj.sleepsteward sleepReportMinimumMinutes -int 2
   ```
 
 ### What keeps my Mac awake (spec H2)
@@ -310,7 +310,7 @@ build.
 Checks in `HealthCheck`, report text in `DiagnosticsReport` (home folder as `~`, at most 60 000
 characters for a GitHub issue), prefilled issue and e-mail in `ProblemReport`. The app sends
 nothing itself and holds no secret (no SMTP, no GitHub token). E-mail reports go to
-`Links.reportEmail`, an alias for ClamStop alone. A browser as mail app gets a short `mailto:`.
+`Links.reportEmail`, an alias for Sleep Steward alone. A browser as mail app gets a short `mailto:`.
 `DiagnosticsReport` and the GitHub issue stay in English (read by the maintainer).
 `--export-diagnostics <file>` writes the real report without telling the daemon that the app runs
 (installed copy only: another build gets no XPC answer).

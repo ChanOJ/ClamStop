@@ -1,6 +1,6 @@
 # Testing and checks
 
-Every test and automatic check of ClamStop, and when it runs. Each one runs only when what it
+Every test and automatic check of Sleep Steward, and when it runs. Each one runs only when what it
 checks has changed, so that merges do not wait for nothing.
 
 | Kind | What it covers | Where |
