@@ -6,7 +6,20 @@ once. Reasons for single entries live as `/* … */` comments above them in the 
 (JSON has none: the reasons for the site are summed up here).
 
 From the translation reviews of 2026-11-30 (app: 57 fixes; site: 147 fixes). Rules that apply to
-every language are in `AGENTS.md` ("Localization").
+every language are below and in `AGENTS.md` ("Localization").
+
+## Format and tooling
+
+- Keys are the English strings of the code, one table per language in
+  `Sources/SleepSteward/Localization/<lang>.lproj` (`.strings`; `.stringsdict` for counts that can be
+  1; `InfoPlist.strings`). No String Catalog: the Command Line Tools cannot compile one.
+- `scripts/localization.py` builds, reads the keys the compiler writes and reports missing,
+  unused or broken translations; CI fails on any of them. A plain `String` shown in the UI is
+  invisible to it (use `String(localized:)`); so are strings compiled only for the Store edition
+  (`#if APPSTORE`).
+- Terms follow macOS in each language (System Settings names from its `.loctable` files).
+- UI and website: English, German, Spanish, French, Japanese, Simplified Chinese.
+- Check the fit with `scripts/screenshots.sh --all <folder>` (every window and language).
 
 ## Every language
 

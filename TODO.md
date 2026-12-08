@@ -23,7 +23,9 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
     ChanOJ.github.io to <https://chanoj.github.io/SleepSteward/> (the project site stops serving
     the old path); `Links.swift`, `site/src/build.py`, `appstore-metadata.swift` (not before Lite
     is approved), README, docs and the Tooling skills (`macos-app`, `ci-unstick.sh --ensure`);
-    a `sleep-steward` cask in the Homebrew tap with 2.0.0 (the `clamstop` cask stays); the local
+    a `sleep-steward` cask in the Homebrew tap with 2.0.0 (the `clamstop` cask stays), with the tap's
+    AGENTS.md naming Sleep Steward and pointing at `docs/dev-workflow.md` (installing moved
+    there on 2026-12-08); the Sleep Steward card and AGENTS.md of mach73.eu; the local
     folder `~/Code/ClamStop` last, with no session open in it. Stripe Payment Link renamed by the
     owner on 2026-12-08 (checked: "A voluntary tip for Sleep Steward, the free app.").
   - After Lite's approval: its name, `CLAMSTOP_EDITION`, `Resources/AppStore/ClamStop.entitlements`.
@@ -36,13 +38,6 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   uninstall). Left: run [docs/test-plans/manual-desktop-mac-mini.md](docs/test-plans/manual-desktop-mac-mini.md)
   on `2.0.0-adhoc.3`; ClamStop Lite on a desktop (decide after Lite's approval: 4 variants,
   full or Lite on a laptop or a desktop).
-- 2026-12-08, AGENTS.md audit (274 lines, target 80-120): move "Installing a new build",
-  "Development runs" to a new docs/dev-workflow.md, "Releases" to docs/signing.md, "Defaults to
-  restore on uninstall" to docs/architecture.md; drop the sections that repeat docs/updates.md and
-  docs/app-store-edition.md, the release history and dated "not tried" notes, the Pousse / Pousse
-  et merge block (global rule; keep required check, squash only, auto-merge), and the Vibe Desktop
-  rules (global since Tooling #22, 2026-12-08). Check that homebrew-tap and mach73.eu
-  AGENTS.md name the product Sleep Steward.
 - Menu bar icon that pulses whenever a process holds a sleep-preventing assertion
   (`PreventUserIdleSystemSleep`, `PreventSystemSleep`), `bluetoothd` and `powerd` excepted (for
   example a Time Machine backup blocking idle sleep); the menu header summary says so too. Name

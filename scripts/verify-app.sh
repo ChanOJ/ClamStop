@@ -1,5 +1,5 @@
 #!/bin/bash
-# Checks that an assembled ClamStop.app follows the bundle contract (see AGENTS.md).
+# Checks that an assembled SleepSteward.app follows the bundle contract (docs/architecture.md "Targets").
 # Usage: scripts/verify-app.sh [path/to/SleepSteward.app]
 
 set -euo pipefail

@@ -301,3 +301,12 @@ The app is sandboxed with no other entitlement, runs as the logged-in user, inst
 | 5.2.5 Apple trademarks | Low | "Mac" only in descriptive text, not in name or keywords |
 
 A refusal is answered in **App Review** (Resolution Center), with the test steps above.
+
+## Code notes
+
+- `Sources/SleepSteward/Store/`: `PowerController` runs in the app behind a `DaemonClient` with the
+  same interface as the XPC one; changing a call there means changing both clients.
+  `SleepStewardSettings.limitedToStoreEdition` (AppCore) removes hibernation, battery lid hold,
+  agents and watched apps.
+- Sandbox: no CPU time of other processes (so no watched apps); no private API (`AudioPauser`,
+  `ScreenLocker`, `BuiltInScreen`).

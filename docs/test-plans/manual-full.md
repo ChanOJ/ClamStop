@@ -10,7 +10,7 @@ after each, the assistant reads the evidence and says pass or fail.
   part B steps 1 to 6.
 - **Extra modules** (part C): only when the area changed since the last run.
 
-Before starting, the assistant installs the build (AGENTS.md, "Installing a new build on this Mac")
+Before starting, the assistant installs the build (`docs/dev-workflow.md`, "Installing a new build on this Mac")
 and, to keep waits short, sets the hibernation delay to "Immediately" for step 5 only, then restores
 the person's settings at the end.
 
@@ -191,7 +191,7 @@ plugged in" chosen, and some audio playing (Music).
   quit") and with `kill -9` ("Sleep Steward stopped unexpectedly"); restart the Mac ("Mac shut down or
   restarted", "Mac started up"); after a lid-close sleep of a few minutes, the wake line says
   "resumed from memory" and, after a hibernation, "resumed from disk".
-- **VoiceOver** (layout changed): `--dump-accessibility` (AGENTS.md) read by the assistant; by ear
+- **VoiceOver** (layout changed): `--dump-accessibility` (`docs/dev-workflow.md`) read by the assistant; by ear
   only if the dump looks wrong.
 
 ## D. Intel desktop Mac (before a final release with daemon or power changes)
