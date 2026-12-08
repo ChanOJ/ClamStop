@@ -113,8 +113,9 @@ public struct AwakeList: Equatable, Sendable {
     static let screenTypes: Set<String> = ["PreventUserIdleDisplaySleep", "NoDisplaySleepAssertion"]
 
     /// Processes that hold sleep off as part of their normal work, left out of `blockers` (still
-    /// listed in the window): powerd while a screen is on, bluetoothd while a device is connected.
-    static let notBlocking: Set<String> = ["powerd", "bluetoothd"]
+    /// listed in the window): powerd while a screen is on, bluetoothd while a device is connected,
+    /// sharingd for Handoff, AddressBookSourceSync for Contacts sync (owner's choice, 2026-12-08).
+    static let notBlocking: Set<String> = ["powerd", "bluetoothd", "sharingd", "AddressBookSourceSync"]
 
     /// Sleep Steward's processes: their assertions show as Sleep Steward's reasons instead.
     static let ownProcesses: Set<String> = ["Sleep Steward", "SleepStewardDaemon"]

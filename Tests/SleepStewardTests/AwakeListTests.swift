@@ -16,6 +16,7 @@ private let processes: [Int32: ProcessIdentity] = [
     8: ProcessIdentity(name: "unknown", path: nil),
     9: ProcessIdentity(name: "powerd", path: "/System/Library/CoreServices/powerd.bundle/powerd"),
     10: ProcessIdentity(name: "bluetoothd", path: "/usr/sbin/bluetoothd"),
+    11: ProcessIdentity(name: "sharingd", path: "/usr/libexec/sharingd"),
 ]
 
 private func assertion(_ pid: Int32, _ type: String = "PreventUserIdleSystemSleep", _ name: String = "",
@@ -62,10 +63,10 @@ private func status(session: StayAwakeSession? = nil, sleepDisabled: Bool = fals
     }
 
     @Test func blockersKeepTheMacAwakeOldestFirst() {
-        // The screen only (a video) is not a blocker; powerd and bluetoothd hold sleep off all
-        // the time and are left out, but still listed in the window.
+        // The screen only (a video) is not a blocker; powerd, bluetoothd and sharingd hold sleep
+        // off most of the time and are left out, but still listed in the window.
         let result = list([assertion(7, "PreventUserIdleDisplaySleep"), assertion(5, after: 20),
-                           assertion(3, after: 10), assertion(9), assertion(10), assertion(6)])
+                           assertion(3, after: 10), assertion(9), assertion(10), assertion(11), assertion(6)])
         #expect(result.blockers.map(\.name) == ["Time Machine backup", "caffeinate"])
         #expect(result.system.map(\.name).contains("Power management"))
         #expect(list([assertion(1, "NoIdleSleepAssertion")]).blockers.map(\.name) == ["Claude"])
