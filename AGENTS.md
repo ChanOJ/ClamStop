@@ -141,6 +141,9 @@ handled by the global `ci-unstick.sh` rule):
 - "Pousse et merge": also `gh pr merge <n> --auto --squash`, read its status once, and once it is
   merged sync `~/Code/ClamStop` (`git pull --ff-only`).
 - Stacked pull requests: auto-merge one at a time, in order, each after rebasing it on `main`.
+- Ask "Pousse" or "Pousse et merge" as a clickable question with answer buttons whenever the
+  harness offers one (Vibe Desktop: `ask_user_question`; other harnesses: their equivalent), not
+  as plain text the person has to retype.
 
 Start the next branch from `origin/main`.
 
