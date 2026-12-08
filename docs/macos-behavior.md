@@ -150,7 +150,8 @@ strings were read from `LockScreen.appex` `Localizable.loctable`.
 - Over 15 s: a synthetic compute load (`gpu-load.swift` of the macos-app skill) 78 % of the GPU's
   time at 0.7 % of a core; WindowServer 7 %; the Claude desktop app streaming text 4 %; idle
   apps with a window under 0.1 %.
-- Not seen on an Intel Mac yet.
+- Intel Mac mini 2018 (macOS 15.8.3, 2026-12-08): the same counters are there (12
+  `accumulatedGPUTime`); not measured under load.
 
 ## Background service (`SMAppService`)
 

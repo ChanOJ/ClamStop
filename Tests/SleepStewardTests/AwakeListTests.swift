@@ -67,8 +67,8 @@ private func status(session: StayAwakeSession? = nil, sleepDisabled: Bool = fals
     }
 
     @Test func blockersKeepTheMacAwakeOldestFirst() {
-        // The screen only (a video) is not a blocker; powerd, bluetoothd and sharingd hold sleep
-        // off most of the time and are left out, but still listed in the window.
+        // The screen only (a video) is not a blocker; macOS services other than Time Machine
+        // (powerd, bluetoothd, sharingd) are left out, but still listed in the window.
         let result = list([assertion(7, "PreventUserIdleDisplaySleep"), assertion(5, after: 20),
                            assertion(3, after: 10), assertion(9), assertion(10), assertion(11), assertion(6)])
         #expect(result.blockers.map(\.name) == ["Time Machine backup", "caffeinate"])
