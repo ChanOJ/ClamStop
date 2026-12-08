@@ -262,6 +262,9 @@ To check the uploaded build as installed by Apple's tools:
 A refusal is answered in **App Review** (see [App Review risks](#app-review-risks)); then upload a
 new build and run **App Store page** with its number.
 
+A submission stuck in "Waiting for Review" is reported to Apple through the App Review contact
+form: <https://developer.apple.com/contact/topic/SC1103/subtopic/select> (noted 2026-12-07).
+
 ## Review notes
 
 Paste into "Notes" (under 4000 bytes; one line per paragraph, App Store Connect keeps line breaks):
