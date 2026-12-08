@@ -139,6 +139,19 @@ strings were read from `LockScreen.appex` `Localizable.loctable`.
 - Agents run by node are found by their script (`KERN_PROCARGS2`). The Claude desktop app
   ("Claude") hosts Code sessions and is always busy, like the Cursor and Antigravity apps.
 
+### GPU time per process (2026-12-08, MacBook, Apple silicon, macOS 27)
+
+- The children of each `IOAccelerator` in the service plane are `AGXDeviceUserClient`s, one or
+  more per process that uses the GPU (WindowServer, apps with a window, compute jobs). They are
+  not registered: enumerate the accelerator's children rather than matching their class.
+- Each has `IOUserClientCreator` = "pid 418, WindowServer" and `AppUsage`, an array of
+  dictionaries whose `accumulatedGPUTime` is the GPU time used so far, in nanoseconds
+  (`lastSubmittedTime` follows the uptime in nanoseconds). No root needed.
+- Over 15 s: a synthetic compute load (`gpu-load.swift` of the macos-app skill) 78 % of the GPU's
+  time at 0.7 % of a core; WindowServer 7 %; the Claude desktop app streaming text 4 %; idle
+  apps with a window under 0.1 %.
+- Not seen on an Intel Mac yet.
+
 ## Background service (`SMAppService`)
 
 - An ad-hoc build needs the switch in Login Items again whenever the daemon binary changes; the

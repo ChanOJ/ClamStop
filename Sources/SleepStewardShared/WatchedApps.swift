@@ -1,6 +1,6 @@
 // Stay awake while a chosen app or command works (spec C5). A watched app works while it (or one
 // of its subprocesses) keeps the Mac awake on its own with a power assertion, or uses the
-// processor; the Mac then stays awake until neither has been true for a grace period.
+// processor or the GPU; the Mac then stays awake until none has been true for a grace period.
 
 import Foundation
 
@@ -72,6 +72,10 @@ public final class AppTracker {
     public static let gracePeriod: TimeInterval = 90
     /// Share of one processor core, between two probes, that counts as work (spec C5, to tune).
     public static let busyCPUShare = 0.05
+    /// Share of the GPU's time, between two probes, that counts as work. A model runner generating
+    /// text used 1-3 % of a core but the GPU most of the time (Ollama, 2026-12-07); idle apps used
+    /// under 0.1 %, an Electron window drawing a stream of text 4 % (2026-12-08).
+    public static let busyGPUShare = 0.05
     /// Seconds between probes while apps are watched.
     public static let tickInterval: TimeInterval = 15
 
@@ -83,6 +87,8 @@ public final class AppTracker {
     private struct Record {
         /// CPU seconds of each of the app's processes at the previous probe.
         var cpu: [ProcessKey: Double] = [:]
+        /// GPU seconds, likewise.
+        var gpu: [ProcessKey: Double] = [:]
         var probedAt: Date?
         var lastWork: Date?
         var state = WatchedAppActivity.State.notRunning
@@ -117,7 +123,9 @@ public final class AppTracker {
     ///   - processes: every running process.
     ///   - asserting: processes keeping the Mac from sleeping with a power assertion.
     ///   - cpuSeconds: total CPU time of a process so far.
+    ///   - gpuSeconds: total GPU time of a process so far (`GPUUsage`), nil without a GPU client.
     public func tick(now: Date, processes: [ProcessTable.Entry], asserting: Set<Int32>,
+                     gpuSeconds: (Int32) -> Double? = { _ in nil },
                      cpuSeconds: (Int32) -> Double?) {
         var children: [Int32: [ProcessTable.Entry]] = [:]
         for process in processes { children[process.parent, default: []].append(process) }
@@ -134,32 +142,25 @@ public final class AppTracker {
                 stack.append(contentsOf: children[process.pid] ?? [])
             }
 
-            var cpu: [ProcessKey: Double] = [:]
-            var used = 0.0
-            for process in members {
-                guard let seconds = cpuSeconds(process.pid) else { continue }
-                let key = ProcessKey(pid: process.pid, startMicros: process.startMicros)
-                cpu[key] = seconds
-                if let before = record.cpu[key] {
-                    used += max(0, seconds - before)
-                } else if let last = record.probedAt,
-                          Double(process.startMicros) / 1_000_000 >= last.timeIntervalSince1970 {
-                    used += seconds  // started since the previous probe
-                }
-            }
+            let (cpu, cpuUsed) = usage(members, read: cpuSeconds, before: record.cpu, since: record.probedAt)
+            let (gpu, gpuUsed) = usage(members, read: gpuSeconds, before: record.gpu, since: record.probedAt)
             let elapsed = record.probedAt.map { now.timeIntervalSince($0) } ?? 0
-            let share = elapsed > 0 ? used / elapsed : 0
+            let share = elapsed > 0 ? cpuUsed / elapsed : 0
+            let gpuShare = elapsed > 0 ? gpuUsed / elapsed : 0
             let holds = members.contains { asserting.contains($0.pid) }
             record.cpu = cpu
+            record.gpu = gpu
             record.probedAt = now
 
             let before = record.state
-            if !members.isEmpty, holds || share > Self.busyCPUShare {
+            if !members.isEmpty, holds || share > Self.busyCPUShare || gpuShare > Self.busyGPUShare {
                 record.lastWork = now
                 record.state = .working
                 if before != .working && before != .finishing {
-                    log("\(app.name): working (" + (holds ? "keeps the Mac awake"
-                        : String(format: "processor %.0f %%", share * 100)) + ")")
+                    let reason = holds ? "keeps the Mac awake"
+                        : share > Self.busyCPUShare ? String(format: "processor %.0f %%", share * 100)
+                        : String(format: "GPU %.0f %%", gpuShare * 100)
+                    log("\(app.name): working (\(reason))")
                 }
             } else if let lastWork = record.lastWork, now.timeIntervalSince(lastWork) < Self.gracePeriod {
                 record.state = .finishing
@@ -170,5 +171,23 @@ public final class AppTracker {
             }
             records[app.id] = record
         }
+    }
+
+    /// Time used by the processes since the previous probe, and the totals to keep for the next.
+    private func usage(_ members: [ProcessTable.Entry], read: (Int32) -> Double?,
+                       before: [ProcessKey: Double], since last: Date?) -> ([ProcessKey: Double], Double) {
+        var totals: [ProcessKey: Double] = [:]
+        var used = 0.0
+        for process in members {
+            guard let seconds = read(process.pid) else { continue }
+            let key = ProcessKey(pid: process.pid, startMicros: process.startMicros)
+            totals[key] = seconds
+            if let previous = before[key] {
+                used += max(0, seconds - previous)
+            } else if let last, Double(process.startMicros) / 1_000_000 >= last.timeIntervalSince1970 {
+                used += seconds  // started since the previous probe
+            }
+        }
+        return (totals, used)
     }
 }

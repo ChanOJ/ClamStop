@@ -38,7 +38,12 @@ probably came from short peaks (model load, prompt processing), not a steady sig
 Watch GPU use instead of CPU for watched apps, at least for GPU runners such as Ollama and LM
 Studio. Lowering the CPU threshold would not work: 1.3 % is close to idle noise.
 
-## Ways to measure GPU use (none checked on this Mac yet)
+## Ways to measure GPU use
+
+Chosen and checked (2026-12-08): the `ioreg` counter below, read through IOKit by the daemon
+(`GPUUsage.swift`; facts in `docs/macos-behavior.md` "GPU time per process"), threshold 5 % of the
+GPU's time, 90 s grace.
+
 
 - Per process, no root: `ioreg -c AGXDeviceUserClient` lists GPU clients with their process and
   a cumulative GPU time (`accumulatedGPUTime`); the app works when that counter grows between

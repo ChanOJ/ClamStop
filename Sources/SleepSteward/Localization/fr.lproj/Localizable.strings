@@ -51,7 +51,7 @@
 "Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on." = "Autorisez Sleep Steward dans Réglages Système > Général > Ouverture et extensions : activez le bouton Sleep Steward.";
 "Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "Déjà activé ? Après une mise à jour, utilisez « Réinstaller le service », puis réactivez Sleep Steward si on vous le demande.";
 /* Defines the “En activité” state of the list; avoids the literal “travaille”. */
-"An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "Une app est considérée en activité quand elle maintient d’elle-même votre Mac en éveil ou utilise le processeur. Capot fermé, les protections de l’onglet Sécurité s’appliquent.";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "Une app est considérée en activité quand elle maintient d’elle-même votre Mac en éveil ou utilise le processeur ou le GPU. Capot fermé, les protections de l’onglet Sécurité s’appliquent.";
 "Animate the icon while staying awake" = "Animer l’icône pendant le maintien en éveil";
 "Another tool or setting turned sleep off on this Mac." = "Un autre outil ou réglage a désactivé la veille sur ce Mac.";
 "Apple menu > Sleep is greyed out: use Sleep Now" = "Menu Pomme > Suspendre l’activité est grisé : utilisez « Suspendre l’activité »";
@@ -623,7 +623,7 @@
 "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "Après 1 heure de veille, il enregistre sa mémoire sur le disque et s’éteint (hibernation).";
 "After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "Après une veille de 4 heures ou plus, une notification indique quand et combien de temps votre Mac a été en veille, et s’il est passé en hibernation.";
 "After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "Après ce temps de veille, votre %@ enregistre sa mémoire sur le disque et s’éteint (hibernation). Le réveil prend alors un peu plus de temps.";
-"An app works when it keeps your Mac awake on its own or uses the processor." = "Une app est considérée en activité quand elle maintient d’elle-même votre Mac en éveil ou utilise le processeur.";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "Une app est considérée en activité quand elle maintient d’elle-même votre Mac en éveil ou utilise le processeur ou le GPU.";
 "Copy" = "Copier";
 "Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "Réglez finement la mise en veille, l’hibernation et le maintien en éveil de votre %@ pendant les longues tâches.";
 "For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "Pour Claude Code, Codex, Cursor et d’autres : votre %@ continue de travailler jusqu’à ce qu’ils aient terminé, puis se met en veille comme d’habitude.";
