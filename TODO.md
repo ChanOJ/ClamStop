@@ -41,7 +41,7 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   restore on uninstall" to docs/architecture.md; drop the sections that repeat docs/updates.md and
   docs/app-store-edition.md, the release history and dated "not tried" notes, the Pousse / Pousse
   et merge block (global rule; keep required check, squash only, auto-merge), and the Vibe Desktop
-  rules once they are in the Tooling parallel-sessions skill. Check that homebrew-tap and mach73.eu
+  rules (global since Tooling #22, 2026-12-08). Check that homebrew-tap and mach73.eu
   AGENTS.md name the product Sleep Steward.
 - Menu bar icon that pulses whenever a process holds a sleep-preventing assertion
   (`PreventUserIdleSystemSleep`, `PreventSystemSleep`), `bluetoothd` and `powerd` excepted (for
