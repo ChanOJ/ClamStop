@@ -95,6 +95,8 @@ extension AppModel {
         defer { hibernateConfirmationShown = false }
         // The Store edition does not hibernate.
         let disks = Edition.current == .full ? ExternalDisks() : nil
+        // An encrypted disk asks for the keychain while it is unmounted: warn before the first dialog.
+        if let disks, disks.hasEncrypted { KeychainWarning.warnIfNeeded() }
         guard HibernateConfirm.run(disks: disks) else {
             client.journal(AppJournalEvent(kind: .hibernateCancelled))
             mountDisksAgain(disks)

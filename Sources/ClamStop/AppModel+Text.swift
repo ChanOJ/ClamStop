@@ -234,6 +234,13 @@ extension AppModel {
         }
     }
 
+    /// Grey line in the menu header while Sleep Steward holds `disablesleep 1`: macOS then greys
+    /// out the Sleep item of the Apple menu, so Sleep Now in this menu is the way to sleep.
+    var sleepMenuLine: String? {
+        guard serviceRunning, status?.sleepDisabledBySleepSteward == true else { return nil }
+        return String(localized: "Apple menu > Sleep is greyed out: use Sleep Now")
+    }
+
     /// Second line of the menu status, nil when there is nothing to add.
     var menuDetail: String? {
         guard serviceRunning, let s = status?.settings, s.enabled else { return nil }

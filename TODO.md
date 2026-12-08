@@ -17,10 +17,6 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   the app, never the assertion's title.
 - Stay Awake tab with one button that sets up every installed AI agent and engine (hooks and
   watched apps) at once.
-- Desktop Macs: no laptop wording or option. The welcome asks the lid question; the sleep report
-  says "battery used"; the diagnostics fix proposes a laptop `hibernatemode`.
-- Explain why the Apple menu's Sleep is greyed while Sleep Steward holds `disablesleep` for an agent
-  ("What keeps my Mac awake?" or the menu).
 - Sleep journal:
   - Screens off and on sometimes 1 s off `pmset -g log`, not corrected.
   - Power button wake: `pmset` dates the wake about 5 s after "Display is turned on", so "Woke up"
@@ -29,7 +25,6 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 - Hibernate Now alert: a click outside the buttons pauses the countdown ("Hibernate (6 ⏸)"),
   another resumes it.
 - Uninstall moves SleepSteward.app to the Trash itself and opens the Finder only if that fails.
-- Warn before the first keychain dialog that "Always Allow" is the answer to give.
 - Mac App Store edition: next build with the description and keywords of
   [docs/brand.md](docs/brand.md) section 8 (locked while 1.0.0 is in review).
 

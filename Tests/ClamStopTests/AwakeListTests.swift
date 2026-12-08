@@ -88,6 +88,17 @@ private func status(session: StayAwakeSession? = nil, sleepDisabled: Bool = fals
         #expect(!list([], sleepDisabled: nil).sleepDisabledElsewhere)
     }
 
+    @Test func sleepDisabledBySleepStewardItselfIsToldApart() {
+        // While Sleep Steward holds `disablesleep`, the Apple menu's Sleep item is greyed out: the
+        // "What keeps my Mac awake?" window says so.
+        let held = list([], status: status(sleepDisabled: true, bySleepSteward: true))
+        #expect(held.sleepDisabledBySleepSteward)
+        #expect(!held.sleepDisabledElsewhere)
+        #expect(!list([], status: status(sleepDisabled: true)).sleepDisabledBySleepSteward)
+        // Without the service's answer, nobody knows who set it.
+        #expect(!list([], sleepDisabled: true).sleepDisabledBySleepSteward)
+    }
+
     @Test func theReportNamesAppsButNotTheirRequests() {
         let awake = list([assertion(1, "PreventUserIdleDisplaySleep", "My secret film.mp4"), assertion(3)])
         let facts = HealthFacts(service: .running, status: nil, system: nil, inApplicationsFolder: true,

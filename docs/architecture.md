@@ -204,8 +204,11 @@ administrator needed), never keeping or logging it. macOS asks for the login pas
 Allow, twice at every wake; with "Always Allow", once, then never (the app joins the item's
 access list, next to Disk Utility and APFSUserAgent); Deny gives `errSecUserCanceled`. A locked
 volume is not tried again. The window's row for an encrypted volume says to click "Always
-Allow". Tried with an ad-hoc test binary only: the dialog for the signed app, and whether the
-access survives an update, are not checked. Network shares and disk images are left alone. Automatic hibernations (lid,
+Allow". Before the first keychain dialog of any kind (that read at wake, DiskArbitration while
+unmounting one, the screen lock), the app posts a one-time notification that "Always Allow" is the
+answer to give (`KeychainWarning`, `DefaultsKey.keychainWarningShown`). Tried with an ad-hoc test
+binary only: the dialog for the signed app, and whether the access survives an update, are not
+checked. Network shares and disk images are left alone. Automatic hibernations (lid,
 delay) do not unmount yet.
 `ScreenLocker` calls the private `SACLockScreenImmediate` (`login.framework`, full edition only;
 falls back to `pmset displaysleepnow`). Audio pause before a planned hibernation is automatic
@@ -296,7 +299,9 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   sending (decided 2026-12-04).
 - Sleep report (app only): on `didWakeNotification` and on lid open, 5 s and 30 s later,
   `SleepReport.latest` reads the journal (newest sleep of 4 h or more, ended less than 1 h ago,
-  once). Try it with a 2-minute minimum, then delete the key:
+  once). On a desktop Mac (`HibernateMode.isPortable` false: no internal battery) the report says
+  neither the power adapter nor the battery: `SleepReport` takes the Mac's kind and leaves both
+  out. Try it with a 2-minute minimum, then delete the key:
 
   ```bash
   defaults write io.github.chanoj.sleepsteward sleepReportMinimumMinutes -int 2
@@ -307,7 +312,9 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
 The app alone reads `IOPMCopyAssertionsByProcess` (`AssertionReader`, no root). `AwakeList` groups
 by outermost app bundle, follows "on behalf of" and sets macOS services apart. Reports name the
 apps, never the assertions (they can hold titles or file names). Not verified in a sandboxed
-build.
+build. While the service holds `disablesleep` itself (`AwakeList.sleepDisabledBySleepSteward`),
+macOS greys out the Sleep item of the Apple menu: the window says so under the "Sleep Steward"
+section, and the menu header carries the same line — use Sleep Now in the Sleep Steward menu.
 
 ### Diagnostics and problem reports (spec H4)
 
@@ -343,7 +350,10 @@ every 5 s (every second again after "Open Login Items Settings…").
 ### First run
 
 `WelcomeView` opens at first launch; its choices reach the daemon once the service answers
-(`AppModel.applyPendingFirstRun`).
+(`AppModel.applyPendingFirstRun`). The app tells a desktop Mac from a portable the same way the
+daemon does, `HibernateMode.isPortable` (an internal battery in `IOPSCopyPowerSourcesList`): there
+is no lid to ask about, so the welcome skips the lid screen (approval, then hibernation), and the
+texts shown on a desktop never mention a lid.
 
 ## App and UI
 

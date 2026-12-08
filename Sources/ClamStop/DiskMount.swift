@@ -26,6 +26,8 @@ enum DiskMount {
         _ = diskutil(["mount", id])
         if let info = Self.info(id), mounted(info) { return .mounted }
         guard volume.encrypted, let uuid = volume.uuid else { return .retry }
+        // The keychain dialog comes with this read: say once, before the first one, what to answer.
+        KeychainWarning.warnIfNeeded()
         // Retrying cannot help a locked volume: the keychain answer will not change.
         guard unlock(uuid), let info = Self.info(id), mounted(info) else { return .giveUp }
         return .mounted

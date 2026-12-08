@@ -87,15 +87,19 @@ public struct AwakeList: Equatable, Sendable {
     /// `pmset disablesleep 1` that the service does not report as Sleep Steward's own (unknown while it
     /// does not answer).
     public var sleepDisabledElsewhere: Bool
+    /// `pmset disablesleep 1` held by Sleep Steward itself: while it lasts, macOS greys out the Sleep
+    /// item of the Apple menu.
+    public var sleepDisabledBySleepSteward: Bool
 
     public var isEmpty: Bool { sleepSteward.isEmpty && apps.isEmpty && system.isEmpty && !sleepDisabledElsewhere }
 
     public init(sleepSteward: [SleepStewardReason] = [], apps: [Holder] = [], system: [Holder] = [],
-                sleepDisabledElsewhere: Bool = false) {
+                sleepDisabledElsewhere: Bool = false, sleepDisabledBySleepSteward: Bool = false) {
         self.sleepSteward = sleepSteward
         self.apps = apps
         self.system = system
         self.sleepDisabledElsewhere = sleepDisabledElsewhere
+        self.sleepDisabledBySleepSteward = sleepDisabledBySleepSteward
     }
 
     /// Assertion types that keep the Mac, or the screen, from sleeping on its own. The others
@@ -152,7 +156,8 @@ public struct AwakeList: Equatable, Sendable {
         self.init(sleepSteward: status.map(Self.reasons) ?? [], apps: Self.sorted(apps.values),
                   system: Self.sorted(system.values),
                   sleepDisabledElsewhere: (status?.sleepDisabled ?? sleepDisabled) == true
-                      && status?.sleepDisabledBySleepSteward != true)
+                      && status?.sleepDisabledBySleepSteward != true,
+                  sleepDisabledBySleepSteward: status?.sleepDisabledBySleepSteward == true)
     }
 
     /// Oldest first.

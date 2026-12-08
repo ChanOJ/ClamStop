@@ -105,7 +105,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         if let title = model.sleepPreventedTitle {
             header = MenuHeaderView(title: title, lines: [model.sessionLine, model.awakeLine,
                                                           model.lidLineOverridden ? nil : model.statusLine,
-                                                          model.menuDetail].compactMap { $0 })
+                                                          model.sleepMenuLine, model.menuDetail].compactMap { $0 })
         } else {
             header = MenuHeaderView(title: model.statusLine, lines: [model.menuDetail].compactMap { $0 })
         }
