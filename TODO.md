@@ -16,7 +16,9 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
     never offers it.
   - Ad-hoc test builds are named `2.0.0-adhoc.N` from the next one (rc.1 and rc.2 were local
     ad-hoc DMGs, never tagged); `rc` is kept for signed tags.
-  - Left, in order: rename the repository to ChanOJ/SleepSteward (GitHub redirects git, web and
+  - Left, in order (the repository rename waits for Lite's approval, decided 2026-12-08: its
+    App Store page and build 81 link to chanoj.github.io/ClamStop/, which Pages stops serving;
+    at the latest before the first signed 2.0.0 tag): rename the repository to ChanOJ/SleepSteward (GitHub redirects git, web and
     release downloads) and update the `origin` remote; a redirect page `ClamStop/index.html` in
     ChanOJ.github.io to <https://chanoj.github.io/SleepSteward/> (the project site stops serving
     the old path); `Links.swift`, `site/src/build.py`, `appstore-metadata.swift` (not before Lite
