@@ -180,6 +180,9 @@ final class AppModel: ObservableObject {
     /// opens (`refreshAgentHooks`).
     var lastAgentHookCheck = Date.distantPast
     var installingMissingHooks = false
+    /// The AI agents switch as last set, until the service's settings say the same: the periodic
+    /// check must not put back the hooks just removed from the settings it still has.
+    var requestedKeepAwakeForAgents: Bool?
     private var lastRegistration: SMAppService.Status?
     private var statusRequestRunning = false
     private var serviceWait = ServiceWait()

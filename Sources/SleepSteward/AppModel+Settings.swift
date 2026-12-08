@@ -187,7 +187,7 @@ extension AppModel {
     /// the switch stands for the hooks (owner's design, 2026-12-08).
     private func installMissingAgentHooks(_ states: [AgentKind: AgentHookSettings.State]) {
         addMissingAIApps()
-        guard let status, status.settings.keepAwakeForAgents, !uninstalling, !Self.previewSettings,
+        guard keepAwakeForAgentsNow, !uninstalling, !Self.previewSettings,
               !installingMissingHooks, mayChangeAgentHooksAlone, states.values.contains(.notInstalled) else { return }
         // Once per check: a file that cannot be written is not retried in a loop.
         installingMissingHooks = true
@@ -198,7 +198,7 @@ extension AppModel {
     /// Likewise for the AI apps without a hook: one installed later, or found on a Mac where the
     /// switch was on before 2.0 (only turning it on added them), is watched too.
     private func addMissingAIApps() {
-        guard let status, status.settings.keepAwakeForAgents, !uninstalling, !Self.previewSettings,
+        guard let status, keepAwakeForAgentsNow, !uninstalling, !Self.previewSettings,
               mayChangeAgentHooksAlone else { return }
         let missing = KnownApps.installed().filter(KnownApps.isAI).filter { app in
             !status.settings.watchedApps.contains { $0.watchesTheSame(as: app) }
@@ -214,6 +214,7 @@ extension AppModel {
     /// "Stay awake while AI agents work": also installs or removes every agent's hook, and watches
     /// or forgets the AI apps that have no hook (Ollama, LM Studio, Aider…), found on this Mac.
     func setKeepAwakeForAgents(_ on: Bool) {
+        requestedKeepAwakeForAgents = on
         setAgentHooks(installed: on)
         let aiApps = on ? KnownApps.installed().filter(KnownApps.isAI) : []
         changeSettings { settings in
@@ -226,6 +227,16 @@ extension AppModel {
                 settings.watchedApps.removeAll(where: KnownApps.isAI)
             }
         }
+    }
+
+    /// The switch as the owner last set it: the service's settings lag behind a change.
+    private var keepAwakeForAgentsNow: Bool {
+        guard let current = status?.settings.keepAwakeForAgents else { return false }
+        if let requested = requestedKeepAwakeForAgents {
+            if requested != current { return requested }
+            requestedKeepAwakeForAgents = nil
+        }
+        return current
     }
 
     /// Only an installed copy changes the agents' hooks on its own.
