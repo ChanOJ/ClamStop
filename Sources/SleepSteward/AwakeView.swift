@@ -9,7 +9,7 @@ struct AwakeView: View {
     static let minHeight: CGFloat = 200
 
     /// A desktop Mac has no lid: the header says nothing about it there.
-    private static let portable = HibernateMode.isPortable
+    private static let portable = Mac.hasLid
 
     @ObservedObject var model: AppModel
 

@@ -657,8 +657,7 @@ public final class PowerController {
             log("will sleep while keeping awake")
             stopKeepingAwake()
         }
-        // A desktop Mac has no lid switch to turn off: its hibernation delay alone decides.
-        guard settings.enabled || !effects.hasLid, appRunning else { return }
+        guard settings.enabled, appRunning else { return }
         switch state.phase {
         case .hibernating:
             log("will sleep: going into hibernation")

@@ -18,10 +18,12 @@ extension AppModel {
             return String(localized: "Background service not responding")
         case .running:
             guard let status else { return String(localized: "Checking…") }
-            if !status.settings.enabled { return String(localized: "Off: macOS decides when you close the lid") }
+            if !status.settings.enabled, Mac.hasLid { return String(localized: "Off: macOS decides when you close the lid") }
             if status.sleepDisabled && status.sleepDisabledBySleepSteward != true {
                 return String(localized: "Sleep is disabled on this Mac (pmset disablesleep)")
             }
+            // No lid: macOS's idle sleep, which agents, apps and sessions hold off.
+            if !Mac.hasLid { return String(localized: "Sleeps after the idle time set in macOS") }
             switch status.lidPlan?.action {
             case .stayAwake: return String(localized: "Rule: stays awake when you close the lid")
             case .macOS: return String(localized: "macOS decides when you close the lid, for now")
@@ -58,7 +60,11 @@ extension AppModel {
     /// Closing the lid would keep the Mac awake now (a session or AI agents, within the Safety
     /// guards): the "Sleeps when you close the lid" line no longer applies.
     var lidLineOverridden: Bool {
-        statusIsOK && status?.lidPlan?.action != .stayAwake
+        // A desktop Mac: the idle sleep line no longer applies while anything holds it off.
+        if !Mac.hasLid {
+            return status?.idleSleepPrevented == true || status?.sleepDisabledBySleepSteward == true
+        }
+        return statusIsOK && status?.lidPlan?.action != .stayAwake
             && (status?.sleepDisabledBySleepSteward == true || status?.keepingAwake == true)
             // The Store edition only holds a closed lid with the adapter and a screen.
             && (Edition.current.hasBackgroundService
@@ -171,6 +177,7 @@ extension AppModel {
     /// The live sentence at the top of the General tab (spec section 5).
     var summary: String {
         guard serviceRunning, let status else { return statusLine }
+        if !Mac.hasLid { return desktopSummary(status.settings) }
         let s = status.settings
         guard s.enabled else {
             return String(localized: "When you close the lid, macOS decides, as if Sleep Steward were not installed.")
@@ -234,6 +241,29 @@ extension AppModel {
         }
     }
 
+    /// `summary` on a desktop Mac: no lid, no battery, no rules.
+    private func desktopSummary(_ s: SleepStewardSettings) -> String {
+        var parts = [String(localized: "Your \(Mac.name) sleeps after the idle time set in macOS.")]
+        switch s.hibernateDelayMinutes {
+        case ...0: break
+        case 60: parts.append(String(localized: "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)."))
+        case let m where m % 60 == 0:
+            parts.append(String(localized: "After \(m / 60) hours asleep, it saves its memory to disk and turns itself off (hibernation)."))
+        case let m:
+            parts.append(String(localized: "After \(m) minutes asleep, it saves its memory to disk and turns itself off (hibernation)."))
+        }
+        switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
+        case (true, true): parts.append(String(localized: "While AI agents or your chosen apps work, it stays awake."))
+        case (true, false): parts.append(String(localized: "While AI agents work, it stays awake."))
+        case (false, true): parts.append(String(localized: "While your chosen apps work, it stays awake."))
+        case (false, false): break
+        }
+        return parts.reduce(into: "") { text, sentence in
+            if !text.isEmpty, !text.hasSuffix("。") { text += " " }
+            text += sentence
+        }
+    }
+
     /// Grey line in the menu header while Sleep Steward holds `disablesleep 1`: macOS then greys
     /// out the Sleep item of the Apple menu, so Sleep Now in this menu is the way to sleep.
     var sleepMenuLine: String? {
@@ -244,6 +274,14 @@ extension AppModel {
     /// Second line of the menu status, nil when there is nothing to add.
     var menuDetail: String? {
         guard serviceRunning, let s = status?.settings, s.enabled else { return nil }
+        if !Mac.hasLid {
+            switch s.hibernateDelayMinutes {
+            case ...0: return nil
+            case 60: return String(localized: "Hibernates after 1 hour asleep")
+            case let m where m % 60 == 0: return String(localized: "Hibernates after \(m / 60) hours asleep")
+            case let m: return String(localized: "Hibernates after \(m) minutes asleep")
+            }
+        }
         let plan = status?.lidPlan
         guard plan == nil || plan?.action == .sleep else { return nil }
         let battery = usesBatterySettings

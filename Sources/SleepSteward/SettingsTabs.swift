@@ -19,7 +19,8 @@ struct StayAwakeTab: View {
         Form {
             Section {
                 OptionRow(title: "Screens while staying awake",
-                          note: "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off.") {
+                          note: Mac.hasLid ? "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off."
+                              : "For Stay Awake from the menu.") {
                     Picker("Screens while staying awake", selection: setting(model, \.keepScreensOn)) {
                         Text("Let them sleep").tag(false)
                         Text("Keep them on").tag(true)
@@ -78,7 +79,9 @@ struct StayAwakeTab: View {
                         }
                     }
                 } footer: {
-                    Footnote("With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot.")
+                    if Mac.hasLid {
+                        Footnote("With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot.")
+                    }
                 }
                 WatchedAppsSection(model: model)
             }
@@ -149,10 +152,10 @@ struct SafetyTab: View {
                 Section {
                     ToggleRow(title: "Lock the screen when your Mac sleeps",
                               note: "Whatever puts it to sleep, Sleep Steward or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first.",
-                              isOn: $lockBeforeSleep)
+                              isOn: warnsAboutKeychain($lockBeforeSleep))
                     ToggleRow(title: "Lock the screen when the lid closes",
                               note: "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
-                              isOn: $lockOnLidClose)
+                              isOn: warnsAboutKeychain($lockOnLidClose))
                 } header: {
                     Text("Screen lock")
                 }
@@ -237,11 +240,17 @@ struct AgentHelpView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("About AI agents")
                 .font(.headline)
-            Text("Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual.")
+            if Mac.hasLid {
+                Text("Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual.")
+            } else {
+                Text("While an AI agent is working, your \(Mac.name) stays awake until the task ends, then goes to sleep as usual.")
+            }
             Text("Supported: \(AgentKind.allCases.map(\.displayName).formatted(.list(type: .and))).")
             Text("With your agreement, Sleep Steward adds a small hook to each agent’s settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
             Text("For Aider, add it under “Stay awake while these apps work”.")
-            Text("With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time.")
+            if Mac.hasLid {
+                Text("With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time.")
+            }
             Text("Based on ideas from clamshut by Ishaan Chamoli (MIT license).")
                 .foregroundStyle(.secondary)
             #if !APPSTORE
@@ -364,4 +373,14 @@ struct AgentIcon: View {
         let roots = ["/Applications", NSHomeDirectory() + "/Applications"]
         return roots.map { "\($0)/\(name).app" }.first { FileManager.default.fileExists(atPath: $0) }
     }
+}
+
+/// A screen lock switch that, when turned on, says once that macOS may ask for the keychain
+/// (`KeychainWarning`). Not at the lock itself: the screen locks and sleeps at once, so nobody
+/// saw that notification there (Mac mini test, 2026-12-08).
+func warnsAboutKeychain(_ isOn: Binding<Bool>) -> Binding<Bool> {
+    Binding(get: { isOn.wrappedValue }, set: { on in
+        isOn.wrappedValue = on
+        if on { KeychainWarning.warnIfNeeded() }
+    })
 }

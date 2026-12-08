@@ -1,14 +1,15 @@
 import SwiftUI
 import SleepStewardShared
 
-/// First-run assistant (spec section 5): what the lid does, the background service approval,
-/// then hibernation. Only choices that already work are offered.
+/// First-run assistant (spec section 5): what the lid does (on a desktop Mac: whether AI agents
+/// keep it awake), the background service approval, then hibernation. Only choices that already
+/// work are offered.
 struct WelcomeView: View {
     @ObservedObject var model: AppModel
     let close: () -> Void
 
-    /// A desktop Mac has no lid (no internal battery): the lid question is not asked there.
-    private static let portable = HibernateMode.isPortable
+    /// A desktop Mac has no lid (no internal battery): its first screen asks about AI agents.
+    private static let portable = Mac.hasLid
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -19,16 +20,8 @@ struct WelcomeView: View {
                 switch model.firstRunStep {
                 case 3: hibernationStep
                 case 2: approvalStep
-                // A desktop starts at the approval screen, or straight at hibernation when the
-                // service already runs.
                 default:
-                    if Self.portable {
-                        lidStep
-                    } else if model.serviceRunning {
-                        hibernationStep
-                    } else {
-                        approvalStep
-                    }
+                    if Self.portable { lidStep } else { agentsStep }
                 }
             } else {
                 storeStep
@@ -42,14 +35,9 @@ struct WelcomeView: View {
     private var skipsApproval: Bool {
         model.firstRunStep == 1 ? model.serviceRunning : model.firstRunSkipsApproval
     }
-    private var stepCount: Int {
-        // A desktop has no lid screen: the approval and hibernation screens only.
-        if !Self.portable { return model.firstRunStep == 1 && model.serviceRunning ? 1 : 2 }
-        return skipsApproval ? 2 : 3
-    }
+    private var stepCount: Int { skipsApproval ? 2 : 3 }
     private var stepNumber: Int {
-        if !Self.portable { return model.firstRunStep == 3 ? (stepCount == 1 ? 1 : 2) : 1 }
-        return skipsApproval && model.firstRunStep == 3 ? 2 : model.firstRunStep
+        skipsApproval && model.firstRunStep == 3 ? 2 : model.firstRunStep
     }
 
     // MARK: Screen 1
@@ -79,6 +67,38 @@ struct WelcomeView: View {
                     warning: "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, Sleep Steward puts it to sleep.",
                     isSelected: model.firstRunChoice == .agents
                 ) { model.firstRunChoice = .agents }
+            }
+            HStack {
+                Spacer()
+                Button("Continue") {
+                    model.firstRunSkipsApproval = model.serviceRunning
+                    model.firstRunStep = model.firstRunSkipsApproval ? 3 : 2
+                }
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+    }
+
+    // MARK: Screen 1 on a desktop Mac
+
+    private var agentsStep: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            heading("Should your \(Mac.name) stay awake while AI agents work?",
+                    detail: "You can change and fine-tune this at any time in Settings.")
+            VStack(spacing: 10) {
+                ChoiceCard(
+                    symbol: "sparkles",
+                    title: "Stay awake while AI agents work, then sleep",
+                    detail: "For Claude Code, Codex, Cursor and others: your \(Mac.name) keeps working until they are done, then sleeps as usual.",
+                    info: "Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work.",
+                    isSelected: model.firstRunChoice == .agents
+                ) { model.firstRunChoice = .agents }
+                ChoiceCard(
+                    symbol: "moon.zzz",
+                    title: "Sleep as usual",
+                    detail: "Your \(Mac.name) sleeps after the idle time set in macOS, even while an agent works.",
+                    isSelected: model.firstRunChoice == .sleep
+                ) { model.firstRunChoice = .sleep }
             }
             HStack {
                 Spacer()
@@ -133,8 +153,13 @@ struct WelcomeView: View {
 
     private var approvalStep: some View {
         VStack(alignment: .leading, spacing: 16) {
-            heading("Allow Sleep Steward in System Settings",
-                    detail: "To put your Mac to sleep and stop it using the battery, Sleep Steward uses a small background service. macOS asks you to allow it once.")
+            if Self.portable {
+                heading("Allow Sleep Steward in System Settings",
+                        detail: "To put your Mac to sleep and stop it using the battery, Sleep Steward uses a small background service. macOS asks you to allow it once.")
+            } else {
+                heading("Allow Sleep Steward in System Settings",
+                        detail: "To put your \(Mac.name) to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once.")
+            }
             VStack(alignment: .leading, spacing: 6) {
                 Text("1. Click Open System Settings.")
                 ApprovalIllustration.usesOldSectionName
@@ -160,10 +185,7 @@ struct WelcomeView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             HStack {
-                // A desktop has no lid screen to go back to.
-                if Self.portable {
-                    Button("Back") { model.firstRunStep = 1 }
-                }
+                Button("Back") { model.firstRunStep = 1 }
                 Spacer()
                 Button("Continue") { model.firstRunStep = 3 }
                     .keyboardShortcut(.defaultAction)
@@ -179,7 +201,11 @@ struct WelcomeView: View {
 
     // MARK: Screen 3
 
-    private var hibernationStep: some View {
+    @ViewBuilder private var hibernationStep: some View {
+        if Self.portable { portableHibernationStep } else { desktopHibernationStep }
+    }
+
+    private var portableHibernationStep: some View {
         VStack(alignment: .leading, spacing: 18) {
             heading("When your Mac has been asleep for a while, should it stop using the battery completely?",
                     detail: "To do this, it saves its memory to disk and turns itself off (this is called hibernation), so the battery is still charged days later. Waking up then takes a few seconds longer.")
@@ -200,12 +226,42 @@ struct WelcomeView: View {
             Text("You can choose another delay in Settings, from immediately to 4 hours.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-            HStack {
-                Button("Back") { model.firstRunStep = model.firstRunSkipsApproval ? 1 : 2 }
-                Spacer()
-                Button("Done") { finish() }
-                    .keyboardShortcut(.defaultAction)
+            hibernationButtons
+        }
+    }
+
+    /// No battery: hibernation saves power and survives a power cut.
+    private var desktopHibernationStep: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            heading("When your \(Mac.name) has been asleep for a while, should it turn itself off?",
+                    detail: "To do this, it saves its memory to disk and turns itself off (this is called hibernation): it then uses no power, and your work survives a power cut. Waking up then takes a few seconds longer.")
+            VStack(spacing: 10) {
+                ChoiceCard(
+                    symbol: "powerplug",
+                    title: "After 1 hour",
+                    detail: "Quick wake-ups during the day, no power used overnight.",
+                    isSelected: model.firstRunDelay == SleepStewardSettings.defaultDelayMinutes
+                ) { model.firstRunDelay = SleepStewardSettings.defaultDelayMinutes }
+                ChoiceCard(
+                    symbol: "moon",
+                    title: "Never",
+                    detail: "Your \(Mac.name) only sleeps. It wakes up at once, but keeps drawing a little power.",
+                    isSelected: model.firstRunDelay == SleepStewardSettings.never
+                ) { model.firstRunDelay = SleepStewardSettings.never }
             }
+            Text("You can choose another delay in Settings, from 5 minutes to 4 hours.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            hibernationButtons
+        }
+    }
+
+    private var hibernationButtons: some View {
+        HStack {
+            Button("Back") { model.firstRunStep = model.firstRunSkipsApproval ? 1 : 2 }
+            Spacer()
+            Button("Done") { finish() }
+                .keyboardShortcut(.defaultAction)
         }
     }
 
@@ -243,9 +299,15 @@ struct AboutTab: View {
                 .foregroundStyle(.secondary)
             // The Store edition has no AI agents or watched apps: no long tasks.
             // Also on the website: site/src/build.py reads this expression and its translations.
-            Text(Edition.current.hasBackgroundService
-                 ? "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running."
-                 : "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen.")
+            Group {
+                if Mac.hasLid || !Edition.current.hasBackgroundService {
+                    Text(Edition.current.hasBackgroundService
+                         ? "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running."
+                         : "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen.")
+                } else {
+                    Text("Fine-tune how your \(Mac.name) sleeps, hibernates, and stays awake while long tasks run.")
+                }
+            }
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 4)

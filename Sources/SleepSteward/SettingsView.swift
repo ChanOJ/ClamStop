@@ -139,8 +139,16 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     /// `--tab <name>` (previews and snapshots), otherwise General.
     static var initial: SettingsTab {
         let args = CommandLine.arguments
-        guard let i = args.firstIndex(of: "--tab"), i + 1 < args.count else { return .general }
-        return SettingsTab(rawValue: args[i + 1]) ?? .general
+        guard let i = args.firstIndex(of: "--tab"), i + 1 < args.count,
+              let tab = SettingsTab(rawValue: args[i + 1]), shown.contains(tab) else { return .general }
+        return tab
+    }
+
+    /// The tabs of this Mac: on a desktop Mac (no lid), rules choose a lid action and every
+    /// Safety guard applies with the lid closed, so neither tab is shown; its screen lock moves to
+    /// General.
+    static var shown: [SettingsTab] {
+        Mac.hasLid ? allCases : allCases.filter { $0 != .rules && $0 != .safety }
     }
 }
 
@@ -152,7 +160,7 @@ private struct SettingsTabBar: View {
 
     var body: some View {
         HStack(spacing: 2) {
-            ForEach(SettingsTab.allCases) { tab in
+            ForEach(SettingsTab.shown) { tab in
                 let selected = selection == tab
                 Button {
                     selection = tab
@@ -201,12 +209,13 @@ struct GeneralTab: View {
     @AppStorage(DefaultsKey.menuBarIconStyle) private var menuBarIconStyle = MenuBarIconStyle.standard
     @AppStorage(DefaultsKey.showTimeLeft) private var showTimeLeft = false
     @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
+    @AppStorage(DefaultsKey.lockBeforeSleep) private var lockBeforeSleep = false
 
     private var settings: SleepStewardSettings { model.settings }
 
     /// With separate battery settings, this delay applies on power adapter only.
     private var hibernateTitle: LocalizedStringKey {
-        settings.separateBatterySettings ? "Hibernate on power adapter" : "Hibernate"
+        settings.separateBatterySettings && Mac.hasLid ? "Hibernate on power adapter" : "Hibernate"
     }
 
     var body: some View {
@@ -216,6 +225,7 @@ struct GeneralTab: View {
             }
 
             Section {
+                if Mac.hasLid {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Picker("When I close the lid", selection: Binding(
@@ -232,6 +242,7 @@ struct GeneralTab: View {
                              : "Sleep Steward does nothing when you close the lid.")
                 }
                 .disabled(!model.serviceRunning)
+                }
                 if Edition.current.hasBackgroundService {
                     VStack(alignment: .leading, spacing: 4) {
                         Picker(hibernateTitle, selection: Binding(
@@ -242,13 +253,23 @@ struct GeneralTab: View {
                                 Text(AppModel.delayTitle(minutes)).tag(minutes)
                             }
                         }
-                        Footnote("After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation).")
+                        if Mac.hasLid {
+                            Footnote("After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation).")
+                        } else {
+                            Footnote("After this time asleep, your \(Mac.name) saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer.")
+                        }
                     }
-                    .disabled(!model.serviceRunning || !settings.enabled)
+                    // A desktop Mac has no lid switch: the delay alone decides.
+                    .disabled(!model.serviceRunning || (Mac.hasLid && !settings.enabled))
+                }
+                if Edition.current == .full, !Mac.hasLid {
+                    ToggleRow(title: "Lock the screen when your Mac sleeps",
+                              note: "Whatever puts it to sleep, Sleep Steward or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first.",
+                              isOn: warnsAboutKeychain($lockBeforeSleep))
                 }
             }
 
-            BatterySection(model: model)
+            if Mac.hasLid { BatterySection(model: model) }
 
             Section {
                 Toggle(isOn: $showMenuBarIcon) {
@@ -462,7 +483,8 @@ struct DonationLink: View {
 
 /// Hibernation delays offered, plus the current value if it was set some other way; "Never" last.
 func delayChoices(current: Int) -> [Int] {
-    var choices = SleepStewardSettings.delayChoices
+    // A desktop Mac hibernates at once with `hibernatemode 25`, its own setting: not offered.
+    var choices = SleepStewardSettings.delayChoices.filter { Mac.hasLid || $0 != 0 }
     if !choices.contains(current) {
         choices.insert(current, at: choices.firstIndex { $0 > current } ?? choices.count - 1)
     }

@@ -25,12 +25,6 @@ import Testing
         #expect(c.state.phase == .awaitingHibernation)
     }
 
-    @Test func theLidSwitchDoesNotApply() {
-        let (c, e, _) = desktop(enabled: false)
-        c.systemWillSleep()
-        #expect(e.scheduled.count == 1)
-    }
-
     @Test func neverAndImmediatelyScheduleNothing() {
         for minutes in [SleepStewardSettings.never, 0] {
             let (c, e, _) = desktop(delayMinutes: minutes)

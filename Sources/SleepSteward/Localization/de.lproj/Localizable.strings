@@ -613,3 +613,33 @@
 "ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash." = "ClamStop und Sleep Steward würden beide in den Ruhezustand eingreifen. Öffne ClamStop, klicke im Tab „App“ auf „ClamStop deinstallieren …“ und lege ClamStop dann in den Papierkorb.";
 "Open ClamStop" = "ClamStop öffnen";
 "Not Now" = "Nicht jetzt";
+
+/* Desktop Mac (2.0.0) */
+"After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "Nach %lld Stunden im Ruhezustand sichert er seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (Tiefschlaf).";
+"After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "Nach %lld Minuten im Ruhezustand sichert er seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (Tiefschlaf).";
+"After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "Nach 1 Stunde im Ruhezustand sichert er seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (Tiefschlaf).";
+"After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "Nach mindestens 4 Stunden Ruhezustand zeigt eine Mitteilung, wann und wie lange dein Mac im Ruhezustand war und ob er in den Tiefschlaf gewechselt ist.";
+"After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "Nach dieser Zeit im Ruhezustand sichert dein %@ seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (Tiefschlaf). Das Aufwachen dauert dann etwas länger.";
+"An app works when it keeps your Mac awake on its own or uses the processor." = "Eine App arbeitet, wenn sie deinen Mac selbst wach hält oder den Prozessor nutzt.";
+"Copy" = "Kopieren";
+"Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "Lege genau fest, wie dein %@ in den Ruhezustand und den Tiefschlaf wechselt und bei langen Aufgaben wach bleibt.";
+"For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "Für Claude Code, Codex, Cursor und weitere: Dein %@ arbeitet weiter, bis sie fertig sind, und wechselt dann wie gewohnt in den Ruhezustand.";
+"For Stay Awake from the menu." = "Für „Wach bleiben“ aus dem Menü.";
+"Hibernates after %lld hours asleep" = "Tiefschlaf nach %lld Stunden Ruhezustand";
+"Hibernates after %lld minutes asleep" = "Tiefschlaf nach %lld Minuten Ruhezustand";
+"Hibernates after 1 hour asleep" = "Tiefschlaf nach 1 Stunde Ruhezustand";
+"Journal copied" = "Protokoll kopiert";
+"Quick wake-ups during the day, no power used overnight." = "Tagsüber schnell wieder da, nachts kein Stromverbrauch.";
+"Should your %@ stay awake while AI agents work?" = "Soll dein %@ wach bleiben, während KI-Agenten arbeiten?";
+"Sleep as usual" = "Ruhezustand wie gewohnt";
+"Sleeps after the idle time set in macOS" = "Ruhezustand nach der in macOS eingestellten Inaktivitätszeit";
+"To do this, it saves its memory to disk and turns itself off (this is called hibernation): it then uses no power, and your work survives a power cut. Waking up then takes a few seconds longer." = "Dazu sichert er seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (das nennt man Tiefschlaf): Er verbraucht dann keinen Strom, und deine Arbeit übersteht einen Stromausfall. Das Aufwachen dauert dann einige Sekunden länger.";
+"To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Um deinen %@ in den Ruhezustand und den Tiefschlaf zu versetzen, nutzt Sleep Steward einen kleinen Hintergrunddienst. macOS fragt dich einmal, ob du ihn erlaubst.";
+"Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Bis du Sleep Steward wieder öffnest, richtet sich der Ruhezustand deines %@ nach macOS: kein Tiefschlaf, kein Wachbleiben für KI-Agenten oder Apps.";
+"When your %@ has been asleep for a while, should it turn itself off?" = "Soll sich dein %@ nach einer Weile im Ruhezustand ausschalten?";
+"While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "Während ein KI-Agent arbeitet, bleibt dein %@ wach, bis die Aufgabe erledigt ist, und wechselt dann wie gewohnt in den Ruhezustand.";
+"You can choose another delay in Settings, from 5 minutes to 4 hours." = "In den Einstellungen kannst du eine andere Zeit wählen, von 5 Minuten bis 4 Stunden.";
+"Your %@ only sleeps. It wakes up at once, but keeps drawing a little power." = "Dein %@ ist nur im Ruhezustand. Er wacht sofort auf, verbraucht aber weiterhin etwas Strom.";
+"Your %@ sleeps after the idle time set in macOS, even while an agent works." = "Dein %@ wechselt nach der in macOS eingestellten Inaktivitätszeit in den Ruhezustand, auch während ein Agent arbeitet.";
+"Your %@ sleeps after the idle time set in macOS." = "Dein %@ wechselt nach der in macOS eingestellten Inaktivitätszeit in den Ruhezustand.";
+"While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Solange eine davon beschäftigt ist, bleibt dein Mac wach. Etwa %lld Sekunden, nachdem alle fertig sind, wechselt er wie gewohnt in den Ruhezustand, falls eine noch einmal loslegt.";

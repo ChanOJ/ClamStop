@@ -53,7 +53,7 @@ private struct JournalSection: View {
     @AppStorage(DefaultsKey.sleepReport) private var sleepReport = false
 
     /// A desktop Mac has no lid and no battery to speak of.
-    private static let portable = HibernateMode.isPortable
+    private static let portable = Mac.hasLid
 
     var body: some View {
         Section {
@@ -75,7 +75,8 @@ private struct JournalSection: View {
                     .disabled(!model.serviceRunning)
             }
             OptionRow(title: "Sleep report",
-                      note: "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used.") {
+                      note: Self.portable ? "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used."
+                          : "After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated.") {
                 HStack(spacing: 6) {
                     NotificationWarning(model: model, id: "sleepReport",
                                         message: "Sleep Steward cannot show the sleep report until macOS allows its notifications.")

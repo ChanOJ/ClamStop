@@ -77,8 +77,23 @@ final class AppModel: ObservableObject {
         }
     }
     @Published private(set) var status: DaemonStatus? {
-        didSet { updateAwakeSince() }
+        didSet {
+            updateAwakeSince()
+            turnOnWithoutLid()
+        }
     }
+
+    /// A desktop Mac has no lid switch to show (`SleepStewardSettings.enabled`, also the master
+    /// switch of agents, watched apps and hibernation): keep it on, in case it was turned off
+    /// (settings from a portable, a reset).
+    private func turnOnWithoutLid() {
+        guard !Mac.hasLid, !Self.previewSettings, let status, !status.settings.enabled,
+              !turningOnWithoutLid else { return }
+        turningOnWithoutLid = true
+        setEnabled(true)
+    }
+    /// Asked once per launch; also set by the uninstall.
+    private var turningOnWithoutLid = false
     /// Since when Sleep Steward holds sleep off (menu header), nil while it does not.
     @Published var awakeSince: Date?
     @Published var launchAtLogin = false
@@ -128,7 +143,8 @@ final class AppModel: ObservableObject {
     @Published var reportMessage: String?
     // First run (see WelcomeView.swift)
     @Published var firstRunStep = 1
-    @Published var firstRunChoice = FirstRunChoice.sleep
+    /// A desktop Mac's first screen is about AI agents, its main use: on by default.
+    @Published var firstRunChoice = Mac.hasLid ? FirstRunChoice.sleep : .agents
     @Published var firstRunDelay = SleepStewardSettings.defaultDelayMinutes
     /// The service was already allowed when screen 1 was left: no approval screen.
     @Published var firstRunSkipsApproval = false
@@ -462,7 +478,9 @@ final class AppModel: ObservableObject {
         }
         let alert = NSAlert()
         alert.messageText = String(localized: "Quit Sleep Steward and turn off Stay Awake?")
-        alert.informativeText = Edition.current.hasBackgroundService
+        alert.informativeText = Edition.current.hasBackgroundService && !Mac.hasLid
+            ? String(localized: "Until you open Sleep Steward again, your \(Mac.name) sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps.")
+            : Edition.current.hasBackgroundService
             ? String(localized: "Until you open Sleep Steward again, your Mac sleeps as macOS decides: no sleep with the lid closed when a screen is plugged in, no hibernation, no staying awake for AI agents or apps.")
             : String(localized: "Until you open Sleep Steward again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in.")
         alert.addButton(withTitle: String(localized: "Quit"))
@@ -512,7 +530,7 @@ final class AppModel: ObservableObject {
         let fresh = Edition.current.hasBackgroundService ? SleepStewardSettings() : .storeEditionFirstLaunch
         let hadSession = status?.session != nil
         firstRunStep = 1
-        firstRunChoice = .sleep
+        firstRunChoice = Mac.hasLid ? .sleep : .agents
         firstRunDelay = SleepStewardSettings.defaultDelayMinutes
         update { client in
             if hadSession { _ = try await client.stopSession() }
@@ -537,6 +555,7 @@ final class AppModel: ObservableObject {
     /// - Parameter anyway: go on even though the sleep settings could not be restored; the
     ///   command that restores them is then on the clipboard.
     func uninstall(anyway: Bool = false) {
+        turningOnWithoutLid = true  // the restore turns Sleep Steward off: leave it off
         Task {
             var restored = false
             if serviceState == .running {
@@ -557,6 +576,12 @@ final class AppModel: ObservableObject {
             try? await daemonService.unregister()
             try? await SMAppService.mainApp.unregister()
             DefaultsKey.all.forEach(UserDefaults.standard.removeObject(forKey:))
+            // Sparkle's keys too (SULastCheckTime...): the whole domain, last, so that nothing
+            // written meanwhile stays (Mac mini test, 2026-12-08).
+            if let domain = Bundle.main.bundleIdentifier {
+                UserDefaults.standard.removePersistentDomain(forName: domain)
+                UserDefaults.standard.synchronize()
+            }
             NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL])
             NSApp.terminate(nil)
         }

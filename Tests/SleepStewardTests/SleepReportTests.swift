@@ -30,7 +30,7 @@ private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 6
         let found = try #require(report(nightOfSleep()))
         #expect(found.start == night)
         #expect(found.hibernated)
-        #expect(found.body == "8 h 19 min asleep · battery 80 % → 78 % (−2 %) · hibernated")
+        #expect(found.body == "8 h 19 min asleep · \(found.timeRange) · battery 80 % → 78 % (−2 %) · hibernated")
     }
 
     @Test func onceForEachSleep() throws {
@@ -61,13 +61,13 @@ private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 6
     @Test func words() throws {
         let plugged = try #require(report(nightOfSleep(5 * hour, before: 80, after: 80, adapter: true,
                                                        hibernated: false), at: 5 * hour + 10))
-        #expect(plugged.body == "5 h asleep · on power adapter, battery 80 %")
+        #expect(plugged.body == "5 h asleep · \(plugged.timeRange) · on power adapter, battery 80 %")
         let charged = try #require(report(nightOfSleep(5 * hour, before: 40, after: 90, hibernated: false),
                                           at: 5 * hour + 10))
-        #expect(charged.body == "5 h asleep · battery 40 % → 90 %")
+        #expect(charged.body == "5 h asleep · \(charged.timeRange) · battery 40 % → 90 %")
         let unknown = try #require(report(nightOfSleep(5 * hour, before: nil, after: nil, hibernated: false),
                                           at: 5 * hour + 10))
-        #expect(unknown.body == "5 h asleep")
+        #expect(unknown.body == "5 h asleep · \(unknown.timeRange)")
     }
 
     @Test func onADesktopNeitherTheAdapterNorTheBatteryIsMentioned() throws {
@@ -75,8 +75,8 @@ private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 6
         let events = [event(0, .sleep, nil, adapter: true), event(8 * hour, .wake, nil, adapter: true,
                                                                   SleepLog.wakeLidOpen)]
         let desktop = try #require(report(events, at: 8 * hour + 10, portable: false))
-        #expect(desktop.body == "8 h asleep")
+        #expect(desktop.body == "8 h asleep · \(desktop.timeRange)")
         let portable = try #require(report(events, at: 8 * hour + 10, portable: true))
-        #expect(portable.body == "8 h asleep · on power adapter")
+        #expect(portable.body == "8 h asleep · \(portable.timeRange) · on power adapter")
     }
 }

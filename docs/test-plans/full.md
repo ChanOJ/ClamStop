@@ -38,7 +38,7 @@ The flags under each shot are what `scripts/screenshots.sh` passes to the app (w
 
 Flags: `--preview-settings --on-battery --tab general`
 
-- **F-GEN-1** MUST: title "Sleep Steward Settings"; seven tabs: General, Stay Awake, Rules, Safety,
+- **F-GEN-1** MUST: title "Sleep Steward Settings"; on a portable, seven tabs: General, Stay Awake, Rules, Safety,
   Diagnostics, App, About.
 - **F-GEN-2** MUST: summary card says that on battery the lid puts the Mac to sleep even with a
   screen, that it hibernates after 15 minutes asleep, and that it stays awake while AI agents or
@@ -313,6 +313,32 @@ The icon itself is drawn by `--export-icons` and checked by eye in the menu bar 
   the header says until when it stays awake.
 - **F-MNU-3** MUST: every item translated (no English left in de, es, fr, ja, zh-Hans), no item
   disabled with the service running.
+
+## Desktop Mac (`--desktop`)
+
+The same windows as on a Mac mini (no lid, no battery): each shot adds `--desktop` to the flags of
+the shot without the suffix. The Mac is named "Mac mini" in the texts.
+
+### F-DSK: `general-desktop`, `sessions-desktop`, `diagnostics-desktop`, `about-desktop`, `journal-desktop`, `menu-desktop`
+
+- **F-DSK-1** MUST: five tabs: General, Stay Awake, Diagnostics, App, About (no Rules, no Safety).
+- **F-DSK-2** MUST (`general-desktop`): no "When I close the lid" picker and no battery section;
+  "Hibernate" (never "on power adapter") without "Immediately", with the note naming the Mac mini; "Lock the screen
+  when your Mac sleeps" in General.
+- **F-DSK-3** MUST: no text mentions the lid, clamshell mode, a bag, the battery or the Safety tab
+  (`sessions-desktop` footnotes and ⓘ, `diagnostics-desktop` sleep report note).
+- **F-DSK-4** MUST (`about-desktop`): tagline "Fine-tune how your Mac mini sleeps, hibernates, and
+  stays awake while long tasks run."
+- **F-DSK-5** MUST (`journal-desktop`): no Battery column; a "Copy" button at the bottom.
+- **F-DSK-6** MUST (`menu-desktop`): header line "Hibernates after 1 hour asleep", no lid or
+  battery line.
+
+### F-WDK: `welcome-1-desktop`, `welcome-3-desktop`
+
+- **F-WDK-1** MUST: "Step 1 of 2"; "Should your Mac mini stay awake while AI agents work?"; two
+  choices, the agents one selected; "Continue".
+- **F-WDK-2** MUST: "Step 3 of 3" (the preview starts there); "When your Mac mini has been asleep for a while, should it turn
+  itself off?" with no battery wording; the note "from 5 minutes to 4 hours"; "Back" and "Done".
 
 ## Manual checklist (not covered by screenshots)
 

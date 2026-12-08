@@ -10,7 +10,9 @@ struct WatchedAppsSection: View {
     var body: some View {
         Section {
             OptionRow(title: "Stay awake while these apps work",
-                      note: "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about \(Int(AppTracker.gracePeriod)) seconds after they are all done, in case one starts again.") {
+                      note: Mac.hasLid
+                          ? "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about \(Int(AppTracker.gracePeriod)) seconds after they are all done, in case one starts again."
+                          : "While one of them is busy, your Mac stays awake. It sleeps as usual about \(Int(AppTracker.gracePeriod)) seconds after they are all done, in case one starts again.") {
                 Menu("Add App…") {
                     ForEach(model.knownApps.filter { known in
                         !model.settings.watchedApps.contains { $0.watchesTheSame(as: known) }
@@ -27,7 +29,9 @@ struct WatchedAppsSection: View {
                 WatchedAppRow(model: model, app: app)
             }
         } footer: {
-            Footnote("An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply.")
+            Footnote(Mac.hasLid
+                     ? "An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply."
+                     : "An app works when it keeps your Mac awake on its own or uses the processor.")
         }
         .disabled(!model.serviceRunning || !model.settings.enabled)
         .onAppear { model.findKnownApps() }

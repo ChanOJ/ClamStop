@@ -615,3 +615,33 @@
 "ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash." = "ClamStop et Sleep Steward agiraient tous deux sur la mise en veille. Ouvrez ClamStop, cliquez sur « Désinstaller ClamStop… » dans son onglet « Application », puis placez ClamStop dans la corbeille.";
 "Open ClamStop" = "Ouvrir ClamStop";
 "Not Now" = "Plus tard";
+
+/* Desktop Mac (2.0.0) */
+"After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "Après %lld heures de veille, il enregistre sa mémoire sur le disque et s’éteint (hibernation).";
+"After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "Après %lld minutes de veille, il enregistre sa mémoire sur le disque et s’éteint (hibernation).";
+"After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "Après 1 heure de veille, il enregistre sa mémoire sur le disque et s’éteint (hibernation).";
+"After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "Après une veille de 4 heures ou plus, une notification indique quand et combien de temps votre Mac a été en veille, et s’il est passé en hibernation.";
+"After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "Après ce temps de veille, votre %@ enregistre sa mémoire sur le disque et s’éteint (hibernation). Le réveil prend alors un peu plus de temps.";
+"An app works when it keeps your Mac awake on its own or uses the processor." = "Une app est considérée en activité quand elle maintient d’elle-même votre Mac en éveil ou utilise le processeur.";
+"Copy" = "Copier";
+"Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "Réglez finement la mise en veille, l’hibernation et le maintien en éveil de votre %@ pendant les longues tâches.";
+"For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "Pour Claude Code, Codex, Cursor et d’autres : votre %@ continue de travailler jusqu’à ce qu’ils aient terminé, puis se met en veille comme d’habitude.";
+"For Stay Awake from the menu." = "Pour « Maintenir en éveil » depuis le menu.";
+"Hibernates after %lld hours asleep" = "Hibernation après %lld heures de veille";
+"Hibernates after %lld minutes asleep" = "Hibernation après %lld minutes de veille";
+"Hibernates after 1 hour asleep" = "Hibernation après 1 heure de veille";
+"Journal copied" = "Journal copié";
+"Quick wake-ups during the day, no power used overnight." = "Réveil rapide dans la journée, aucune consommation la nuit.";
+"Should your %@ stay awake while AI agents work?" = "Votre %@ doit-il rester en éveil pendant que des agents IA travaillent ?";
+"Sleep as usual" = "Veille habituelle";
+"Sleeps after the idle time set in macOS" = "Se met en veille après le délai d’inactivité réglé dans macOS";
+"To do this, it saves its memory to disk and turns itself off (this is called hibernation): it then uses no power, and your work survives a power cut. Waking up then takes a few seconds longer." = "Pour cela, il enregistre sa mémoire sur le disque et s’éteint (c’est l’hibernation) : il ne consomme alors plus rien, et votre travail survit à une coupure de courant. Le réveil prend alors quelques secondes de plus.";
+"To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Pour mettre votre %@ en veille et en hibernation, Sleep Steward utilise un petit service en arrière-plan. macOS vous demande une fois de l’autoriser.";
+"Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Tant que Sleep Steward n’est pas rouvert, votre %@ se met en veille selon macOS : pas d’hibernation, pas de maintien en éveil pour les agents IA ou les apps.";
+"When your %@ has been asleep for a while, should it turn itself off?" = "Quand votre %@ est en veille depuis un moment, doit-il s’éteindre ?";
+"While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "Pendant qu’un agent IA travaille, votre %@ reste en éveil jusqu’à la fin de la tâche, puis se met en veille comme d’habitude.";
+"You can choose another delay in Settings, from 5 minutes to 4 hours." = "Les réglages proposent d’autres délais, de 5 minutes à 4 heures.";
+"Your %@ only sleeps. It wakes up at once, but keeps drawing a little power." = "Votre %@ reste simplement en veille. Il se réveille aussitôt, mais consomme toujours un peu d’énergie.";
+"Your %@ sleeps after the idle time set in macOS, even while an agent works." = "Votre %@ se met en veille après le délai d’inactivité réglé dans macOS, même pendant qu’un agent travaille.";
+"Your %@ sleeps after the idle time set in macOS." = "Votre %@ se met en veille après le délai d’inactivité réglé dans macOS.";
+"While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Tant que l’une d’elles est occupée, votre Mac reste en éveil. Il se met en veille comme d’habitude environ %lld secondes après qu’elles ont toutes terminé, au cas où l’une d’elles reprendrait.";

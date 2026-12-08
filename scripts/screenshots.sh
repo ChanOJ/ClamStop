@@ -20,7 +20,9 @@ APPEARANCES="light dark"
 APP="$DIST/$APP_NAME.app"
 ALL=""
 SHOTS="general general-adapter sessions rules rule-editor safety diagnostics app about lid-help
-    agent-help codex-help hooks-confirm hibernate-confirm hibernate-paused welcome welcome-1 welcome-2 welcome-3 approval until journal awake illustration"
+    agent-help codex-help hooks-confirm hibernate-confirm hibernate-paused welcome welcome-1 welcome-2 welcome-3 approval until journal awake illustration
+    general-desktop sessions-desktop diagnostics-desktop about-desktop welcome-1-desktop welcome-3-desktop
+    journal-desktop"
 while [ $# -gt 0 ]; do
     [ $# -ge 2 ] || die "$1 needs a value"
     case $1 in
@@ -85,9 +87,16 @@ wait_for() {
     }
 }
 
-# shot <language> <appearance> <name> <png>
+# shot <language> <appearance> <name> <png>. A name ending in -desktop shows the shot of that
+# name as on a desktop Mac (a Mac mini: no lid, no battery).
 shot() {
-    local language=$1 appearance=$2 name=$3 target=$4 flags
+    local language=$1 appearance=$2 name=$3 target=$4 flags desktop=""
+    case $name in
+        *-desktop)
+            desktop=--desktop
+            name=${name%-desktop}
+            ;;
+    esac
     case $name in
         illustration)
             rm -f "$WORK/shot.png"
@@ -103,7 +112,7 @@ shot() {
             [ "$name" = menu ] || flags="$flags --preview-session"
             rm -f "$WORK/menu.txt"
             # shellcheck disable=SC2086 # the flags are separate words
-            run_app "$language" $flags --appearance "$appearance" --dump-menu "$WORK/menu.txt"
+            run_app "$language" $flags $desktop --appearance "$appearance" --dump-menu "$WORK/menu.txt"
             wait_for "$WORK/menu.txt"
             cp "$WORK/menu.txt" "${target%.png}.txt"
             return
@@ -128,7 +137,7 @@ shot() {
     esac
     rm -f "$WORK/shot.png"
     # shellcheck disable=SC2086 # the flags are separate words
-    run_app "$language" $flags --appearance "$appearance" --snapshot "$WORK/shot.png"
+    run_app "$language" $flags $desktop --appearance "$appearance" --snapshot "$WORK/shot.png"
     wait_for "$WORK/shot.png"
     cp "$WORK/shot.png" "$target"
 }
