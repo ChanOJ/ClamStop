@@ -19,7 +19,7 @@ public enum ClientRequirement {
 public enum CallerPolicy {
     /// Whether a caller may change what the daemon does (reading the status needs nothing more
     /// than the signature): root, the user at the screen, or the user whose app the daemon is
-    /// following (still allowed after switching to another account that does not run ClamStop).
+    /// following (still allowed after switching to another account that does not run Sleep Steward).
     public static func mayControl(caller: UInt32, consoleUser: UInt32?, appUser: UInt32?) -> Bool {
         caller == 0 || caller == consoleUser || caller == appUser
     }

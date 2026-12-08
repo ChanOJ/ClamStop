@@ -2,7 +2,7 @@ import Foundation
 import ClamStopAppCore
 import ClamStopShared
 
-/// Adds ClamStop's hook to the AI agents' settings, and removes it. Approach adapted from
+/// Adds Sleep Steward's hook to the AI agents' settings, and removes it. Approach adapted from
 /// clamshut (https://github.com/IshaanChamoli/clamshut, MIT, see THIRD_PARTY_NOTICES.md): merge,
 /// never replace; keep a backup; idempotent; absolute paths; other hooks are left untouched.
 /// Which files and events: `AgentHookTarget.all`; the file handling: `AgentHookFile`.
@@ -39,7 +39,7 @@ enum AgentHookInstaller {
         // The process ends at once: have the list written before that.
         UserDefaults.standard.synchronize()
         for file in failed {
-            FileHandle.standardError.write(Data("ClamStop could not remove its hook from ~/\(file)\n".utf8))
+            FileHandle.standardError.write(Data("Sleep Steward could not remove its hook from ~/\(file)\n".utf8))
         }
         return failed.isEmpty
     }

@@ -10,7 +10,7 @@ public protocol PowerEffects: AnyObject {
     /// Schedule a wake at `date`. Returns false if it could not be scheduled.
     func scheduleWake(at date: Date) -> Bool
     func cancelWake(at date: Date)
-    /// Cancel every wake scheduled by ClamStop, including ones lost after a crash.
+    /// Cancel every wake scheduled by Sleep Steward, including ones lost after a crash.
     func cancelAllOwnWakes()
     func currentHibernateMode() -> Int?
     @discardableResult func setHibernateMode(_ mode: Int) -> Bool
@@ -77,7 +77,7 @@ public final class PowerController {
     /// wake from hibernation (the deadline timer can fire before the notification arrives).
     public static let sameWakeWindow: TimeInterval = 30
 
-    public private(set) var settings: ClamStopSettings
+    public private(set) var settings: SleepStewardSettings
     public private(set) var state: PersistedState
     /// Test hook: delay in seconds instead of the hibernation delay (except "immediately").
     public var delayOverride: TimeInterval?
@@ -93,10 +93,10 @@ public final class PowerController {
     /// watched apps at work (the Safety guards apply to a closed lid only).
     public private(set) var idleSleepPrevented = false
     /// `disablesleep` also stops macOS's idle sleep: while it is held for a stay-awake rule alone,
-    /// ClamStop applies macOS's idle delay itself (`idleCheck`).
+    /// Sleep Steward applies macOS's idle delay itself (`idleCheck`).
     private var idleCheckGeneration = 0
     /// Sleep was asked after the idle delay: do not take `disablesleep` again before it happens.
-    /// A sleep ClamStop asked for is on its way: holding `disablesleep` again for agents or apps
+    /// A sleep Sleep Steward asked for is on its way: holding `disablesleep` again for agents or apps
     /// would make `pmset sleepnow` fail (Sleep Now with an agent working, seen 2026-12-04).
     private var sleepPending = false
     private var sleepPendingGeneration = 0
@@ -105,13 +105,13 @@ public final class PowerController {
     /// Warn this many points above the battery floor.
     public static let batteryWarningMargin = 5
     /// "Don't Sleep" in the battery warning: the floor is ignored until the power adapter is
-    /// connected or ClamStop stops keeping the Mac awake.
+    /// connected or Sleep Steward stops keeping the Mac awake.
     public private(set) var batteryFloorWaived = false
     private var batteryWarned = false
     public private(set) var lastLidDecision: String?
     /// "Stay awake" session from the menu (spec C1, C2), nil when none runs.
     public private(set) var session: StayAwakeSession?
-    /// The ClamStop app runs. While it does not, ClamStop does nothing: macOS decides as if
+    /// The Sleep Steward app runs. While it does not, Sleep Steward does nothing: macOS decides as if
     /// it were not installed (set by the daemon, which watches the app's process).
     public private(set) var appRunning = true
     /// Recent notices for the app's notifications (spec H5), oldest first.
@@ -120,14 +120,14 @@ public final class PowerController {
     public static let sessionCheckInterval: TimeInterval = 60
     /// Wait after a power or display change before acting: a screen can drop for a moment.
     public static let settleDelay: TimeInterval = 5
-    /// Watchdog (spec E4): while ClamStop holds sleep off, the app must report this often...
+    /// Watchdog (spec E4): while Sleep Steward holds sleep off, the app must report this often...
     public static let heartbeatCheckInterval: TimeInterval = 5
     /// ... and counts as stuck after this many checks without a report (30 s awake). Checks are
     /// counted, not the time elapsed: time asleep or in dark wakes never counts.
     public static let missedHeartbeatLimit = 6
     /// Called when the watchdog gives up on the app.
     public var onAppUnresponsive: () -> Void = {}
-    /// The app runs but stopped reporting; its next report makes ClamStop active again.
+    /// The app runs but stopped reporting; its next report makes Sleep Steward active again.
     public private(set) var appUnresponsive = false
     /// Local time of the rules' time windows.
     public var calendar = Calendar.autoupdatingCurrent
@@ -162,10 +162,10 @@ public final class PowerController {
     private var ruleClockGeneration = 0
     /// What was decided for the lid closed now; nil when the lid is open, after a sleep, or when
     /// the user changed something since. A change of conditions only puts the Mac to sleep (or
-    /// holds it awake) when this says ClamStop had let it run.
+    /// holds it awake) when this says Sleep Steward had let it run.
     private var lidClosedDecision: LidDecision?
 
-    public init(settings: ClamStopSettings, effects: PowerEffects, store: StateStore,
+    public init(settings: SleepStewardSettings, effects: PowerEffects, store: StateStore,
                 log: @escaping (String) -> Void = { _ in }) {
         self.settings = settings
         self.effects = effects
@@ -188,7 +188,7 @@ public final class PowerController {
     }
 
     /// What closing the lid does now, sessions and agents aside: the settings or the rule that
-    /// applies, after the Safety guards. nil while ClamStop is off or inactive.
+    /// applies, after the Safety guards. nil while Sleep Steward is off or inactive.
     public var currentPlan: LidPlan? {
         guard appRunning, settings.enabled else { return nil }
         let context = context()
@@ -200,17 +200,17 @@ public final class PowerController {
             plan.action = .macOS
         case .sleep(let after, _):
             plan.action = .sleep
-            plan.hibernateDelayMinutes = after.map { Int($0 / 60) } ?? ClamStopSettings.never
+            plan.hibernateDelayMinutes = after.map { Int($0 / 60) } ?? SleepStewardSettings.never
         }
         return plan
     }
 
     /// What to do with the lid closed, now.
     /// The settings the guards use: without the battery floor while the user waived it.
-    private var guardSettings: ClamStopSettings {
+    private var guardSettings: SleepStewardSettings {
         guard batteryFloorWaived else { return settings }
         var waived = settings
-        waived.batteryFloorPercent = ClamStopSettings.noBatteryFloor
+        waived.batteryFloorPercent = SleepStewardSettings.noBatteryFloor
         return waived
     }
 
@@ -253,7 +253,7 @@ public final class PowerController {
         update(phase: .idle, pendingWake: nil)
     }
 
-    /// Uninstall: undo what ClamStop changed (its `hibernatemode`, wakes and `disablesleep`). A
+    /// Uninstall: undo what Sleep Steward changed (its `hibernatemode`, wakes and `disablesleep`). A
     /// `hibernatemode` chosen by the person, or the Mac's own default, stays.
     public func restoreDefaults() {
         // Nothing may change the Mac again before the daemon is removed.
@@ -273,7 +273,7 @@ public final class PowerController {
         log("defaults restored: changes undone, wakes cancelled")
     }
 
-    public func apply(settings newSettings: ClamStopSettings) {
+    public func apply(settings newSettings: SleepStewardSettings) {
         settings = newSettings
         // Settings only change while awake (XPC); drop any hibernation plan made with old values.
         if state.phase != .idle {
@@ -312,7 +312,7 @@ public final class PowerController {
     }
 
     /// Apply the current conditions: sessions and keep-awake first (`reevaluate`), then a Mac that
-    /// ClamStop had left running with the lid closed.
+    /// Sleep Steward had left running with the lid closed.
     private func evaluateConditions(trigger: String) {
         reevaluate(trigger: trigger)
         guard effects.isLidClosed(), awake, state.phase == .idle, !keepingAwake,
@@ -432,7 +432,7 @@ public final class PowerController {
         effects.requestSleep(after: 0)
     }
 
-    /// No `disablesleep` until the sleep ClamStop asks for happens; if it does not within 30 s,
+    /// No `disablesleep` until the sleep Sleep Steward asks for happens; if it does not within 30 s,
     /// hold again as before.
     private func holdOffUntilSleep() {
         sleepPending = true
@@ -525,7 +525,7 @@ public final class PowerController {
 
     /// Hold `disablesleep` while agents or watched apps work, a session runs or a rule says to stay awake, and
     /// closing the lid would keep the Mac awake: it must already be set when the lid closes, or a
-    /// Mac without external display sleeps at once (clamshell sleep happens before ClamStop hears
+    /// Mac without external display sleeps at once (clamshell sleep happens before Sleep Steward hears
     /// about the lid). A rule alone needs nothing with a screen and the power adapter: macOS then
     /// stays awake by itself. Never taken during a dark wake with the lid closed.
     private func updateSleepPrevention() {
@@ -545,7 +545,7 @@ public final class PowerController {
     /// Held for a stay-awake rule alone (no session, agents or apps): nothing asked to stay
     /// awake beyond what macOS would do with a screen and the power adapter.
     private var holdingForRuleAlone: Bool {
-        state.sleepDisabledByClamStop == true && session == nil && !appsWorking
+        state.sleepDisabledBySleepSteward == true && session == nil && !appsWorking
             && !(settings.keepAwakeForAgents && agentsWorking)
     }
 
@@ -600,17 +600,17 @@ public final class PowerController {
     }
 
     private func preventSleep() {
-        guard state.sleepDisabledByClamStop != true else { return }
+        guard state.sleepDisabledBySleepSteward != true else { return }
         if effects.isSleepDisabled() {
             log("disablesleep already set by something else: leaving it alone")
             return
         }
         // Recorded first: a daemon that dies in between still releases it at its next start.
-        state.sleepDisabledByClamStop = true
+        state.sleepDisabledBySleepSteward = true
         store.save(state)
         // A failed check can still leave it set: then it stays recorded, to be released.
         guard effects.setSleepDisabled(true) || effects.isSleepDisabled() else {
-            state.sleepDisabledByClamStop = nil
+            state.sleepDisabledBySleepSteward = nil
             store.save(state)
             log("could not set disablesleep 1")
             return
@@ -622,12 +622,12 @@ public final class PowerController {
     }
 
     private func releaseSleepPrevention() {
-        guard state.sleepDisabledByClamStop == true else { return }
+        guard state.sleepDisabledBySleepSteward == true else { return }
         guard effects.setSleepDisabled(false) else {
             log("could not set disablesleep 0")
             return
         }
-        state.sleepDisabledByClamStop = nil
+        state.sleepDisabledBySleepSteward = nil
         store.save(state)
         log("disablesleep 0")
     }
@@ -670,10 +670,10 @@ public final class PowerController {
             if let planned {
                 delay = planned
             } else if case .sleep(let after, _) = decide(mayStayAwake: false) {
-                // Sleep ClamStop did not ask for (a Mac without display, the Apple menu).
+                // Sleep Sleep Steward did not ask for (a Mac without display, the Apple menu).
                 delay = after == 0 ? 0 : (delayOverride ?? after)
             } else {
-                delay = nil  // ClamStop off or an exception applies
+                delay = nil  // Sleep Steward off or an exception applies
             }
             guard let delay, delay > 0 else { return }
             schedule(after: delay)
@@ -768,14 +768,14 @@ public final class PowerController {
         if !running { appReports = false }
         guard running != appRunning else { return }
         appRunning = running
-        log(running ? "app running: ClamStop active" : "app not running: ClamStop inactive")
+        log(running ? "app running: Sleep Steward active" : "app not running: Sleep Steward inactive")
         // Letting go with the lid closed: macOS may not notice the lid again, so ask for the
         // sleep it would have chosen alone (it stays awake with a screen and the power adapter).
         var mustSleep = false
         if !running {
             let context = effects.powerContext()
             mustSleep = awake && effects.isLidClosed()
-                && (state.sleepDisabledByClamStop == true || keepingAwake)
+                && (state.sleepDisabledBySleepSteward == true || keepingAwake)
                 && !(context.externalDisplay && context.onPowerAdapter)
             endSession(reason: unresponsive ? "app not responding" : "app quit")
             if state.phase == .awaitingHibernation { endHibernationPlan() }
@@ -805,7 +805,7 @@ public final class PowerController {
 
     /// Something an app that stopped responding could not turn off.
     private var holdsSleepOff: Bool {
-        state.sleepDisabledByClamStop == true || keepingAwake || session != nil || idleSleepPrevented
+        state.sleepDisabledBySleepSteward == true || keepingAwake || session != nil || idleSleepPrevented
     }
 
     private func armWatchdog() {
@@ -866,11 +866,11 @@ public final class PowerController {
     }
 
     /// Notify once when the battery comes within `batteryWarningMargin` points of the floor while
-    /// ClamStop keeps the Mac awake with the lid closed and an external screen shows it.
+    /// Sleep Steward keeps the Mac awake with the lid closed and an external screen shows it.
     /// The warning and the waiver end with the power adapter or with staying awake.
     private func checkBatteryWarning() {
         let context = effects.powerContext()
-        let holding = session != nil || keepingAwake || state.sleepDisabledByClamStop == true
+        let holding = session != nil || keepingAwake || state.sleepDisabledBySleepSteward == true
         guard holding, !context.onPowerAdapter else {
             if batteryFloorWaived { log("battery floor applies again") }
             batteryFloorWaived = false
@@ -878,7 +878,7 @@ public final class PowerController {
             return
         }
         let floor = settings.batteryFloorPercent
-        guard !batteryWarned, !batteryFloorWaived, floor > ClamStopSettings.noBatteryFloor,
+        guard !batteryWarned, !batteryFloorWaived, floor > SleepStewardSettings.noBatteryFloor,
               let percent = context.batteryPercent, percent <= floor + Self.batteryWarningMargin, percent >= floor,
               effects.isLidClosed(), context.externalDisplay else { return }
         batteryWarned = true
@@ -1001,7 +1001,7 @@ public final class PowerController {
         }
     }
 
-    /// Put back the `hibernatemode` saved before ClamStop changed it.
+    /// Put back the `hibernatemode` saved before Sleep Steward changed it.
     private func restoreHibernateMode() {
         guard let saved = state.savedHibernateMode else { return }
         if effects.currentHibernateMode() != saved {

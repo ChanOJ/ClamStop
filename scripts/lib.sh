@@ -4,10 +4,15 @@
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 DIST="$ROOT/dist"
-APP_NAME=ClamStop
+# App and executable name of the full edition (Sources/ keeps its folder name).
+APP_NAME=SleepSteward
 # Bundle and display name of the Mac App Store edition (the executable keeps APP_NAME).
 STORE_NAME="ClamStop Lite"
-DAEMON_NAME=ClamStopDaemon
+DAEMON_NAME=SleepStewardDaemon
+# Names of the SwiftPM executable targets in Package.swift; swift build produces binaries under
+# these names, copied into the bundle as APP_NAME / DAEMON_NAME.
+BIN_APP=ClamStop
+BIN_DAEMON=ClamStopDaemon
 MIN_MACOS=14.0
 
 # Base delay between two attempts of retry_transient, in seconds.

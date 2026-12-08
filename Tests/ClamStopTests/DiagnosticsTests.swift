@@ -4,10 +4,10 @@ import Foundation
 import Testing
 
 private func status(phase: PowerPhase = .idle, pendingWake: Date? = nil, sleepDisabled: Bool = false,
-                    byClamStop: Bool = false, hibernateMode: Int = 3, toRestore: Int? = nil,
-                    appRunning: Bool = true, settings: ClamStopSettings = ClamStopSettings()) -> DaemonStatus {
+                    bySleepSteward: Bool = false, hibernateMode: Int = 3, toRestore: Int? = nil,
+                    appRunning: Bool = true, settings: SleepStewardSettings = SleepStewardSettings()) -> DaemonStatus {
     DaemonStatus(version: "0.1.0", settings: settings, phase: phase, pendingWake: pendingWake, lidClosed: false,
-                 sleepDisabled: sleepDisabled, hibernateMode: hibernateMode, sleepDisabledByClamStop: byClamStop,
+                 sleepDisabled: sleepDisabled, hibernateMode: hibernateMode, sleepDisabledBySleepSteward: bySleepSteward,
                  onPowerAdapter: true, batteryPercent: 80, appRunning: appRunning, hibernateModeToRestore: toRestore)
 }
 
@@ -51,14 +51,14 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
     }
 
     @Test func staleAnswerOfASilentServiceIsIgnored() {
-        let stale = facts(service: .notResponding, status: status(sleepDisabled: true, byClamStop: true),
+        let stale = facts(service: .notResponding, status: status(sleepDisabled: true, bySleepSteward: true),
                           system: SystemSleepState(sleepDisabled: true, hibernateMode: 3))
         #expect(level(.sleepDisabled, stale) == .problem)
     }
 
     @Test func sleepDisabled() {
         #expect(level(.sleepDisabled, facts(status: status(sleepDisabled: true))) == .problem)
-        #expect(level(.sleepDisabled, facts(status: status(sleepDisabled: true, byClamStop: true))) == .ok)
+        #expect(level(.sleepDisabled, facts(status: status(sleepDisabled: true, bySleepSteward: true))) == .ok)
     }
 
     @Test func chosenHibernateModeIsNotAWarning() {
@@ -67,9 +67,9 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         #expect(level(.hibernateMode, facts(status: status(hibernateMode: 0), system: desktop(0))) == .ok)
         #expect(level(.hibernateMode, facts(status: status(hibernateMode: 25), system: desktop(25))) == .ok)
         #expect(level(.hibernateMode, facts(status: status(hibernateMode: 3), system: desktop(3))) == .ok)
-        // ClamStop's change already undone: nothing left to restore.
+        // Sleep Steward's change already undone: nothing left to restore.
         #expect(level(.hibernateMode, facts(status: status(hibernateMode: 0, toRestore: 0), system: desktop(0))) == .ok)
-        // Without the service's answer, nothing says ClamStop changed it.
+        // Without the service's answer, nothing says Sleep Steward changed it.
         #expect(level(.hibernateMode, facts(status: nil, system: desktop(25))) == .ok)
         #expect(HibernateMode.default(portable: false) == 0)
         #expect(HibernateMode.default(portable: true) == 3)
@@ -92,7 +92,7 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         #expect(level(.appSeen, state) == .problem)
         #expect(level(.notifications, state) == .info)  // turned off: their choice
         #expect(level(.agentHooks, state) == .warning)
-        let off = facts(status: status(settings: ClamStopSettings(keepAwakeForAgents: false)), missingHooks: ["Cursor"])
+        let off = facts(status: status(settings: SleepStewardSettings(keepAwakeForAgents: false)), missingHooks: ["Cursor"])
         #expect(level(.agentHooks, off) == nil)
     }
 
@@ -122,7 +122,7 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
     @Test func sections() {
         let event = SleepEvent(date: Date(timeIntervalSince1970: 0), kind: .sleep, batteryPercent: 50)
         let text = report(events: [event], log: .success("first line\nsecond line")).text(home: "/Users/someone")
-        for part in ["ClamStop: 1.2.3 (45)", "## Health check", "OK service", "hibernatemode: 3",
+        for part in ["Sleep Steward: 1.2.3 (45)", "## Health check", "OK service", "hibernatemode: 3",
                      "\"hibernateDelayMinutes\" : 60", "sleep battery=50", "second line"] {
             #expect(text.contains(part), "missing \(part)")
         }
@@ -151,7 +151,7 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
 
     @Test func noUserName() {
         let app = WatchedApp(name: "Tool", bundlePath: "/Users/someone/Applications/Tool.app")
-        let state = facts(status: status(settings: ClamStopSettings(watchedApps: [app])))
+        let state = facts(status: status(settings: SleepStewardSettings(watchedApps: [app])))
         let text = report(log: .success("open /Users/someone/x\ncwd=/Users/other/y /Users/Shared/z"), facts: state)
             .text(home: "/Users/someone")
         #expect(!text.contains("someone"))
@@ -200,7 +200,7 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
     @Test func mail() throws {
         let url = try #require(report.mailtoURL(address: "bugs@example.org", diagnostics: .inBody("one\ntwo")))
         #expect(url.absoluteString.hasPrefix("mailto:bugs@example.org?subject="))
-        #expect(query(url, "subject") == "ClamStop 1.2.3: problem report")
+        #expect(query(url, "subject") == "Sleep Steward 1.2.3: problem report")
         #expect(query(url, "body")?.contains("--- Diagnostics ---\r\none\r\ntwo\r\n") == true)
         #expect(report.mailBody(.attached).contains("are attached"))
     }
@@ -216,7 +216,7 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         let odd = ProblemReport(appVersion: "1+2&3=4#5", macOSVersion: "27.2", model: "Mac", checks: [])
         let url = try #require(odd.mailtoURL(address: "bugs@example.org", diagnostics: .toPaste))
         #expect(!url.absoluteString.contains("1+2"))
-        #expect(query(url, "subject") == "ClamStop 1+2&3=4#5: problem report")
+        #expect(query(url, "subject") == "Sleep Steward 1+2&3=4#5: problem report")
     }
 
     @Test func theTabIsFlaggedWithTheWorstRow() {

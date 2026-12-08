@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import ClamStopAppCore
 
-/// "What keeps my Mac awake?" (spec H2): ClamStop's reasons, the apps that hold sleep off, and
+/// "What keeps my Mac awake?" (spec H2): Sleep Steward's reasons, the apps that hold sleep off, and
 /// macOS's own services folded away.
 struct AwakeView: View {
     static let minHeight: CGFloat = 200
@@ -11,7 +11,7 @@ struct AwakeView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("These stop your Mac from sleeping on its own. Closing the lid still follows your ClamStop settings.")
+            Text("These stop your Mac from sleeping on its own. Closing the lid still follows your Sleep Steward settings.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -41,10 +41,10 @@ struct AwakeView: View {
         // Not a `List`, nor `Section` headers: see `JournalView`.
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                if !list.clamStop.isEmpty {
-                    heading("ClamStop")
-                    ForEach(Array(list.clamStop.enumerated()), id: \.offset) { _, reason in
-                        clamStopRow(reason)
+                if !list.sleepSteward.isEmpty {
+                    heading("Sleep Steward")
+                    ForEach(Array(list.sleepSteward.enumerated()), id: \.offset) { _, reason in
+                        sleepStewardRow(reason)
                     }
                 }
                 if list.sleepDisabledElsewhere {
@@ -96,7 +96,7 @@ struct AwakeView: View {
             .accessibilityAddTraits(.isHeader)
     }
 
-    private func clamStopRow(_ reason: AwakeList.ClamStopReason) -> AwakeRow {
+    private func sleepStewardRow(_ reason: AwakeList.SleepStewardReason) -> AwakeRow {
         let icon = AwakeRow.Icon.symbol("cup.and.saucer.fill", .accentColor)
         switch reason {
         case .session(let since, let until):

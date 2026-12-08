@@ -18,7 +18,7 @@ final class AgentMonitor {
     func handle(_ message: AgentHookMessage, owner: UInt32? = nil) {
         var message = message
         // The hook found the agent process; check it from here too (the hook could be anyone
-        // allowed to connect, but only the ClamStop app passes the XPC code signing check).
+        // allowed to connect, but only the Sleep Steward app passes the XPC code signing check).
         if let pid = message.agentPID, !ProcessTable.isAlive(pid: pid, startMicros: message.agentStartMicros) {
             message.agentPID = nil
             message.agentStartMicros = nil
@@ -41,7 +41,7 @@ final class AgentMonitor {
         onChange(tracker.isWorking)
     }
 
-    /// Forget every session (ClamStop turned off, uninstall).
+    /// Forget every session (Sleep Steward turned off, uninstall).
     func reset() {
         tracker.removeAll()
         updateTimer()

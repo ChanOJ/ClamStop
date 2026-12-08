@@ -1,5 +1,5 @@
 /* Overrides Resources/Info.plist, in Finder among others. */
 
-"CFBundleDisplayName" = "ClamStop";
-"CFBundleName" = "ClamStop";
+"CFBundleDisplayName" = "Sleep Steward";
+"CFBundleName" = "Sleep Steward";
 "NSHumanReadableCopyright" = "Copyright © 2026 ChanOJ. Licence MIT.";

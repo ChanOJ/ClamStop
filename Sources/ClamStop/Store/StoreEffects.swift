@@ -6,7 +6,7 @@ import IOKit.pwr_mgt
 import os
 import ClamStopShared
 
-private let logger = Logger(subsystem: ClamStopID.appBundleID, category: "power")
+private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "power")
 
 /// `PowerEffects` of the Mac App Store edition: public IOKit calls that work in the App Sandbox
 /// without root (tested with `spike/store-sandbox/`). No scheduled wake and no `hibernatemode`

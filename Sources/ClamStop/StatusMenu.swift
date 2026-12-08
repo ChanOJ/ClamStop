@@ -26,7 +26,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         statusItem.menu = menu
         // ⌘-drag out of the menu bar turns "Show in the menu bar" off, as MenuBarExtra did.
         statusItem.behavior = .removalAllowed
-        statusItem.button?.setAccessibilityLabel("ClamStop")
+        statusItem.button?.setAccessibilityLabel("Sleep Steward")
         let defaults = UserDefaults.standard
         observers.append(model.objectWillChange.map { _ in () }
             .merge(with: NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).map { _ in () })
@@ -98,7 +98,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private static func fill(_ menu: NSMenu, model: AppModel, openSettings: @escaping () -> Void,
                              openUntil: @escaping () -> Void) {
         menu.removeAllItems()
-        // Header: while ClamStop holds sleep off, "Sleep prevented for 12 min", then the session,
+        // Header: while Sleep Steward holds sleep off, "Sleep prevented for 12 min", then the session,
         // the agents or apps and the lid line (left out when they override it); otherwise the
         // lid line and hibernation.
         let header: MenuHeaderView
@@ -180,7 +180,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             item.isEnabled = updater.canCheckForUpdates
             menu.addItem(item)
         }
-        menu.addItem(ActionMenuItem(String(localized: "Quit ClamStop"), key: "q") { [model] in
+        menu.addItem(ActionMenuItem(String(localized: "Quit Sleep Steward"), key: "q") { [model] in
             model.quit()
         })
     }

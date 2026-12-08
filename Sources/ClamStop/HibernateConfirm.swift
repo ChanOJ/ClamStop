@@ -102,7 +102,7 @@ struct HibernateConfirmView: View {
     }
 
     @ViewBuilder private var disks: some View {
-        Text("Hibernation can cut the power to external disks, so ClamStop unmounts them first, and mounts them again when your Mac wakes.")
+        Text("Hibernation can cut the power to external disks, so Sleep Steward unmounts them first, and mounts them again when your Mac wakes.")
             .font(.callout)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 8)
@@ -115,7 +115,7 @@ struct HibernateConfirmView: View {
         .background(RoundedRectangle(cornerRadius: 10).fill(.quaternary.opacity(0.5)))
         .padding(.top, 12)
         if model.blocked {
-            Text("Quit the apps using them or eject the disks yourself: ClamStop keeps trying.")
+            Text("Quit the apps using them or eject the disks yourself: Sleep Steward keeps trying.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -143,7 +143,7 @@ private struct HibernateDiskRow: View {
                     // The sign flows with the text: the person has a step to take at wake.
                     (Text(Image(systemName: "exclamationmark.triangle.fill")).foregroundColor(.orange)
                         + Text(verbatim: " ")
-                        + Text("Encrypted: ClamStop unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**."))
+                        + Text("Encrypted: Sleep Steward unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)

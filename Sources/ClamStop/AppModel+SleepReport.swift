@@ -3,7 +3,7 @@ import ClamStopAppCore
 import ClamStopShared
 import os
 
-private let logger = Logger(subsystem: ClamStopID.appBundleID, category: "report")
+private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "report")
 
 /// "Sleep report" (spec B5): a notification after a long sleep, when the user asked for it.
 extension AppModel {
@@ -23,7 +23,7 @@ extension AppModel {
         guard serviceRunning, let events = try? await client.sleepLog() else { return false }
         let defaults = UserDefaults.standard
         // Development aid, to try it without sleeping for hours:
-        // `defaults write io.github.chanoj.clamstop sleepReportMinimumMinutes -int 2`.
+        // `defaults write io.github.chanoj.sleepsteward sleepReportMinimumMinutes -int 2`.
         let minutes = defaults.double(forKey: DefaultsKey.sleepReportMinimumMinutes)
         // No suspension from here to the date saved below: two checks cannot both report.
         guard let report = SleepReport.latest(

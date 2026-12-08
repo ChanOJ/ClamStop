@@ -57,7 +57,7 @@ extension AppModel {
             return
         }
         systemState = await SystemProbe.sleepState()
-        // Only from a ClamStop.app bundle: `current()` raises an exception outside one.
+        // Only from a SleepSteward.app bundle: `current()` raises an exception outside one.
         guard Bundle.main.bundleIdentifier != nil else { return }
         let settings = await UNUserNotificationCenter.current().notificationSettings()
         switch settings.authorizationStatus {
@@ -107,7 +107,7 @@ extension AppModel {
         }
         return AwakeList(
             // No AI agents in the Mac App Store edition.
-            clamStop: Edition.current.hasBackgroundService
+            sleepSteward: Edition.current.hasBackgroundService
                 ? [.session(since: now - 720, until: nil), .agents(names: ["Claude Code"], since: now - 240)]
                 : [.session(since: now - 720, until: nil)],
             apps: [holder("Music", "/System/Applications/Music.app", 9360, "Playing audio"),
@@ -125,7 +125,7 @@ extension AppModel {
 
     private var appVersionAndBuild: String {
         let info = Bundle.main.infoDictionary
-        let version = info?["CFBundleShortVersionString"] as? String ?? ClamStopVersion.current
+        let version = info?["CFBundleShortVersionString"] as? String ?? SleepStewardVersion.current
         guard let build = info?["CFBundleVersion"] as? String else { return version }
         return "\(version) (\(build))"
     }
@@ -241,7 +241,7 @@ extension AppModel {
     }
 
     private static func writeAttachment(_ text: String) -> URL? {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("ClamStop-diagnostics.txt")
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("SleepSteward--diagnostics.txt")
         do {
             try text.write(to: file, atomically: true, encoding: .utf8)
             return file

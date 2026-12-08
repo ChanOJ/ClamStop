@@ -2,7 +2,7 @@ import Foundation
 import ClamStopShared
 
 /// Feeds `AppTracker` (spec C5) every `AppTracker.tickInterval` seconds while apps are watched
-/// and ClamStop is active: process list through libproc, power assertions through IOKit. With
+/// and Sleep Steward is active: process list through libproc, power assertions through IOKit. With
 /// nothing to watch, nothing runs. Main queue only.
 final class AppMonitor {
     let tracker: AppTracker

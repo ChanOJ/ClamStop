@@ -130,8 +130,8 @@ private struct JournalRow: View {
         case .sleep: String(localized: "Went to sleep")
         case .hibernate: String(localized: "Hibernated")
         case .hibernateCancelled: String(localized: "Hibernation cancelled")
-        case .sleepRequested: String(localized: "Sleep Now requested in ClamStop")
-        case .hibernateRequested: String(localized: "Hibernate Now requested in ClamStop")
+        case .sleepRequested: String(localized: "Sleep Now requested in Sleep Steward")
+        case .hibernateRequested: String(localized: "Hibernate Now requested in Sleep Steward")
         case .wake:
             entry.event.detail == SleepLog.wakeLidClosed ? String(localized: "Woke up with the lid closed")
                 : String(localized: "Woke up")
@@ -152,10 +152,10 @@ private struct JournalRow: View {
         case .shutdown: String(localized: "Mac shut down or restarted")
         case .serviceRestarted: String(localized: "Background service restarted")
         case .appLaunched:
-            entry.event.detail == SleepLog.updated ? String(localized: "ClamStop updated") : String(localized: "ClamStop opened")
+            entry.event.detail == SleepLog.updated ? String(localized: "Sleep Steward updated") : String(localized: "Sleep Steward opened")
         case .appQuit:
-            entry.event.detail == SleepLog.unexpected ? String(localized: "ClamStop stopped unexpectedly")
-                : String(localized: "ClamStop quit")
+            entry.event.detail == SleepLog.unexpected ? String(localized: "Sleep Steward stopped unexpectedly")
+                : String(localized: "Sleep Steward quit")
         case .adapterConnected: String(localized: "Power adapter plugged in")
         case .adapterDisconnected: String(localized: "Power adapter unplugged")
         case .hibernateModeChanged: String(localized: "Hibernation mode changed")
@@ -265,7 +265,7 @@ private struct JournalRow: View {
     private func text(_ cause: SleepCause, app: String?) -> String? {
         switch cause {
         case .appleMenu: String(localized: "Apple menu")
-        case .clamStop: String(localized: "asked by ClamStop")
+        case .sleepSteward: String(localized: "asked by Sleep Steward")
         case .app: app.map { String(localized: "asked by \($0)") }
         case .idle: String(localized: "inactivity")
         case .lid: String(localized: "lid closed")
@@ -293,8 +293,8 @@ private struct JournalRow: View {
         case .heat: String(localized: "Mac too hot")
         case .unplugged: String(localized: "power adapter unplugged")
         case .batteryFloor, .lowBattery: String(localized: "battery too low")
-        case .appQuit: String(localized: "ClamStop quit")
-        case .appUnresponsive: String(localized: "ClamStop stopped responding")
+        case .appQuit: String(localized: "Sleep Steward quit")
+        case .appUnresponsive: String(localized: "Sleep Steward stopped responding")
         }
     }
 

@@ -17,7 +17,7 @@ struct HooksConfirmView: View {
                 .font(.headline)
                 .padding(.top, 14)
                 .accessibilityAddTraits(.isHeader)
-            Text("A small hook lets each agent tell ClamStop when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file.")
+            Text("A small hook lets each agent tell Sleep Steward when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file.")
                 .font(.callout)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 8)
@@ -67,7 +67,7 @@ struct HooksConfirmView: View {
         .font(.callout)
         .popover(isPresented: $model.showHookPrivacy, arrowEdge: .trailing) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Only technical details reach ClamStop: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written.")
+                Text("Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written.")
                 Text("Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac.")
             }
             .fixedSize(horizontal: false, vertical: true)

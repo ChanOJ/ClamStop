@@ -2,9 +2,9 @@ import Foundation
 import Security
 import ClamStopShared
 
-/// Mach service for the app. Only the ClamStop app may connect (see `clientRequirement`).
-final class XPCServer: NSObject, NSXPCListenerDelegate, ClamStopDaemonXPC {
-    private let listener = NSXPCListener(machServiceName: ClamStopID.machServiceName)
+/// Mach service for the app. Only the Sleep Steward app may connect (see `clientRequirement`).
+final class XPCServer: NSObject, NSXPCListenerDelegate, SleepStewardDaemonXPC {
+    private let listener = NSXPCListener(machServiceName: SleepStewardID.machServiceName)
     /// The daemon's own Team ID, read once at start: whether callers are matched by team or by
     /// exact build does not depend on later changes to the files on disk.
     private let teamID: String?
@@ -44,13 +44,13 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, ClamStopDaemonXPC {
         guard let requirement else { return false }
         // The system checks the peer's code signature on each message; unsigned callers are dropped.
         connection.setCodeSigningRequirement(requirement)
-        connection.exportedInterface = .clamStopDaemon()
+        connection.exportedInterface = .sleepStewardDaemon()
         connection.exportedObject = self
         connection.resume()
         return true
     }
 
-    // MARK: ClamStopDaemonXPC (called on XPC queues; the service hops to the main queue)
+    // MARK: SleepStewardDaemonXPC (called on XPC queues; the service hops to the main queue)
 
     /// The user the calling process runs as; a value no account has when there is no caller.
     private static func callerUID() -> UInt32 {
@@ -122,7 +122,7 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, ClamStopDaemonXPC {
     func setHibernateDelay(minutes: Int, reply: @escaping (Data) -> Void) {
         control(reply: reply) {
             var settings = self.service.settings
-            settings.hibernateDelayMinutes = ClamStopSettings.clampDelay(minutes)
+            settings.hibernateDelayMinutes = SleepStewardSettings.clampDelay(minutes)
             self.service.apply(settings)
         }
     }
@@ -130,7 +130,7 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, ClamStopDaemonXPC {
     func setSettings(_ data: Data, reply: @escaping (Data) -> Void) {
         control(reply: reply) {
             if data.count <= Self.maxSettingsSize,
-               let settings = try? JSONDecoder().decode(ClamStopSettings.self, from: data) {
+               let settings = try? JSONDecoder().decode(SleepStewardSettings.self, from: data) {
                 self.service.apply(settings)
             } else {
                 Log.error("setSettings: cannot decode \(data.count) bytes")
@@ -199,11 +199,11 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, ClamStopDaemonXPC {
     ///   bundle identifier and the same Team ID.
     /// - Ad-hoc builds (no Team ID: local builds and CI artifacts): an ad-hoc signature
     ///   proves nothing about its author, so the requirement pins the exact code: the app's
-    ///   bundle identifier plus the cdhash of the `ClamStop.app` that contains this daemon.
+    ///   bundle identifier plus the cdhash of the `SleepSteward.app` that contains this daemon.
     ///   Rebuilding the app changes the cdhash, and the daemon (started from the same bundle)
     ///   picks up the new one on its next launch.
     static func clientRequirement(teamID: String?) -> String? {
-        let appID = ClamStopID.appBundleID
+        let appID = SleepStewardID.appBundleID
         if let teamID {
             return ClientRequirement.developerID(appID: appID, team: teamID)
         }
@@ -211,7 +211,7 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, ClamStopDaemonXPC {
         return ClientRequirement.exactBuild(appID: appID, cdhash: cdhash)
     }
 
-    /// `ClamStop.app` when the daemon runs from `ClamStop.app/Contents/MacOS/ClamStopDaemon`.
+    /// `SleepSteward.app` when the daemon runs from `SleepSteward.app/Contents/MacOS/SleepStewardDaemon`.
     static func containingAppURL() -> URL? {
         // Not argv[0]: launchd (BundleProgram) does not pass the full path there.
         guard let path = Bundle.main.executablePath else { return nil }

@@ -4,7 +4,7 @@ import Testing
 
 @Suite struct SettingsLogTests {
     @Test func logKeepsValuesButNotWatchedApps() {
-        let settings = ClamStopSettings(hibernateDelayMinutes: 30, watchedApps: [
+        let settings = SleepStewardSettings(hibernateDelayMinutes: 30, watchedApps: [
             WatchedApp(name: "SecretApp", bundlePath: "/Applications/SecretApp.app", executables: ["secret-tool"]),
             WatchedApp(name: "ffmpeg", executables: ["ffmpeg"]),
         ])

@@ -13,8 +13,8 @@ import Testing
     }
 
     @Test func requirementsCompile() {
-        let texts = [ClientRequirement.developerID(appID: ClamStopID.appBundleID, team: "ABCDE12345"),
-                     ClientRequirement.exactBuild(appID: ClamStopID.appBundleID,
+        let texts = [ClientRequirement.developerID(appID: SleepStewardID.appBundleID, team: "ABCDE12345"),
+                     ClientRequirement.exactBuild(appID: SleepStewardID.appBundleID,
                                                   cdhash: String(repeating: "0a", count: 20))]
         for text in texts {
             var requirement: SecRequirement?
@@ -66,22 +66,22 @@ import Testing
     @Test func decodedValuesAreClamped() throws {
         let rule = #"{"id":"00000000-0000-0000-0000-000000000000","enabled":true,"power":"battery","action":"sleep","hibernateDelayMinutes":9223372036854775807}"#
         let json = #"{"maxAwakeHours":9223372036854775807,"battery":{"enabled":true,"hibernateDelayMinutes":9223372036854775807},"rules":["# + rule + "]}"
-        let settings = try JSONDecoder().decode(ClamStopSettings.self, from: Data(json.utf8))
-        #expect(settings.maxAwakeHours == ClamStopSettings.maxAwakeHoursLimit)
-        #expect(settings.battery.hibernateDelayMinutes == ClamStopSettings.maxDelayMinutes)
-        #expect(settings.rules.first?.hibernateDelayMinutes == ClamStopSettings.maxDelayMinutes)
+        let settings = try JSONDecoder().decode(SleepStewardSettings.self, from: Data(json.utf8))
+        #expect(settings.maxAwakeHours == SleepStewardSettings.maxAwakeHoursLimit)
+        #expect(settings.battery.hibernateDelayMinutes == SleepStewardSettings.maxDelayMinutes)
+        #expect(settings.rules.first?.hibernateDelayMinutes == SleepStewardSettings.maxDelayMinutes)
         #expect(settings.rules.first?.power == .battery)
     }
 
     @Test func listsAreLimited() {
-        let rules = (0..<(ClamStopSettings.maxRules + 1)).map { _ in Rule(power: .battery) }
-        #expect(ClamStopSettings(rules: rules).rules.count == ClamStopSettings.maxRules)
+        let rules = (0..<(SleepStewardSettings.maxRules + 1)).map { _ in Rule(power: .battery) }
+        #expect(SleepStewardSettings(rules: rules).rules.count == SleepStewardSettings.maxRules)
     }
 
     @Test func settingsSurviveARoundTrip() throws {
-        let settings = ClamStopSettings(separateBatterySettings: true, rules: [
+        let settings = SleepStewardSettings(separateBatterySettings: true, rules: [
             Rule(display: .connected, time: TimeWindow(start: 60, end: 120), action: .stayAwake)])
-        let decoded = try JSONDecoder().decode(ClamStopSettings.self, from: JSONEncoder().encode(settings))
+        let decoded = try JSONDecoder().decode(SleepStewardSettings.self, from: JSONEncoder().encode(settings))
         #expect(decoded == settings)
     }
 }
@@ -96,10 +96,10 @@ import Testing
     @Test func disablesleepIsRecordedBeforeItIsSet() {
         let effects = FakeEffects()
         let store = Spy()
-        let controller = PowerController(settings: ClamStopSettings(), effects: effects, store: store)
+        let controller = PowerController(settings: SleepStewardSettings(), effects: effects, store: store)
         controller.start()
         var recordedWhenSet = false
-        effects.onSetSleepDisabled = { recordedWhenSet = store.saved.last?.sleepDisabledByClamStop == true }
+        effects.onSetSleepDisabled = { recordedWhenSet = store.saved.last?.sleepDisabledBySleepSteward == true }
         controller.startSession(until: nil)
         #expect(effects.sleepDisabled)
         #expect(recordedWhenSet)
@@ -109,16 +109,16 @@ import Testing
         let effects = FakeEffects()
         effects.setSleepDisabledFails = true
         let store = Spy()
-        let controller = PowerController(settings: ClamStopSettings(), effects: effects, store: store)
+        let controller = PowerController(settings: SleepStewardSettings(), effects: effects, store: store)
         controller.start()
         controller.startSession(until: nil)
-        #expect(controller.state.sleepDisabledByClamStop == nil)
-        #expect(store.saved.last?.sleepDisabledByClamStop == nil)
+        #expect(controller.state.sleepDisabledBySleepSteward == nil)
+        #expect(store.saved.last?.sleepDisabledBySleepSteward == nil)
     }
 
     @Test func nothingIsHeldAfterRestoringDefaults() {
         let effects = FakeEffects()
-        let controller = PowerController(settings: ClamStopSettings(), effects: effects, store: Spy())
+        let controller = PowerController(settings: SleepStewardSettings(), effects: effects, store: Spy())
         controller.start()
         controller.restoreDefaults()
         controller.startSession(until: nil)

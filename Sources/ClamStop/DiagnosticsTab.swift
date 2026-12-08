@@ -11,7 +11,7 @@ struct DiagnosticsTab: View {
         Form {
             Section {
                 OptionRow(title: "Health check",
-                          note: "What could stop ClamStop from working on this Mac.") {
+                          note: "What could stop Sleep Steward from working on this Mac.") {
                     Button("Check Again") { model.checkAgain() }
                         .disabled(model.revealedChecks != nil)
                 }
@@ -33,9 +33,9 @@ struct DiagnosticsTab: View {
             Button("Reset", role: .destructive) { model.resetSettings() }
         } message: {
             if Edition.current.hasBackgroundService {
-                Text("Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. ClamStop removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens.")
+                Text("Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. Sleep Steward removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens.")
             } else {
-                Text("Rules, safety limits, menu bar options and every other setting go back to their defaults. ClamStop turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens.")
+                Text("Rules, safety limits, menu bar options and every other setting go back to their defaults. Sleep Steward turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens.")
             }
         }
         .task { await model.readHealthFacts() }
@@ -78,7 +78,7 @@ private struct JournalSection: View {
                       note: "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used.") {
                 HStack(spacing: 6) {
                     NotificationWarning(model: model, id: "sleepReport",
-                                        message: "ClamStop cannot show the sleep report until macOS allows its notifications.")
+                                        message: "Sleep Steward cannot show the sleep report until macOS allows its notifications.")
                     Toggle("Sleep report", isOn: $sleepReport)
                         .labelsHidden()
                         .toggleStyle(.switch)
@@ -97,8 +97,8 @@ private struct ReportSection: View {
                 Text("Report a problem")
                     .accessibilityAddTraits(.isHeader)
                 Footnote(Edition.current.hasBackgroundService
-                         ? "The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it."
-                         : "The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop’s log of the last hour. ClamStop sends nothing by itself: you read the report and send it.")
+                         ? "The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it."
+                         : "The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it.")
                 if Edition.current == .full {
                     Footnote("GitHub needs an account, and its issues are public.")
                 }
@@ -175,12 +175,12 @@ private struct HealthRow: View {
         let ok = check.level == .ok
         switch check.kind {
         case .appLocation:
-            return ok ? String(localized: "ClamStop is in the Applications folder")
-                : String(localized: "ClamStop is not in the Applications folder")
+            return ok ? String(localized: "Sleep Steward is in the Applications folder")
+                : String(localized: "Sleep Steward is not in the Applications folder")
         case .service:
             return ok ? String(localized: "Background service running") : model.statusLine
         case .serviceVersion:
-            return String(localized: "The background service is from another version of ClamStop")
+            return String(localized: "The background service is from another version of Sleep Steward")
         case .appSeen:
             return ok ? String(localized: "The background service sees the app")
                 : String(localized: "The background service does not see the app")
@@ -189,10 +189,10 @@ private struct HealthRow: View {
                 : String(localized: "A setting stops your Mac from sleeping")
         case .hibernateMode:
             return ok ? String(localized: "Hibernation mode as expected")
-                : String(localized: "ClamStop did not put the hibernation mode back")
+                : String(localized: "Sleep Steward did not put the hibernation mode back")
         case .scheduledWake:
             return ok ? String(localized: "No leftover wake-up")
-                : String(localized: "A wake-up planned by ClamStop is left over")
+                : String(localized: "A wake-up planned by Sleep Steward is left over")
         case .notifications:
             switch check.level {
             case .ok: return String(localized: "Notifications allowed")
@@ -201,10 +201,10 @@ private struct HealthRow: View {
             }
         case .agentHooks:
             return ok ? String(localized: "No AI agent is missing its hook")
-                : String(localized: "AI agents without ClamStop’s hook")
+                : String(localized: "AI agents without Sleep Steward’s hook")
         case .openAtLogin:
-            return ok ? String(localized: "ClamStop opens at login")
-                : String(localized: "ClamStop does not open at login")
+            return ok ? String(localized: "Sleep Steward opens at login")
+                : String(localized: "Sleep Steward does not open at login")
         case .menuBarIcon:
             return ok ? String(localized: "Menu bar icon shown")
                 : String(localized: "Menu bar icon hidden")
@@ -218,7 +218,7 @@ private struct HealthRow: View {
         case .service:
             switch model.serviceState {
             case .requiresApproval:
-                return String(localized: "Turn ClamStop on in System Settings > General > Login Items & Extensions.")
+                return String(localized: "Turn Sleep Steward on in System Settings > General > Login Items & Extensions.")
             case .notRegistered, .notResponding:
                 return String(localized: "Installing it again often helps.")
             default:
@@ -227,7 +227,7 @@ private struct HealthRow: View {
         case .serviceVersion:
             return String(localized: "Restart your Mac to finish the update.")
         case .appSeen:
-            return String(localized: "ClamStop does nothing until it does. Quit ClamStop, then open it again.")
+            return String(localized: "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again.")
         case .sleepDisabled:
             // The Store edition asks nobody to run commands as administrator.
             guard Edition.current.hasBackgroundService else {
@@ -235,18 +235,18 @@ private struct HealthRow: View {
             }
             return String(localized: "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: \(Self.enableSleepCommand)")
         case .hibernateMode:
-            return String(localized: "ClamStop changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: \(hibernateCommand)")
+            return String(localized: "Sleep Steward changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: \(hibernateCommand)")
         case .scheduledWake:
             return String(localized: "The background service removes it when it starts.")
         case .notifications:
             return String(localized: "Without them, you are not told when a safety guard lets your Mac sleep.")
         case .agentHooks:
             let names = model.healthFacts.agentsMissingHooks.formatted(.list(type: .and))
-            return String(localized: "ClamStop cannot know when these work: \(names).")
+            return String(localized: "Sleep Steward cannot know when these work: \(names).")
         case .openAtLogin:
-            return String(localized: "ClamStop only works while it runs.")
+            return String(localized: "Sleep Steward only works while it runs.")
         case .menuBarIcon:
-            return String(localized: "To open the settings, open ClamStop from the Applications folder.")
+            return String(localized: "To open the settings, open Sleep Steward from the Applications folder.")
         }
     }
 

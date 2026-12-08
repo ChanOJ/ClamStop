@@ -6,7 +6,7 @@ import ClamStopShared
 struct RulesTab: View {
     @ObservedObject var model: AppModel
 
-    private var settings: ClamStopSettings { model.settings }
+    private var settings: SleepStewardSettings { model.settings }
 
     var body: some View {
         Form {
@@ -212,7 +212,7 @@ struct RuleEditor: View {
 
     @ViewBuilder private var stayAwakeNotes: some View {
         if !Edition.current.hasBackgroundService {
-            Footnote("With the lid closed, ClamStop can keep your Mac awake only with the power adapter and an external screen plugged in: this rule applies only then.")
+            Footnote("With the lid closed, Sleep Steward can keep your Mac awake only with the power adapter and an external screen plugged in: this rule applies only then.")
         } else {
             fullStayAwakeNotes
         }
@@ -226,7 +226,7 @@ struct RuleEditor: View {
         }
         // Nothing is held for a rule the guard stops anyway, nor with a screen and the adapter.
         if !(draft.power == .adapter && draft.display == .connected), !(neverOnBattery && draft.power == .battery) {
-            warning("Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the ClamStop menu.")
+            warning("Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu.")
         }
     }
 

@@ -5,7 +5,7 @@ import os
 import ClamStopAppCore
 import ClamStopShared
 
-private let logger = Logger(subsystem: ClamStopID.appBundleID, category: "screen")
+private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "screen")
 
 /// The built-in screen through the private DisplayServices framework (no public API sets the
 /// brightness). Full edition only: App Review rejects private API, and a Store build cannot hold

@@ -3,11 +3,11 @@ import SwiftUI
 import os
 import ClamStopShared
 
-private let badgeLogger = Logger(subsystem: ClamStopID.appBundleID, category: "badge")
+private let badgeLogger = Logger(subsystem: SleepStewardID.appBundleID, category: "badge")
 
 /// What the menu bar icon shows (spec H1).
 enum MenuBarIconState: Equatable {
-    /// ClamStop works: the lid puts the Mac to sleep.
+    /// Sleep Steward works: the lid puts the Mac to sleep.
     case active
     /// The Mac stays awake, with a badge saying why (highest priority first): a Stay Awake
     /// session, AI agents work, another app works (video export, encoding; spec C5).
@@ -91,7 +91,7 @@ enum MenuBarIconStyle: String, CaseIterable, Identifiable {
                                      width: symbol.size.width, height: symbol.size.height))
     }
 
-    /// `active` = ClamStop is on and working; otherwise the icon is crossed out.
+    /// `active` = Sleep Steward is on and working; otherwise the icon is crossed out.
     func image(active: Bool) -> NSImage {
         let image: NSImage
         switch self {

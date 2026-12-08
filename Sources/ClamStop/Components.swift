@@ -95,7 +95,7 @@ struct ChoiceCard: View {
     }
 }
 
-/// Marks a setting that ClamStop advises to keep on.
+/// Marks a setting that Sleep Steward advises to keep on.
 struct RecommendedBadge: View {
     var body: some View {
         Text("Recommended")

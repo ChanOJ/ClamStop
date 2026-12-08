@@ -1,7 +1,7 @@
 import AppKit
 import ClamStopShared
 
-/// Entry point. `ClamStop --agent-hook <agent> [event]` is the command written into the AI
+/// Entry point. `SleepSteward --agent-hook <agent> [event]` is the command written into the AI
 /// agents' hook settings: it forwards the hook event to the daemon and exits, without starting
 /// the app. `--suspend-agent-hooks` takes those hooks out (`AgentHookSuspension`) and exits too.
 @main
@@ -20,7 +20,7 @@ enum Main {
         }
         #endif
         guard isDevelopmentRun else {
-            ClamStopApp.main()
+            SleepStewardApp.main()
             return
         }
         // Previews and exports share the installed app's preferences: no menu bar item at all.

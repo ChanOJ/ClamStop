@@ -116,15 +116,15 @@ private final class Probe {
     }
 
     @Test func watchedAppsSurviveEncoding() throws {
-        let s = ClamStopSettings(watchedApps: [handBrake, ffmpeg])
+        let s = SleepStewardSettings(watchedApps: [handBrake, ffmpeg])
         let data = try JSONEncoder().encode(s)
-        #expect(try JSONDecoder().decode(ClamStopSettings.self, from: data) == s)
-        #expect(try JSONDecoder().decode(ClamStopSettings.self, from: Data("{}".utf8)).watchedApps.isEmpty)
+        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: data) == s)
+        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: Data("{}".utf8)).watchedApps.isEmpty)
     }
 }
 
 @Suite struct AppKeepAwakeTests {
-    private func controller(_ settings: ClamStopSettings = ClamStopSettings(),
+    private func controller(_ settings: SleepStewardSettings = SleepStewardSettings(),
                             context: PowerContext = PowerContext()) -> (PowerController, FakeEffects) {
         let effects = FakeEffects()
         effects.context = context
@@ -150,7 +150,7 @@ private final class Probe {
     }
 
     @Test func safetyGuardsApply() {
-        let (c, e) = controller(ClamStopSettings(onlyWhileCharging: true),
+        let (c, e) = controller(SleepStewardSettings(onlyWhileCharging: true),
                                 context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
         c.appsChanged(working: true)
         #expect(!e.sleepDisabled)
@@ -159,14 +159,14 @@ private final class Probe {
     }
 
     @Test func worksWithTheAgentSwitchOff() {
-        let (c, e) = controller(ClamStopSettings(keepAwakeForAgents: false))
+        let (c, e) = controller(SleepStewardSettings(keepAwakeForAgents: false))
         c.appsChanged(working: true)
         closeLid(c, e)
         #expect(e.sleepRequests == 0)
     }
 
     @Test func doWhatMacOSDoesWins() {
-        let (c, e) = controller(ClamStopSettings(enabled: false))
+        let (c, e) = controller(SleepStewardSettings(enabled: false))
         c.appsChanged(working: true)
         #expect(!e.sleepDisabled)
     }
@@ -178,7 +178,7 @@ private final class Probe {
     }
 
     @Test func restoringDefaultsForgetsTheApps() {
-        let (c, e) = controller(ClamStopSettings(watchedApps: [ffmpeg]))
+        let (c, e) = controller(SleepStewardSettings(watchedApps: [ffmpeg]))
         c.appsChanged(working: true)
         c.restoreDefaults()
         #expect(!e.sleepDisabled)

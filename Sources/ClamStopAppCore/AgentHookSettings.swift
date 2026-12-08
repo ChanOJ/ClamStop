@@ -1,7 +1,7 @@
 import ClamStopShared
 import Foundation
 
-/// The JSON side of installing ClamStop's hook in an agent's settings (`AgentHookBlock` for TOML).
+/// The JSON side of installing Sleep Steward's hook in an agent's settings (`AgentHookBlock` for TOML).
 /// Pure functions, tested; the app does the file reading and writing.
 public enum AgentHookSettings {
     public enum State: Equatable, Sendable {
@@ -9,7 +9,7 @@ public enum AgentHookSettings {
         case notFound
         case notInstalled
         case installed
-        /// Installed, but pointing to another copy of ClamStop.
+        /// Installed, but pointing to another copy of Sleep Steward.
         case outdated
     }
 
@@ -19,26 +19,26 @@ public enum AgentHookSettings {
         case grouped
         /// `hooks` > event > [{command}], with a version (Cursor).
         case flat
-        /// A file of ClamStop's own: `hooks` > event > [{type, bash, timeoutSec}], with a
+        /// A file of Sleep Steward's own: `hooks` > event > [{type, bash, timeoutSec}], with a
         /// version (GitHub Copilot CLI).
         case ownFile
-        /// A hook named "clamstop" at the top level: event > [{type, command, timeout}]
+        /// A hook named "sleepsteward" at the top level: event > [{type, command, timeout}]
         /// (Antigravity).
         case named
         /// Not JSON: a block of `[[hooks]]` tables in a TOML file (Mistral Vibe), handled by
         /// `AgentHookBlock`.
         case toml
-        /// A file of ClamStop's own: `version` "v1", `hooks` > [{name, trigger, action:
+        /// A file of Sleep Steward's own: `version` "v1", `hooks` > [{name, trigger, action:
         /// {type, command}, timeout}] (Kiro CLI).
         case list
     }
 
-    public static let hookName = "clamstop"
+    public static let hookName = "sleepsteward"
     private static let timeoutSeconds = 5
 
     public static func isOurs(_ command: Any?) -> Bool {
         guard let command = command as? String else { return false }
-        return command.contains("ClamStop") && command.contains("--agent-hook")
+        return command.contains("SleepSteward") && command.contains("--agent-hook")
     }
 
     /// - Parameter matches: what an event's hook is limited to (grouped layout).
@@ -113,7 +113,7 @@ public enum AgentHookSettings {
         return next
     }
 
-    /// Nothing but a version number is left: a file of ClamStop's own can be deleted.
+    /// Nothing but a version number is left: a file of Sleep Steward's own can be deleted.
     public static func isEmpty(_ settings: [String: Any]) -> Bool {
         settings.keys.allSatisfy { $0 == "version" }
     }
@@ -215,7 +215,7 @@ public struct AgentHookTarget: Sendable {
         // No subagent events: `subagentStart` asks for a permission, and a wrong reply blocks it.
         AgentHookTarget(agent: .cursor, file: ".cursor/hooks.json", markers: [".cursor"], layout: .flat,
                         events: ["beforeSubmitPrompt", "stop", "sessionEnd"]),
-        AgentHookTarget(agent: .copilot, file: ".copilot/hooks/clamstop.json", markers: [".copilot"],
+        AgentHookTarget(agent: .copilot, file: ".copilot/hooks/sleepsteward.json", markers: [".copilot"],
                         layout: .ownFile, events: ["userPromptSubmitted", "agentStop", "sessionEnd"], passesEvent: true),
         // `pre_llm` comes before each model call: a sign of work during long turns. Subagents have
         // their own session. Nothing is sent when a turn is interrupted.
@@ -224,7 +224,7 @@ public struct AgentHookTarget: Sendable {
                         matches: ["notification": "turn_failed"]),
         // V3 engine only. `PostToolUse` is the sign of work during long turns; `PreToolUse` is
         // left out, as a failing one blocks the tool. Nothing is sent when a turn is interrupted.
-        AgentHookTarget(agent: .kiro, file: ".kiro/hooks/clamstop.json", markers: [".kiro"], layout: .list,
+        AgentHookTarget(agent: .kiro, file: ".kiro/hooks/sleepsteward.json", markers: [".kiro"], layout: .list,
                         events: ["UserPromptSubmit", "PostToolUse", "Stop", "SessionEnd"], neverFails: true),
     ]
 }

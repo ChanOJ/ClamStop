@@ -4,12 +4,12 @@
     scripts/store-strings.py <Contents/Resources> <SwiftPM scratch folder>
     scripts/store-strings.py --check <Contents/Resources>
 
-The sources and the translations say "ClamStop"; the Store edition is "ClamStop Lite". The first
-form rewrites the values of every .strings and .stringsdict file of the bundle, and adds an entry
-for each string of the code that names the app and has none (English has no table: its keys are
-the strings). The compiler lists those keys in the `.stringsdata` files of the scratch folder
-(`-emit-localized-strings`, see scripts/build-app.sh). The second form fails if a value still
-holds the old name.
+The sources and the translations say "Sleep Steward" (full edition); the Store edition is still
+"ClamStop Lite" until Apple approves the rename. The first form rewrites the values of every
+.strings and .stringsdict file of the bundle, and adds an entry for each string of the code that
+names the app and has none (English has no table: its keys are the strings). The compiler lists
+those keys in the `.stringsdata` files of the scratch folder (`-emit-localized-strings`, see
+scripts/build-app.sh). The second form fails if a value still holds the full edition's name.
 """
 
 import json
@@ -22,9 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "Sources"
 
-# Not the executables nor the bundle's file name. A German compound ("ClamStop-Menü") takes a
+# Not the executables nor the bundle's file name. A German compound ("Sleep-Steward-Menü") takes a
 # second hyphen ("ClamStop-Lite-Menü").
-OLD_NAME = re.compile(r"ClamStop(?!Daemon|\.app| Lite|-Lite)(-(?=\w))?")
+OLD_NAME = re.compile(r"Sleep[ -]Steward(?!Daemon|\.app)(-(?=\w))?")
 
 
 def fail(message):
@@ -35,6 +35,7 @@ def rename(value):
     """A string, or the strings of a plural entry, with the Store name."""
     if isinstance(value, str):
         return OLD_NAME.sub(lambda match: "ClamStop-Lite-" if match.group(1) else "ClamStop Lite", value)
+
     if isinstance(value, dict):
         return {key: rename(item) for key, item in value.items()}
     return value

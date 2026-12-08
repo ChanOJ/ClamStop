@@ -3,14 +3,14 @@ import Foundation
 import ClamStopAppCore
 import ClamStopShared
 
-/// Settings sent to the daemon as a whole `ClamStopSettings`, rules, menu actions, agent hooks,
+/// Settings sent to the daemon as a whole `SleepStewardSettings`, rules, menu actions, agent hooks,
 /// journal and first run.
 extension AppModel {
-    var settings: ClamStopSettings { status?.settings ?? ClamStopSettings() }
+    var settings: SleepStewardSettings { status?.settings ?? SleepStewardSettings() }
     var serviceRunning: Bool { serviceState == .running }
 
     /// Change some settings and send them all to the daemon.
-    func changeSettings(_ change: (inout ClamStopSettings) -> Void) {
+    func changeSettings(_ change: (inout SleepStewardSettings) -> Void) {
         guard let current = status?.settings else { return }
         var next = current
         change(&next)
@@ -184,7 +184,7 @@ extension AppModel {
         if AgentHookInstaller.restoreSuspended().contains(.codex) { setHeardFromCodex(false) }
     }
 
-    /// Hooks pointing to another copy of ClamStop (the app moved or was replaced): fix them,
+    /// Hooks pointing to another copy of Sleep Steward (the app moved or was replaced): fix them,
     /// from an installed copy only. Elsewhere, the settings window still offers to install.
     func updateOutdatedAgentHooks() {
         guard mayChangeAgentHooksAlone else { return }
@@ -218,7 +218,7 @@ extension AppModel {
         agentsFound.filter { agentHookStates[$0] != .installed }
     }
 
-    /// Add ClamStop's hook to every agent found on this Mac, or remove it from every agent.
+    /// Add Sleep Steward's hook to every agent found on this Mac, or remove it from every agent.
     func setAgentHooks(installed: Bool) {
         guard !Self.previewSettings else { return }
         AgentHookSuspension.forget(in: .standard)

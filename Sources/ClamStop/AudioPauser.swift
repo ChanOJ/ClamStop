@@ -6,7 +6,7 @@ import IOKit
 import os
 import ClamStopShared
 
-private let logger = Logger(subsystem: ClamStopID.appBundleID, category: "audio")
+private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "audio")
 
 // IOKit message macros are not imported into Swift; values from IOMessage.h.
 private let kMsgCanSystemSleep: UInt32 = 0xE000_0270
@@ -26,7 +26,7 @@ final class AudioPauser {
     /// Time given to the player before the sleep goes on.
     private static let pauseDelay: TimeInterval = 0.5
 
-    /// Decides at sleep time whether pausing applies (setting on, ClamStop on, hibernation not "never").
+    /// Decides at sleep time whether pausing applies (setting on, Sleep Steward on, hibernation not "never").
     var shouldPause: () -> Bool = { false }
 
     private var pausedByUs = false

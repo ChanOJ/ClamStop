@@ -31,7 +31,7 @@ public enum AgentKind: String, Codable, Sendable, CaseIterable {
     }
 }
 
-/// What a hook reports, sent by `ClamStop --agent-hook <agent>` to the daemon over XPC.
+/// What a hook reports, sent by `SleepSteward --agent-hook <agent>` to the daemon over XPC.
 public struct AgentHookMessage: Codable, Equatable, Sendable {
     public var agent: AgentKind
     /// `hook_event_name` from the agent (UserPromptSubmit, Stop, SubagentStart, ...).

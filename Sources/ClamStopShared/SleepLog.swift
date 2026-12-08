@@ -24,14 +24,14 @@ public struct SleepEvent: Codable, Equatable, Sendable {
         case shutdown
         /// launchd started the daemon again after it ended without being told to (a crash).
         case serviceRestarted
-        /// The ClamStop app started (names: its version). detail: `SleepLog.updated` when the
+        /// The Sleep Steward app started (names: its version). detail: `SleepLog.updated` when the
         /// version changed since the previous start.
         case appLaunched
         /// The app ended. detail: `SleepLog.unexpected` when it did not say it was quitting.
         case appQuit
         case adapterConnected
         case adapterDisconnected
-        /// `hibernatemode` changed by something else than ClamStop (names: old, new).
+        /// `hibernatemode` changed by something else than Sleep Steward (names: old, new).
         case hibernateModeChanged
         /// An external volume (names: its name). For an unmount, detail `SleepLog.locked`: an
         /// encrypted volume, which locks once unmounted.
@@ -52,7 +52,7 @@ public struct SleepEvent: Codable, Equatable, Sendable {
         case sleepPrevented
         /// "Hibernate Now" cancelled in its confirmation (seen by the app).
         case hibernateCancelled
-        /// "Sleep Now" or "Hibernate Now" asked of ClamStop (menu or shortcut).
+        /// "Sleep Now" or "Hibernate Now" asked of Sleep Steward (menu or shortcut).
         case sleepRequested
         case hibernateRequested
     }
@@ -141,7 +141,7 @@ extension SleepEvent {
     }
 }
 
-/// An event the app sends for the daemon's journal (`ClamStopDaemonXPC.appEvent`).
+/// An event the app sends for the daemon's journal (`SleepStewardDaemonXPC.appEvent`).
 public struct AppJournalEvent: Codable, Equatable, Sendable {
     public var kind: SleepEvent.Kind
     public var names: [String]?
@@ -160,8 +160,8 @@ public struct AppJournalEvent: Codable, Equatable, Sendable {
 public enum SleepCause: String, Sendable, CaseIterable {
     /// The Apple menu (loginwindow asked).
     case appleMenu
-    /// ClamStop asked (Sleep Now, the lid, hibernation).
-    case clamStop
+    /// Sleep Steward asked (Sleep Now, the lid, hibernation).
+    case sleepSteward
     /// Another app asked (names: the app).
     case app
     case idle
@@ -173,16 +173,16 @@ public enum SleepCause: String, Sendable, CaseIterable {
 
     /// - Parameters:
     ///   - reason: the text between the quotes.
-    ///   - clamStopPIDs: the processes ClamStop started to sleep (`pmset sleepnow`) and its own.
+    ///   - sleepStewardPIDs: the processes Sleep Steward started to sleep (`pmset sleepnow`) and its own.
     ///   - processPath: the path of a running process.
     /// - Returns: the cause, and the app's name for `.app`.
-    public static func from(_ reason: String, clamStopPIDs: Set<Int32>,
+    public static func from(_ reason: String, sleepStewardPIDs: Set<Int32>,
                             processPath: (Int32) -> String?) -> (SleepCause, String?) {
         let lower = reason.lowercased()
         if lower.hasPrefix("software sleep") {
             guard let pid = reason.split(separator: "=").last.flatMap({ Int32($0.trimmingCharacters(in: .whitespaces)) })
             else { return (.other, nil) }
-            if clamStopPIDs.contains(pid) { return (.clamStop, nil) }
+            if sleepStewardPIDs.contains(pid) { return (.sleepSteward, nil) }
             guard let path = processPath(pid) else { return (.other, nil) }
             if path.hasSuffix("/loginwindow") { return (.appleMenu, nil) }
             if let name = ProcessNames.appName(path: path) { return (.app, name) }

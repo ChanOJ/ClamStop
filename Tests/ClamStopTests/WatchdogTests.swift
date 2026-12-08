@@ -7,7 +7,7 @@ import Testing
     private func setUp(context: PowerContext = PowerContext()) -> (PowerController, FakeEffects) {
         let effects = FakeEffects()
         effects.context = context
-        let controller = PowerController(settings: ClamStopSettings(), effects: effects, store: MemoryStore())
+        let controller = PowerController(settings: SleepStewardSettings(), effects: effects, store: MemoryStore())
         controller.start()
         return (controller, effects)
     }
@@ -52,7 +52,7 @@ import Testing
         #expect(controller.session != nil)
     }
 
-    @Test func theNextReportMakesClamStopActiveAgain() {
+    @Test func theNextReportMakesSleepStewardActiveAgain() {
         let (controller, effects) = setUp()
         controller.appHeartbeat()
         controller.startSession(until: nil)

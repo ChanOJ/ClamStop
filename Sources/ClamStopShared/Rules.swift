@@ -63,7 +63,7 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
         case sleep
         /// Stay awake with the lid closed, within the Safety guards.
         case stayAwake
-        /// ClamStop does nothing.
+        /// Sleep Steward does nothing.
         case macOS
     }
 
@@ -73,19 +73,19 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
     public var display: Display?
     public var time: TimeWindow?
     public var action: Action
-    /// With `.sleep`: minutes asleep before hibernating (as in `ClamStopSettings`).
+    /// With `.sleep`: minutes asleep before hibernating (as in `SleepStewardSettings`).
     public var hibernateDelayMinutes: Int
 
     public init(id: UUID = UUID(), enabled: Bool = true, power: Power? = nil, display: Display? = nil,
                 time: TimeWindow? = nil, action: Action = .sleep,
-                hibernateDelayMinutes: Int = ClamStopSettings.defaultDelayMinutes) {
+                hibernateDelayMinutes: Int = SleepStewardSettings.defaultDelayMinutes) {
         self.id = id
         self.enabled = enabled
         self.power = power
         self.display = display
         self.time = time
         self.action = action
-        self.hibernateDelayMinutes = ClamStopSettings.clampDelay(hibernateDelayMinutes)
+        self.hibernateDelayMinutes = SleepStewardSettings.clampDelay(hibernateDelayMinutes)
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -133,7 +133,7 @@ public struct LidPlan: Codable, Equatable, Sendable {
     }
 }
 
-public extension ClamStopSettings {
+public extension SleepStewardSettings {
     /// The first matching rule, otherwise the behavior of the current power source. A rule that
     /// does not choose a hibernation delay (stay awake) keeps the power source's one.
     func lidPlan(for context: PowerContext) -> LidPlan {

@@ -18,7 +18,7 @@ enum SystemProbe {
     static func recentLog() async -> Result<String, DiagnosticsReport.LogUnavailable> {
         do {
             let store = try OSLogStore(scope: .currentProcessIdentifier)
-            let predicate = NSPredicate(format: "subsystem == %@", ClamStopID.appBundleID)
+            let predicate = NSPredicate(format: "subsystem == %@", SleepStewardID.appBundleID)
             let lines = try store.getEntries(at: store.position(date: Date() - 3600), matching: predicate)
                 .compactMap { $0 as? OSLogEntryLog }
                 .map { "\($0.date.ISO8601Format()) \($0.category): \($0.composedMessage)" }
@@ -31,16 +31,16 @@ enum SystemProbe {
     static func sleepState() async -> SystemSleepState {
         let output = await run("/usr/bin/pmset", ["-g"], timeout: 10)
         let events = IOPMCopyScheduledPowerEvents()?.takeRetainedValue() as? [[String: Any]] ?? []
-        let wakes = events.filter { $0["scheduledby"] as? String == ClamStopID.daemonLabel }
+        let wakes = events.filter { $0["scheduledby"] as? String == SleepStewardID.daemonLabel }
             .compactMap { $0["time"] as? Date }
         return SystemSleepState(pmsetOutput: (try? output.get()) ?? "", scheduledWakes: wakes,
                                 portable: HibernateMode.isPortable)
     }
 
-    /// ClamStop's lines of the unified log. Only administrator accounts can read it.
+    /// Sleep Steward's lines of the unified log. Only administrator accounts can read it.
     static func recentLog() async -> Result<String, DiagnosticsReport.LogUnavailable> {
         await run("/usr/bin/log", ["show", "--last", "1h", "--style", "compact",
-                                   "--predicate", "subsystem == \"\(ClamStopID.appBundleID)\""], timeout: 30)
+                                   "--predicate", "subsystem == \"\(SleepStewardID.appBundleID)\""], timeout: 30)
     }
     #endif
 

@@ -5,14 +5,14 @@ import IOKit.pwr_mgt
 import os
 import ClamStopShared
 
-private let logger = Logger(subsystem: ClamStopID.appBundleID, category: "lock")
+private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "lock")
 
 // IOKit message macros are not imported into Swift; values from IOMessage.h.
 private let kMsgCanSystemSleep: UInt32 = 0xE000_0270
 private let kMsgSystemWillSleep: UInt32 = 0xE000_0280
 
 /// "Lock the screen when your Mac sleeps": macOS does not lock on sleep by default (seen
-/// 2026-11-30), so the app locks the screen just before any sleep, ClamStop's or macOS's, and
+/// 2026-11-30), so the app locks the screen just before any sleep, Sleep Steward's or macOS's, and
 /// holds the sleep for a moment so that the lock is in place on wake. From the app: the root
 /// daemon is not in the user's session.
 final class SleepLock {

@@ -5,10 +5,10 @@ import os
 import ClamStopAppCore
 import ClamStopShared
 
-private let iconLogger = Logger(subsystem: ClamStopID.appBundleID, category: "icon")
+private let iconLogger = Logger(subsystem: SleepStewardID.appBundleID, category: "icon")
 
 /// Started by `Main` (not `@main`, so that `--agent-hook` runs without any UI).
-struct ClamStopApp: App {
+struct SleepStewardApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
     // The menu bar item is AppKit (`StatusMenuController`); windows are opened by the delegate.
@@ -45,7 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var lidLock = LidLock()
 
     func applicationWillFinishLaunching(_ notification: Notification) {
-        // Tooltips (such as "Why ClamStop?") after 1 s instead of the system's ~2 s.
+        // Tooltips (such as "Why Sleep Steward?") after 1 s instead of the system's ~2 s.
         UserDefaults.standard.register(defaults: ["NSInitialToolTipDelay": 1000,
                                                   DefaultsKey.animateBadge: true,
                                                   DefaultsKey.keyboardShortcuts: true])
@@ -77,13 +77,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusMenu?.openUntil = { [weak self] in self?.showSessionUntil() }
         // Development aid: `--check-for-updates` (testing an appcast).
         if CommandLine.arguments.contains("--check-for-updates") { UpdaterModel.shared.checkForUpdates() }
-        // After "Restart ClamStop" (language change): back on the Settings window.
+        // After "Restart Sleep Steward" (language change): back on the Settings window.
         if CommandLine.arguments.contains("--open-settings") { showSettings() }
         #if !APPSTORE
         // Automatic and hidden (spec F1): only to avoid the half second of sound during the
         // wake that leads to hibernation.
         audioPauser.shouldPause = { [model] in
-            model.serviceState == .running && model.enabled && model.delayMinutes != ClamStopSettings.never
+            model.serviceState == .running && model.enabled && model.delayMinutes != SleepStewardSettings.never
         }
         audioPauser.start()
         sleepLock.isEnabled = { UserDefaults.standard.bool(forKey: DefaultsKey.lockBeforeSleep) }
@@ -191,7 +191,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func showSettings() {
         if settingsWindow == nil {
-            settingsWindow = FittedWindow(title: String(localized: "ClamStop Settings"), model: model,
+            settingsWindow = FittedWindow(title: String(localized: "Sleep Steward Settings"), model: model,
                                           rootView: SettingsRootView(model: model))
             settingsWindow?.onCommandDigit = { [model] digit in
                 guard SettingsTab.allCases.indices.contains(digit - 1) else { return false }
@@ -208,7 +208,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// First-run assistant (first launch only).
     func showWelcome() {
         if welcomeWindow == nil {
-            welcomeWindow = FittedWindow(title: String(localized: "Welcome to ClamStop"), model: model,
+            welcomeWindow = FittedWindow(title: String(localized: "Welcome to Sleep Steward"), model: model,
                                          rootView: WelcomeView(model: model) { [weak self] in
                                              self?.welcomeWindow?.close()
                                          })

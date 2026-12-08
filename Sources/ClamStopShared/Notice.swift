@@ -9,7 +9,7 @@ public struct Notice: Codable, Equatable, Sendable, Identifiable {
         case sessionEnded
         /// A safety guard ended staying awake with the lid closed: the Mac went to sleep.
         case safetyStop
-        /// The battery nears the floor while ClamStop keeps the Mac awake and the user can see a
+        /// The battery nears the floor while Sleep Steward keeps the Mac awake and the user can see a
         /// screen: the notification offers "Don't Sleep" (`waiveBatteryFloor`).
         case batteryWarning
     }

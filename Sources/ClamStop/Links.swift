@@ -19,7 +19,7 @@ enum Links {
     /// "Vote for features" (full edition only): the feature ideas, most upvoted first.
     static let featureVote = URL(string: "https://github.com/ChanOJ/ClamStop/discussions/categories/ideas?discussions_q=is%3Aopen+sort%3Atop")!
     #endif
-    /// "Report by Email…": an alias for ClamStop alone, so that it can be turned off if spammed.
+    /// "Report by Email…": an alias for Sleep Steward alone, so that it can be turned off if spammed.
     static let reportEmail = "clamstop.bmm1z@passmail.net"
     /// Neutral help page (Store edition, spec section 6).
     static let help = URL(string: "https://chanoj.github.io/ClamStop/help/")!
