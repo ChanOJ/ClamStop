@@ -165,9 +165,16 @@ extension AppModel {
 
     // MARK: Agent hooks
 
-    func refreshAgentHooks() {
+    static let agentHookCheckInterval: TimeInterval = 20
+
+    /// - Parameter force: now, rather than at most every `agentHookCheckInterval` (an agent
+    ///   installed meanwhile gets its hook within that time).
+    func refreshAgentHooks(force: Bool = false) {
         // The sandbox does not reach the agents' settings.
         guard Edition.current.hasBackgroundService else { return }
+        let now = Date()
+        guard force || now.timeIntervalSince(lastAgentHookCheck) >= Self.agentHookCheckInterval else { return }
+        lastAgentHookCheck = now
         var states: [AgentKind: AgentHookSettings.State] = [:]
         for target in AgentHookTarget.all {
             states[target.agent] = AgentHookInstaller.state(target)
@@ -180,7 +187,10 @@ extension AppModel {
     /// the switch stands for the hooks (owner's design, 2026-12-08).
     private func installMissingAgentHooks(_ states: [AgentKind: AgentHookSettings.State]) {
         guard let status, status.settings.keepAwakeForAgents, !uninstalling, !Self.previewSettings,
-              mayChangeAgentHooksAlone, states.values.contains(.notInstalled) else { return }
+              !installingMissingHooks, mayChangeAgentHooksAlone, states.values.contains(.notInstalled) else { return }
+        // Once per check: a file that cannot be written is not retried in a loop.
+        installingMissingHooks = true
+        defer { installingMissingHooks = false }
         setAgentHooks(installed: true)
     }
 
@@ -272,7 +282,7 @@ extension AppModel {
         if let failure {
             errorMessage = String(localized: "The AI agent settings could not be changed: \(failure.localizedDescription)")
         }
-        refreshAgentHooks()
+        refreshAgentHooks(force: true)
     }
 
     // MARK: Journal

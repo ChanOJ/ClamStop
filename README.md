@@ -116,8 +116,8 @@ Sleep Steward keeps the Mac awake, even with the lid closed, while an AI coding 
 a hook to the settings of each supported agent it finds, and of any agent installed later. Your
 other hooks are kept, and a backup of each existing file is written next to it
 (`.sleep-steward-backup`). Turning the switch off, or uninstalling Sleep Steward, removes the hook and
-that backup. The same switch watches AI apps that have no hook (Aider, Ollama, LM Studio, Jan,
-llama.cpp) when they are installed.
+that backup. The same switch watches AI apps that have no hook (Aider, Ollama, LM Studio,
+OpenCode, Amp and others) when they are installed.
 
 | Agent | File changed |
 |---|---|

@@ -16,7 +16,7 @@ struct SettingsRootView: View {
                 Group {
                     switch model.settingsTab {
                     case .general: GeneralTab(model: model)
-                    case .sessions: StayAwakeTab(model: model)
+                    case .sessions: StayAwakeTab(model: model).onAppear { model.refreshAgentHooks(force: true) }
                     case .rules: RulesTab(model: model)
                     case .safety: SafetyTab(model: model)
                     case .diagnostics: DiagnosticsTab(model: model)

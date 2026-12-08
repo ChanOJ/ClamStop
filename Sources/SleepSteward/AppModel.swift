@@ -176,6 +176,10 @@ final class AppModel: ObservableObject {
     /// The approval was awaited and the service has not answered since.
     private var awaitingFirstAnswer = false
     private var lastRefresh = Date.distantPast
+    /// Agents' settings files are read every `agentHookCheckInterval`, and when the Stay Awake tab
+    /// opens (`refreshAgentHooks`).
+    var lastAgentHookCheck = Date.distantPast
+    var installingMissingHooks = false
     private var lastRegistration: SMAppService.Status?
     private var statusRequestRunning = false
     private var serviceWait = ServiceWait()
@@ -380,7 +384,7 @@ final class AppModel: ObservableObject {
     /// `--export-diagnostics`: ask the service once, without telling it that the app runs, and
     /// register nothing.
     func readServiceOnce() async {
-        refreshAgentHooks()
+        refreshAgentHooks(force: true)
         launchAtLogin = SMAppService.mainApp.status == .enabled
         if let answer = try? await client.peekStatus() {
             status = answer

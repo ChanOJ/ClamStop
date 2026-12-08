@@ -46,6 +46,10 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 - Sleep journal (done 2026-12-08, check on a real Mac with the next ad-hoc build): screen times
   match `pmset -g log`; a power button wake comes before "Session unlocked"; "Hibernate Now
   requested" is dated when asked, followed by "Hibernation cancelled" when cancelled.
+- AI agents (research of 2026-12-08, [docs/research/ai-agents-2026-12.md](docs/research/ai-agents-2026-12.md)):
+  hooks for Factory Droid, Qwen Code and Auggie (Claude Code-like formats), then Devin CLI, Junie,
+  Kimi and goose; each needs a real payload first. Check what the Claude Code hook does when
+  Continue CLI or Devin CLI runs it (no Claude Code process above it).
 - Hibernate Now alert: a click outside the buttons pauses the countdown ("Hibernate (6 ⏸)"),
   another resumes it.
 - Uninstall moves SleepSteward.app to the Trash itself and opens the Finder only if that fails.
