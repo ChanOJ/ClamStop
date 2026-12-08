@@ -29,7 +29,7 @@ if xcrun stapler validate "$dmg" >/dev/null 2>&1; then
     notes="Signed with Developer ID and notarized by Apple."
 else
     notes="This build is **not notarized**: macOS blocks it at first launch. See \
-[how to open it](https://github.com/${GITHUB_REPOSITORY:-ChanOJ/ClamStop}#opening-an-unsigned-build)."
+[how to open it](https://github.com/${GITHUB_REPOSITORY:-ChanOJ/SleepSteward}#opening-an-unsigned-build)."
 fi
 notes="$notes
 
@@ -45,12 +45,12 @@ $(cat "$written")"
     previous=$(gh release view --json tagName --jq .tagName 2>/dev/null) || previous=
     [ -z "$previous" ] || notes="$notes
 
-**Full changelog:** https://github.com/${GITHUB_REPOSITORY:-ChanOJ/ClamStop}/compare/$previous...$TAG"
+**Full changelog:** https://github.com/${GITHUB_REPOSITORY:-ChanOJ/SleepSteward}/compare/$previous...$TAG"
 fi
 
 assets=("$dmg" "$dmg.sha256" "$stable" "$stable.sha256")
 # Sparkle feed (scripts/make-appcast.sh), absent when the EdDSA key secret is not set.
-[ -f appcast.xml ] && assets+=(appcast.xml)
+[ -f "$APPCAST_NAME" ] && assets+=("$APPCAST_NAME")
 
 flags=()
 case "$VERSION" in

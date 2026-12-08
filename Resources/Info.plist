@@ -42,7 +42,7 @@
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>SUFeedURL</key>
-	<string>https://github.com/ChanOJ/ClamStop/releases/latest/download/appcast.xml</string>
+	<string>https://github.com/ChanOJ/SleepSteward/releases/latest/download/sleepsteward-appcast.xml</string>
 	<!-- The feed itself is signed (scripts/make-appcast.sh), and a download is checked before
 	     it is opened. -->
 	<!-- Check for updates by default, without Sparkle's first-launch question. -->

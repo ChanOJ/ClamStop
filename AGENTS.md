@@ -184,7 +184,7 @@ Start the next branch from `origin/main`.
 
 ## Updates (details in `docs/updates.md`)
 
-- Sparkle 2, exact pin in `Package.swift`, full edition only. Feed: the `appcast.xml` asset of the
+- Sparkle 2, exact pin in `Package.swift`, full edition only. Feed: the `sleepsteward-appcast.xml` asset of the
   latest GitHub Release, written and signed by `scripts/make-appcast.sh` for Developer ID builds
   only. Never edit a published or generated feed.
 - Daemon takeover (`DaemonTakeover`, `Sources/SleepStewardDaemon/SelfUpdate.swift`): a Developer ID
