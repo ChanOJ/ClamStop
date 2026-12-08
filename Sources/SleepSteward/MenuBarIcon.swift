@@ -10,7 +10,8 @@ enum MenuBarIconState: Equatable {
     /// Sleep Steward works: the lid puts the Mac to sleep.
     case active
     /// The Mac stays awake, with a badge saying why (highest priority first): a Stay Awake
-    /// session, AI agents work, another app works (video export, encoding; spec C5).
+    /// session, AI agents work, a watched app works (video export, encoding; spec C5), or an app
+    /// outside Sleep Steward holds sleep off (a backup, a video, `caffeinate`).
     case awake(AwakeReason)
     /// The background service is not working (not running, not allowed, or sleep disabled by
     /// something else): the icon is crossed out. "Do what macOS does" keeps the plain icon.
@@ -22,19 +23,26 @@ enum AwakeReason: CaseIterable {
     case session
     case agents
     case app
+    /// Another app holds sleep off; Sleep Steward does not (owner's choice of symbol, 2026-12-08).
+    case others
 
     var badgeSymbol: String {
         switch self {
         case .agents: "sparkles"
         case .session: "cup.and.saucer.fill"
         case .app: "hourglass"
+        case .others: "hand.raised.fill"
         }
     }
 
     /// The thin sparkles and the narrow hourglass look smaller than the cup at the same size (the
     /// hourglass was hard to make out at 7 points, reported 2026-11-28).
     var badgePointSize: CGFloat {
-        self == .session ? 7 : 9.5
+        switch self {
+        case .session: 7
+        case .others: 8.5
+        case .agents, .app: 9.5
+        }
     }
 }
 

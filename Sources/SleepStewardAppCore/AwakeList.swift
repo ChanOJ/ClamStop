@@ -84,6 +84,9 @@ public struct AwakeList: Equatable, Sendable {
     public var sleepSteward: [SleepStewardReason]
     public var apps: [Holder]
     public var system: [Holder]
+    /// Apps and macOS services that keep the Mac itself awake (not only the screen), oldest
+    /// first, without `notBlocking`: the menu bar icon and the menu header name them.
+    public var blockers: [Holder]
     /// `pmset disablesleep 1` that the service does not report as Sleep Steward's own (unknown while it
     /// does not answer).
     public var sleepDisabledElsewhere: Bool
@@ -94,10 +97,12 @@ public struct AwakeList: Equatable, Sendable {
     public var isEmpty: Bool { sleepSteward.isEmpty && apps.isEmpty && system.isEmpty && !sleepDisabledElsewhere }
 
     public init(sleepSteward: [SleepStewardReason] = [], apps: [Holder] = [], system: [Holder] = [],
-                sleepDisabledElsewhere: Bool = false, sleepDisabledBySleepSteward: Bool = false) {
+                blockers: [Holder] = [], sleepDisabledElsewhere: Bool = false,
+                sleepDisabledBySleepSteward: Bool = false) {
         self.sleepSteward = sleepSteward
         self.apps = apps
         self.system = system
+        self.blockers = blockers
         self.sleepDisabledElsewhere = sleepDisabledElsewhere
         self.sleepDisabledBySleepSteward = sleepDisabledBySleepSteward
     }
@@ -106,6 +111,11 @@ public struct AwakeList: Equatable, Sendable {
     /// (key presses, background tasks, mounted disks) are left out.
     static let macTypes: Set<String> = ["PreventUserIdleSystemSleep", "PreventSystemSleep", "NoIdleSleepAssertion"]
     static let screenTypes: Set<String> = ["PreventUserIdleDisplaySleep", "NoDisplaySleepAssertion"]
+
+    /// Processes that hold sleep off as part of their normal work, left out of `blockers` (still
+    /// listed in the window): powerd while a screen is on, bluetoothd while a device is connected,
+    /// sharingd for Handoff, AddressBookSourceSync for Contacts sync (owner's choice, 2026-12-08).
+    static let notBlocking: Set<String> = ["powerd", "bluetoothd", "sharingd", "AddressBookSourceSync"]
 
     /// Sleep Steward's processes: their assertions show as Sleep Steward's reasons instead.
     static let ownProcesses: Set<String> = ["Sleep Steward", "SleepStewardDaemon"]
@@ -125,6 +135,7 @@ public struct AwakeList: Equatable, Sendable {
                 identity: (Int32) -> ProcessIdentity) {
         var apps: [String: Holder] = [:]
         var system: [String: Holder] = [:]
+        var blocking: Set<String> = []
         for assertion in assertions {
             let mac = Self.macTypes.contains(assertion.type)
             let screen = Self.screenTypes.contains(assertion.type)
@@ -152,9 +163,12 @@ public struct AwakeList: Equatable, Sendable {
                 holder.details.append(assertion.name)
             }
             if isSystem { system[key] = holder } else { apps[key] = holder }
+            if mac, !Self.notBlocking.contains(process.name) { blocking.insert((isSystem ? "s:" : "a:") + key) }
         }
+        let blockers = apps.filter { blocking.contains("a:" + $0.key) }.map(\.value)
+            + system.filter { blocking.contains("s:" + $0.key) }.map(\.value)
         self.init(sleepSteward: status.map(Self.reasons) ?? [], apps: Self.sorted(apps.values),
-                  system: Self.sorted(system.values),
+                  system: Self.sorted(system.values), blockers: Self.sorted(blockers),
                   sleepDisabledElsewhere: (status?.sleepDisabled ?? sleepDisabled) == true
                       && status?.sleepDisabledBySleepSteward != true,
                   sleepDisabledBySleepSteward: status?.sleepDisabledBySleepSteward == true)

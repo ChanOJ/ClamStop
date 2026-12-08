@@ -323,6 +323,7 @@
 "Staying awake while %@ finishes" = "Bleibt wach, bis %@ fertig ist";
 "Staying awake while %@ work" = "Bleibt wach, solange %@ arbeiten";
 "Staying awake while %@ works" = "Bleibt wach, solange %@ arbeitet";
+"Kept awake by %@" = "Wach gehalten von %@";
 "Staying awake with the lid closed" = "Bleibt bei geschlossenem Deckel wach";
 "Stopped staying awake" = "Nicht mehr wach gehalten";
 "Stops using the battery after %lld hours asleep" = "Kein Batterieverbrauch mehr nach %lld Stunden Ruhezustand";

@@ -155,7 +155,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 
 | ID | Feature | Ed. | Prio | Tech | Seen in |
 |---|---|---|---|---|---|
-| H1 | Menu bar icon with clear states (normal, staying awake, lid hold, paused), optional remaining time; can be hidden | F+S | M (exists) | | all |
+| H1 | Menu bar icon with clear states (normal, staying awake, lid hold, paused, another app keeping the Mac awake), optional remaining time; can be hidden | F+S | M (exists) | | all |
 | H2 | "What keeps my Mac awake?": apps and processes holding sleep off now, and since when; while Sleep Steward itself holds `disablesleep`, says that the Apple menu's Sleep is greyed out then | F+S | 1 | `IOPMCopyAssertionsByProcess` | Sleep Expert (Sleep Inspector), LidSleepToggle (Awake Radar) |
 | H3 | Sleep journal: lid opened and closed, slept, woke (with reason, from disk or memory, dark wakes), hibernated, battery used, thermal level; since 1.1.0 startups and shutdowns, screens, session lock, Sleep Now and Hibernate Now requested or cancelled, sleep and wake causes, power adapter, external disks, `hibernatemode` changes, Sleep Steward starts, updates and crashes, sleep prevented by apps | F+S | M | Unified log + own records | Latch, LidSleepToggle, LidAwake (Vladimir-Podgornyi) |
 | H4 | Health check, "Copy diagnostics" and "Report a problem" (prefilled GitHub issue or e-mail, sent by the user) for support (service state, settings, recent events) | F+S | 1 | | MacMiniMode |

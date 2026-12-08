@@ -315,6 +315,7 @@
 "Staying awake while %@ finishes" = "正在保持唤醒，直到 %@ 完成";
 "Staying awake while %@ work" = "%@ 工作时保持唤醒";
 "Staying awake while %@ works" = "%@ 工作时保持唤醒";
+"Kept awake by %@" = "%@ 正在阻止睡眠";
 "Staying awake with the lid closed" = "正在合盖保持唤醒";
 "Stopped staying awake" = "已停止保持唤醒";
 "Stops using the battery after %lld hours asleep" = "睡眠 %lld 小时后停止耗电";

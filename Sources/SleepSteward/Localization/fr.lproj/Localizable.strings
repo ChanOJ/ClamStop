@@ -325,6 +325,7 @@
 "Staying awake while %@ finishes" = "En éveil le temps que %@ termine";
 "Staying awake while %@ work" = "En éveil pendant que %@ travaillent";
 "Staying awake while %@ works" = "En éveil pendant que %@ travaille";
+"Kept awake by %@" = "En éveil à cause de %@";
 "Staying awake with the lid closed" = "Maintien en éveil capot fermé";
 "Stopped staying awake" = "Fin du maintien en éveil";
 "Stops using the battery after %lld hours asleep" = "Plus aucune consommation après %lld heures de veille";

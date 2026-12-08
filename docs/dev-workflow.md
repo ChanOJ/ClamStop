@@ -47,7 +47,7 @@ Sleep Steward wake (`pmset -g`, `pmset -g sched`). Quitting the app to install e
   `--awake`, `--journal`; `--desktop` shows the desktop Mac variant). Both appearances: `--preview-approval --appearance light|dark
   --snapshot <png>` (no registration, no Screen Recording permission). Add `--dump-accessibility`
   to a `--snapshot` run to print what VoiceOver gets.
-- Menu: `--export-menu-header <png>`; `--preview-settings [--preview-session] --dump-menu <txt>`
+- Menu: `--export-menu-header <png>`; `--preview-settings [--preview-session | --preview-blockers] --dump-menu <txt>`
   writes the whole menu as text.
 - README images in `docs/images/`: `dist/SleepSteward.app/Contents/MacOS/SleepSteward --appearance
   light|dark --export-illustration <png>`.
