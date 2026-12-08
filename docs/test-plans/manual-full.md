@@ -110,6 +110,9 @@ plugged in" chosen, and some audio playing (Music).
 - **Rules** (rules changed): an external-screen rule applies about 5 s after plugging the screen
   ("Applies now"); turning the rule off stops it.
 - **Watched apps** (changed): a busy app keeps the Mac awake, an idle one lets it sleep after 90 s.
+  GPU (Apple silicon; changed 2026-12-08): watch Ollama, generate with the lid closed and no
+  agent: the Mac stays awake ("Working now"), and sleeps about 90 s after the last request. The
+  assistant checks the log line `Ollama: working (GPU … %)`.
 - **Codex hooks** (Codex hooks, agent tracking or the Codex row changed; the ChatGPT app, free
   plan, in its Codex section, on an empty test folder). The assistant reads the log lines
   `agent codex session …` after each step.

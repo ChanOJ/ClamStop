@@ -48,7 +48,7 @@
 "Allow Sleep Steward in System Settings" = "Sleep Steward in den Systemeinstellungen erlauben";
 "Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on." = "Erlaube Sleep Steward unter „Systemeinstellungen“ > „Allgemein“ > „Anmeldeobjekte & Erweiterungen“: Aktiviere den Schalter bei Sleep Steward.";
 "Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "Schon aktiviert? Klicke nach einem Update auf „Hintergrunddienst neu installieren“ und aktiviere Sleep Steward wieder, falls du dazu aufgefordert wirst.";
-"An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "Eine App arbeitet, wenn sie deinen Mac selbst wach hält oder den Prozessor nutzt. Bei geschlossenem Deckel gelten die Schutzfunktionen im Tab „Sicherheit“.";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "Eine App arbeitet, wenn sie deinen Mac selbst wach hält oder den Prozessor oder die GPU nutzt. Bei geschlossenem Deckel gelten die Schutzfunktionen im Tab „Sicherheit“.";
 /* Names the Mac: a checkbox label gives “er” no antecedent. */
 "Animate the icon while staying awake" = "Symbol animieren, solange der Mac wach bleibt";
 "Another tool or setting turned sleep off on this Mac." = "Ein anderes Programm oder eine Einstellung hat den Ruhezustand auf diesem Mac ausgeschaltet.";
@@ -620,7 +620,7 @@
 "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "Nach 1 Stunde im Ruhezustand sichert er seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (Tiefschlaf).";
 "After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "Nach mindestens 4 Stunden Ruhezustand zeigt eine Mitteilung, wann und wie lange dein Mac im Ruhezustand war und ob er in den Tiefschlaf gewechselt ist.";
 "After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "Nach dieser Zeit im Ruhezustand sichert dein %@ seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (Tiefschlaf). Das Aufwachen dauert dann etwas länger.";
-"An app works when it keeps your Mac awake on its own or uses the processor." = "Eine App arbeitet, wenn sie deinen Mac selbst wach hält oder den Prozessor nutzt.";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "Eine App arbeitet, wenn sie deinen Mac selbst wach hält oder den Prozessor oder die GPU nutzt.";
 "Copy" = "Kopieren";
 "Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "Lege genau fest, wie dein %@ in den Ruhezustand und den Tiefschlaf wechselt und bei langen Aufgaben wach bleibt.";
 "For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "Für Claude Code, Codex, Cursor und weitere: Dein %@ arbeitet weiter, bis sie fertig sind, und wechselt dann wie gewohnt in den Ruhezustand.";

@@ -177,13 +177,18 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
 
 ### Watched apps (spec C5)
 
-GPU runners (Ollama, LM Studio) stay under the CPU threshold while they generate: field data
-and the decision to watch GPU use in [research/watched-apps-gpu.md](research/watched-apps-gpu.md).
+`WatchedApps.swift`, `GPUUsage.swift`, `AppMonitor.swift`, `WatchedAppsView.swift`. Busy = a power
+assertion (`IOPMCopyAssertionsByProcess`, "AssertionTrueType", the on-behalf PID for audio), over
+5 % of a core, or over 5 % of the GPU's time, for the app's process tree (children started since
+the last probe included). Probed every 15 s only while the list is not empty; 90 s grace (covers
+the gaps between a runner's requests and its model reloads). Same keep-awake path and guards as
+agents.
 
-`WatchedApps.swift`, `AppMonitor.swift`, `WatchedAppsView.swift`. Busy = a power assertion
-(`IOPMCopyAssertionsByProcess`, "AssertionTrueType", the on-behalf PID for audio) or over 5 % of a
-core for the app's process tree. Probed every 15 s only while the list is not empty; 90 s grace.
-Same keep-awake path and guards as agents.
+GPU time: GPU runners (Ollama, LM Studio) use 1-3 % of a core while they generate, so the CPU
+alone misses them ([research/watched-apps-gpu.md](research/watched-apps-gpu.md)). `GPUUsage` reads,
+for each user client of each `IOAccelerator`, its creator PID and the sum of `accumulatedGPUTime`
+in `AppUsage` (`docs/macos-behavior.md` "GPU time per process"). Empty where the driver does not
+publish it: then only the CPU and assertions count.
 
 ### Rules (spec D1)
 

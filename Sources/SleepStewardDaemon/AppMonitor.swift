@@ -34,8 +34,10 @@ final class AppMonitor {
     }
 
     private func tick() {
+        let gpu = GPUUsage.secondsByProcess()
         tracker.tick(now: Date(), processes: ProcessTable.allPIDs().compactMap(ProcessTable.entry),
-                     asserting: SystemPower.processesPreventingSleep(), cpuSeconds: ProcessTable.cpuSeconds)
+                     asserting: SystemPower.processesPreventingSleep(), gpuSeconds: { gpu[$0] },
+                     cpuSeconds: ProcessTable.cpuSeconds)
         onChange(tracker.isWorking)
     }
 }

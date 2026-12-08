@@ -46,7 +46,7 @@
 "Allow Sleep Steward in System Settings" = "在系统设置中允许 Sleep Steward";
 "Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on." = "请在“系统设置”>“通用”>“登录项与扩展”中允许 Sleep Steward：打开 Sleep Steward 开关。";
 "Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "已经打开了？更新后，请使用“重新安装后台服务”，如有提示，请再次打开 Sleep Steward。";
-"An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "当某个 App 自行阻止 Mac 睡眠或占用处理器时，即视为正在工作。合盖时，“安全”标签页中的保护措施同样适用。";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "当某个 App 自行阻止 Mac 睡眠或占用处理器或 GPU 时，即视为正在工作。合盖时，“安全”标签页中的保护措施同样适用。";
 "Animate the icon while staying awake" = "保持唤醒时让图标显示动画";
 "Another tool or setting turned sleep off on this Mac." = "其他工具或设置关闭了这台 Mac 的睡眠。";
 "Apple menu > Sleep is greyed out: use Sleep Now" = "苹果菜单 >“睡眠”已变灰：请使用“立即睡眠”";
@@ -613,7 +613,7 @@
 "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "睡眠 1 小时后，它会将内存存储到磁盘并关机（休眠）。";
 "After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "睡眠 4 小时或更久后，会有通知显示你的 Mac 何时睡眠、睡眠了多久以及是否进入了休眠。";
 "After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "睡眠超过这段时间后，你的 %@ 会将内存存储到磁盘并关机（休眠）。唤醒时会稍慢一些。";
-"An app works when it keeps your Mac awake on its own or uses the processor." = "当某个 App 自行阻止 Mac 睡眠或占用处理器时，即视为正在工作。";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "当某个 App 自行阻止 Mac 睡眠或占用处理器或 GPU 时，即视为正在工作。";
 "Copy" = "拷贝";
 "Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "精细调整你的 %@ 如何睡眠、休眠，以及在耗时任务运行时保持唤醒。";
 "For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "适用于 Claude Code、Codex、Cursor 等：你的 %@ 会继续工作直到它们完成，然后照常睡眠。";

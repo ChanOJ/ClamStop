@@ -21,14 +21,19 @@ private final class Probe {
     var processes: [ProcessTable.Entry] = []
     var asserting: Set<Int32> = []
     var cpu: [Int32: Double] = [:]
+    var gpu: [Int32: Double] = [:]
 
     init(_ apps: [WatchedApp] = [handBrake]) { tracker.watch(apps) }
 
     @discardableResult
-    func tick(after seconds: TimeInterval = AppTracker.tickInterval, adding used: [Int32: Double] = [:]) -> WatchedAppActivity.State {
+    func tick(after seconds: TimeInterval = AppTracker.tickInterval, adding used: [Int32: Double] = [:],
+              gpu gpuUsed: [Int32: Double] = [:]) -> WatchedAppActivity.State {
         now += seconds
         for (pid, value) in used { cpu[pid, default: 0] += value }
-        tracker.tick(now: now, processes: processes, asserting: asserting) { self.cpu[$0] ?? 0 }
+        for (pid, value) in gpuUsed { gpu[pid, default: 0] += value }
+        tracker.tick(now: now, processes: processes, asserting: asserting, gpuSeconds: { self.gpu[$0] }) {
+            self.cpu[$0] ?? 0
+        }
         return tracker.activity[0].state
     }
 }
@@ -58,6 +63,32 @@ private final class Probe {
         p.tick()
         #expect(p.tick(adding: [10: 1.5]) == .working)
         #expect(p.tracker.isWorking)
+    }
+
+    @Test func gpuMakesItWork() {
+        let p = Probe()
+        p.processes = [handBrakeProcess]
+        p.gpu[10] = 900  // GPU used long ago does not count
+        p.tick()
+        #expect(p.tick(adding: [10: 0.3], gpu: [10: 0.1]) == .idle)  // window drawing: under 1 %
+        #expect(p.tick(adding: [10: 0.3], gpu: [10: 6]) == .working)  // 40 % of the GPU, 2 % of a core
+    }
+
+    @Test func childProcessGPUCounts() {
+        // Ollama: the model runs in a child process (llama-server) that uses the GPU, not the CPU.
+        let p = Probe()
+        p.processes = [handBrakeProcess, process(20, "/usr/local/bin/runner", parent: 10)]
+        p.gpu[20] = 50
+        p.tick()
+        #expect(p.tick(gpu: [20: 3]) == .working)
+        #expect(p.tick(after: 15) == .finishing)
+        #expect(p.tick(after: 80) == .idle)
+    }
+
+    @Test func gpuClientCreator() {
+        #expect(GPUUsage.pid(creator: "pid 418, WindowServer") == 418)
+        #expect(GPUUsage.pid(creator: "pid 7, a, b") == 7)
+        #expect(GPUUsage.pid(creator: "kernel") == nil)
     }
 
     @Test func powerAssertionMakesItWorkAtOnce() {

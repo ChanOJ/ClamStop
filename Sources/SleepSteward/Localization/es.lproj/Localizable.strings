@@ -49,7 +49,7 @@
 /* System Settings pane name in Spanish. */
 "Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on." = "Permite Sleep Steward en Ajustes del Sistema > General > Ítems de inicio y extensiones: activa el interruptor de Sleep Steward.";
 "Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "¿Ya estaba activado? Tras una actualización, usa “Reinstalar el servicio” y vuelve a activar Sleep Steward si se te pide.";
-"An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador. Con la tapa cerrada, se aplican las protecciones de la pestaña Seguridad.";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador o la GPU. Con la tapa cerrada, se aplican las protecciones de la pestaña Seguridad.";
 "Animate the icon while staying awake" = "Animar el icono mientras se mantiene activo";
 "Another tool or setting turned sleep off on this Mac." = "Otra herramienta o ajuste ha desactivado el reposo en este Mac.";
 "Apple menu > Sleep is greyed out: use Sleep Now" = "La opción Reposo del menú Apple está desactivada: usa “Reposo ahora”";
@@ -625,7 +625,7 @@
 "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "Tras 1 hora en reposo, guarda la memoria en el disco y se apaga (hibernación).";
 "After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "Tras un reposo de 4 horas o más, una notificación indica cuándo y cuánto tiempo ha estado en reposo tu Mac, y si ha hibernado.";
 "After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "Pasado este tiempo en reposo, tu %@ guarda la memoria en el disco y se apaga (hibernación). Al reactivarlo, tarda un poco más.";
-"An app works when it keeps your Mac awake on its own or uses the processor." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador.";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador o la GPU.";
 "Copy" = "Copiar";
 "Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "Ajusta con precisión cómo tu %@ entra en reposo, hiberna y se mantiene activo durante las tareas largas.";
 "For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "Para Claude Code, Codex, Cursor y otros: tu %@ sigue trabajando hasta que terminan y después entra en reposo como siempre.";

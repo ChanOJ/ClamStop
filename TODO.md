@@ -69,9 +69,9 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 - Richer journal: sleep blocked and by whom, unclean boots, wake causes beyond `pmset -g log`.
 - Help popover: chat apps (Claude's Chat tab) are not detected.
 - Permission prompts may not pause an agent (not checked).
-- Count GPU time for watched apps (`ioreg` AGXDeviceUserClient), with a grace period after the
-  last activity: CPU misses GPU runners such as Ollama (field data and decision, 2026-12-08:
-  [docs/research/watched-apps-gpu.md](docs/research/watched-apps-gpu.md)); measure first.
+- Watched apps on the GPU (done 2026-12-08): check with Ollama on the MacBook that a run alone
+  (no agent, no Stay Awake) keeps the Mac awake all night; check what an Intel Mac publishes
+  (`ioreg -r -c IOAccelerator -d 2 -l | grep -c accumulatedGPUTime` on the Mac mini).
 - Document the "Disk Not Ejected Properly" behavior in [docs/macos-behavior.md](docs/macos-behavior.md)
   if it is not there.
 - Website wording leftovers: `features.*.text` fragments, `privacy.rights.text_html`.

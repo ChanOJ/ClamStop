@@ -47,7 +47,7 @@
 /* System Settings pane name in Japanese (機能拡張, not 拡張機能). */
 "Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on." = "“システム設定”>“一般”>“ログイン項目と機能拡張”でSleep Stewardを許可してください。Sleep Stewardのスイッチをオンにします。";
 "Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "すでにオンですか？ アップデート後は“バックグラウンドサービスを再インストール”を使い、求められたらSleep Stewardをもう一度オンにしてください。";
-"An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "アプリが自分でMacのスリープを防いでいるか、プロセッサを使っている間は、作業中とみなします。ふたを閉じている場合は、“安全”タブの保護機能が適用されます。";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "アプリが自分でMacのスリープを防いでいるか、プロセッサまたはGPUを使っている間は、作業中とみなします。ふたを閉じている場合は、“安全”タブの保護機能が適用されます。";
 "Animate the icon while staying awake" = "スリープ防止中はアイコンをアニメーション表示";
 "Another tool or setting turned sleep off on this Mac." = "ほかのツールまたは設定によりこのMacのスリープがオフになっています。";
 "Apple menu > Sleep is greyed out: use Sleep Now" = "アップルメニュー >“スリープ”はグレー表示です。“今すぐスリープ”を使ってください";
@@ -615,7 +615,7 @@
 "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "スリープから1時間後、メモリの内容をディスクに保存して電源を切ります（ハイバネーション）。";
 "After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "4時間以上スリープすると、Macがいつからどれだけスリープしたか、ハイバネーションしたかを通知でお知らせします。";
 "After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "この時間スリープすると、%@はメモリの内容をディスクに保存して電源を切ります（ハイバネーション）。そのぶん、復帰に少し時間がかかります。";
-"An app works when it keeps your Mac awake on its own or uses the processor." = "アプリが自分でMacのスリープを防いでいるか、プロセッサを使っている間は、作業中とみなします。";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "アプリが自分でMacのスリープを防いでいるか、プロセッサまたはGPUを使っている間は、作業中とみなします。";
 "Copy" = "コピー";
 "Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "%@のスリープ、ハイバネーション、時間のかかる処理中のスリープ防止を細かく設定できます。";
 "For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "Claude Code、Codex、Cursorなど向け。作業が終わるまで%@は動作を続け、終わると通常どおりスリープします。";
