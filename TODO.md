@@ -30,9 +30,6 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   another resumes it.
 - Uninstall moves SleepSteward.app to the Trash itself and opens the Finder only if that fails.
 - Warn before the first keychain dialog that "Always Allow" is the answer to give.
-- The notification about a disk not mounted again opens Disk Utility on Macintosh HD, not on that
-  disk.
-- Diagnostics badge contrast is about 3.1:1, below WCAG AA (4.5:1).
 - Mac App Store edition: next build with the description and keywords of
   [docs/brand.md](docs/brand.md) section 8 (locked while 1.0.0 is in review).
 

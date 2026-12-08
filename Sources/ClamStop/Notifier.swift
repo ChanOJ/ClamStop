@@ -199,9 +199,12 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
             switch id {
             case Self.disksID:
                 #if !APPSTORE
-                NSWorkspace.shared.openApplication(
-                    at: URL(fileURLWithPath: "/System/Applications/Utilities/Disk Utility.app"),
-                    configuration: NSWorkspace.OpenConfiguration())
+                // On the internal volume ("Macintosh HD"): given a volume as a document, Disk
+                // Utility opens on it; without one it reopens on the disk selected last, often
+                // the one that stayed unmounted.
+                NSWorkspace.shared.open([DiskUtility.internalVolumeURL],
+                                        withApplicationAt: DiskUtility.applicationURL,
+                                        configuration: NSWorkspace.OpenConfiguration()) { _, _ in }
                 #endif
             case Self.sleepReportID:
                 self.onOpenJournal()

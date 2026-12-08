@@ -189,10 +189,14 @@ pauses the countdown ("Hibernate (6 ⏸)") and another resumes it (user's reques
 The window is sized by `HibernateConfirm.fit` after each change, not by the hosting
 controller (`.preferredContentSize` made AppKit loop on constraints and abort, 2026-12-04). Cancel mounts them again at once, and the app
 does at wake (`DiskMount`: `diskutil mount` by volume UUID, checked with `diskutil info`; 3 tries
-5 s apart while the volume is not back), with a notification that opens Disk Utility for those
-left out. An unmounted FileVault volume locks at once, and neither `diskutil mount` nor
-DiskArbitration unlocks it (`mountDisk` and a whole-disk `DADiskMount` report success; the latter
-mounts the EFI partition instead), seen 2026-12-03 on macOS 15.8.3. Its passphrase, when macOS
+5 s apart while the volume is not back), with a notification that opens Disk Utility on the
+internal volume (`DiskUtility.internalVolumeURL`, mounted at "/": "Macintosh HD" unless renamed)
+for those left out: Disk Utility opens on the volume handed to it as a document
+(`NSWorkspace.openURLs:withApplicationAtURL:`), and reopens on the one selected last without one
+— often the disk that stayed unmounted. An unmounted FileVault volume locks at once, and
+neither `diskutil mount` nor DiskArbitration unlocks it (`mountDisk` and a whole-disk `DADiskMount`
+report success; the latter mounts the EFI partition instead), seen 2026-12-03 on macOS 15.8.3.
+Its passphrase, when macOS
 saved it, is a generic password of the login keychain whose service and account are the volume
 UUID (label: the volume name, kind "Encrypted Volume Password"): the app reads it with
 `SecItemCopyMatching` and pipes it to `diskutil apfs unlockVolume <uuid> -stdinpassphrase` (no
@@ -314,6 +318,10 @@ nothing itself and holds no secret (no SMTP, no GitHub token). E-mail reports go
 `DiagnosticsReport` and the GitHub issue stay in English (read by the maintainer).
 `--export-diagnostics <file>` writes the real report without telling the daemon that the app runs
 (installed copy only: another build gets no XPC answer).
+
+The badge on the Diagnostics tab and the symbols of its rows take the level colors of
+`Contrast.swift`: at least 4.5:1 against the settings window's background in both appearances
+(WCAG AA), the selected tab's fill included; `LevelColorTests` pins the values.
 
 The `hibernatemode` check warns only when the daemon still has a mode to put back
 (`DaemonStatus.hibernateModeToRestore`, the saved `PersistedState.savedHibernateMode`) while idle:

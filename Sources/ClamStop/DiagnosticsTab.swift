@@ -300,14 +300,9 @@ extension HealthCheck.Level {
         }
     }
 
-    var color: Color {
-        switch self {
-        case .ok: .green
-        case .info: .secondary
-        case .warning: .orange
-        case .problem: .red
-        }
-    }
+    /// The level's color, from `Contrast.swift`: at least 4.5:1 against the window's background in
+    /// both appearances (WCAG AA), for the badge of the Diagnostics tab and these rows.
+    var color: Color { Color(nsColor: nsColor) }
 
     var spoken: Text {
         switch self {
