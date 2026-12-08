@@ -27,10 +27,14 @@ public struct PowerAssertion: Equatable, Sendable {
 public struct ProcessIdentity: Equatable, Sendable {
     public var name: String
     public var path: String?
+    /// The app's name as macOS shows it (`NSRunningApplication.localizedName`): a Safari web app
+    /// runs as "Web App" but is called after its site ("YT Music").
+    public var appName: String?
 
-    public init(name: String, path: String?) {
+    public init(name: String, path: String?, appName: String? = nil) {
         self.name = name
         self.path = path
+        self.appName = appName
     }
 
     /// The outermost app bundle around the executable: helpers belong to their app.
@@ -143,16 +147,20 @@ public struct AwakeList: Equatable, Sendable {
             let process = identity(assertion.pid)
             guard !Self.ownProcesses.contains(process.name) else { continue }
             let bundle = process.appBundlePath
-            let isSystem = process.isSystem
+            // An app in the Dock counts as an app even when macOS ships it (a Safari web app).
+            let isSystem = process.isSystem && process.appName == nil
             let name: String
             if isSystem {
                 name = Self.systemNames[process.name] ?? process.name
+            } else if let appName = process.appName {
+                name = appName
             } else if let bundle {
                 name = ((bundle as NSString).lastPathComponent as NSString).deletingPathExtension
             } else {
                 name = process.name
             }
-            let key = isSystem ? name : bundle ?? name
+            // Web apps share one bundle: tell them apart by name.
+            let key = isSystem ? name : process.appName.map { (bundle ?? "") + "/" + $0 } ?? bundle ?? name
             var holder = (isSystem ? system : apps)[key]
                 ?? Holder(name: name, appBundlePath: isSystem ? nil : bundle, keepsMac: false, keepsScreen: false,
                           since: assertion.since, details: [])

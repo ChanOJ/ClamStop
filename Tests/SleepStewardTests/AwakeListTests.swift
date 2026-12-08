@@ -17,6 +17,10 @@ private let processes: [Int32: ProcessIdentity] = [
     9: ProcessIdentity(name: "powerd", path: "/System/Library/CoreServices/powerd.bundle/powerd"),
     10: ProcessIdentity(name: "bluetoothd", path: "/usr/sbin/bluetoothd"),
     11: ProcessIdentity(name: "sharingd", path: "/usr/libexec/sharingd"),
+    // Safari web apps: one macOS bundle, the site's name from the Dock; their WebKit helpers are
+    // already attributed to them by the reader.
+    12: ProcessIdentity(name: "Web App", path: "/System/Volumes/Preboot/Cryptexes/App/System/Library/CoreServices/Web App.app/Contents/MacOS/Web App", appName: "YT Music"),
+    13: ProcessIdentity(name: "Web App", path: "/System/Volumes/Preboot/Cryptexes/App/System/Library/CoreServices/Web App.app/Contents/MacOS/Web App", appName: "Mail Web"),
 ]
 
 private func assertion(_ pid: Int32, _ type: String = "PreventUserIdleSystemSleep", _ name: String = "",
@@ -70,6 +74,13 @@ private func status(session: StayAwakeSession? = nil, sleepDisabled: Bool = fals
         #expect(result.blockers.map(\.name) == ["Time Machine backup", "caffeinate"])
         #expect(result.system.map(\.name).contains("Power management"))
         #expect(list([assertion(1, "NoIdleSleepAssertion")]).blockers.map(\.name) == ["Claude"])
+    }
+
+    @Test func webAppsGoByTheirDockName() {
+        let result = list([assertion(12), assertion(12, after: 5), assertion(13, after: 10)])
+        #expect(result.system.isEmpty)
+        #expect(result.apps.map(\.name) == ["YT Music", "Mail Web"])
+        #expect(result.blockers.map(\.name) == ["YT Music", "Mail Web"])
     }
 
     @Test func otherAssertionsAndOurOwnAreLeftOut() {

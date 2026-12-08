@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import IOKit.pwr_mgt
 import SleepStewardAppCore
@@ -17,7 +18,15 @@ enum AssertionReader {
             if processes[pid] != nil { return true }
             let path = ProcessTable.entry(pid)?.path
             if let path, !path.isEmpty {
-                processes[pid] = ProcessIdentity(name: (path as NSString).lastPathComponent, path: path)
+                var identity = ProcessIdentity(name: (path as NSString).lastPathComponent, path: path)
+                if identity.isSystem, let app = responsibleApp(pid), let appPath = ProcessTable.entry(app)?.path {
+                    // A macOS helper working for an app (WebKit playing a web app's video): the app's.
+                    identity = ProcessIdentity(name: (appPath as NSString).lastPathComponent, path: appPath)
+                    identity.appName = dockAppName(app)
+                } else {
+                    identity.appName = dockAppName(pid)
+                }
+                processes[pid] = identity
             } else if let name {
                 processes[pid] = ProcessIdentity(name: name, path: nil)
             }
@@ -41,6 +50,28 @@ enum AssertionReader {
             }
         }
         return (assertions, processes)
+    }
+
+    /// The name of an app shown in the Dock, nil for any other process.
+    private static func dockAppName(_ pid: Int32) -> String? {
+        guard let app = NSRunningApplication(processIdentifier: pid), app.activationPolicy == .regular else { return nil }
+        return app.localizedName
+    }
+
+    /// The app macOS holds responsible for `pid` when it is another process and an app (a WebKit
+    /// helper's web app or browser). Private `responsibility_get_pid_responsible_for_pid`: nil
+    /// when it is missing. Only for macOS's own helpers: a command keeps its own name.
+    private static func responsibleApp(_ pid: Int32) -> Int32? {
+        #if APPSTORE
+        return nil  // private API: not in the Store edition
+        #else
+        typealias Responsible = @convention(c) (pid_t) -> pid_t
+        guard let symbol = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "responsibility_get_pid_responsible_for_pid")
+        else { return nil }
+        let app = unsafeBitCast(symbol, to: Responsible.self)(pid)
+        guard app > 0, app != pid, dockAppName(app) != nil else { return nil }
+        return app
+        #endif
     }
 
     static func awakeList(status: DaemonStatus?, sleepDisabled: Bool?) -> AwakeList {

@@ -56,7 +56,7 @@ if grep -E 'Sparkle|PrivateFrameworks' <<<"$linked"; then die "forbidden library
 text=$(strings -a "$binary")
 for forbidden in PrivateFrameworks MediaRemote DisplayServices SACLockScreenImmediate \
     SPUStandardUpdaterController buy.stripe.com /usr/bin/pmset /usr/bin/log \
-    github.com/ChanOJ AXEnhancedUserInterface LaunchDaemons; do
+    github.com/ChanOJ AXEnhancedUserInterface LaunchDaemons responsibility_get_pid_responsible_for_pid; do
     # Not `grep -q` in a pipe: it would stop reading and fail the pipe.
     if grep -F -- "$forbidden" <<<"$text" >/dev/null; then die "the executable mentions $forbidden"; fi
 done
