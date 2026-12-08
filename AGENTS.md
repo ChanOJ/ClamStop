@@ -150,6 +150,10 @@ Start the next branch from `origin/main`.
 - Vibe Desktop only (not the other harnesses): a long wait blocks the session, and messages posted
   during it are read only when it ends, so the person cannot talk to the agent meanwhile. Never
   wait on CI, a merge or a child session: end the turn and let the person bring the session back.
+- Read the chat messages between the steps of a long turn, not only at its end (Vibe Desktop only:
+  a reasoning loop that runs for minutes does not see the messages posted meanwhile, and reads them
+  out of context when it ends). A message from the person can change the plan: check for new ones
+  before each new phase of work.
 
 ## Releases
 
