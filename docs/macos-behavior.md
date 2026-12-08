@@ -43,6 +43,10 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
   from memory or disk alike: read as unknown); `DarkWake` lines come for each dark wake
   (up to 39 in one night here); `Notification` lines say "Display is turned on/off". No line says
   why the Mac shut down.
+  Wake causes seen here: "smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty
+  RTP.multi-touch/UserActivity Assertion" (lid opened) and "smc.sysState.Wake(0x70070000) pwrbtn
+  SMC.OutboxNotEmpty/UserActivity Assertion" (Touch ID / power button, 2026-12-08); the IOKit
+  reason of the second says only "UserActivity", read as keyboard, mouse or trackpad.
 - `sysctl kern.sleeptime` (readable by anyone) is the kernel's last sleep, updated at every
   sleep including the return to sleep after a dark wake: 23:40:00 here for a pmset "Sleep" line
   at 23:39:57. `kern.waketime` is the last wake, dark ones included.

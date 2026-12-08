@@ -91,6 +91,7 @@ private let macMiniLog = """
 @Suite struct CauseTests {
     @Test func wakeCausesOfTheMacMini() {
         #expect(WakeReason(pmsetCause: "EC.PowerButton/User") == .powerButton)
+        #expect(WakeReason(pmsetCause: "smc.sysState.Wake(0x70070000) pwrbtn SMC.OutboxNotEmpty/UserActivity Assertion") == .powerButton)
         #expect(WakeReason(pmsetCause: "EC.Bluetooth/UserActivity Assertion") == .user)
         #expect(WakeReason(pmsetCause: "EC.Bluetooth/HID Activity") == .user)
         #expect(WakeReason(pmsetCause: "EC.WoL/Network") == .network)
