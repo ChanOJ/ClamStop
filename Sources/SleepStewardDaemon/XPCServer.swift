@@ -167,7 +167,9 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, SleepStewardDaemonXPC {
 
     func hibernateNow(reply: @escaping (Data) -> Void) {
         control(reply: reply) {
-            self.service.record(.hibernateRequested, nil)
+            if !SleepLog.hibernateRequestPending(in: self.service.sleepLog, now: Date()) {
+                self.service.record(.hibernateRequested, nil)
+            }
             self.service.controller.hibernateNow()
         }
     }

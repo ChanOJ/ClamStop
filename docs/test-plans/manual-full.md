@@ -68,7 +68,8 @@ plugged in" chosen, and some audio playing (Music).
    confirm).
    Checks: both shortcuts, the confirmation, "Wake from Hibernate", `hibernatemode 3` afterwards.
    Journal: the Sleep Now wake says "resumed from memory", the Hibernate Now wake "resumed from
-   disk". After each wake the assistant also reads `IOHibernateState` (2 seen after a wake from
+   disk"; "Hibernate Now requested" is dated when the confirmation opened (changed 2026-12-08: a
+   first ⇧⌃⌘S cancelled shows "requested" then "Hibernation cancelled"). After each wake the assistant also reads `IOHibernateState` (2 seen after a wake from
    disk; not yet read after one from memory), a possible source for Macs whose log says neither:
    `ioreg -r -n IOPMrootDomain -l -d1 | grep -E "IOHibernateState|IOPMSystemSleepType"`
 5. **Lid hibernation.** With the delay set to "Immediately" by the assistant: close the lid 60 s,
@@ -196,7 +197,9 @@ plugged in" chosen, and some audio playing (Music).
   0` then back ("Hibernation mode changed", from 3 to 0); quit Sleep Steward from its menu ("Sleep Steward
   quit") and with `kill -9` ("Sleep Steward stopped unexpectedly"); restart the Mac ("Mac shut down or
   restarted", "Mac started up"); after a lid-close sleep of a few minutes, the wake line says
-  "resumed from memory" and, after a hibernation, "resumed from disk".
+  "resumed from memory" and, after a hibernation, "resumed from disk". Changed 2026-12-08: the
+  assistant compares the screen times with `pmset -g log` (same second); after a sleep, wake
+  with the power button and unlock with Touch ID: "Woke up" comes before "Session unlocked".
 - **VoiceOver** (layout changed): `--dump-accessibility` (`docs/dev-workflow.md`) read by the assistant; by ear
   only if the dump looks wrong.
 

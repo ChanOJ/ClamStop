@@ -48,11 +48,9 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   such one to `AwakeList.notBlocking`.
 - Stay Awake tab with one button that sets up every installed AI agent and engine (hooks and
   watched apps) at once.
-- Sleep journal:
-  - Screens off and on sometimes 1 s off `pmset -g log`, not corrected.
-  - Power button wake: `pmset` dates the wake about 5 s after "Display is turned on", so "Woke up"
-    shows after "Session unlocked"; order the wake first.
-  - "Hibernate Now requested" is dated at the end of the countdown (accepted for now).
+- Sleep journal (done 2026-12-08, check on a real Mac with the next ad-hoc build): screen times
+  match `pmset -g log`; a power button wake comes before "Session unlocked"; "Hibernate Now
+  requested" is dated when asked, followed by "Hibernation cancelled" when cancelled.
 - Hibernate Now alert: a click outside the buttons pauses the countdown ("Hibernate (6 ⏸)"),
   another resumes it.
 - Uninstall moves SleepSteward.app to the Trash itself and opens the Finder only if that fails.

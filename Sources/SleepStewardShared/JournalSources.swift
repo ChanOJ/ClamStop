@@ -134,8 +134,13 @@ public enum PowerLog {
 /// Puts what `pmset -g log` says into the journal after a wake or a screen change: real dates
 /// of sleeps and screens, sleep causes, wake details.
 public enum PowerLogAnnotation {
-    /// A recorded date this close to the log's is kept: the log has no fractions of a second.
-    static let keepWithin: TimeInterval = 2
+    /// The log's date, unless the recorded one falls within the same second (the log has whole
+    /// seconds): the journal then shows the same time as `pmset -g log` (the app's screen
+    /// notifications came up to a second before the log's line, 2026-12-07).
+    static func date(_ recorded: Date, log: Date) -> Date {
+        let offset = recorded.timeIntervalSince(log)
+        return offset >= 0 && offset < 1 ? recorded : log
+    }
 
     /// Annotates the events from `since` on, then sorts the journal by date (stable).
     /// - Returns: false when a wake is not in the log yet (read it again later).
@@ -150,9 +155,7 @@ public enum PowerLogAnnotation {
             case .sleep where event.sleepCause == nil:
                 lastSleep = event.date
                 guard let sleep = PowerLog.sleep(after: event.date, in: lines) else { continue }
-                if let date = sleep.date, abs(date.timeIntervalSince(event.date)) > keepWithin {
-                    events[index].date = date
-                }
+                if let date = sleep.date { events[index].date = Self.date(event.date, log: date) }
                 if let text = sleep.cause {
                     let (cause, name) = sleepCause(text)
                     events[index].sleepCause = cause.rawValue
@@ -175,16 +178,38 @@ public enum PowerLogAnnotation {
                     if reason != .other, hasLid || reason != .lid { events[index].wakeReason = reason.rawValue }
                 }
             case .displaysOff, .displaysOn:
-                if let date = PowerLog.display(on: event.kind == .displaysOn, near: event.date, in: lines),
-                   abs(date.timeIntervalSince(event.date)) > keepWithin {
-                    events[index].date = date
+                if let date = PowerLog.display(on: event.kind == .displaysOn, near: event.date, in: lines) {
+                    events[index].date = Self.date(event.date, log: date)
                 }
             default:
                 continue
             }
         }
-        events = SleepLog.sorted(events)
+        events = SleepLog.sorted(wakesFirst(events, since: since))
         return complete
+    }
+
+    /// A wake goes before the screens turning on and the unlock that followed it: with the power
+    /// button, macOS tells of the wake about 5 s after "Display is turned on" (MacBook,
+    /// 2026-12-06), so "Woke up" came after "Session unlocked". Between a sleep and its wake the
+    /// Mac was asleep: such an event there happened after the wake.
+    static func wakesFirst(_ events: [SleepEvent], since: Date) -> [SleepEvent] {
+        var events = SleepLog.sorted(events)
+        var lastSleep: Date?
+        for index in events.indices {
+            switch events[index].kind {
+            case .sleep: lastSleep = events[index].date
+            case .wake:
+                defer { lastSleep = nil }
+                guard let sleep = lastSleep, events[index].date >= since,
+                      let first = events[..<index].first(where: {
+                          $0.date > sleep && ($0.kind == .displaysOn || $0.kind == .screenUnlocked)
+                      }) else { continue }
+                events[index].date = first.date.addingTimeInterval(-0.001)
+            default: continue
+            }
+        }
+        return events
     }
 }
 

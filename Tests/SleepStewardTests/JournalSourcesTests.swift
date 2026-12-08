@@ -144,8 +144,34 @@ private let macMiniLog = """
         #expect(events[3].sleepCause == SleepCause.idle.rawValue)
         #expect(events[4].wakeReason == WakeReason.user.rawValue)
         #expect(events[4].darkWakes == 1)
-        // Within 2 s of the log: the recorded time, more precise, stays.
-        #expect(events[5].date == date("2026-12-05 21:25:42 +0100").addingTimeInterval(0.5))
+        // Seen half a second before the log's second: the log's time, as `pmset -g log` shows it.
+        #expect(events[5].date == date("2026-12-05 21:25:43 +0100"))
+    }
+
+    @Test func aDateWithinTheLogsSecondStays() {
+        let log = date("2026-12-05 21:25:43 +0100")
+        #expect(PowerLogAnnotation.date(log.addingTimeInterval(0.7), log: log) == log.addingTimeInterval(0.7))
+        #expect(PowerLogAnnotation.date(log.addingTimeInterval(-0.3), log: log) == log)
+        #expect(PowerLogAnnotation.date(log.addingTimeInterval(1.2), log: log) == log)
+    }
+
+    @Test func powerButtonWakeGoesBeforeTheScreensAndTheUnlock() {
+        // MacBook, power button: the screens turn on and the session unlocks before macOS tells
+        // of the wake. A later "screens on" without a sleep stays after its wake.
+        let base = date("2026-12-06 08:00:00 +0100")
+        var events = [
+            SleepEvent(date: base, kind: .sleep),
+            SleepEvent(date: base + 3600, kind: .displaysOn),
+            SleepEvent(date: base + 3602, kind: .screenUnlocked),
+            SleepEvent(date: base + 3605, kind: .wake),
+            SleepEvent(date: base + 3700, kind: .displaysOff),
+            SleepEvent(date: base + 3710, kind: .displaysOn),
+        ]
+        events[3].darkWakes = 0
+        events[0].sleepCause = SleepCause.idle.rawValue
+        #expect(PowerLogAnnotation.apply(to: &events, lines: [], since: .distantPast) { _ in (.other, nil) })
+        #expect(events.map(\.kind) == [.sleep, .wake, .displaysOn, .screenUnlocked, .displaysOff, .displaysOn])
+        #expect(events[1].date < base + 3600)
     }
 
     @Test func wakeNotInTheLogYet() {
@@ -290,6 +316,15 @@ private let macMiniLog = """
         // Two screens of the same model: one unplugged.
         #expect(DisplayChanges.events(from: ["DELL", "DELL"], to: ["DELL"])
             == [AppJournalEvent(kind: .displayDisconnected, names: ["DELL"])])
+    }
+
+    @Test func hibernateRequestedByTheAppIsNotJournaledTwice() {
+        let now = Date()
+        let asked = [SleepEvent(date: now - 30, kind: .wake), SleepEvent(date: now - 10, kind: .hibernateRequested)]
+        #expect(SleepLog.hibernateRequestPending(in: asked, now: now))
+        #expect(!SleepLog.hibernateRequestPending(in: asked + [SleepEvent(date: now - 5, kind: .hibernateCancelled)], now: now))
+        #expect(!SleepLog.hibernateRequestPending(in: asked, now: now + 900))
+        #expect(!SleepLog.hibernateRequestPending(in: [SleepEvent(date: now - 30, kind: .wake)], now: now))
     }
 
     @Test func appMaySendOnlyWhatItSees() {
