@@ -110,6 +110,15 @@ notification is clicked: ignored for 2 s after a click.
 Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice in
 `THIRD_PARTY_NOTICES.md`, copied into the app; never reuse its Noto Emoji logo).
 
+- One switch (owner's design, 2026-12-08): "Stay awake while AI agents work" (Stay Awake tab,
+  welcome) installs the hooks of every agent found, or removes them all
+  (`AppModel.setKeepAwakeForAgents`). While it is on, an agent installed later gets its hook at
+  the next check of the agents' files (`installMissingAgentHooks`, every 20 s and when the Stay
+  Awake tab opens; installed copy only, not during the uninstall).
+  It also watches the AI apps with no hook that are on this Mac (`KnownApps` with `ai`: Aider,
+  Ollama, LM Studio, OpenCode, Amp… list and reasons in
+  [research/ai-agents-2026-12.md](research/ai-agents-2026-12.md)), stored in `watchedApps` and listed with the agents; turning
+  it off forgets them. No confirmation sheet: the ⓘ help says what the hooks send.
 - The app writes a hook into each agent's settings:
   `SleepSteward.app/Contents/MacOS/SleepSteward --agent-hook <agent> [event]` (entry point
   `Sources/SleepSteward/Main.swift`). The hook sends the event to the daemon over XPC: same binary, so
@@ -169,7 +178,7 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   changed. The next launch from an Applications folder puts them back, and Codex shows its warning
   again. For the Homebrew cask, which runs it on uninstall and on every upgrade (Homebrew cannot
   tell them apart): a plain uninstall leaves no hook behind, a reinstall brings them back.
-  **Install Hooks**, **Remove Hooks** and **Uninstall Sleep Steward…** forget the list. Earlier
+  The agents switch, Diagnostics' **Install Hooks** and **Uninstall Sleep Steward…** forget the list. Earlier
   versions take the option for a normal launch: never run it on them. Removal tried on
   2026-12-01 on an ad-hoc copy with a test bundle id and a temporary home folder
   (`CFFIXED_USER_HOME`); putting back only in unit tests.
@@ -182,7 +191,8 @@ assertion (`IOPMCopyAssertionsByProcess`, "AssertionTrueType", the on-behalf PID
 5 % of a core, or over 5 % of the GPU's time, for the app's process tree (children started since
 the last probe included). Probed every 15 s only while the list is not empty; 90 s grace (covers
 the gaps between a runner's requests and its model reloads). Same keep-awake path and guards as
-agents.
+agents. The AI apps of `KnownApps` are not offered under "Add App…" nor listed there: the agents
+switch adds and lists them.
 
 GPU time: GPU runners (Ollama, LM Studio) use 1-3 % of a core while they generate, so the CPU
 alone misses them ([research/watched-apps-gpu.md](research/watched-apps-gpu.md)). `GPUUsage` reads,

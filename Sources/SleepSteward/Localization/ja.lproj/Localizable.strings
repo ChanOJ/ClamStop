@@ -20,7 +20,6 @@
 "A rule says to stay awake" = "ルールによりスリープしません";
 "A setting stops your Mac from sleeping" = "設定がMacのスリープを妨げています";
 "A wake-up planned by Sleep Steward is left over" = "Sleep Stewardが予約した起動が残っています";
-"AI agent hooks" = "AIエージェントのフック";
 "AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "AIエージェント対応は、Ishaan Chamoli氏の[clamshut](https://github.com/IshaanChamoli/clamshut)（MITライセンス）のアイデアに基づいています。";
 "AI agents without Sleep Steward’s hook" = "Sleep StewardのフックがないAIエージェント";
 "AI agents working" = "AIエージェントが作業中";
@@ -143,7 +142,6 @@
 "For %lld Minutes" = "%lld分間";
 "For 1 Hour" = "1時間";
 "Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the Sleep Steward hooks; on the command line, type /hooks." = "Codexは、信頼されていない新しいフックを実行しません。ChatGPTアプリでは“Settings > Hooks”を開いてSleep Stewardのフックを信頼し、コマンドラインでは/⁠hooksと入力してください。";
-"For Aider, add it under “Stay awake while these apps work”." = "Aiderは“これらのアプリの作業中はスリープしない”に追加してください。";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "Claude Code、Codex、Cursorなど向け。ふたを閉じてもMacは作業を続け、終わるとスリープします。";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "メニューの“スリープ防止”に適用されます。ふたを閉じると、内蔵ディスプレイは常にオフになります。";
 "From" = "開始";
@@ -168,9 +166,6 @@
 "Immediately" = "すぐに";
 "Install Background Service" = "バックグラウンドサービスをインストール";
 "Install Hooks" = "フックをインストール";
-"Install Hooks…" = "フックをインストール…";
-"Install the AI agent hooks?" = "AIエージェントのフックをインストールしますか？";
-"Installed: your AI agents tell Sleep Steward when they work." = "インストール済み: AIエージェントが作業中であることをSleep Stewardに知らせます。";
 "Installing it again often helps." = "再インストールで解決することがよくあります。";
 "It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "ふたを閉じたまま、“安全”で設定した最長時間（%lld時間）スリープせずにいました。";
 "It was getting too hot with the lid closed." = "ふたを閉じた状態で熱くなりすぎました。";
@@ -256,7 +251,6 @@
 "Recommended" = "おすすめ";
 "Reinstall Background Service" = "バックグラウンドサービスを再インストール";
 "Remove %@ from the list" = "%@をリストから削除";
-"Remove Hooks" = "フックを削除";
 "Remove from the list" = "リストから削除";
 "Report a problem" = "問題を報告";
 "Report by Email…" = "メールで報告…";
@@ -328,7 +322,6 @@
 "The AI agent settings could not be changed: %@" = "AIエージェントの設定を変更できませんでした: %@";
 "The Sleep Steward switch to turn on in System Settings" = "システム設定でオンにするSleep Stewardのスイッチ";
 "The General tab is set to “Do what macOS does”: rules are not used." = "“一般”タブが“macOSの動作に従う”に設定されているため、ルールは使われません。";
-"The agents need them to tell Sleep Steward when they work. You see the change first." = "エージェントが作業中であることをSleep Stewardに知らせるために必要です。変更内容は事前に確認できます。";
 "The apps and services that stop your Mac from sleeping on its own, and since when." = "Macの自動スリープを妨げているアプリとサービス、およびその開始時期です。";
 "The background service could not be installed: %@" = "バックグラウンドサービスをインストールできませんでした: %@";
 "The background service does not see the app" = "バックグラウンドサービスがアプリを認識していません";
@@ -535,12 +528,8 @@
 "In use by %@" = "%@が使用中";
 "In use" = "使用中";
 "About hibernation" = "ハイバネーションについて";
-"A small hook lets each agent tell Sleep Steward when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "小さなフックにより、各エージェントがタスクの開始と終了をSleep Stewardに知らせます。ほかの設定は変わらず、既存の各ファイルの横にバックアップが保存されます。";
-"What do the hooks send?" = "フックは何を送信しますか？";
 "Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "Sleep Stewardに届くのは技術的な情報だけです。イベント（タスクの開始、終了など）、セッション識別子、エージェントのプロセス番号、そして最後に書き込まれた時刻を確認するためのトランスクリプトファイルの場所です。";
 "Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "あなたのメッセージやエージェントの回答が送信されたり読まれたりすることはなく、何もMacの外に出ません。";
-"Already in place" = "設定済み";
-"Will be added" = "追加されます";
 "Sleep Steward cannot show the sleep report until macOS allows its notifications." = "macOSがSleep Stewardの通知を許可するまで、スリープレポートは表示できません。";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows Sleep Steward’s notifications." = "macOSがSleep Stewardの通知を許可するまで、バッテリーのためにMacがスリープする前の警告はなく、スリープを止めることもできません。";
 "A disk was not mounted again" = "ディスクを再マウントできませんでした";
@@ -645,3 +634,6 @@
 "Sleeps when its screen turns off" = "ディスプレイがオフになるとスリープ";
 "Your %@ sleeps when its screen turns off." = "%@は、ディスプレイがオフになるとスリープします。";
 "Your %@ sleeps when its screen turns off, unless an app prevents it." = "アプリが妨げない限り、%@はディスプレイがオフになるとスリープします。";
+
+/* Simpler AI agent setup (2.0.0) */
+"Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider、Ollama、LM StudioなどフックのないAIアプリは、下のアプリと同じように監視されます。";

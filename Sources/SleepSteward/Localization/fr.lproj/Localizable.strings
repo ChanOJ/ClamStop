@@ -21,9 +21,8 @@
 "A rule says to stay awake" = "Une règle demande de rester en éveil";
 "A setting stops your Mac from sleeping" = "Un réglage empêche votre Mac de se mettre en veille";
 "A wake-up planned by Sleep Steward is left over" = "Un réveil programmé par Sleep Steward est resté en place";
-/* “Hook” kept in English, as in the agents’ own documentation. */
-"AI agent hooks" = "Hooks des agents IA";
 "AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "La prise en charge des agents IA s’inspire de [clamshut](https://github.com/IshaanChamoli/clamshut), d’Ishaan Chamoli (licence MIT).";
+/* “Hook” kept in English, as in the agents’ own documentation. */
 "AI agents without Sleep Steward’s hook" = "Agents IA sans le hook de Sleep Steward";
 /* Invariable state wording “en activité”: the literal “au travail” reads as a person at work. */
 "AI agents working" = "Agents IA en activité";
@@ -148,7 +147,6 @@
 "For %lld Minutes" = "Pendant %lld minutes";
 "For 1 Hour" = "Pendant 1 heure";
 "Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the Sleep Steward hooks; on the command line, type /hooks." = "Codex n’exécute un nouveau hook qu’après votre approbation : dans l’app ChatGPT, ouvrez Settings > Hooks et approuvez les hooks de Sleep Steward ; en ligne de commande, saisissez /hooks.";
-"For Aider, add it under “Stay awake while these apps work”." = "Pour Aider, ajoutez-le sous « Rester en éveil pendant que ces apps travaillent ».";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "Pour Claude Code, Codex, Cursor et d’autres : votre Mac continue de travailler, même capot fermé, et se met en veille quand ils ont terminé.";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "Pour « Maintenir en éveil » depuis le menu. Capot fermé, l’écran intégré s’éteint toujours.";
 "From" = "De";
@@ -172,9 +170,6 @@
 "Immediately" = "Immédiatement";
 "Install Background Service" = "Installer le service en arrière-plan";
 "Install Hooks" = "Installer les hooks";
-"Install Hooks…" = "Installer les hooks…";
-"Install the AI agent hooks?" = "Installer les hooks des agents IA ?";
-"Installed: your AI agents tell Sleep Steward when they work." = "Installés : vos agents IA signalent à Sleep Steward quand ils travaillent.";
 "Installing it again often helps." = "Le réinstaller aide souvent.";
 "It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "Il est resté en éveil capot fermé pendant la durée maximale réglée dans Sécurité (%lld h).";
 "It was getting too hot with the lid closed." = "La température montait trop, capot fermé.";
@@ -264,7 +259,6 @@
 "Recommended" = "Recommandé";
 "Reinstall Background Service" = "Réinstaller le service";
 "Remove %@ from the list" = "Retirer %@ de la liste";
-"Remove Hooks" = "Supprimer les hooks";
 "Remove from the list" = "Retirer de la liste";
 "Report a problem" = "Signaler un problème";
 "Report by Email…" = "Signaler par e-mail…";
@@ -339,7 +333,6 @@
 "The AI agent settings could not be changed: %@" = "Impossible de modifier les réglages des agents IA : %@";
 "The Sleep Steward switch to turn on in System Settings" = "Le bouton Sleep Steward à activer dans Réglages Système";
 "The General tab is set to “Do what macOS does”: rules are not used." = "L’onglet Général est réglé sur « Comme macOS » : les règles ne sont pas utilisées.";
-"The agents need them to tell Sleep Steward when they work. You see the change first." = "Les agents en ont besoin pour signaler à Sleep Steward quand ils travaillent. Vous voyez d’abord la modification.";
 "The apps and services that stop your Mac from sleeping on its own, and since when." = "Les apps et services qui empêchent votre Mac de se mettre en veille de lui-même, et depuis quand.";
 "The background service could not be installed: %@" = "Impossible d’installer le service en arrière-plan : %@";
 "The background service does not see the app" = "Le service en arrière-plan ne voit pas l’app";
@@ -543,12 +536,8 @@
 "In use by %@" = "Utilisé par %@";
 "In use" = "En cours d’utilisation";
 "About hibernation" = "À propos de l’hibernation";
-"A small hook lets each agent tell Sleep Steward when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "Un petit hook permet à chaque agent d’indiquer à Sleep Steward quand une tâche commence et se termine. Vos autres réglages ne changent pas, et une copie de sauvegarde est conservée à côté de chaque fichier existant.";
-"What do the hooks send?" = "Qu’envoient les hooks ?";
 "Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "Seuls des détails techniques parviennent à Sleep Steward : l’événement (tâche commencée, terminée…), un identifiant de session, le numéro de processus de l’agent et l’emplacement de son fichier de transcription, pour voir quand il a été écrit pour la dernière fois.";
 "Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "Vos messages et les réponses de l’agent ne sont jamais envoyés ni lus, et rien ne quitte votre Mac.";
-"Already in place" = "Déjà en place";
-"Will be added" = "Sera ajouté";
 "Sleep Steward cannot show the sleep report until macOS allows its notifications." = "Sleep Steward ne peut pas afficher le rapport de veille tant que macOS n’autorise pas ses notifications.";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows Sleep Steward’s notifications." = "Tant que macOS n’autorise pas les notifications de Sleep Steward, aucune alerte ne précède la mise en veille due à la batterie, et vous ne pouvez pas la refuser.";
 "A disk was not mounted again" = "Un disque n’a pas été remonté";
@@ -652,3 +641,6 @@
 "Sleeps when its screen turns off" = "Se met en veille quand l’écran s’éteint";
 "Your %@ sleeps when its screen turns off." = "Votre %@ se met en veille quand son écran s’éteint.";
 "Your %@ sleeps when its screen turns off, unless an app prevents it." = "Votre %@ se met en veille quand son écran s’éteint, sauf si une app l’en empêche.";
+
+/* Simpler AI agent setup (2.0.0) */
+"Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider, Ollama, LM Studio et les autres apps IA sans hook sont surveillées comme les apps ci-dessous.";

@@ -17,6 +17,9 @@ extension AppModel {
                                         ], watchedApps: [
                                             WatchedApp(name: "HandBrake", bundlePath: "/Applications/HandBrake.app"),
                                             WatchedApp(name: "ffmpeg", executables: ["ffmpeg"]),
+                                            // An AI app, shown with the agents.
+                                            WatchedApp(name: "Ollama", bundlePath: "/Applications/Ollama.app",
+                                                       executables: ["ollama"]),
                                         ])
         let onBattery = CommandLine.arguments.contains("--on-battery")
         // `--preview-session`: a Stay Awake session of 30 minutes running (menu, header).
@@ -28,7 +31,7 @@ extension AppModel {
             agents: [AgentSessionInfo(agent: .claude, since: Date(), finishing: false, subagents: 0)],
             keepingAwake: false, onPowerAdapter: !onBattery, batteryPercent: 76, lastLidDecision: nil,
             lidPlan: settings.lidPlan(for: PowerContext(onPowerAdapter: !onBattery, externalDisplay: !onBattery)),
-            apps: zip(settings.watchedApps, [WatchedAppActivity.State.working, .notRunning]).map {
+            apps: zip(settings.watchedApps, [WatchedAppActivity.State.working, .notRunning, .idle]).map {
                 WatchedAppActivity(id: $0.id, name: $0.name, state: $1)
             })
         status.session = session

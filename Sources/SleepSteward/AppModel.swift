@@ -94,6 +94,8 @@ final class AppModel: ObservableObject {
     }
     /// Asked once per launch; also set by the uninstall.
     private var turningOnWithoutLid = false
+    /// Removing everything: no hook is put back meanwhile.
+    private(set) var uninstalling = false
     /// Since when the Mac is kept awake (menu header), nil while it is not.
     @Published var awakeSince: Date?
     /// Apps and services outside Sleep Steward that keep the Mac awake (menu bar icon, menu header).
@@ -121,9 +123,7 @@ final class AppModel: ObservableObject {
     @Published var showCodexHelp = false
     /// Until then, the Codex row warns that Codex runs a hook only once trusted.
     @Published var heardFromCodex = UserDefaults.standard.bool(forKey: DefaultsKey.heardFromCodex)
-    @Published var confirmAgentHooks = false
     @Published var notificationHelp: String?
-    @Published var showHookPrivacy = false
     @Published var agentHookStates: [AgentKind: AgentHookSettings.State] = [:]
     @Published var sleepLog: [SleepEvent] = []
     /// End time chosen in the "Stay awake until…" window.
@@ -176,6 +176,10 @@ final class AppModel: ObservableObject {
     /// The approval was awaited and the service has not answered since.
     private var awaitingFirstAnswer = false
     private var lastRefresh = Date.distantPast
+    /// Agents' settings files are read every `agentHookCheckInterval`, and when the Stay Awake tab
+    /// opens (`refreshAgentHooks`).
+    var lastAgentHookCheck = Date.distantPast
+    var installingMissingHooks = false
     private var lastRegistration: SMAppService.Status?
     private var statusRequestRunning = false
     private var serviceWait = ServiceWait()
@@ -380,7 +384,7 @@ final class AppModel: ObservableObject {
     /// `--export-diagnostics`: ask the service once, without telling it that the app runs, and
     /// register nothing.
     func readServiceOnce() async {
-        refreshAgentHooks()
+        refreshAgentHooks(force: true)
         launchAtLogin = SMAppService.mainApp.status == .enabled
         if let answer = try? await client.peekStatus() {
             status = answer
@@ -573,6 +577,7 @@ final class AppModel: ObservableObject {
     ///   command that restores them is then on the clipboard.
     func uninstall(anyway: Bool = false) {
         turningOnWithoutLid = true  // the restore turns Sleep Steward off: leave it off
+        uninstalling = true
         Task {
             var restored = false
             if serviceState == .running {

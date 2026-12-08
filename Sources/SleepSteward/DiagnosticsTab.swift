@@ -277,7 +277,7 @@ private struct HealthRow: View {
         case .notifications:
             Button("Open Notification Settings…") { model.openNotificationSettings() }
         case .agentHooks:
-            Button("Install Hooks…") { model.confirmAgentHooks = true }
+            Button("Install Hooks") { model.setAgentHooks(installed: true) }
         case .openAtLogin:
             Button("Open at Login") { model.setLaunchAtLogin(true) }
         case .formerApp:

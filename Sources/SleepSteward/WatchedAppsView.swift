@@ -14,8 +14,9 @@ struct WatchedAppsSection: View {
                           ? "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about \(Int(AppTracker.gracePeriod)) seconds after they are all done, in case one starts again."
                           : "While one of them is busy, your Mac stays awake. It sleeps as usual about \(Int(AppTracker.gracePeriod)) seconds after they are all done, in case one starts again.") {
                 Menu("Add App…") {
+                    // The AI apps come with "Stay awake while AI agents work".
                     ForEach(model.knownApps.filter { known in
-                        !model.settings.watchedApps.contains { $0.watchesTheSame(as: known) }
+                        !KnownApps.isAI(known) && !model.settings.watchedApps.contains { $0.watchesTheSame(as: known) }
                     }) { app in
                         Button(app.name) { model.watch(app) }
                     }
@@ -25,7 +26,7 @@ struct WatchedAppsSection: View {
                 }
                 .fixedSize()
             }
-            ForEach(model.settings.watchedApps) { app in
+            ForEach(model.settings.watchedApps.filter { !KnownApps.isAI($0) }) { app in
                 WatchedAppRow(model: model, app: app)
             }
         } footer: {
@@ -38,9 +39,11 @@ struct WatchedAppsSection: View {
     }
 }
 
-private struct WatchedAppRow: View {
+struct WatchedAppRow: View {
     @ObservedObject var model: AppModel
     let app: WatchedApp
+    /// AI apps follow the agents switch: no button of their own.
+    var removable = true
 
     var body: some View {
         HStack(spacing: 10) {
@@ -53,10 +56,12 @@ private struct WatchedAppRow: View {
                 Text(title(state))
                     .foregroundStyle(state == .working || state == .finishing ? Color.accentColor : Color.secondary)
             }
-            Button { model.stopWatching(app) } label: { Image(systemName: "minus.circle") }
-                .buttonStyle(.borderless)
-                .help("Remove from the list")
-                .accessibilityLabel(Text("Remove \(app.name) from the list"))
+            if removable {
+                Button { model.stopWatching(app) } label: { Image(systemName: "minus.circle") }
+                    .buttonStyle(.borderless)
+                    .help("Remove from the list")
+                    .accessibilityLabel(Text("Remove \(app.name) from the list"))
+            }
         }
     }
 
@@ -89,10 +94,22 @@ enum KnownApps {
         var executables: [String] = []
         /// Files whose presence shows the commands are installed.
         var commandFiles: [String] = []
+        /// An AI app with no hook for its tasks: watched while "Stay awake while AI agents work"
+        /// is on, and listed with the agents rather than offered under "Add App…".
+        var ai = false
     }
 
-    private static func commands(_ name: String) -> [String] {
-        ["/opt/homebrew/bin/", "/usr/local/bin/", NSHomeDirectory() + "/.local/bin/"].map { $0 + name }
+    /// - Parameter folder: the tool's own folder in the home folder (`.opencode/bin`), if any.
+    private static func commands(_ name: String, folder: String? = nil) -> [String] {
+        (["/opt/homebrew/bin/", "/usr/local/bin/", NSHomeDirectory() + "/.local/bin/"]
+            + (folder.map { [NSHomeDirectory() + "/\($0)/"] } ?? [])).map { $0 + name }
+    }
+
+    /// An AI coding agent or model runner without a hook Sleep Steward can use (yet): watched like
+    /// an app (research of 2026-12-08, `docs/research/ai-agents-2026-12.md`).
+    private static func ai(_ name: String, app: String? = nil, command: String? = nil, folder: String? = nil) -> Candidate {
+        Candidate(name: name, appName: app, executables: command.map { [$0] } ?? [],
+                  commandFiles: command.map { commands($0, folder: folder) } ?? [], ai: true)
     }
 
     private static let candidates: [Candidate] = [
@@ -103,14 +120,36 @@ enum KnownApps {
         Candidate(name: "DaVinci Resolve", appName: "DaVinci Resolve"),
         Candidate(name: "Premiere Pro", appName: "Adobe Premiere Pro"),
         Candidate(name: "Blender", appName: "Blender"),
-        // An AI agent without a hook for the start of a task: followed like any command.
-        Candidate(name: "Aider", executables: ["aider"], commandFiles: commands("aider")),
+        // AI agents and model runners without a hook for the start of a task: followed like any
+        // app. GPU runners barely use the processor (docs/research/watched-apps-gpu.md).
+        Candidate(name: "Aider", executables: ["aider"], commandFiles: commands("aider"), ai: true),
+        Candidate(name: "Ollama", appName: "Ollama", executables: ["ollama"], commandFiles: commands("ollama"), ai: true),
+        Candidate(name: "LM Studio", appName: "LM Studio", ai: true),
+        Candidate(name: "Jan", appName: "Jan", ai: true),
+        Candidate(name: "llama.cpp", executables: ["llama-server", "llama-cli"], commandFiles: commands("llama-server"), ai: true),
+        ai("OpenCode", app: "OpenCode", command: "opencode", folder: ".opencode/bin"),
+        ai("Amp", app: "Amp", command: "amp", folder: ".amp/bin"),
+        // The app only: a `goose` command can be the Go database migration tool.
+        ai("goose", app: "Goose"),
+        ai("Cline", command: "cline"),
+        ai("Crush", command: "crush"),
+        ai("Factory Droid", command: "droid"),
+        ai("Qwen Code", command: "qwen"),
+        ai("Auggie", command: "auggie"),
+        ai("Devin", app: "Devin", command: "devin"),
+        ai("MLX LM", command: "mlx_lm.server"),
+        ai("Osaurus", app: "Osaurus", command: "osaurus"),
+        ai("Msty Studio", app: "Msty"),
+        ai("AnythingLLM", app: "AnythingLLM"),
         Candidate(name: "ffmpeg", executables: ["ffmpeg"], commandFiles: commands("ffmpeg")),
         Candidate(name: String(localized: "Xcode Builds"), executables: ["xcodebuild", "SWBBuildService", "XCBBuildService", "swift-build"],
                   commandFiles: ["/Applications/Xcode.app", "/Library/Developer/CommandLineTools/usr/bin/swift-build"]),
-        Candidate(name: "Ollama", appName: "Ollama", executables: ["ollama"], commandFiles: commands("ollama")),
-        Candidate(name: "LM Studio", appName: "LM Studio"),
     ]
+
+    private static let aiNames = Set(candidates.filter(\.ai).map(\.name))
+
+    /// One of the AI apps handled by "Stay awake while AI agents work".
+    static func isAI(_ app: WatchedApp) -> Bool { aiNames.contains(app.name) }
 
     /// The candidates found in the Applications folders (and one folder below) or as commands.
     static func installed() -> [WatchedApp] {

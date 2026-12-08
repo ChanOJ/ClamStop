@@ -20,7 +20,6 @@
 "A rule says to stay awake" = "有规则要求保持唤醒";
 "A setting stops your Mac from sleeping" = "某项设置阻止你的 Mac 睡眠";
 "A wake-up planned by Sleep Steward is left over" = "Sleep Steward 安排的唤醒仍未清除";
-"AI agent hooks" = "AI 代理钩子";
 "AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "AI 代理支持基于 Ishaan Chamoli 的 [clamshut](https://github.com/IshaanChamoli/clamshut)（MIT 许可证）中的思路。";
 "AI agents without Sleep Steward’s hook" = "未安装 Sleep Steward 钩子的 AI 代理";
 "AI agents working" = "AI 代理正在工作";
@@ -142,7 +141,6 @@
 "For %lld Minutes" = "持续 %lld 分钟";
 "For 1 Hour" = "持续 1 小时";
 "Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the Sleep Steward hooks; on the command line, type /hooks." = "只有在你信任新钩子后，Codex 才会运行它：在 ChatGPT App 中打开“Settings > Hooks”并信任 Sleep Steward 的钩子，在命令行中输入 /hooks。";
-"For Aider, add it under “Stay awake while these apps work”." = "如需使用 Aider，请在“这些 App 工作时保持唤醒”中添加。";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "适用于 Claude Code、Codex、Cursor 等：你的 Mac 会继续工作，即使合盖也是如此，任务完成后进入睡眠。";
 "For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "用于菜单中的“保持唤醒”。合盖时，内建显示器始终关闭。";
 "From" = "从";
@@ -167,9 +165,6 @@
 "Immediately" = "立即";
 "Install Background Service" = "安装后台服务";
 "Install Hooks" = "安装钩子";
-"Install Hooks…" = "安装钩子…";
-"Install the AI agent hooks?" = "要安装 AI 代理钩子吗？";
-"Installed: your AI agents tell Sleep Steward when they work." = "已安装：你的 AI 代理会告知 Sleep Steward 何时在工作。";
 "Installing it again often helps." = "重新安装通常能解决问题。";
 "It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "合盖保持唤醒的时间已达到“安全”中设定的上限（%lld小时）。";
 "It was getting too hot with the lid closed." = "合盖时温度过高。";
@@ -255,7 +250,6 @@
 "Recommended" = "推荐";
 "Reinstall Background Service" = "重新安装后台服务";
 "Remove %@ from the list" = "从列表中移除 %@";
-"Remove Hooks" = "移除钩子";
 "Remove from the list" = "从列表中移除";
 "Report a problem" = "报告问题";
 "Report by Email…" = "通过电子邮件报告…";
@@ -328,7 +322,6 @@
 "The AI agent settings could not be changed: %@" = "无法更改 AI 代理设置：%@";
 "The Sleep Steward switch to turn on in System Settings" = "需要在系统设置中打开的 Sleep Steward 开关";
 "The General tab is set to “Do what macOS does”: rules are not used." = "“通用”标签页设为“按 macOS 默认行为”：规则不生效。";
-"The agents need them to tell Sleep Steward when they work. You see the change first." = "代理需要钩子来告知 Sleep Steward 何时在工作。更改内容会先给你查看。";
 "The apps and services that stop your Mac from sleeping on its own, and since when." = "阻止你的 Mac 自动睡眠的 App 和服务，以及开始时间。";
 "The background service could not be installed: %@" = "无法安装后台服务：%@";
 "The background service does not see the app" = "后台服务未检测到 App";
@@ -533,12 +526,8 @@
 "In use by %@" = "%@ 正在使用";
 "In use" = "正在使用";
 "About hibernation" = "关于休眠";
-"A small hook lets each agent tell Sleep Steward when a task starts and ends. Your other settings stay as they are, and a backup copy is kept next to each existing file." = "一个小小的钩子让每个代理在任务开始和结束时告知 Sleep Steward。你的其他设置保持不变，每个现有文件旁都会保留一份备份。";
-"What do the hooks send?" = "钩子会发送什么？";
 "Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "Sleep Steward 只会收到技术信息：事件（任务开始、结束等）、会话标识符、代理的进程号，以及其对话记录文件的位置（用于查看最后写入时间）。";
 "Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "你的消息和代理的回答从不会被发送或读取，任何内容都不会离开你的 Mac。";
-"Already in place" = "已就位";
-"Will be added" = "将添加";
 "Sleep Steward cannot show the sleep report until macOS allows its notifications." = "在 macOS 允许 Sleep Steward 的通知之前，无法显示睡眠报告。";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows Sleep Steward’s notifications." = "在 macOS 允许 Sleep Steward 的通知之前，Mac 因电量进入睡眠前不会提醒你，你也无法选择不睡眠。";
 "A disk was not mounted again" = "有磁盘未能重新装载";
@@ -643,3 +632,6 @@
 "Sleeps when its screen turns off" = "显示器关闭时睡眠";
 "Your %@ sleeps when its screen turns off." = "你的 %@ 会在显示器关闭时睡眠。";
 "Your %@ sleeps when its screen turns off, unless an app prevents it." = "你的 %@ 会在显示器关闭时睡眠，除非有 App 阻止。";
+
+/* Simpler AI agent setup (2.0.0) */
+"Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider、Ollama、LM Studio 等没有钩子的 AI App 会像下方的 App 一样被监视。";

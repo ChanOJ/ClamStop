@@ -40,26 +40,16 @@ struct StayAwakeTab: View {
                               note: "Claude Code, Codex, Cursor and others. Your Mac sleeps about \(Int(AgentTracker.gracePeriod)) seconds after they are all done, in case one starts again.") {
                         HStack(spacing: 6) {
                             HelpButton("About AI agents", isPresented: $model.showAgentHelp) { AgentHelpView() }
-                            Toggle("Stay awake while AI agents work", isOn: setting(model, \.keepAwakeForAgents))
+                            // Also installs or removes the hooks and the AI apps (spec I5).
+                            Toggle("Stay awake while AI agents work", isOn: Binding(
+                                get: { model.settings.keepAwakeForAgents },
+                                set: { model.setKeepAwakeForAgents($0) }))
                                 .labelsHidden()
                                 .toggleStyle(.switch)
                         }
                     }
                     // Like the watched apps: agents keep nothing awake while Sleep Steward is off.
                     .disabled(!model.serviceRunning || !model.settings.enabled)
-                    // Always there, so the hooks can be removed with the switch off too (spec I5).
-                    OptionRow(title: "AI agent hooks", note: hooksNote) {
-                        HStack {
-                            if model.agentHooksInstalled {
-                                Button("Remove Hooks") { model.setAgentHooks(installed: false) }
-                            }
-                            if !model.agentHooksInstalled || !model.agentsMissingHooks.isEmpty {
-                                Button("Install Hooks…") { model.confirmAgentHooks = true }
-                                    .disabled(model.agentsFound.isEmpty)
-                            }
-                        }
-                        .fixedSize()  // the note wraps rather than the buttons truncating
-                    }
                     // Same rows as the watched apps: name, then what the agent does now.
                     // Only agents with the hook: the others cannot report anything.
                     ForEach(model.agentsFound.filter { model.agentHookStates[$0] == .installed }, id: \.self) { agent in
@@ -78,9 +68,18 @@ struct StayAwakeTab: View {
                             agentState(agent)
                         }
                     }
+                    // AI apps without a hook, watched while the switch is on.
+                    if model.settings.keepAwakeForAgents {
+                        ForEach(model.settings.watchedApps.filter(KnownApps.isAI)) { app in
+                            WatchedAppRow(model: model, app: app, removable: false)
+                        }
+                    }
                 } footer: {
-                    if Mac.hasLid {
-                        Footnote("With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot.")
+                    VStack(alignment: .leading, spacing: 4) {
+                        Footnote(agentsNote)
+                        if Mac.hasLid {
+                            Footnote("With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot.")
+                        }
                     }
                 }
                 WatchedAppsSection(model: model)
@@ -88,10 +87,11 @@ struct StayAwakeTab: View {
         }
     }
 
-    private var hooksNote: LocalizedStringKey {
-        if model.agentsFound.isEmpty { return "No supported AI agent was found on this Mac." }
-        if model.agentsMissingHooks.isEmpty { return "Installed: your AI agents tell Sleep Steward when they work." }
-        return "The agents need them to tell Sleep Steward when they work. You see the change first."
+    private var agentsNote: LocalizedStringKey {
+        if model.agentsFound.isEmpty && model.knownApps.allSatisfy({ !KnownApps.isAI($0) }) {
+            return "No supported AI agent was found on this Mac."
+        }
+        return "Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work."
     }
 
     /// "Idle", "Working now" or "Finishing", as for the watched apps.
@@ -247,7 +247,9 @@ struct AgentHelpView: View {
             }
             Text("Supported: \(AgentKind.allCases.map(\.displayName).formatted(.list(type: .and))).")
             Text("With your agreement, Sleep Steward adds a small hook to each agent’s settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
-            Text("For Aider, add it under “Stay awake while these apps work”.")
+            Text("Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below.")
+            Text("Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written.")
+            Text("Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac.")
             if Mac.hasLid {
                 Text("With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time.")
             }

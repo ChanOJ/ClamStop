@@ -165,14 +165,50 @@ extension AppModel {
 
     // MARK: Agent hooks
 
-    func refreshAgentHooks() {
+    static let agentHookCheckInterval: TimeInterval = 20
+
+    /// - Parameter force: now, rather than at most every `agentHookCheckInterval` (an agent
+    ///   installed meanwhile gets its hook within that time).
+    func refreshAgentHooks(force: Bool = false) {
         // The sandbox does not reach the agents' settings.
         guard Edition.current.hasBackgroundService else { return }
+        let now = Date()
+        guard force || now.timeIntervalSince(lastAgentHookCheck) >= Self.agentHookCheckInterval else { return }
+        lastAgentHookCheck = now
         var states: [AgentKind: AgentHookSettings.State] = [:]
         for target in AgentHookTarget.all {
             states[target.agent] = AgentHookInstaller.state(target)
         }
         if states != agentHookStates { agentHookStates = states }
+        installMissingAgentHooks(states)
+    }
+
+    /// While "Stay awake while AI agents work" is on, an agent installed later gets its hook too:
+    /// the switch stands for the hooks (owner's design, 2026-12-08).
+    private func installMissingAgentHooks(_ states: [AgentKind: AgentHookSettings.State]) {
+        guard let status, status.settings.keepAwakeForAgents, !uninstalling, !Self.previewSettings,
+              !installingMissingHooks, mayChangeAgentHooksAlone, states.values.contains(.notInstalled) else { return }
+        // Once per check: a file that cannot be written is not retried in a loop.
+        installingMissingHooks = true
+        defer { installingMissingHooks = false }
+        setAgentHooks(installed: true)
+    }
+
+    /// "Stay awake while AI agents work": also installs or removes every agent's hook, and watches
+    /// or forgets the AI apps that have no hook (Ollama, LM Studio, Aider…), found on this Mac.
+    func setKeepAwakeForAgents(_ on: Bool) {
+        setAgentHooks(installed: on)
+        let aiApps = on ? KnownApps.installed().filter(KnownApps.isAI) : []
+        changeSettings { settings in
+            settings.keepAwakeForAgents = on
+            if on {
+                for app in aiApps where !settings.watchedApps.contains(where: { $0.watchesTheSame(as: app) }) {
+                    settings.watchedApps.append(app)
+                }
+            } else {
+                settings.watchedApps.removeAll(where: KnownApps.isAI)
+            }
+        }
     }
 
     /// Only an installed copy changes the agents' hooks on its own.
@@ -246,7 +282,7 @@ extension AppModel {
         if let failure {
             errorMessage = String(localized: "The AI agent settings could not be changed: \(failure.localizedDescription)")
         }
-        refreshAgentHooks()
+        refreshAgentHooks(force: true)
     }
 
     // MARK: Journal
@@ -266,10 +302,9 @@ extension AppModel {
     func applyPendingFirstRun() {
         guard let result = pendingFirstRun, serviceRunning, status != nil else { return }
         pendingFirstRun = nil
-        if result.choice == .agents { setAgentHooks(installed: true) }
+        setKeepAwakeForAgents(result.choice == .agents)
         changeSettings {
             $0.enabled = result.choice != .macOS
-            $0.keepAwakeForAgents = result.choice == .agents
             $0.hibernateDelayMinutes = result.hibernateDelayMinutes
             if result.choice == .screen {
                 // Like most clamshell apps: awake with a screen, on battery too (within the battery
