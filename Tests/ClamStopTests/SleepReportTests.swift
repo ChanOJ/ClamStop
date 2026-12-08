@@ -20,8 +20,9 @@ private func nightOfSleep(_ length: TimeInterval = 8 * hour + 19 * 60, before: I
 }
 
 private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 60 + 10, last: Date? = nil,
-                    minimum: TimeInterval = SleepReport.minimumSleep) -> SleepReport? {
-    SleepReport.latest(events: events, now: night + at, lastReported: last, minimumSleep: minimum)
+                    minimum: TimeInterval = SleepReport.minimumSleep, portable: Bool = true) -> SleepReport? {
+    SleepReport.latest(events: events, now: night + at, lastReported: last, minimumSleep: minimum,
+                       portable: portable)
 }
 
 @Suite struct SleepReportTests {
@@ -67,5 +68,15 @@ private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 6
         let unknown = try #require(report(nightOfSleep(5 * hour, before: nil, after: nil, hibernated: false),
                                           at: 5 * hour + 10))
         #expect(unknown.body == "5 h asleep")
+    }
+
+    @Test func onADesktopNeitherTheAdapterNorTheBatteryIsMentioned() throws {
+        // A desktop Mac: always on power, and no battery to read a percentage from.
+        let events = [event(0, .sleep, nil, adapter: true), event(8 * hour, .wake, nil, adapter: true,
+                                                                  SleepLog.wakeLidOpen)]
+        let desktop = try #require(report(events, at: 8 * hour + 10, portable: false))
+        #expect(desktop.body == "8 h asleep")
+        let portable = try #require(report(events, at: 8 * hour + 10, portable: true))
+        #expect(portable.body == "8 h asleep · on power adapter")
     }
 }

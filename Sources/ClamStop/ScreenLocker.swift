@@ -22,6 +22,8 @@ enum ScreenLocker {
     /// `reason` goes to the log ("lid closed", "Sleep Now").
     static func lock(reason: String = "lid closed") {
 #if !APPSTORE
+        // The lock can come with a keychain dialog the first time: warn before it, once ever.
+        KeychainWarning.warnIfNeeded()
         if let lockNow {
             let result = lockNow()
             logger.notice("\(reason, privacy: .public): screen lock asked, result \(result)")

@@ -45,6 +45,14 @@ public final class ExternalDisks {
 
     public var allUnmounted: Bool { volumes.allSatisfy { states[$0.bsdName] == .unmounted } }
 
+    /// A FileVault volume locks once unmounted: waking it asks for the keychain, so the person is
+    /// warned before the first dialog when there is one.
+    public var hasEncrypted: Bool { Self.hasEncryptedVolume(volumes) }
+
+    public nonisolated static func hasEncryptedVolume(_ volumes: [Volume]) -> Bool {
+        volumes.contains { $0.encrypted }
+    }
+
     /// Nil when there is nothing to unmount.
     public init?(include: ([String: Any]) -> Bool = ExternalDisks.isExternalDisk) {
         guard let session = DASessionCreate(kCFAllocatorDefault) else { return nil }

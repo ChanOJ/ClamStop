@@ -51,7 +51,8 @@
 "Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "¿Ya estaba activado? Tras una actualización, usa “Reinstalar el servicio” y vuelve a activar Sleep Steward si se te pide.";
 "An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador. Con la tapa cerrada, se aplican las protecciones de la pestaña Seguridad.";
 "Animate the icon while staying awake" = "Animar el icono mientras se mantiene activo";
-"Another tool or setting turned sleep off on this Mac: closing the lid cannot put it to sleep." = "Otra herramienta o ajuste ha desactivado el reposo en este Mac: cerrar la tapa no puede ponerlo en reposo.";
+"Another tool or setting turned sleep off on this Mac." = "Otra herramienta o ajuste ha desactivado el reposo en este Mac.";
+"Apple menu > Sleep is greyed out: use Sleep Now" = "La opción Reposo del menú Apple está desactivada: usa “Reposo ahora”";
 "Applies now" = "Se aplica ahora";
 "Apps" = "Apps";
 "Automatically check for updates" = "Buscar actualizaciones automáticamente";
@@ -94,6 +95,7 @@
 "Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Steward es gratuito. Puedes ayudar a pagar las cuentas de Apple Developer y de IA, y agradecerme el tiempo dedicado a crearlo.";
 "Sleep Steward is in the Applications folder" = "Sleep Steward está en la carpeta Aplicaciones";
 "Sleep Steward is not in the Applications folder" = "Sleep Steward no está en la carpeta Aplicaciones";
+"Sleep Steward needs to read a saved password from your keychain. In the dialog, click “Always Allow” so macOS never asks again." = "Sleep Steward necesita leer una contraseña guardada en tu llavero. En el diálogo, haz clic en “Permitir siempre” para que macOS no vuelva a preguntar.";
 "Sleep Steward needs your approval" = "Sleep Steward necesita tu aprobación";
 "Sleep Steward only works while it runs." = "Sleep Steward solo funciona mientras está abierto.";
 "Sleep Steward opens at login" = "Sleep Steward se abre al iniciar sesión";
@@ -347,6 +349,7 @@
 "The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "El diagnóstico incluye tus ajustes, las comprobaciones anteriores, las apps que mantienen activo tu Mac, el registro de reposo y el registro de Sleep Steward de la última hora. Sleep Steward no envía nada por sí solo: tú lees el informe y lo envías.";
 "The power adapter was disconnected while the lid was closed." = "El adaptador de corriente se desconectó con la tapa cerrada.";
 "Then" = "Entonces";
+"These stop your Mac from sleeping on its own." = "Esto impide que tu Mac entre en reposo por sí solo.";
 "These stop your Mac from sleeping on its own. Closing the lid still follows your Sleep Steward settings." = "Esto impide que tu Mac entre en reposo por sí solo. Al cerrar la tapa se siguen aplicando tus ajustes de Sleep Steward.";
 "Time" = "Hora";
 "Time Machine backup" = "Copia de seguridad de Time Machine";
@@ -407,6 +410,7 @@
 "While AI agents work, it stays awake with the lid open." = "Mientras trabajan los agentes de IA, se mantiene activo con la tapa abierta.";
 "While AI agents work, it stays awake." = "Mientras trabajan los agentes de IA, se mantiene activo.";
 "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "Mientras Sleep Steward mantiene tu Mac activo con la tapa cerrada. No con una pantalla externa: puede que la estés usando.";
+"While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "Mientras Sleep Steward mantenga tu Mac activo, la opción Reposo del menú Apple aparece desactivada. Usa “Reposo ahora” en el menú de Sleep Steward.";
 "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Mientras alguna de ellas esté ocupada, tu Mac se mantiene activo, incluso con la tapa cerrada. Entra en reposo como siempre unos %lld segundos después de que todas terminen, por si alguna vuelve a empezar.";
 "While your Mac slept" = "Mientras tu Mac estaba en reposo";
 "While your chosen apps work, it stays awake with the lid open." = "Mientras trabajan las apps elegidas, se mantiene activo con la tapa abierta.";
@@ -454,6 +458,7 @@
 "macOS (%lld)" = "macOS (%lld)";
 "macOS decides when you close the lid, for now" = "Por ahora, macOS decide al cerrar la tapa";
 "macOS setting" = "Ajuste de macOS";
+"macOS will ask for your keychain" = "macOS pedirá acceso a tu llavero";
 "network" = "red";
 "on power adapter" = "con adaptador de corriente";
 "on power adapter, battery %lld %%" = "con adaptador de corriente, batería %lld %%";
@@ -466,7 +471,7 @@
 "settings or conditions changed" = "ajustes o condiciones modificados";
 "trackpad" = "trackpad";
 "work finished" = "trabajo terminado";
-"“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: %@" = "“disablesleep” está activado: cerrar la tapa no puede poner tu Mac en reposo. Si ninguna otra herramienta lo necesita, desactívalo en Terminal: %@";
+"“disablesleep” is on: your Mac cannot sleep. If no other tool needs it, turn it off in Terminal: %@" = "“disablesleep” está activado: tu Mac no puede entrar en reposo. Si ninguna otra herramienta lo necesita, desactívalo en Terminal: %@";
 
 /* Diagnostics: reset settings */
 "Reset settings" = "Restablecer ajustes";

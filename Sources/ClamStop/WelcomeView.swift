@@ -7,6 +7,9 @@ struct WelcomeView: View {
     @ObservedObject var model: AppModel
     let close: () -> Void
 
+    /// A desktop Mac has no lid (no internal battery): the lid question is not asked there.
+    private static let portable = HibernateMode.isPortable
+
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             if Edition.current.hasBackgroundService {
@@ -14,9 +17,18 @@ struct WelcomeView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 switch model.firstRunStep {
-                case 2: approvalStep
                 case 3: hibernationStep
-                default: lidStep
+                case 2: approvalStep
+                // A desktop starts at the approval screen, or straight at hibernation when the
+                // service already runs.
+                default:
+                    if Self.portable {
+                        lidStep
+                    } else if model.serviceRunning {
+                        hibernationStep
+                    } else {
+                        approvalStep
+                    }
                 }
             } else {
                 storeStep
@@ -30,8 +42,15 @@ struct WelcomeView: View {
     private var skipsApproval: Bool {
         model.firstRunStep == 1 ? model.serviceRunning : model.firstRunSkipsApproval
     }
-    private var stepCount: Int { skipsApproval ? 2 : 3 }
-    private var stepNumber: Int { skipsApproval && model.firstRunStep == 3 ? 2 : model.firstRunStep }
+    private var stepCount: Int {
+        // A desktop has no lid screen: the approval and hibernation screens only.
+        if !Self.portable { return model.firstRunStep == 1 && model.serviceRunning ? 1 : 2 }
+        return skipsApproval ? 2 : 3
+    }
+    private var stepNumber: Int {
+        if !Self.portable { return model.firstRunStep == 3 ? (stepCount == 1 ? 1 : 2) : 1 }
+        return skipsApproval && model.firstRunStep == 3 ? 2 : model.firstRunStep
+    }
 
     // MARK: Screen 1
 
@@ -141,7 +160,10 @@ struct WelcomeView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             HStack {
-                Button("Back") { model.firstRunStep = 1 }
+                // A desktop has no lid screen to go back to.
+                if Self.portable {
+                    Button("Back") { model.firstRunStep = 1 }
+                }
                 Spacer()
                 Button("Continue") { model.firstRunStep = 3 }
                     .keyboardShortcut(.defaultAction)

@@ -18,6 +18,14 @@ import Testing
         #expect(!ExternalDisks.isExternalDisk([:]))
     }
 
+    @Test func anEncryptedVolumeAmongTheDisksAsksForTheKeychain() {
+        let plain = ExternalDisks.Volume(name: "Backup", path: "/Volumes/Backup", bsdName: "disk5s1")
+        let vault = ExternalDisks.Volume(name: "Photos", path: "/Volumes/Photos", bsdName: "disk4s1", encrypted: true)
+        #expect(ExternalDisks.hasEncryptedVolume([plain, vault]))
+        #expect(!ExternalDisks.hasEncryptedVolume([plain]))
+        #expect(!ExternalDisks.hasEncryptedVolume([]))
+    }
+
     @Test func readsTheProcessesHoldingAVolume() {
         let found = ExternalDisks.processes(inLsofOutput: "p12\ncPhotos\nf3\np40\ncCapture One\n")
         #expect(found.map(\.pid) == [12, 40])

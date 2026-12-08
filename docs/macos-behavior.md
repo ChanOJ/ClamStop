@@ -28,6 +28,10 @@ The probes are in [`spike/`](../spike/README.md). Facts about one feature's desi
 5. **Sandboxed app, no root** (2026-11-26, `spike/store-sandbox/`): the lid notification and
    `IOPMSleepSystem` work with only `com.apple.security.app-sandbox` (lid test passed in clamshell
    mode); `IOPMSchedulePowerEvent` and `hibernatemode` need root, so no hibernation.
+6. **A desktop Mac has no internal battery** (Mac mini 2018, 2026-12-05): `IOPSCopyPowerSourcesList`
+   holds no `kIOPSInternalBatteryType` source, which is how `HibernateMode.isPortable` tells
+   desktops from portables; there the daemon journals no lid detail (`hasLid: false`), and the app
+   shows no lid wording.
 
 macOS does not lock the screen on sleep by default (seen 2026-11-30).
 

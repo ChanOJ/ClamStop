@@ -50,7 +50,9 @@ extension AppModel {
     /// Read again what the app does not already follow: macOS sleep settings and notifications.
     func readHealthFacts() async {
         if Self.previewSettings {
-            systemState = SystemSleepState(sleepDisabled: Edition.current.hasBackgroundService, hibernateMode: HibernateMode.default())
+            systemState = SystemSleepState(sleepDisabled: Edition.current.hasBackgroundService,
+                                           hibernateMode: HibernateMode.default(),
+                                           portable: HibernateMode.isPortable)
             // Development aid (`--notifications-denied`): the warning signs next to the settings.
             notificationAccess = CommandLine.arguments.contains("--notifications-denied") ? .denied : .allowed
             launchAtLogin = true
@@ -114,7 +116,9 @@ extension AppModel {
                    holder("Safari", "/Applications/Safari.app", 600, screen: true, "Video playing"),
                    holder("caffeinate", nil, 20, "caffeinate command-line tool")],
             system: [holder("Time Machine backup", nil, 1800, "Backup Job"),
-                     holder("Handoff and sharing", nil, 300, "Handoff")])
+                     holder("Handoff and sharing", nil, 300, "Handoff")],
+            // The sample status holds `disablesleep` itself: the greyed Apple menu is explained.
+            sleepDisabledBySleepSteward: Edition.current.hasBackgroundService)
     }
 
     func openNotificationSettings() {

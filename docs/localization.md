@@ -37,6 +37,7 @@ every language are in `AGENTS.md` ("Localization").
 | Buy me a coffee | Offrir un café | |
 | Hooks | Hooks (English term) | |
 | Time in the menu bar | %lld h %lld ("1 h 30") | |
+| Keychain dialog button | « Toujours autoriser » (macOS's own label) | Always Allow (untranslated) |
 
 ## German (du)
 
@@ -59,6 +60,7 @@ every language are in `AGENTS.md` ("Localization").
 | Buy me a coffee | Spendier mir einen Kaffee | |
 | Developer account | Developer-Account | Entwickler (generic masculine) |
 | Subject of a label | der Mac | er (no antecedent in a label) |
+| Keychain dialog button | „Immer erlauben“ (macOS's own label) | Always Allow (untranslated) |
 
 ## Spanish (tú)
 
@@ -79,6 +81,7 @@ every language are in `AGENTS.md` ("Localization").
 | Welcome | Te damos la bienvenida | Bienvenido |
 | Done | Aceptar (to check against macOS: "OK" or "Listo"?) | |
 | Quotes | “ ” | « » |
+| Keychain dialog button | “Permitir siempre” (macOS's own label) | Always Allow (untranslated) |
 
 ## Japanese
 
@@ -98,6 +101,7 @@ every language are in `AGENTS.md` ("Localization").
 | Session locked (journal) | セッションがロックされた / ロックが解除された | 画面がロックされた |
 | Journal causes | Appleメニュー, 一定時間操作なし, 電源ボタン, キーボード、マウス、またはトラックパッド, メンテナンス | |
 | Punctuation | full-width ？ and （ ）; quotes “ ” | 「 」 mixed with “ ” |
+| Keychain dialog button | 「常に許可」(macOSのダイアログのラベル) | Always Allow (untranslated) |
 
 ## Simplified Chinese (你)
 
@@ -118,6 +122,7 @@ every language are in `AGENTS.md` ("Localization").
 | Note (Diagnostics level) | 提示 | 注意 (means caution) |
 | Time Machine | 时间机器 | |
 | Agent hooks | 钩子 | hook (but the command /hooks) |
+| Keychain dialog button | “始终允许”(macOS 自带的按钮标签) | Always Allow (untranslated) |
 
 ## Open points
 

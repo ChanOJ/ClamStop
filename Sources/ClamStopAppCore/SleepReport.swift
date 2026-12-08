@@ -12,6 +12,8 @@ public struct SleepReport: Equatable, Sendable {
     /// On power adapter when the Mac went to sleep and when it woke.
     public var onPowerAdapter: Bool
     public var hibernated: Bool
+    /// A portable Mac has a battery and a lid; a desktop's report says neither.
+    public var portable: Bool
 
     /// Shorter sleeps are not reported.
     public static let minimumSleep: TimeInterval = 4 * 3600
@@ -19,19 +21,21 @@ public struct SleepReport: Equatable, Sendable {
     public static let maximumAge: TimeInterval = 3600
 
     public init(start: Date, end: Date, batteryBefore: Int?, batteryAfter: Int?, onPowerAdapter: Bool,
-                hibernated: Bool) {
+                hibernated: Bool, portable: Bool = true) {
         self.start = start
         self.end = end
         self.batteryBefore = batteryBefore
         self.batteryAfter = batteryAfter
         self.onPowerAdapter = onPowerAdapter
         self.hibernated = hibernated
+        self.portable = portable
     }
 
     /// The newest long sleep that ended recently and after `lastReported` (the end of the sleep
     /// reported last).
     public static func latest(events: [SleepEvent], now: Date, lastReported: Date?,
-                              minimumSleep: TimeInterval = Self.minimumSleep) -> SleepReport? {
+                              minimumSleep: TimeInterval = Self.minimumSleep,
+                              portable: Bool = true) -> SleepReport? {
         for session in SleepLog.sessions(from: events) {
             guard let end = session.end, end.timeIntervalSince(session.start) >= minimumSleep,
                   now.timeIntervalSince(end) < maximumAge else { continue }
@@ -42,21 +46,22 @@ public struct SleepReport: Equatable, Sendable {
             return SleepReport(start: session.start, end: end, batteryBefore: asleep?.batteryPercent,
                                batteryAfter: awake?.batteryPercent,
                                onPowerAdapter: asleep?.onPowerAdapter == true && awake?.onPowerAdapter == true,
-                               hibernated: session.hibernated)
+                               hibernated: session.hibernated, portable: portable)
         }
         return nil
     }
 
     public static var title: String { String(localized: "While your Mac slept") }
 
-    /// "8 h 19 min asleep · battery 80 % → 78 % (−2 %) · hibernated".
+    /// "8 h 19 min asleep · battery 80 % → 78 % (−2 %) · hibernated". A desktop Mac has no battery:
+    /// neither the adapter nor the battery is mentioned there.
     public var body: String {
         let minutes = Int(end.timeIntervalSince(start) / 60)
         let duration = minutes < 60 ? String(localized: "\(minutes) min")
             : minutes % 60 == 0 ? String(localized: "\(minutes / 60) h")
             : String(localized: "\(minutes / 60) h \(minutes % 60) min")
         var parts = [String(localized: "\(duration) asleep")]
-        if onPowerAdapter {
+        if onPowerAdapter, portable {
             parts.append(batteryAfter.map { String(localized: "on power adapter, battery \($0) %") }
                 ?? String(localized: "on power adapter"))
         } else if let before = batteryBefore, let after = batteryAfter {

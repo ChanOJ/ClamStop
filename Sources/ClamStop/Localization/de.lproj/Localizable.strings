@@ -51,7 +51,8 @@
 "An app works when it keeps your Mac awake on its own or uses the processor. With the lid closed, the guards of the Safety tab apply." = "Eine App arbeitet, wenn sie deinen Mac selbst wach hält oder den Prozessor nutzt. Bei geschlossenem Deckel gelten die Schutzfunktionen im Tab „Sicherheit“.";
 /* Names the Mac: a checkbox label gives “er” no antecedent. */
 "Animate the icon while staying awake" = "Symbol animieren, solange der Mac wach bleibt";
-"Another tool or setting turned sleep off on this Mac: closing the lid cannot put it to sleep." = "Ein anderes Programm oder eine Einstellung hat den Ruhezustand auf diesem Mac ausgeschaltet: Beim Schließen des Deckels kann er nicht in den Ruhezustand wechseln.";
+"Another tool or setting turned sleep off on this Mac." = "Ein anderes Programm oder eine Einstellung hat den Ruhezustand auf diesem Mac ausgeschaltet.";
+"Apple menu > Sleep is greyed out: use Sleep Now" = "Apple-Menü > „Ruhezustand“ ist ausgegraut: „Jetzt in den Ruhezustand“ verwenden";
 "Applies now" = "Gilt gerade";
 "Apps" = "Apps";
 "Automatically check for updates" = "Automatisch nach Updates suchen";
@@ -96,6 +97,7 @@
 /* “Programme” is the Applications folder’s name in German macOS. */
 "Sleep Steward is in the Applications folder" = "Sleep Steward liegt im Ordner „Programme“";
 "Sleep Steward is not in the Applications folder" = "Sleep Steward liegt nicht im Ordner „Programme“";
+"Sleep Steward needs to read a saved password from your keychain. In the dialog, click “Always Allow” so macOS never asks again." = "Sleep Steward muss ein gespeichertes Passwort aus deinem Schlüsselbund lesen. Klicke im Dialog auf „Immer erlauben“, damit macOS nie wieder fragt.";
 "Sleep Steward needs your approval" = "Sleep Steward braucht deine Zustimmung";
 "Sleep Steward only works while it runs." = "Sleep Steward funktioniert nur, solange es läuft.";
 "Sleep Steward opens at login" = "Sleep Steward wird bei der Anmeldung geöffnet";
@@ -347,6 +349,7 @@
 "The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Die Diagnosedaten enthalten deine Einstellungen, die Prüfungen oben, die Apps, die deinen Mac wach halten, das Ruheprotokoll und das Sleep-Steward-Log der letzten Stunde. Sleep Steward sendet nichts von selbst: Du liest den Bericht und schickst ihn ab.";
 "The power adapter was disconnected while the lid was closed." = "Das Netzteil wurde bei geschlossenem Deckel getrennt.";
 "Then" = "Dann";
+"These stop your Mac from sleeping on its own." = "Diese halten deinen Mac vom automatischen Ruhezustand ab.";
 "These stop your Mac from sleeping on its own. Closing the lid still follows your Sleep Steward settings." = "Diese halten deinen Mac vom automatischen Ruhezustand ab. Beim Schließen des Deckels gelten weiterhin deine Sleep-Steward-Einstellungen.";
 "Time" = "Uhrzeit";
 "Time Machine backup" = "Time Machine-Backup";
@@ -405,6 +408,7 @@
 "While AI agents work, it stays awake with the lid open." = "Solange KI-Agenten arbeiten, bleibt er bei geöffnetem Deckel wach.";
 "While AI agents work, it stays awake." = "Solange KI-Agenten arbeiten, bleibt er wach.";
 "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "Während Sleep Steward deinen Mac bei geschlossenem Deckel wach hält. Nicht mit externem Bildschirm: Du arbeitest vielleicht daran.";
+"While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "Solange Sleep Steward deinen Mac wach hält, ist Apple-Menü > „Ruhezustand“ ausgegraut. Wähle „Jetzt in den Ruhezustand“ im Sleep-Steward-Menü.";
 "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Solange eine davon beschäftigt ist, bleibt dein Mac wach, auch bei geschlossenem Deckel. Etwa %lld Sekunden, nachdem alle fertig sind, wechselt er wie gewohnt in den Ruhezustand, falls eine noch einmal loslegt.";
 /* “Ruhezustand” is macOS’s term for Sleep; “ruhen” sounds literary. */
 "While your Mac slept" = "Während dein Mac im Ruhezustand war";
@@ -454,6 +458,7 @@
 "macOS (%lld)" = "macOS (%lld)";
 "macOS decides when you close the lid, for now" = "Vorerst entscheidet macOS beim Schließen des Deckels";
 "macOS setting" = "macOS-Einstellung";
+"macOS will ask for your keychain" = "macOS fragt nach deinem Schlüsselbund";
 "network" = "Netzwerk";
 "on power adapter" = "am Netzteil";
 "on power adapter, battery %lld %%" = "am Netzteil, Batterie %lld %%";
@@ -465,7 +470,7 @@
 "settings or conditions changed" = "Einstellungen oder Bedingungen geändert";
 "trackpad" = "Trackpad";
 "work finished" = "Arbeit beendet";
-"“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: %@" = "„disablesleep“ ist aktiviert: Dein Mac kann beim Schließen des Deckels nicht in den Ruhezustand wechseln. Wenn kein anderes Programm das braucht, schalte es im Terminal aus: %@";
+"“disablesleep” is on: your Mac cannot sleep. If no other tool needs it, turn it off in Terminal: %@" = "„disablesleep“ ist aktiviert: Dein Mac kann nicht in den Ruhezustand wechseln. Wenn kein anderes Programm das braucht, schalte es im Terminal aus: %@";
 
 /* Diagnostics: reset settings */
 "Reset settings" = "Einstellungen zurücksetzen";

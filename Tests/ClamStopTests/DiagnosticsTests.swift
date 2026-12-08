@@ -75,6 +75,15 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         #expect(HibernateMode.default(portable: true) == 3)
     }
 
+    @Test func theFixProposesTheHibernatemodeOfThisMacKind() {
+        // The "Copy Command" fix of the hibernatemode check: a laptop mode on a portable, the
+        // desktop mode (0) on a desktop, read from `pmset -g` with the Mac's kind.
+        let laptop = SystemSleepState(pmsetOutput: "hibernatemode 25", portable: true)
+        let desktop = SystemSleepState(pmsetOutput: "hibernatemode 25", portable: false)
+        #expect(laptop.defaultHibernateMode == 3)
+        #expect(desktop.defaultHibernateMode == 0)
+    }
+
     @Test func leftoversOnlyAtRest() {
         let wake = SystemSleepState(sleepDisabled: false, hibernateMode: 25, scheduledWakes: [Date()])
         let idle = facts(status: status(hibernateMode: 25, toRestore: 3), system: wake)

@@ -232,8 +232,9 @@ Flags: `--preview-settings --journal`
 Flags: `--preview-settings --awake`
 
 - **F-AWK-1** MUST: title "What Keeps My Mac Awake?"; intro naming "your Sleep Steward settings";
-  section "Sleep Steward" with "Stay Awake from the menu" and "AI agents working" (Claude Code); section
-  "Apps" with Music, Safari, caffeinate and their durations; a collapsed "macOS (2)" row.
+  section "Sleep Steward" with "Stay Awake from the menu" and "AI agents working" (Claude Code),
+  and the note that Apple menu > Sleep is greyed out while Sleep Steward keeps the Mac awake;
+  section "Apps" with Music, Safari, caffeinate and their durations; a collapsed "macOS (2)" row.
 
 ## App tab
 

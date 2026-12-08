@@ -1,17 +1,23 @@
 import AppKit
 import SwiftUI
 import ClamStopAppCore
+import ClamStopShared
 
 /// "What keeps my Mac awake?" (spec H2): Sleep Steward's reasons, the apps that hold sleep off, and
 /// macOS's own services folded away.
 struct AwakeView: View {
     static let minHeight: CGFloat = 200
 
+    /// A desktop Mac has no lid: the header says nothing about it there.
+    private static let portable = HibernateMode.isPortable
+
     @ObservedObject var model: AppModel
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("These stop your Mac from sleeping on its own. Closing the lid still follows your Sleep Steward settings.")
+            Text(Self.portable
+                 ? "These stop your Mac from sleeping on its own. Closing the lid still follows your Sleep Steward settings."
+                 : "These stop your Mac from sleeping on its own.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -45,6 +51,15 @@ struct AwakeView: View {
                     heading("Sleep Steward")
                     ForEach(Array(list.sleepSteward.enumerated()), id: \.offset) { _, reason in
                         sleepStewardRow(reason)
+                    }
+                    if list.sleepDisabledBySleepSteward {
+                        // `disablesleep 1` is what greys out the Sleep item of the Apple menu.
+                        Text("While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.horizontal, 16)
+                            .padding(.top, 4)
                     }
                 }
                 if list.sleepDisabledElsewhere {

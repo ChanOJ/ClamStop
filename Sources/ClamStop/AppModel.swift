@@ -50,12 +50,14 @@ enum DefaultsKey {
     static let suspendedAgentHooks = AgentHookSuspension.defaultsKey
     /// ⌃⌘S and ⇧⌃⌘S from any app (on by default).
     static let keyboardShortcuts = "sleepKeyboardShortcuts"
+    /// The warning before the first keychain dialog ("Always Allow") was shown.
+    static let keychainWarningShown = "keychainWarningShown"
 
     /// Every key, removed on uninstall.
     static let all = [showMenuBarIcon, hasLaunchedBefore, pauseAudio, menuBarIconStyle, lastNoticeDate,
                       skipQuitConfirmation, showTimeLeft, animateBadge, savedScreenBrightness, sleepReport,
                       lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep, keyboardShortcuts,
-                      heardFromCodex, suspendedAgentHooks, AppLanguage.key]
+                      heardFromCodex, suspendedAgentHooks, keychainWarningShown, AppLanguage.key]
     /// The user's choices, removed by "Reset Settings" (the other keys are state, not settings).
     static let preferences = [showMenuBarIcon, menuBarIconStyle, skipQuitConfirmation, showTimeLeft,
                               animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep,

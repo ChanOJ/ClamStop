@@ -231,9 +231,9 @@ private struct HealthRow: View {
         case .sleepDisabled:
             // The Store edition asks nobody to run commands as administrator.
             guard Edition.current.hasBackgroundService else {
-                return String(localized: "Another tool or setting turned sleep off on this Mac: closing the lid cannot put it to sleep.")
+                return String(localized: "Another tool or setting turned sleep off on this Mac.")
             }
-            return String(localized: "“disablesleep” is on: closing the lid cannot put your Mac to sleep. If no other tool needs it, turn it off in Terminal: \(Self.enableSleepCommand)")
+            return String(localized: "“disablesleep” is on: your Mac cannot sleep. If no other tool needs it, turn it off in Terminal: \(Self.enableSleepCommand)")
         case .hibernateMode:
             return String(localized: "Sleep Steward changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: \(hibernateCommand)")
         case .scheduledWake:

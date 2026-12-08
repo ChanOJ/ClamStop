@@ -28,7 +28,9 @@ extension AppModel {
         // No suspension from here to the date saved below: two checks cannot both report.
         guard let report = SleepReport.latest(
             events: events, now: Date(), lastReported: defaults.object(forKey: DefaultsKey.lastSleepReport) as? Date,
-            minimumSleep: minutes > 0 ? minutes * 60 : SleepReport.minimumSleep) else { return false }
+            minimumSleep: minutes > 0 ? minutes * 60 : SleepReport.minimumSleep,
+            // A desktop Mac has no battery: its report says neither adapter nor battery.
+            portable: HibernateMode.isPortable) else { return false }
         defaults.set(report.end, forKey: DefaultsKey.lastSleepReport)
         logger.notice("sleep report: \(report.body, privacy: .public)")
         onSleepReport(report)
