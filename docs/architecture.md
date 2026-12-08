@@ -287,10 +287,18 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
       ("HID Activity"). Keyboard, mouse and trackpad cannot be told apart there;
     - screens off and on: the nearest "Display is turned off/on" line within 30 s (the app's
       notification came 14 s late once).
-    A date within 2 s of the log's is kept (the log has whole seconds). ClamStop Lite cannot run
+    The recorded date is kept when it falls within the log's second (the log has whole
+    seconds), else the log's date is used, so the journal shows the times of `pmset -g log`
+    (the app's screen notifications came up to a second early). A wake dated after a "screens
+    on" or "session unlocked" that followed its sleep moves just before them
+    (`PowerLogAnnotation.wakesFirst`): with the power button macOS tells of the wake about 5 s
+    after "Display is turned on". ClamStop Lite cannot run
     `pmset`: its sleeps keep the "will sleep" time and have no cause.
   - "Sleep Now requested in Sleep Steward" / "Hibernate Now requested in Sleep Steward": the XPC
-    `sleepNow` / `hibernateNow` (menu or shortcut; Lite: its own `sleepNow`).
+    `sleepNow` / `hibernateNow` (menu or shortcut; Lite: its own `sleepNow`). Since 2.0 the app
+    journals "Hibernate Now requested" when asked, before its confirmation and countdown (an
+    `appEvent`), and the daemon skips its own while that request is pending
+    (`SleepLog.hibernateRequestPending`); a cancel then follows it.
   - power adapter plugged in or unplugged: `kIOPSNotifyPowerSource`, only when the state changes.
   - `hibernatemode` changed by others: the SCDynamicStore key
     `State:/IOKit/PowerManagement/CurrentSettings` ("Hibernate Mode"); the values Sleep Steward sets

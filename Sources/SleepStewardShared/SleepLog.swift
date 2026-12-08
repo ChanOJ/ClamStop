@@ -60,7 +60,7 @@ public struct SleepEvent: Codable, Equatable, Sendable {
     /// What the app may add to the daemon's journal.
     public static let appJournalKinds: Set<Kind> = [.displaysOff, .displaysOn, .displayConnected,
                                                     .displayDisconnected, .screenLocked, .screenUnlocked,
-                                                    .hibernateCancelled]
+                                                    .hibernateCancelled, .hibernateRequested]
 
     public var date: Date
     public var kind: Kind
@@ -299,6 +299,15 @@ public enum SleepLog {
     }
 
     /// By date, to the millisecond; events of the same time keep the order they were recorded in.
+    /// The app journaled "Hibernate Now requested" when it was asked (before its confirmation
+    /// and countdown), and no cancel, sleep or wake came since: the daemon does not journal it
+    /// again when the app then calls `hibernateNow`. An app before 2.0 sends nothing.
+    public static func hibernateRequestPending(in events: [SleepEvent], now: Date) -> Bool {
+        let ends: Set<SleepEvent.Kind> = [.hibernateRequested, .hibernateCancelled, .sleep, .wake, .hibernate]
+        guard let last = events.last(where: { ends.contains($0.kind) }) else { return false }
+        return last.kind == .hibernateRequested && now.timeIntervalSince(last.date) < 600
+    }
+
     public static func sorted(_ events: [SleepEvent]) -> [SleepEvent] {
         events.enumerated().sorted { ($0.element.date, $0.offset) < ($1.element.date, $1.offset) }.map(\.element)
     }
