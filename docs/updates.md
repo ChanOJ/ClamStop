@@ -9,11 +9,18 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
   and signs its helpers from the inside out.
 
 - Each `v*` tag runs `release.yml`. After notarization, `scripts/make-appcast.sh` signs the DMG
-  with the EdDSA private key (secret `SPARKLE_ED_PRIVATE_KEY`), writes `appcast.xml` and signs
+  with the EdDSA private key (secret `SPARKLE_ED_PRIVATE_KEY`), writes `sleepsteward-appcast.xml` and signs
   that file too; it is uploaded with the DMG to the GitHub Release. Do not edit it afterwards.
-- The app reads `https://github.com/ChanOJ/ClamStop/releases/latest/download/appcast.xml`
+- The app reads
+  `https://github.com/ChanOJ/SleepSteward/releases/latest/download/sleepsteward-appcast.xml`
   (`SUFeedURL` in `Resources/Info.plist`): GitHub redirects it to the newest release that is not
   a pre-release. No website needed.
+- Sleep Steward is a separate app from ClamStop 1.x, not its update (decided 2026-12-08): other
+  bundle id, daemon and preferences. ClamStop 1.x reads `appcast.xml` from the same repository
+  (renamed from ChanOJ/ClamStop, GitHub redirects the old URL), so Sleep Steward's feed has its own
+  asset name and ClamStop never offers it. Sparkle would refuse it anyway: the new app does not
+  satisfy the installed app's designated requirement (other identifier). The URL resolves once
+  the repository is renamed; ad-hoc builds never check it.
 - The app accepts an update only if its EdDSA signature matches `SUPublicEDKey` (from
   `Resources/sparkle-public-ed-key.txt`) **and** its code signature satisfies the installed app's
   designated requirement. It also requires a signed feed (`SURequireSignedFeed`) and checks a

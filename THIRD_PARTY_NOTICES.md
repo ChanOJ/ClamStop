@@ -8,8 +8,8 @@ evidence of work (live subagents, transcript and subagent transcript writes, CPU
 agent's process tree) and released on positive evidence that nothing runs (process gone, 90 s
 grace period after a turn, 30 min without activity); `pmset disablesleep` to hold lid-close
 sleep; battery floor and thermal guard; merging the hook into the agents' settings without
-touching other hooks. The code is a Swift rewrite (`Sources/ClamStopShared/AgentTracker.swift`,
-`Sources/ClamStopAppCore/AgentHookSettings.swift`, `Sources/ClamStop/AgentHookInstaller.swift`).
+touching other hooks. The code is a Swift rewrite (`Sources/SleepStewardShared/AgentTracker.swift`,
+`Sources/SleepStewardAppCore/AgentHookSettings.swift`, `Sources/SleepSteward/AgentHookInstaller.swift`).
 clamshut's logo and artwork are not used.
 
 Source: https://github.com/IshaanChamoli/clamshut
@@ -186,7 +186,7 @@ POSSIBILITY OF SUCH DAMAGE.
 Sleep Steward's menu bar menu follows DigUp's status menu: an AppKit `NSStatusItem` whose menu is
 rebuilt each time it opens, a SwiftUI header view (bold status line over smaller grey details),
 and the small helper that runs a closure from a menu item (`MenuAction`). Adapted in
-`Sources/ClamStop/StatusMenu.swift`.
+`Sources/SleepSteward/StatusMenu.swift`.
 
 Source: https://github.com/ARahim3/DigUp
 

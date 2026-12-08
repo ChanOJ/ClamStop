@@ -11,8 +11,8 @@ on:
       - site/**
       - Resources/AppIcon.icns
       # The About taglines, read by the site's build.
-      - Sources/ClamStop/WelcomeView.swift
-      - Sources/ClamStop/Localization/**
+      - Sources/SleepSteward/WelcomeView.swift
+      - Sources/SleepSteward/Localization/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 

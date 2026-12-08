@@ -8,9 +8,27 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 - 2026-12-07: ClamStop Lite 1.0.0 (build 81) still "Waiting for Review" since 2026-11-30; case
   with Apple App Review support: 103036158995 (contact form
   <https://developer.apple.com/contact/topic/SC1103/subtopic/select>). Follow up if no answer.
-- 2026-12-08: renamed to **Sleep Steward** (code, identifiers, docs, website; #166, #167). The Mac
-  App Store edition keeps the name ClamStop Lite until Apple approves it. The GitHub repository
-  keeps the name ChanOJ/ClamStop for now, so links and the site URL are unchanged.
+- 2026-12-08: renamed to **Sleep Steward** (code, identifiers, docs, website; #166, #167; SwiftPM
+  targets and folders, Sparkle feed, release workflow paths, ClamStop warning in this change). The
+  Mac App Store edition keeps the name ClamStop Lite until Apple approves it.
+  - Decided 2026-12-08: a separate app, no migration from ClamStop 1.x. Sleep Steward warns while
+    ClamStop is installed (`FormerApp`); its feed is `sleepsteward-appcast.xml`, so ClamStop 1.x
+    never offers it.
+  - Ad-hoc test builds are named `2.0.0-adhoc.N` from the next one (rc.1 and rc.2 were local
+    ad-hoc DMGs, never tagged); `rc` is kept for signed tags.
+  - Left, in order (the repository rename waits for Lite's approval, decided 2026-12-08: its
+    App Store page and build 81 link to chanoj.github.io/ClamStop/, which Pages stops serving;
+    at the latest before the first signed 2.0.0 tag): rename the repository to ChanOJ/SleepSteward (GitHub redirects git, web and
+    release downloads) and update the `origin` remote; a redirect page `ClamStop/index.html` in
+    ChanOJ.github.io to <https://chanoj.github.io/SleepSteward/> (the project site stops serving
+    the old path); `Links.swift`, `site/src/build.py`, `appstore-metadata.swift` (not before Lite
+    is approved), README, docs and the Tooling skills (`macos-app`, `ci-unstick.sh --ensure`);
+    a `sleep-steward` cask in the Homebrew tap with 2.0.0 (the `clamstop` cask stays); the local
+    folder `~/Code/ClamStop` last, with no session open in it. Stripe Payment Link renamed by the
+    owner on 2026-12-08: check what the page shows.
+  - After Lite's approval: its name, `CLAMSTOP_EDITION`, `Resources/AppStore/ClamStop.entitlements`.
+  - On the author's MacBook, ClamStop 1.1.0 and an ad-hoc Sleep Steward both run their daemon:
+    uninstall one before the next lid tests.
 - Menu bar icon that pulses whenever a process holds a sleep-preventing assertion
   (`PreventUserIdleSystemSleep`, `PreventSystemSleep`), `bluetoothd` and `powerd` excepted (for
   example a Time Machine backup blocking idle sleep); the menu header summary says so too. Name

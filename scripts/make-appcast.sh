@@ -1,10 +1,10 @@
 #!/bin/bash
-# Writes dist/appcast.xml, the Sparkle feed announcing one release, with the EdDSA signature
+# Writes dist/$APPCAST_NAME (scripts/lib.sh), the Sparkle feed announcing one release, with the EdDSA signature
 # of its DMG, then signs the feed itself with the same key. The feed is published as an asset of each GitHub Release; the app reads it from
-# https://github.com/ChanOJ/ClamStop/releases/latest/download/appcast.xml (SUFeedURL), which
+# https://github.com/ChanOJ/SleepSteward/releases/latest/download/sleepsteward-appcast.xml (SUFeedURL), which
 # always points to the newest non-pre-release.
 #
-# Usage: scripts/make-appcast.sh [path/to/ClamStop-x.y.z.dmg]
+# Usage: scripts/make-appcast.sh [path/to/SleepSteward-x.y.z.dmg]
 # Environment:
 #   SPARKLE_ED_PRIVATE_KEY  private EdDSA key (as printed by Sparkle's `generate_keys -x`);
 #                           without it the script writes nothing and exits 0 (updates off)
@@ -44,7 +44,7 @@ sign_update="$ROOT/.build/artifacts/sparkle/Sparkle/bin/sign_update"
 [ -x "$sign_update" ] || swift package resolve >/dev/null
 [ -x "$sign_update" ] || die "$sign_update not found"
 
-repo=${GITHUB_REPOSITORY:-ChanOJ/ClamStop}
+repo=${GITHUB_REPOSITORY:-ChanOJ/SleepSteward}
 url=${DOWNLOAD_URL:-https://github.com/$repo/releases/download/v$VERSION/$(basename "$dmg")}
 # The private key must match the public key built into the app, or the app refuses the update.
 public_key=$(/usr/libexec/PlistBuddy -c "Print :SUPublicEDKey" "$info")
@@ -57,7 +57,7 @@ attributes=$(printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$sign_update" --ed-key-fil
 [[ $attributes == *edSignature=*length=* ]] || die "sign_update failed: $attributes"
 
 pub_date=$(LC_ALL=C date -u '+%a, %d %b %Y %H:%M:%S +0000')
-cat >"$DIST/appcast.xml" <<EOF
+cat >"$DIST/$APPCAST_NAME" <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
@@ -78,9 +78,9 @@ cat >"$DIST/appcast.xml" <<EOF
 EOF
 # The app requires a signed feed (SURequireSignedFeed): sign_update writes the signature into
 # the file, so nothing may change it afterwards.
-printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$sign_update" --ed-key-file - "$DIST/appcast.xml" >/dev/null ||
-    die "could not sign appcast.xml"
-printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$sign_update" --verify --ed-key-file - "$DIST/appcast.xml" ||
-    die "the signature of appcast.xml does not verify"
-xmllint --noout "$DIST/appcast.xml"
-log "Wrote $DIST/appcast.xml ($short_version, build $build, public key ${public_key:0:8}…)"
+printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$sign_update" --ed-key-file - "$DIST/$APPCAST_NAME" >/dev/null ||
+    die "could not sign $APPCAST_NAME"
+printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$sign_update" --verify --ed-key-file - "$DIST/$APPCAST_NAME" ||
+    die "the signature of $APPCAST_NAME does not verify"
+xmllint --noout "$DIST/$APPCAST_NAME"
+log "Wrote $DIST/$APPCAST_NAME ($short_version, build $build, public key ${public_key:0:8}…)"

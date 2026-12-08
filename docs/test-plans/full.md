@@ -200,6 +200,9 @@ Flags: `--preview-settings --tab diagnostics`
   expected", "No leftover wake-up", "Notifications allowed", "Sleep Steward opens at login", "Menu bar
   icon shown"; an orange row "AI agents without Sleep Steward's hook" naming Cursor, with "Install
   Hooks…".
+- **F-DIA-1b** MUST (`--preview-settings --tab diagnostics --former-app`, by hand): a red row
+  "ClamStop is still installed" right after the Applications folder row, with "Open ClamStop" and
+  the advice to click "Uninstall ClamStop…" in its App tab; the tab's badge turns red.
 - **F-DIA-2** MUST: "What keeps my Mac awake?" with "Show…"; "Sleep journal" (note mentions
   hibernation) with "Show…"; "Sleep report" with a switch.
 - **F-DIA-3** MUST: "Report a problem" (note mentions watched apps and commands), "GitHub needs an

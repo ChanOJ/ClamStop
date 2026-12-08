@@ -1,6 +1,6 @@
 #!/bin/bash
 # Checks that an assembled ClamStop.app follows the bundle contract (see AGENTS.md).
-# Usage: scripts/verify-app.sh [path/to/ClamStop.app]
+# Usage: scripts/verify-app.sh [path/to/SleepSteward.app]
 
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
@@ -40,7 +40,7 @@ plutil -lint -s "$CONTENTS/Resources/PrivacyInfo.xcprivacy" || die "missing or i
 [ -s "$CONTENTS/Resources/THIRD_PARTY_NOTICES.md" ] || die "missing THIRD_PARTY_NOTICES.md"
 
 log "Localizations"
-for lproj in "$ROOT/Sources/ClamStop/Localization"/*.lproj "$ROOT"/Resources/*.lproj; do
+for lproj in "$ROOT/Sources/SleepSteward/Localization"/*.lproj "$ROOT"/Resources/*.lproj; do
     [ -d "$lproj" ] || continue
     for source in "$lproj"/*; do
         [ -f "$source" ] || continue

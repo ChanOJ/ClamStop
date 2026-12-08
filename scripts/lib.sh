@@ -9,10 +9,13 @@ APP_NAME=SleepSteward
 # Bundle and display name of the Mac App Store edition (the executable keeps APP_NAME).
 STORE_NAME="ClamStop Lite"
 DAEMON_NAME=SleepStewardDaemon
+# Sparkle feed asset of each GitHub Release (SUFeedURL in Resources/Info.plist). Not ClamStop's
+# "appcast.xml": ClamStop 1.x reads that name, and Sleep Steward is a separate app, not its update.
+APPCAST_NAME=sleepsteward-appcast.xml
 # Names of the SwiftPM executable targets in Package.swift; swift build produces binaries under
 # these names, copied into the bundle as APP_NAME / DAEMON_NAME.
-BIN_APP=ClamStop
-BIN_DAEMON=ClamStopDaemon
+BIN_APP=SleepSteward
+BIN_DAEMON=SleepStewardDaemon
 MIN_MACOS=14.0
 
 # Base delay between two attempts of retry_transient, in seconds.
@@ -25,7 +28,7 @@ die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 identifier() {
     local value
     value=$(sed -n "s/.*static let $1 = \"\([^\"]*\)\".*/\1/p" \
-        "$ROOT/Sources/ClamStopShared/Identifiers.swift")
+        "$ROOT/Sources/SleepStewardShared/Identifiers.swift")
     [ -n "$value" ] || die "identifier $1 not found in Identifiers.swift"
     printf '%s\n' "$value"
 }

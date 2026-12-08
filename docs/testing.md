@@ -23,7 +23,7 @@ checks has changed, so that merges do not wait for nothing.
 | Release candidate tag (`v*-rc.*`) | yes (signed build) | — | both editions, before the tag | full edition, core run on the signed build |
 | Final release tag | yes | yes (findings read before approving the release) | if anything changed since the last candidate | changed areas only |
 | App Store upload | yes, plus Apple's validation | — | Lite | Lite, on a sandboxed build |
-| Daemon or `ClamStopShared` change | yes | next weekly run | — | lid, sleep, staying awake, updates |
+| Daemon or `SleepStewardShared` change | yes | next weekly run | — | lid, sleep, staying awake, updates |
 
 The plans were checked on 2026-11-30 against every settings control, menu item, notification and
 feature: each maps to a unit test, a UI check or a manual step. Check again when a feature is added.
@@ -38,7 +38,7 @@ Use it rather than `swift test`: with only the Command Line Tools, SwiftPM does 
 Testing macros, and the script passes their path. Tests use fakes for macOS (`FakeEffects` in
 `PowerControllerTests.swift`): no sleep, no root, nothing changed on the Mac.
 
-Coverage, measured on 2026-12-01 (284 tests): lines of `ClamStopShared` 97 %, `ClamStopAppCore`
+Coverage, measured on 2026-12-01 (284 tests): lines of `SleepStewardShared` 97 %, `SleepStewardAppCore`
 97 %. The SwiftUI app and the daemon's `main` are not built by the tests: the UI plans and the
 manual tests cover them. Measure it again with:
 
@@ -47,7 +47,7 @@ scripts/test.sh --enable-code-coverage
 ```
 
 ```bash
-xcrun llvm-cov report .build/debug/ClamStopTests.xctest/Contents/MacOS/ClamStopTests -instr-profile .build/debug/codecov/default.profdata -ignore-filename-regex='Tests/|\.build/'
+xcrun llvm-cov report .build/debug/SleepStewardTests.xctest/Contents/MacOS/SleepStewardTests -instr-profile .build/debug/codecov/default.profdata -ignore-filename-regex='Tests/|\.build/'
 ```
 
 ## CI build (`ci.yml`)

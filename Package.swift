@@ -8,7 +8,7 @@ import PackageDescription
 //   without Sparkle (App Review rejects self-updating apps).
 let appStore = ProcessInfo.processInfo.environment["CLAMSTOP_EDITION"] == "appstore"
 
-var appDependencies: [Target.Dependency] = ["ClamStopShared", "ClamStopAppCore"]
+var appDependencies: [Target.Dependency] = ["SleepStewardShared", "SleepStewardAppCore"]
 var packageDependencies: [Package.Dependency] = []
 var appSettings: [SwiftSetting] = []
 if appStore {
@@ -21,24 +21,24 @@ if appStore {
 }
 
 let package = Package(
-    name: "ClamStop",
+    name: "SleepSteward",
     defaultLocalization: "en",
     platforms: [.macOS(.v14)],
     dependencies: packageDependencies,
     targets: [
-        .target(name: "ClamStopShared"),
+        .target(name: "SleepStewardShared"),
         // App-only logic, testable without the UI (the daemon does not link it, so changes here
         // leave the daemon's code unchanged).
-        .target(name: "ClamStopAppCore", dependencies: ["ClamStopShared"]),
+        .target(name: "SleepStewardAppCore", dependencies: ["SleepStewardShared"]),
         .executableTarget(
-            name: "ClamStop",
+            name: "SleepSteward",
             dependencies: appDependencies,
-            // Copied into ClamStop.app/Contents/Resources by scripts/build-app.sh
+            // Copied into SleepSteward.app/Contents/Resources by scripts/build-app.sh
             // (not a SwiftPM resource bundle: those break the app's code signature).
             exclude: ["Localization"],
             swiftSettings: appSettings
         ),
-        .executableTarget(name: "ClamStopDaemon", dependencies: ["ClamStopShared"]),
-        .testTarget(name: "ClamStopTests", dependencies: ["ClamStopShared", "ClamStopAppCore"]),
+        .executableTarget(name: "SleepStewardDaemon", dependencies: ["SleepStewardShared"]),
+        .testTarget(name: "SleepStewardTests", dependencies: ["SleepStewardShared", "SleepStewardAppCore"]),
     ]
 )

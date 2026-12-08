@@ -8,7 +8,7 @@ trust (Store search, no download warning), not more features.
 
 App Review Guideline 2.4.5 requires the App Sandbox (i) and forbids root helpers (v), so the root
 daemon cannot ship. The daemon's state machine (`PowerController`) runs in the app instead, with
-sandbox-safe effects (`Sources/ClamStop/Store/`).
+sandbox-safe effects (`Sources/SleepSteward/Store/`).
 
 | In the Store edition | Left out |
 |---|---|
