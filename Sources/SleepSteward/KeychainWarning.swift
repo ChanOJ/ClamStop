@@ -19,7 +19,7 @@ enum KeychainWarning {
         defaults.set(true, forKey: DefaultsKey.keychainWarningShown)
         let content = UNMutableNotificationContent()
         content.title = String(localized: "macOS will ask for your keychain")
-        content.body = String(localized: "Sleep Steward needs to read a saved password from your keychain. In the dialog, click “Always Allow” so macOS never asks again.")
+        content.body = String(localized: "Sleep Steward needs to read a saved password from your keychain. In the dialog, click \"Always Allow\" so macOS never asks again.")
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: Self.notificationID, content: content, trigger: nil)) { error in
             if let error { logger.error("keychain warning not posted: \(error.localizedDescription, privacy: .public)") }
         }

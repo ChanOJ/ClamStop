@@ -261,7 +261,7 @@ private struct JournalRow: View {
         if let heat { parts.append(heat) }
         if let session = entry.asleep, let end = session.end {
             parts.append(String(localized: "asleep \(duration(from: session.start, to: end))"))
-            if let used = session.batteryUsed, used > 0 { parts.append(String(localized: "battery −\(used)%")) }
+            if let used = session.batteryUsed, used > 0 { parts.append(String(localized: "battery -\(used)%")) }
             // "Resumed from disk" already says it.
             if session.hibernated, entry.event.fromDisk == nil { parts.append(String(localized: "hibernated")) }
         }
@@ -323,7 +323,7 @@ private struct JournalRow: View {
     }
 
     private func duration(from start: Date, to end: Date) -> String {
-        abbreviatedDuration(max(60, end.timeIntervalSince(start))) ?? "–"
+        abbreviatedDuration(max(60, end.timeIntervalSince(start))) ?? "-"
     }
 }
 

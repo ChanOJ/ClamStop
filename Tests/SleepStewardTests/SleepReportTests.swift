@@ -30,7 +30,7 @@ private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 6
         let found = try #require(report(nightOfSleep()))
         #expect(found.start == night)
         #expect(found.hibernated)
-        #expect(found.body == "8 h 19 min asleep · \(found.timeRange) · battery 80 % → 78 % (−2 %) · hibernated")
+        #expect(found.body == "8 h 19 min asleep · \(found.timeRange) · battery 80 % → 78 % (-2 %) · hibernated")
     }
 
     @Test func onceForEachSleep() throws {

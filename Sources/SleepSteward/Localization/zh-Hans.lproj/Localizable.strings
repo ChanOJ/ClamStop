@@ -1,12 +1,12 @@
 /* Simplified Chinese. Keys are the English strings of the code; check with scripts/localization.py. */
 
 "%@ asleep" = "睡眠 %@";
-"%@ tab" = "“%@”标签页";
+"%@ tab" = "\"%@\"标签页";
 "%lld h" = "%lld小时";
 "%lld h %lld min" = "%lld小时%lld分钟";
-"%lld h %lld min left" = "还剩 %lld 小时 %lld 分钟";
-"%lld h left" = "还剩 %lld 小时";
-"%lld hours" = "%lld 小时";
+"%lld h %lld min left" = "还剩 %lld 小时 %lld 分钟";
+"%lld h left" = "还剩 %lld 小时";
+"%lld hours" = "%lld 小时";
 "%lld min" = "%lld分钟";
 "%lld min left" = "还剩 %lld 分钟";
 "%lldh" = "%lld时";
@@ -14,14 +14,14 @@
 "%lldm" = "%lld分";
 "+30 min" = "+30分钟";
 "1 hour" = "1 小时";
-"1. Click Open System Settings." = "1. 点按“打开系统设置”。";
-"2. Under Background App Activity, turn on Sleep Steward:" = "2. 在“后台App活动”下打开 Sleep Steward：";
+"1. Click Open System Settings." = "1. 点按\"打开系统设置\"。";
+"2. Under Background App Activity, turn on Sleep Steward:" = "2. 在\"后台App活动\"下打开 Sleep Steward：";
 "A rule applies now." = "当前有一条规则生效。";
 "A rule says to stay awake" = "有规则要求保持唤醒";
 "A setting stops your Mac from sleeping" = "某项设置阻止你的 Mac 睡眠";
 "A wake-up planned by Sleep Steward is left over" = "Sleep Steward 安排的唤醒仍未清除";
 "AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "AI 代理支持基于 Ishaan Chamoli 的 [clamshut](https://github.com/IshaanChamoli/clamshut)（MIT 许可证）中的思路。";
-"AI agents without Sleep Steward’s hook" = "未安装 Sleep Steward 钩子的 AI 代理";
+"AI agents without Sleep Steward's hook" = "未安装 Sleep Steward 钩子的 AI 代理";
 "AI agents working" = "AI 代理正在工作";
 "About" = "关于";
 "About AI agents" = "关于 AI 代理";
@@ -43,17 +43,17 @@
 "After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "超过所选时间后，Mac 可进入休眠：内存内容存储到磁盘，不再耗电，从而节省电池。唤醒时会多花几秒钟。";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "睡眠超过这段时间后，你的 Mac 会将内存存储到磁盘，并完全停止消耗电池电量（休眠）。";
 "Allow Sleep Steward in System Settings" = "在系统设置中允许 Sleep Steward";
-"Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "已经打开了？更新后，请使用“重新安装后台服务”，如有提示，请再次打开 Sleep Steward。";
-"An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "当某个 App 自行阻止 Mac 睡眠或占用处理器或 GPU 时，即视为正在工作。合盖时，“安全”标签页中的保护措施同样适用。";
+"Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "已经打开了？更新后，请使用\"重新安装后台服务\"，如有提示，请再次打开 Sleep Steward。";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "当某个 App 自行阻止 Mac 睡眠或占用处理器或 GPU 时，即视为正在工作。合盖时，\"安全\"标签页中的保护措施同样适用。";
 "Animate the icon while staying awake" = "保持唤醒时让图标显示动画";
 "Another tool or setting turned sleep off on this Mac." = "其他工具或设置关闭了这台 Mac 的睡眠。";
-"Apple menu > Sleep is greyed out: use Sleep Now" = "苹果菜单 >“睡眠”已变灰：请使用“立即睡眠”";
+"Apple menu > Sleep is greyed out: use Sleep Now" = "苹果菜单 >\"睡眠\"已变灰：请使用\"立即睡眠\"";
 "Applies now" = "当前生效";
 "Apps" = "App";
 "Automatically check for updates" = "自动检查更新";
 "Back" = "返回";
 "Background App Activity" = "后台App活动";
-"Background service missing: run Sleep Steward from the Applications folder" = "缺少后台服务：请从“应用程序”文件夹运行 Sleep Steward";
+"Background service missing: run Sleep Steward from the Applications folder" = "缺少后台服务：请从\"应用程序\"文件夹运行 Sleep Steward";
 "Background service not installed" = "后台服务未安装";
 "Background service not responding" = "后台服务无响应";
 "Background service running" = "后台服务正在运行";
@@ -79,16 +79,16 @@
 "Sleep Steward Settings" = "Sleep Steward 设置";
 "Sleep Steward has not heard from Codex yet." = "Sleep Steward 尚未收到 Codex 的任何消息。";
 "Sleep Steward has not heard from Codex yet. This warning goes away at the first Codex task." = "Sleep Steward 尚未收到 Codex 的任何消息。首个 Codex 任务开始后，此警告会消失。";
-"Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work." = "Sleep Steward 会在代理的设置中添加一个小钩子，让它们告知自己何时在工作。";
+"Sleep Steward adds a small hook to the agents' settings so they can tell it when they work." = "Sleep Steward 会在代理的设置中添加一个小钩子，让它们告知自己何时在工作。";
 "Sleep Steward cannot know when these work: %@." = "Sleep Steward 无法得知这些代理何时在工作：%@。";
 "Sleep Steward does not open at login" = "Sleep Steward 未设为登录时打开";
 "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "在此之前，Sleep Steward 不会执行任何操作。请退出 Sleep Steward 后重新打开。";
 "Sleep Steward does nothing when you close the lid." = "合盖时，Sleep Steward 不执行任何操作。";
 "Sleep Steward is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Steward 免费且开源。你可以帮助支付 Apple 开发者账户和 AI 账户费用，并感谢我为开发投入的时间。";
 "Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Steward 免费。你可以帮助支付 Apple 开发者账户和 AI 账户费用，并感谢我为开发投入的时间。";
-"Sleep Steward is in the Applications folder" = "Sleep Steward 位于“应用程序”文件夹中";
-"Sleep Steward is not in the Applications folder" = "Sleep Steward 不在“应用程序”文件夹中";
-"Sleep Steward needs to read a saved password from your keychain. In the dialog, click “Always Allow” so macOS never asks again." = "Sleep Steward 需要读取钥匙串中保存的密码。在对话框中点按“始终允许”，macOS 就不会再询问。";
+"Sleep Steward is in the Applications folder" = "Sleep Steward 位于\"应用程序\"文件夹中";
+"Sleep Steward is not in the Applications folder" = "Sleep Steward 不在\"应用程序\"文件夹中";
+"Sleep Steward needs to read a saved password from your keychain. In the dialog, click \"Always Allow\" so macOS never asks again." = "Sleep Steward 需要读取钥匙串中保存的密码。在对话框中点按\"始终允许\"，macOS 就不会再询问。";
 "Sleep Steward needs your approval" = "Sleep Steward 需要你的批准";
 "Sleep Steward only works while it runs." = "Sleep Steward 仅在运行时起作用。";
 "Sleep Steward opens at login" = "Sleep Steward 会在登录时打开";
@@ -96,7 +96,7 @@
 "Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward 会恢复默认睡眠设置，移除其后台服务和登录项，然后将自身移到废纸篓并退出。";
 "Sleep Steward stopped responding" = "Sleep Steward 停止响应";
 "Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Steward 仅在运行时起作用：它的图标位于菜单栏中。";
-"Sleep Steward’s background service is not responding." = "Sleep Steward 的后台服务无响应。";
+"Sleep Steward's background service is not responding." = "Sleep Steward 的后台服务无响应。";
 "Claude Code, Codex, Cursor and others. Your Mac sleeps about %lld seconds after they are all done, in case one starts again." = "Claude Code、Codex、Cursor 等。所有任务完成约 %lld 秒后，你的 Mac 进入睡眠，以防有任务再次开始。";
 "Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual." = "AI 代理工作时合上盖子：你的 Mac 会保持唤醒直到任务结束，然后照常睡眠。";
 "Collecting the diagnostics" = "正在收集诊断信息";
@@ -135,12 +135,12 @@
 "External screen" = "外接显示器";
 /* Invariable state, shared by apps and AI agents. */
 "Finishing" = "即将结束";
-"For %lld Hours" = "持续 %lld 小时";
+"For %lld Hours" = "持续 %lld 小时";
 "For %lld Minutes" = "持续 %lld 分钟";
 "For 1 Hour" = "持续 1 小时";
-"Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the Sleep Steward hooks; on the command line, type /hooks." = "只有在你信任新钩子后，Codex 才会运行它：在 ChatGPT App 中打开“Settings > Hooks”并信任 Sleep Steward 的钩子，在命令行中输入 /hooks。";
+"Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the Sleep Steward hooks; on the command line, type /hooks." = "只有在你信任新钩子后，Codex 才会运行它：在 ChatGPT App 中打开\"Settings > Hooks\"并信任 Sleep Steward 的钩子，在命令行中输入 /hooks。";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "适用于 Claude Code、Codex、Cursor 等：你的 Mac 会继续工作，即使合盖也是如此，任务完成后进入睡眠。";
-"For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "用于菜单中的“保持唤醒”。合盖时，内建显示器始终关闭。";
+"For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "用于菜单中的\"保持唤醒\"。合盖时，内建显示器始终关闭。";
 "From" = "从";
 "General" = "通用";
 "GitHub needs an account, and its issues are public." = "GitHub 需要账户，且其中的 Issue 是公开的。";
@@ -158,12 +158,12 @@
 "Sleep Steward did not put the hibernation mode back" = "Sleep Steward 未恢复休眠模式";
 /* Invariable state, shared by apps and AI agents. */
 "Idle" = "空闲";
-"If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "如果打开开关时 Sleep Steward 退出，请从“应用程序”文件夹重新打开。";
-"Sleep Steward changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward 为进入休眠更改了“hibernatemode”，但未能将其恢复。请在终端中恢复：%@";
+"If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "如果打开开关时 Sleep Steward 退出，请从\"应用程序\"文件夹重新打开。";
+"Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward 为进入休眠更改了\"hibernatemode\"，但未能将其恢复。请在终端中恢复：%@";
 "Immediately" = "立即";
 "Install Hooks" = "安装钩子";
 "Installing it again often helps." = "重新安装通常能解决问题。";
-"It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "合盖保持唤醒的时间已达到“安全”中设定的上限（%lld小时）。";
+"It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "合盖保持唤醒的时间已达到\"安全\"中设定的上限（%lld小时）。";
 "It was getting too hot with the lid closed." = "合盖时温度过高。";
 "Keep them on" = "保持开启";
 "Keep your Mac awake until:" = "让你的 Mac 保持唤醒到：";
@@ -218,7 +218,7 @@
 "On battery, when I close the lid" = "使用电池时合盖";
 "On battery, when you close the lid, macOS decides, as if Sleep Steward were not installed." = "使用电池时合盖，由 macOS 决定，就像未安装 Sleep Steward。";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "使用电池时合盖，即使连接了显示器，你的 Mac 也会进入睡眠。";
-"On battery, your Mac still goes to sleep: “Sleep when the power adapter is unplugged” is on in the Safety tab." = "使用电池时，你的 Mac 仍会睡眠：“安全”标签页中的“断开电源适配器时睡眠”已打开。";
+"On battery, your Mac still goes to sleep: \"Sleep when the power adapter is unplugged\" is on in the Safety tab." = "使用电池时，你的 Mac 仍会睡眠：\"安全\"标签页中的\"断开电源适配器时睡眠\"已打开。";
 "On battery: stops using the battery after %lld hours asleep" = "使用电池时：睡眠 %lld 小时后停止耗电";
 "On battery: stops using the battery after %lld minutes asleep" = "使用电池时：睡眠 %lld 分钟后停止耗电";
 "On battery: stops using the battery after 1 hour asleep" = "使用电池时：睡眠 1 小时后停止耗电";
@@ -230,7 +230,7 @@
 "Open System Settings" = "打开系统设置";
 "Open at Login" = "登录时打开";
 "Open at login" = "登录时打开";
-"Open at login could not be changed: %@" = "无法更改“登录时打开”：%@";
+"Open at login could not be changed: %@" = "无法更改\"登录时打开\"：%@";
 "Other App…" = "其他 App…";
 "Paste the diagnostics below this line (⌘V):" = "请将诊断信息粘贴到此行下方（⌘V）：";
 "Plugged in" = "已连接";
@@ -242,7 +242,7 @@
 "Quick wake-ups during the day, a full battery the next morning." = "白天唤醒迅速，第二天早上电量依然充足。";
 "Quit" = "退出";
 "Quit Sleep Steward" = "退出 Sleep Steward";
-"Quit Sleep Steward and turn off Stay Awake?" = "要退出 Sleep Steward 并关闭“保持唤醒”吗？";
+"Quit Sleep Steward and turn off Stay Awake?" = "要退出 Sleep Steward 并关闭\"保持唤醒\"吗？";
 "Reading" = "正在读取";
 "Recommended" = "推荐";
 "Reinstall Background Service" = "重新安装后台服务";
@@ -262,12 +262,12 @@
 /* macOS zh-Hans uses 拷贝, 存储 and 好. */
 "Save" = "存储";
 "Screens while staying awake" = "保持唤醒时的屏幕";
-"See the health check in the Diagnostics tab." = "请查看“诊断”标签页中的健康检查。";
+"See the health check in the Diagnostics tab." = "请查看\"诊断\"标签页中的健康检查。";
 "Settings tabs" = "设置标签页";
 "Settings…" = "设置…";
 "Show in the menu bar" = "在菜单栏中显示";
 "Show the sleep journal" = "显示睡眠日志";
-"Show the time left of Stay Awake" = "显示“保持唤醒”的剩余时间";
+"Show the time left of Stay Awake" = "显示\"保持唤醒\"的剩余时间";
 "Show what keeps my Mac awake" = "显示阻止我的 Mac 睡眠的项目";
 "Show…" = "显示…";
 /* macOS zh-Hans term for Sleep. */
@@ -276,7 +276,7 @@
 "Sleep Now" = "立即睡眠";
 "Sleep and hibernate immediately" = "睡眠并立即休眠";
 "Sleep is disabled on this Mac (pmset disablesleep)" = "这台 Mac 已停用睡眠（pmset disablesleep）";
-"Sleep is turned off (“disablesleep”)" = "睡眠已关闭（“disablesleep”）";
+"Sleep is turned off (\"disablesleep\")" = "睡眠已关闭（\"disablesleep\"）";
 "Sleep journal" = "睡眠日志";
 "Sleep report" = "睡眠报告";
 "Sleep when the Mac gets hot" = "Mac 过热时睡眠";
@@ -293,9 +293,9 @@
 "Sound" = "声音";
 "Source code" = "源代码";
 "Stay Awake" = "保持唤醒";
-"Stay Awake ended" = "“保持唤醒”已结束";
-"Stay Awake ends at %@" = "“保持唤醒”将于 %@ 结束";
-"Stay Awake from the menu" = "菜单中的“保持唤醒”";
+"Stay Awake ended" = "\"保持唤醒\"已结束";
+"Stay Awake ends at %@" = "\"保持唤醒\"将于 %@ 结束";
+"Stay Awake from the menu" = "菜单中的\"保持唤醒\"";
 "Stay awake" = "保持唤醒";
 "Stay awake while AI agents work" = "AI 代理工作时保持唤醒";
 "Stay awake while AI agents work, then sleep" = "AI 代理工作时保持唤醒，之后睡眠";
@@ -318,7 +318,7 @@
 "Temperature changed" = "温度发生变化";
 "The AI agent settings could not be changed: %@" = "无法更改 AI 代理设置：%@";
 "The Sleep Steward switch to turn on in System Settings" = "需要在系统设置中打开的 Sleep Steward 开关";
-"The General tab is set to “Do what macOS does”: rules are not used." = "“通用”标签页设为“按 macOS 默认行为”：规则不生效。";
+"The General tab is set to \"Do what macOS does\": rules are not used." = "\"通用\"标签页设为\"按 macOS 默认行为\"：规则不生效。";
 "The apps and services that stop your Mac from sleeping on its own, and since when." = "阻止你的 Mac 自动睡眠的 App 和服务，以及开始时间。";
 "The background service could not be installed: %@" = "无法安装后台服务：%@";
 "The background service does not see the app" = "后台服务未检测到 App";
@@ -328,8 +328,8 @@
 "The battery fell below %lld %%." = "电量低于 %lld%%。";
 "The battery fell to %lld %%, so your Mac hibernated." = "电量降至 %lld%%，因此你的 Mac 已休眠。";
 "The diagnostics are attached." = "诊断信息已作为附件添加。";
-"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含你的设置（含所监视的 App 和命令名称）、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
-"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含你的设置、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
+"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含你的设置（含所监视的 App 和命令名称）、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
+"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含你的设置、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
 "The power adapter was disconnected while the lid was closed." = "合盖时电源适配器被断开。";
 "Then" = "则";
 "These stop your Mac from sleeping on its own." = "这些项目阻止你的 Mac 自动睡眠。";
@@ -338,15 +338,15 @@
 /* macOS zh-Hans name of Time Machine. */
 "Time Machine backup" = "时间机器备份";
 "To" = "至";
-"To change these settings later, open Sleep Steward again from the Applications folder." = "以后如需更改这些设置，请从“应用程序”文件夹重新打开 Sleep Steward。";
+"To change these settings later, open Sleep Steward again from the Applications folder." = "以后如需更改这些设置，请从\"应用程序\"文件夹重新打开 Sleep Steward。";
 "To do this, it saves its memory to disk and turns itself off (this is called hibernation), so the battery is still charged days later. Waking up then takes a few seconds longer." = "为此，它会将内存存储到磁盘并关机（即休眠），这样几天后电池仍有电。唤醒时会多花几秒钟。";
-"To open the settings, open Sleep Steward from the Applications folder." = "如需打开设置，请从“应用程序”文件夹打开 Sleep Steward。";
+"To open the settings, open Sleep Steward from the Applications folder." = "如需打开设置，请从\"应用程序\"文件夹打开 Sleep Steward。";
 "To put your Mac to sleep and stop it using the battery, Sleep Steward uses a small background service. macOS asks you to allow it once." = "为了让你的 Mac 睡眠并停止消耗电池，Sleep Steward 使用一个小型后台服务。macOS 只会请你允许一次。";
 "Today" = "今天";
 "Tomorrow" = "明天";
-"Turn Sleep Steward on in System Settings > General > Login Items & Extensions, so that it can work." = "请在“系统设置”>“通用”>“登录项与扩展”中打开 Sleep Steward，使其正常工作。";
-"Turn Sleep Steward on in System Settings > General > Login Items & Extensions." = "请在“系统设置”>“通用”>“登录项与扩展”中打开 Sleep Steward。";
-"Turn Off Stay Awake" = "关闭“保持唤醒”";
+"Turn Sleep Steward on in System Settings > General > Login Items & Extensions, so that it can work." = "请在\"系统设置\">\"通用\">\"登录项与扩展\"中打开 Sleep Steward，使其正常工作。";
+"Turn Sleep Steward on in System Settings > General > Login Items & Extensions." = "请在\"系统设置\">\"通用\">\"登录项与扩展\"中打开 Sleep Steward。";
+"Turn Off Stay Awake" = "关闭\"保持唤醒\"";
 "Type the name of the program, as in Terminal. Your Mac stays awake while it works." = "像在终端中一样输入程序名称。该程序工作时，你的 Mac 保持唤醒。";
 "Uninstall" = "卸载";
 "Uninstall Sleep Steward?" = "要卸载 Sleep Steward 吗？";
@@ -381,7 +381,7 @@
 /* 合盖模式 is the usual Chinese name of clamshell mode. */
 "When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "MacBook 连接电源和外接显示器时，合盖后 macOS 仍让它保持唤醒（合盖模式）。系统设置中没有关闭此行为的选项。";
 "When all of these are true" = "当以下条件全部满足时";
-"When no rule matches, the settings of the General tab apply." = "没有匹配的规则时，采用“通用”标签页中的设置。";
+"When no rule matches, the settings of the General tab apply." = "没有匹配的规则时，采用\"通用\"标签页中的设置。";
 "When you close the lid, macOS decides, as if Sleep Steward were not installed." = "合盖时由 macOS 决定，就像未安装 Sleep Steward。";
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "合盖时，即使连接了显示器，你的 Mac 也会进入睡眠。";
 "When you close the lid, your Mac stays awake." = "合盖时，你的 Mac 保持唤醒。";
@@ -391,7 +391,7 @@
 "While AI agents work, it stays awake with the lid open." = "AI 代理工作时，开盖状态下它保持唤醒。";
 "While AI agents work, it stays awake." = "AI 代理工作时，它保持唤醒。";
 "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "当 Sleep Steward 让你的 Mac 合盖保持唤醒时。连接外接显示器时不锁定：你可能正在使用它。";
-"While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "当 Sleep Steward 让你的 Mac 保持唤醒时，苹果菜单 >“睡眠”会变灰。请使用 Sleep Steward 菜单中的“立即睡眠”。";
+"While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "当 Sleep Steward 让你的 Mac 保持唤醒时，苹果菜单 >\"睡眠\"会变灰。请使用 Sleep Steward 菜单中的\"立即睡眠\"。";
 "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "只要其中一个仍在忙碌，即使合盖，你的 Mac 也保持唤醒。全部完成约 %lld 秒后照常睡眠，以防有任务再次开始。";
 "While your Mac slept" = "你的 Mac 睡眠期间";
 "While your chosen apps work, it stays awake with the lid open." = "所选 App 工作时，开盖状态下它保持唤醒。";
@@ -401,17 +401,17 @@
 "Sleep Steward can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it." = "Sleep Steward 可以让 Mac 在合盖时进入睡眠，就像未连接任何设备时一样。开盖或按任意键即可唤醒。";
 "With an external screen" = "连接了外接显示器";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "合盖时，温度很高的 Mac 会进入睡眠以降温。";
-"With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "合盖时，“安全”标签页中的保护措施适用：电量低、过热、电源适配器断开、最长时间。";
+"With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "合盖时，\"安全\"标签页中的保护措施适用：电量低、过热、电源适配器断开、最长时间。";
 "With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "合盖时，只有连接电源适配器和外接显示器，你的 Mac 才能保持唤醒。";
 "With the lid closed, Sleep Steward can keep your Mac awake only with the power adapter and an external screen plugged in: this rule applies only then." = "合盖时，只有连接电源适配器和外接显示器，Sleep Steward 才能让你的 Mac 保持唤醒：此规则仅在这种情况下适用。";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "关闭此项后，即使过热，你的 Mac 合盖时仍保持唤醒。";
-"With your agreement, Sleep Steward adds a small hook to each agent’s settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "经你同意，Sleep Steward 会在每个代理的设置中添加一个小钩子：代理告知 Sleep Steward 任务何时开始和结束。Sleep Steward 还会检查代理是否仍在忙碌，避免崩溃的代理让你的 Mac 一直无法睡眠。";
+"With your agreement, Sleep Steward adds a small hook to each agent's settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "经你同意，Sleep Steward 会在每个代理的设置中添加一个小钩子：代理告知 Sleep Steward 任务何时开始和结束。Sleep Steward 还会检查代理是否仍在忙碌，避免崩溃的代理让你的 Mac 一直无法睡眠。";
 "Without an external screen" = "未连接外接显示器";
-"Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "若未同时连接显示器和电源适配器，此规则生效期间你的 Mac 不会自动睡眠（即使开盖），苹果菜单 >“睡眠”也不起作用。请使用 Sleep Steward 菜单中的“立即睡眠”。";
+"Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "若未同时连接显示器和电源适配器，此规则生效期间你的 Mac 不会自动睡眠（即使开盖），苹果菜单 >\"睡眠\"也不起作用。请使用 Sleep Steward 菜单中的\"立即睡眠\"。";
 "Without them, you are not told when a safety guard lets your Mac sleep." = "如果没有通知，保护措施让你的 Mac 睡眠时你将无从得知。";
 "Woke up" = "已唤醒";
 "Woke up with the lid closed" = "合盖状态下唤醒";
-/* “工作中”, matching “正在工作” elsewhere. */
+/* \"工作中\", matching \"正在工作\" elsewhere. */
 "Working now" = "工作中";
 "Xcode Builds" = "Xcode 构建";
 "Yesterday" = "昨天";
@@ -419,17 +419,17 @@
 "You can choose another delay in Settings, from immediately to 4 hours." = "你可以在设置中选择其他延迟时间，从立即到 4 小时。";
 "Your Mac can sleep again." = "你的 Mac 可以再次进入睡眠。";
 "Your Mac only sleeps. It wakes up at once, but the battery slowly runs down." = "你的 Mac 仅睡眠。唤醒很快，但电池电量会缓慢下降。";
-"Your Mac stays awake with the lid closed. Do not put it in a bag. The guards of the Safety tab still apply." = "合盖时你的 Mac 保持唤醒。请勿放入包中。“安全”标签页中的保护措施依然适用。";
+"Your Mac stays awake with the lid closed. Do not put it in a bag. The guards of the Safety tab still apply." = "合盖时你的 Mac 保持唤醒。请勿放入包中。\"安全\"标签页中的保护措施依然适用。";
 "Your Mac went to sleep" = "你的 Mac 已进入睡眠";
-"Your e-mail is ready in Mail. Read it, then send it." = "邮件已在“邮件”中准备好。请阅读后发送。";
+"Your e-mail is ready in Mail. Read it, then send it." = "邮件已在\"邮件\"中准备好。请阅读后发送。";
 "Your e-mail is ready. Read it, then send it. Diagnostics missing? Paste them with ⌘V." = "邮件已准备好。请阅读后发送。缺少诊断信息？请按 ⌘V 粘贴。";
 "all day" = "全天";
 "apps working" = "App 正在工作";
 "asleep %@" = "睡眠 %@";
 "battery %lld %% → %lld %%" = "电池 %lld%% → %lld%%";
-"battery %lld %% → %lld %% (−%lld %%)" = "电池 %lld%% → %lld%%（−%lld%%）";
+"battery %lld %% → %lld %% (-%lld %%)" = "电池 %lld%% → %lld%%（-%lld%%）";
 "battery too low" = "电量过低";
-"battery −%lld%%" = "电池 −%lld%%";
+"battery -%lld%%" = "电池 -%lld%%";
 "for %@" = "已持续 %@";
 "hibernated" = "已休眠";
 "just now" = "刚刚";
@@ -451,7 +451,7 @@
 "settings or conditions changed" = "设置或条件已更改";
 "trackpad" = "触控板";
 "work finished" = "任务完成";
-"“disablesleep” is on: your Mac cannot sleep. If no other tool needs it, turn it off in Terminal: %@" = "“disablesleep”已打开：你的 Mac 无法睡眠。如果没有其他工具需要它，请在终端中关闭：%@";
+"\"disablesleep\" is on: your Mac cannot sleep. If no other tool needs it, turn it off in Terminal: %@" = "\"disablesleep\"已打开：你的 Mac 无法睡眠。如果没有其他工具需要它，请在终端中关闭：%@";
 
 /* Diagnostics: reset settings */
 "Reset settings" = "重置设置";
@@ -459,24 +459,24 @@
 "Reset…" = "重置…";
 "Reset all settings?" = "要重置所有设置吗？";
 "Reset" = "重置";
-"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. Sleep Steward removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、监视的 App、安全限制、菜单栏选项、“登录时打开”及其他所有设置都将恢复为默认值。Sleep Steward 会移除其 AI 代理钩子，并结束正在进行的“保持唤醒”。睡眠日志会保留。随后将打开欢迎助理。";
-"Rules, safety limits, menu bar options and every other setting go back to their defaults. Sleep Steward turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、安全限制、菜单栏选项及其他所有设置都将恢复为默认值。Sleep Steward 会关闭“登录时打开”，并结束正在进行的“保持唤醒”。睡眠日志会保留。随后将打开欢迎助理。";
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. Sleep Steward removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、监视的 App、安全限制、菜单栏选项、\"登录时打开\"及其他所有设置都将恢复为默认值。Sleep Steward 会移除其 AI 代理钩子，并结束正在进行的\"保持唤醒\"。睡眠日志会保留。随后将打开欢迎助理。";
+"Rules, safety limits, menu bar options and every other setting go back to their defaults. Sleep Steward turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "规则、安全限制、菜单栏选项及其他所有设置都将恢复为默认值。Sleep Steward 会关闭\"登录时打开\"，并结束正在进行的\"保持唤醒\"。睡眠日志会保留。随后将打开欢迎助理。";
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
 "Step %lld of %lld" = "第 %lld 步，共 %lld 步";
 "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, Sleep Steward puts it to sleep." = "合盖时，你的 Mac 可能会发热，尤其是在包里。如果温度过高，Sleep Steward 会让它睡眠。";
-"With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "合盖时，你的 Mac 可能会发热：温度过高时，“安全”标签页的设置会让它睡眠。";
+"With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "合盖时，你的 Mac 可能会发热：温度过高时，\"安全\"标签页的设置会让它睡眠。";
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "AI 代理或所选 App 工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "AI 代理工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "所选 App 工作时，它保持唤醒；合盖时，仅在接上电源适配器时。";
 
 /* Menu header */
 "Sleep prevented for %lld min" = "已阻止睡眠 %lld 分钟";
-"Sleep prevented for %lld h" = "已阻止睡眠 %lld 小时";
-"Sleep prevented for %lld h %lld min" = "已阻止睡眠 %lld 小时 %lld 分钟";
-/* “连接了显示器” as everywhere else. */
+"Sleep prevented for %lld h" = "已阻止睡眠 %lld 小时";
+"Sleep prevented for %lld h %lld min" = "已阻止睡眠 %lld 小时 %lld 分钟";
+/* \"连接了显示器\" as everywhere else. */
 "Stay awake when a screen is plugged in" = "连接显示器时保持唤醒";
-/* “连接了显示器” as everywhere else. */
+/* \"连接了显示器\" as everywhere else. */
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or Sleep Steward keeps it awake." = "连接了显示器时，合盖后 Mac 继续工作，使用电池时也一样。但如果没有 App 或 Sleep Steward 让它保持唤醒，它仍会在 macOS 设定的闲置时间后睡眠。";
 
 /* Global keyboard shortcuts */
@@ -487,31 +487,31 @@
 
 /* Battery warning */
 "Don't Sleep" = "不要睡眠";
-"The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "电池电量接近 %lld%%：届时 Sleep Steward 会让你的 Mac 睡眠。选择“不要睡眠”可让它保持唤醒，直到你接上电源适配器。";
+"The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "电池电量接近 %lld%%：届时 Sleep Steward 会让你的 Mac 睡眠。选择\"不要睡眠\"可让它保持唤醒，直到你接上电源适配器。";
 "Your Mac will sleep soon (at %lld %% battery)" = "你的 Mac 即将睡眠（电量 %lld%% 时）";
 "Menu bar" = "菜单栏";
 "Language" = "语言";
 "System Language" = "系统语言";
 "Sleep Steward uses this language after a restart." = "Sleep Steward 重新启动后将使用此语言。";
 "Restart Sleep Steward" = "重新启动 Sleep Steward";
-/* “App”, as macOS zh-Hans and every other string. */
+/* \"App\", as macOS zh-Hans and every other string. */
 "App" = "App";
 "Hibernate now?" = "立即休眠？";
 "Your Mac saves its memory to disk, then turns off. The screen goes black and the Mac does not respond until it is done, which can take a moment." = "你的 Mac 会将内存存储到磁盘，然后关闭。完成之前屏幕会变黑，Mac 也不会响应，这可能需要一点时间。";
 "Hibernate (%lld)" = "休眠（%lld）";
 "Hibernate (%lld ⏸)" = "休眠（%lld ⏸）";
-/* “合盖” and “连接了显示器” as everywhere else. */
+/* \"合盖\" and \"连接了显示器\" as everywhere else. */
 "Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "规则决定在特定情况下合盖时会发生什么：连接了显示器时、使用电池时或一天中的某些时段。";
 "The first rule that matches applies." = "应用第一条匹配的规则。";
 "Screen lock" = "屏幕锁定";
 "Lock the screen when your Mac sleeps" = "Mac 睡眠时锁定屏幕";
-/* “合盖” and “连接” as everywhere else in the app. */
+/* \"合盖\" and \"连接\" as everywhere else in the app. */
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "精细调整 MacBook 在合盖、连接外接显示器或让耗时任务持续运行时的睡眠方式。";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "精细调整 MacBook 在合盖或连接外接显示器时的睡眠方式。";
 "Now" = "现在";
 
 /* Mac App Store edition only. */
-"Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "合盖时，只有连接电源适配器和外接显示器，“保持唤醒”和规则才能让它保持唤醒。";
+"Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "合盖时，只有连接电源适配器和外接显示器，\"保持唤醒\"和规则才能让它保持唤醒。";
 "Could not stay awake with the lid closed" = "合盖时无法保持唤醒";
 "Needs an external screen and the power adapter" = "需要连接外接显示器和电源适配器";
 "Quit the apps using them or eject the disks yourself: Sleep Steward keeps trying." = "请退出正在使用它们的 App，或自行推出磁盘：Sleep Steward 会继续尝试。";
@@ -520,14 +520,14 @@
 "In use by %@" = "%@ 正在使用";
 "In use" = "正在使用";
 "About hibernation" = "关于休眠";
-"Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "Sleep Steward 只会收到技术信息：事件（任务开始、结束等）、会话标识符、代理的进程号，以及其对话记录文件的位置（用于查看最后写入时间）。";
-"Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "你的消息和代理的回答从不会被发送或读取，任何内容都不会离开你的 Mac。";
-"You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows Sleep Steward’s notifications." = "在 macOS 允许 Sleep Steward 的通知之前，Mac 因电量进入睡眠前不会提醒你，你也无法选择不睡眠。";
+"Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent's process number and the location of its transcript file, to see when it was last written." = "Sleep Steward 只会收到技术信息：事件（任务开始、结束等）、会话标识符、代理的进程号，以及其对话记录文件的位置（用于查看最后写入时间）。";
+"Your messages and the agent's answers are never sent or read, and nothing leaves your Mac." = "你的消息和代理的回答从不会被发送或读取，任何内容都不会离开你的 Mac。";
+"You are not warned before your Mac sleeps for its battery, and cannot choose Don't Sleep, until macOS allows Sleep Steward's notifications." = "在 macOS 允许 Sleep Steward 的通知之前，Mac 因电量进入睡眠前不会提醒你，你也无法选择不睡眠。";
 "A disk was not mounted again" = "有磁盘未能重新装载";
 "Allow in the Background" = "允许在后台";
-"2. Under Allow in the Background, turn on Sleep Steward:" = "2. 在“允许在后台”下，打开 Sleep Steward：";
+"2. Under Allow in the Background, turn on Sleep Steward:" = "2. 在\"允许在后台\"下，打开 Sleep Steward：";
 "Hibernation can cut the power to external disks, so Sleep Steward unmounts them first, and mounts them again when your Mac wakes." = "休眠期间外接磁盘的供电可能会被切断，因此 Sleep Steward 会先卸载它们，并在 Mac 唤醒时重新装载。";
-"Encrypted: Sleep Steward unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**." = "已加密：唤醒后，Sleep Steward 会用钥匙串中存储的密码将其解锁。如果 macOS 提示，请输入你的登录密码并点按“**始终允许**”。";
+"Encrypted: Sleep Steward unlocks it after the wake with the password saved in your keychain. If macOS asks, enter your login password and click **Always Allow**." = "已加密：唤醒后，Sleep Steward 会用钥匙串中存储的密码将其解锁。如果 macOS 提示，请输入你的登录密码并点按\"**始终允许**\"。";
 "Click to open Disk Utility and mount %@. For an encrypted disk, macOS may ask your login password." = "点按以打开磁盘工具并装载 %@。对于加密磁盘，macOS 可能会要求输入你的登录密码。";
 
 /* Sleep journal events (1.1.0) */
@@ -572,8 +572,8 @@
 "The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. Copy the command and run it in Terminal. If you uninstall anyway, Sleep Steward stays in place so that the command still works: move it to the Trash afterwards.\n\n%@" = "后台服务没有响应：休眠模式和睡眠可能保持 Sleep Steward 设置的状态。请拷贝命令并在终端中运行。如果仍然卸载，Sleep Steward 会保留在原位置，以便命令仍然可用：之后再将它移到废纸篓。\n\n%@";
 
 /* Sleep and wake causes (1.1.0) */
-"Sleep Now requested in Sleep Steward" = "已在 Sleep Steward 中请求“立即睡眠”";
-"Hibernate Now requested in Sleep Steward" = "已在 Sleep Steward 中请求“立即休眠”";
+"Sleep Now requested in Sleep Steward" = "已在 Sleep Steward 中请求\"立即睡眠\"";
+"Hibernate Now requested in Sleep Steward" = "已在 Sleep Steward 中请求\"立即休眠\"";
 "Apple menu" = "苹果菜单";
 "asked by Sleep Steward" = "由 Sleep Steward 请求";
 "asked by %@" = "由 %@ 请求";
@@ -586,7 +586,7 @@
 
 /* ClamStop 1.x installed too (FormerApp) */
 "ClamStop is still installed" = "ClamStop 仍已安装";
-"ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash." = "ClamStop 和 Sleep Steward 会同时控制睡眠。打开 ClamStop，在其“App”标签页中点按“卸载 ClamStop…”，然后将 ClamStop 移到废纸篓。";
+"ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click \"Uninstall ClamStop…\" in its App tab, then move ClamStop to the Trash." = "ClamStop 和 Sleep Steward 会同时控制睡眠。打开 ClamStop，在其\"App\"标签页中点按\"卸载 ClamStop…\"，然后将 ClamStop 移到废纸篓。";
 "Open ClamStop" = "打开 ClamStop";
 "Not Now" = "以后";
 
@@ -600,7 +600,7 @@
 "Copy" = "拷贝";
 "Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "精细调整你的 %@ 如何睡眠、休眠，以及在耗时任务运行时保持唤醒。";
 "For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "适用于 Claude Code、Codex、Cursor 等：你的 %@ 会继续工作直到它们完成，然后照常睡眠。";
-"For Stay Awake from the menu." = "用于菜单中的“保持唤醒”。";
+"For Stay Awake from the menu." = "用于菜单中的\"保持唤醒\"。";
 "Hibernates after %lld hours asleep" = "睡眠 %lld 小时后休眠";
 "Hibernates after %lld minutes asleep" = "睡眠 %lld 分钟后休眠";
 "Hibernates after 1 hour asleep" = "睡眠 1 小时后休眠";
@@ -619,9 +619,9 @@
 
 /* Desktop Mac fixes (2.0.0-adhoc.4) */
 "Sleep when inactive" = "不活跃时睡眠";
-"Open Lock Screen Settings" = "打开“锁屏”设置";
-"With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings." = "开盖时，你的 Mac 会在显示器关闭时睡眠，时间在“锁屏”设置中设定。";
-"Your %@ sleeps when its screen turns off, as set in Lock Screen settings: “Turn display off when inactive”." = "你的 %@ 会在显示器关闭时睡眠，时间在“锁屏”设置的“不活跃时关闭显示器”中设定。";
+"Open Lock Screen Settings" = "打开\"锁屏\"设置";
+"With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings." = "开盖时，你的 Mac 会在显示器关闭时睡眠，时间在\"锁屏\"设置中设定。";
+"Your %@ sleeps when its screen turns off, as set in Lock Screen settings: \"Turn display off when inactive\"." = "你的 %@ 会在显示器关闭时睡眠，时间在\"锁屏\"设置的\"不活跃时关闭显示器\"中设定。";
 "Sleeps when its screen turns off" = "显示器关闭时睡眠";
 "Your %@ sleeps when its screen turns off." = "你的 %@ 会在显示器关闭时睡眠。";
 "Your %@ sleeps when its screen turns off, unless an app prevents it." = "你的 %@ 会在显示器关闭时睡眠，除非有 App 阻止。";
@@ -631,16 +631,16 @@
 "Show in Trash" = "在废纸篓中显示";
 "1. Remove the old copy" = "1. 移除旧副本";
 "2. Turn on Sleep Steward" = "2. 打开 Sleep Steward";
-"Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "点按“打开系统设置”，然后在“允许在后台”下打开 Sleep Steward：";
-"Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "点按“打开系统设置”，然后在“后台App活动”下打开 Sleep Steward：";
+"Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "点按\"打开系统设置\"，然后在\"允许在后台\"下打开 Sleep Steward：";
+"Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "点按\"打开系统设置\"，然后在\"后台App活动\"下打开 Sleep Steward：";
 "Welcome to Sleep Steward %@" = "欢迎使用 Sleep Steward %@";
 "Change…" = "更改…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "%@ 唤醒时会要求你验证身份。进入睡眠前，锁定屏幕会先显示一秒钟。";
 "Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward 每周检查一次 GitHub。不会发送这台 Mac 的任何信息。";
 "Uninstall…" = "卸载…";
 "Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "移除 Sleep Steward 及其添加到你 Mac 上的所有内容，并恢复默认睡眠设置。仅将 App 移到废纸篓，其后台服务仍会保留。";
-"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "废纸篓中有一个旧版 Sleep Steward 副本，可能会导致 macOS 无法启动后台服务。在废纸篓中按住 Control 键点按或右键点按 SleepSteward.app，然后选取“立即删除”。";
-"The sleep report is a notification. Allow Sleep Steward’s notifications in System Settings, then turn the report on." = "睡眠报告以通知形式显示。请在系统设置中允许 Sleep Steward 的通知，然后打开报告。";
+"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "废纸篓中有一个旧版 Sleep Steward 副本，可能会导致 macOS 无法启动后台服务。在废纸篓中按住 Control 键点按或右键点按 SleepSteward.app，然后选取\"立即删除\"。";
+"The sleep report is a notification. Allow Sleep Steward's notifications in System Settings, then turn the report on." = "睡眠报告以通知形式显示。请在系统设置中允许 Sleep Steward 的通知，然后打开报告。";
 "Suggest an improvement" = "建议改进";
 "Ideas are voted on in GitHub Discussions: vote for the ones you want, or propose your own. You can also send yours by email." = "想法在 GitHub Discussions 中投票决定：为你想要的投票，或提出你自己的想法。你也可以通过电子邮件发送。";
 "GitHub needs an account, and its discussions are public." = "GitHub 需要账户，且其讨论是公开的。";

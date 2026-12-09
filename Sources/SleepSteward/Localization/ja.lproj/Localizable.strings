@@ -14,14 +14,14 @@
 "%lldm" = "%lld分";
 "+30 min" = "+30分";
 "1 hour" = "1時間";
-"1. Click Open System Settings." = "1. “システム設定を開く”をクリックします。";
-"2. Under Background App Activity, turn on Sleep Steward:" = "2. “アプリのバックグラウンドでのアクティビティ”でSleep Stewardをオンにします:";
+"1. Click Open System Settings." = "1. \"システム設定を開く\"をクリックします。";
+"2. Under Background App Activity, turn on Sleep Steward:" = "2. \"アプリのバックグラウンドでのアクティビティ\"でSleep Stewardをオンにします:";
 "A rule applies now." = "現在、ルールが適用されています。";
 "A rule says to stay awake" = "ルールによりスリープしません";
 "A setting stops your Mac from sleeping" = "設定がMacのスリープを妨げています";
 "A wake-up planned by Sleep Steward is left over" = "Sleep Stewardが予約した起動が残っています";
 "AI agent support is based on ideas from [clamshut](https://github.com/IshaanChamoli/clamshut) by Ishaan Chamoli (MIT license)." = "AIエージェント対応は、Ishaan Chamoli氏の[clamshut](https://github.com/IshaanChamoli/clamshut)（MITライセンス）のアイデアに基づいています。";
-"AI agents without Sleep Steward’s hook" = "Sleep StewardのフックがないAIエージェント";
+"AI agents without Sleep Steward's hook" = "Sleep StewardのフックがないAIエージェント";
 "AI agents working" = "AIエージェントが作業中";
 "About" = "情報";
 "About AI agents" = "AIエージェントについて";
@@ -44,17 +44,17 @@
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "この時間スリープすると、Macはメモリの内容をディスクに保存し、バッテリーをまったく使わなくなります（ハイバネーション）。";
 "Allow Sleep Steward in System Settings" = "システム設定でSleep Stewardを許可";
 /* System Settings pane name in Japanese (機能拡張, not 拡張機能). */
-"Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "すでにオンですか？ アップデート後は“バックグラウンドサービスを再インストール”を使い、求められたらSleep Stewardをもう一度オンにしてください。";
-"An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "アプリが自分でMacのスリープを防いでいるか、プロセッサまたはGPUを使っている間は、作業中とみなします。ふたを閉じている場合は、“安全”タブの保護機能が適用されます。";
+"Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "すでにオンですか？ アップデート後は\"バックグラウンドサービスを再インストール\"を使い、求められたらSleep Stewardをもう一度オンにしてください。";
+"An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "アプリが自分でMacのスリープを防いでいるか、プロセッサまたはGPUを使っている間は、作業中とみなします。ふたを閉じている場合は、\"安全\"タブの保護機能が適用されます。";
 "Animate the icon while staying awake" = "スリープ防止中はアイコンをアニメーション表示";
 "Another tool or setting turned sleep off on this Mac." = "ほかのツールまたは設定によりこのMacのスリープがオフになっています。";
-"Apple menu > Sleep is greyed out: use Sleep Now" = "アップルメニュー >“スリープ”はグレー表示です。“今すぐスリープ”を使ってください";
+"Apple menu > Sleep is greyed out: use Sleep Now" = "アップルメニュー >\"スリープ\"はグレー表示です。\"今すぐスリープ\"を使ってください";
 "Applies now" = "適用中";
 "Apps" = "アプリ";
 "Automatically check for updates" = "アップデートを自動的に確認";
 "Back" = "戻る";
 "Background App Activity" = "アプリのバックグラウンドでのアクティビティ";
-"Background service missing: run Sleep Steward from the Applications folder" = "バックグラウンドサービスがありません。“アプリケーション”フォルダからSleep Stewardを開いてください";
+"Background service missing: run Sleep Steward from the Applications folder" = "バックグラウンドサービスがありません。\"アプリケーション\"フォルダからSleep Stewardを開いてください";
 "Background service not installed" = "バックグラウンドサービスは未インストールです";
 "Background service not responding" = "バックグラウンドサービスが応答しません";
 "Background service running" = "バックグラウンドサービスは実行中です";
@@ -80,16 +80,16 @@
 "Sleep Steward Settings" = "Sleep Steward設定";
 "Sleep Steward has not heard from Codex yet." = "Sleep StewardはまだCodexから通知を受け取っていません。";
 "Sleep Steward has not heard from Codex yet. This warning goes away at the first Codex task." = "Sleep StewardはまだCodexから通知を受け取っていません。この警告は、Codexの最初のタスクで消えます。";
-"Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work." = "Sleep Stewardはエージェントの設定に小さなフックを追加し、作業中であることを知らせてもらいます。";
+"Sleep Steward adds a small hook to the agents' settings so they can tell it when they work." = "Sleep Stewardはエージェントの設定に小さなフックを追加し、作業中であることを知らせてもらいます。";
 "Sleep Steward cannot know when these work: %@." = "Sleep Stewardは次のエージェントの作業状況を把握できません: %@。";
 "Sleep Steward does not open at login" = "Sleep Stewardはログイン時に開きません";
 "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "それまでSleep Stewardは何もしません。Sleep Stewardを終了して、もう一度開いてください。";
 "Sleep Steward does nothing when you close the lid." = "ふたを閉じても、Sleep Stewardは何もしません。";
 "Sleep Steward is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Stewardは無料のオープンソースソフトウェアです。Apple DeveloperとAIのアカウント費用を支援し、開発にかけた時間への感謝を伝えることができます。";
 "Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Stewardは無料です。Apple DeveloperとAIのアカウント費用を支援し、開発にかけた時間への感謝を伝えることができます。";
-"Sleep Steward is in the Applications folder" = "Sleep Stewardは“アプリケーション”フォルダにあります";
-"Sleep Steward is not in the Applications folder" = "Sleep Stewardが“アプリケーション”フォルダにありません";
-"Sleep Steward needs to read a saved password from your keychain. In the dialog, click “Always Allow” so macOS never asks again." = "Sleep Stewardがキーチェーンに保存されたパスワードを読み取る必要があります。ダイアログで「常に許可」をクリックすると、macOSは二度と尋ねません。";
+"Sleep Steward is in the Applications folder" = "Sleep Stewardは\"アプリケーション\"フォルダにあります";
+"Sleep Steward is not in the Applications folder" = "Sleep Stewardが\"アプリケーション\"フォルダにありません";
+"Sleep Steward needs to read a saved password from your keychain. In the dialog, click \"Always Allow\" so macOS never asks again." = "Sleep Stewardがキーチェーンに保存されたパスワードを読み取る必要があります。ダイアログで「常に許可」をクリックすると、macOSは二度と尋ねません。";
 "Sleep Steward needs your approval" = "Sleep Stewardに許可が必要です";
 "Sleep Steward only works while it runs." = "Sleep Stewardは実行中のみ機能します。";
 "Sleep Steward opens at login" = "Sleep Stewardはログイン時に開きます";
@@ -99,7 +99,7 @@
 /* Journal events use the plain past た form. */
 "Sleep Steward stopped responding" = "Sleep Stewardが応答しなくなった";
 "Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Stewardは起動中にのみ機能します。アイコンはメニューバーにあります。";
-"Sleep Steward’s background service is not responding." = "Sleep Stewardのバックグラウンドサービスが応答しません。";
+"Sleep Steward's background service is not responding." = "Sleep Stewardのバックグラウンドサービスが応答しません。";
 "Claude Code, Codex, Cursor and others. Your Mac sleeps about %lld seconds after they are all done, in case one starts again." = "Claude Code、Codex、Cursorなど。すべての作業が終わってから約%lld秒後にMacはスリープします（再開に備えるためです）。";
 "Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual." = "AIエージェントの作業中にふたを閉じても、タスクが終わるまでMacはスリープせず、終わると通常どおりスリープします。";
 "Collecting the diagnostics" = "診断情報を収集中";
@@ -139,9 +139,9 @@
 "For %lld Hours" = "%lld時間";
 "For %lld Minutes" = "%lld分間";
 "For 1 Hour" = "1時間";
-"Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the Sleep Steward hooks; on the command line, type /hooks." = "Codexは、信頼されていない新しいフックを実行しません。ChatGPTアプリでは“Settings > Hooks”を開いてSleep Stewardのフックを信頼し、コマンドラインでは/⁠hooksと入力してください。";
+"Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the Sleep Steward hooks; on the command line, type /hooks." = "Codexは、信頼されていない新しいフックを実行しません。ChatGPTアプリでは\"Settings > Hooks\"を開いてSleep Stewardのフックを信頼し、コマンドラインでは/⁠hooksと入力してください。";
 "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done." = "Claude Code、Codex、Cursorなど向け。ふたを閉じてもMacは作業を続け、終わるとスリープします。";
-"For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "メニューの“スリープ防止”に適用されます。ふたを閉じると、内蔵ディスプレイは常にオフになります。";
+"For Stay Awake from the menu. With the lid closed, the built-in screen always turns off." = "メニューの\"スリープ防止\"に適用されます。ふたを閉じると、内蔵ディスプレイは常にオフになります。";
 "From" = "開始";
 "General" = "一般";
 "GitHub needs an account, and its issues are public." = "GitHubはアカウントが必要で、Issueは公開されます。";
@@ -159,12 +159,12 @@
 "Sleep Steward did not put the hibernation mode back" = "Sleep Stewardがハイバネーションモードを元に戻していません";
 /* Invariable state, shared by apps and AI agents. */
 "Idle" = "待機中";
-"If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "オンにしたときにSleep Stewardが終了した場合は、“アプリケーション”フォルダからもう一度開いてください。";
-"Sleep Steward changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Stewardはハイバネーションのために“hibernatemode”を変更し、元に戻せませんでした。ターミナルで元に戻してください: %@";
+"If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "オンにしたときにSleep Stewardが終了した場合は、\"アプリケーション\"フォルダからもう一度開いてください。";
+"Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Stewardはハイバネーションのために\"hibernatemode\"を変更し、元に戻せませんでした。ターミナルで元に戻してください: %@";
 "Immediately" = "すぐに";
 "Install Hooks" = "フックをインストール";
 "Installing it again often helps." = "再インストールで解決することがよくあります。";
-"It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "ふたを閉じたまま、“安全”で設定した最長時間（%lld時間）スリープせずにいました。";
+"It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "ふたを閉じたまま、\"安全\"で設定した最長時間（%lld時間）スリープせずにいました。";
 "It was getting too hot with the lid closed." = "ふたを閉じた状態で熱くなりすぎました。";
 "Keep them on" = "オンのままにする";
 "Keep your Mac awake until:" = "次の時刻までMacをスリープさせない:";
@@ -174,7 +174,7 @@
 "Kept for 30 days, on this Mac only." = "30日間、このMacにのみ保存されます。";
 "Laptop" = "ノートパソコン";
 "Let them sleep" = "スリープを許可";
-/* “ふた” in hiragana as macOS; journal events use the plain past た form. */
+/* \"ふた\" in hiragana as macOS; journal events use the plain past た form. */
 "Lid closed" = "ふたを閉じた";
 "Lid opened" = "ふたを開けた";
 "Like a MacBook with nothing connected: close the lid and it sleeps." = "何も接続していないMacBookと同じように、ふたを閉じるとスリープします。";
@@ -219,7 +219,7 @@
 "On battery, when I close the lid" = "バッテリー使用時にふたを閉じたら";
 "On battery, when you close the lid, macOS decides, as if Sleep Steward were not installed." = "バッテリー使用時にふたを閉じると、Sleep Stewardがない場合と同じように、macOSが判断します。";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "バッテリー使用時にふたを閉じると、ディスプレイを接続していてもMacはスリープします。";
-"On battery, your Mac still goes to sleep: “Sleep when the power adapter is unplugged” is on in the Safety tab." = "バッテリー使用時、Macはそれでもスリープします。“安全”タブの“電源アダプタを外したらスリープ”がオンです。";
+"On battery, your Mac still goes to sleep: \"Sleep when the power adapter is unplugged\" is on in the Safety tab." = "バッテリー使用時、Macはそれでもスリープします。\"安全\"タブの\"電源アダプタを外したらスリープ\"がオンです。";
 "On battery: stops using the battery after %lld hours asleep" = "バッテリー使用時: スリープから%lld時間後にバッテリー消費を停止";
 "On battery: stops using the battery after %lld minutes asleep" = "バッテリー使用時: スリープから%lld分後にバッテリー消費を停止";
 "On battery: stops using the battery after 1 hour asleep" = "バッテリー使用時: スリープから1時間後にバッテリー消費を停止";
@@ -231,7 +231,7 @@
 "Open System Settings" = "システム設定を開く";
 "Open at Login" = "ログイン時に開く";
 "Open at login" = "ログイン時に開く";
-"Open at login could not be changed: %@" = "“ログイン時に開く”を変更できませんでした: %@";
+"Open at login could not be changed: %@" = "\"ログイン時に開く\"を変更できませんでした: %@";
 "Other App…" = "その他のアプリ…";
 "Paste the diagnostics below this line (⌘V):" = "この行の下に診断情報をペーストしてください（⌘V）:";
 "Plugged in" = "接続中";
@@ -262,7 +262,7 @@
 "Same start and end: the whole day." = "開始と終了が同じ場合は終日です。";
 "Save" = "保存";
 "Screens while staying awake" = "スリープ防止中の画面";
-"See the health check in the Diagnostics tab." = "“診断”タブの状態チェックを確認してください。";
+"See the health check in the Diagnostics tab." = "\"診断\"タブの状態チェックを確認してください。";
 "Settings tabs" = "設定のタブ";
 "Settings…" = "設定…";
 "Show in the menu bar" = "メニューバーに表示";
@@ -275,7 +275,7 @@
 "Sleep Now" = "今すぐスリープ";
 "Sleep and hibernate immediately" = "スリープしてすぐにハイバネーション";
 "Sleep is disabled on this Mac (pmset disablesleep)" = "このMacではスリープが無効です（pmset disablesleep）";
-"Sleep is turned off (“disablesleep”)" = "スリープはオフです（“disablesleep”）";
+"Sleep is turned off (\"disablesleep\")" = "スリープはオフです（\"disablesleep\"）";
 "Sleep journal" = "スリープの履歴";
 "Sleep report" = "スリープレポート";
 "Sleep when the Mac gets hot" = "Macが熱くなったらスリープ";
@@ -291,7 +291,7 @@
 "Software update" = "ソフトウェアアップデート";
 "Sound" = "サウンド";
 "Source code" = "ソースコード";
-/* Says what it does (prevents sleep); a literal “起きたまま” sounds odd. */
+/* Says what it does (prevents sleep); a literal \"起きたまま\" sounds odd. */
 "Stay Awake" = "スリープ防止";
 "Stay Awake ended" = "スリープ防止が終了しました";
 "Stay Awake ends at %@" = "スリープ防止は%@に終了します";
@@ -318,7 +318,7 @@
 "Temperature changed" = "温度が変化した";
 "The AI agent settings could not be changed: %@" = "AIエージェントの設定を変更できませんでした: %@";
 "The Sleep Steward switch to turn on in System Settings" = "システム設定でオンにするSleep Stewardのスイッチ";
-"The General tab is set to “Do what macOS does”: rules are not used." = "“一般”タブが“macOSの動作に従う”に設定されているため、ルールは使われません。";
+"The General tab is set to \"Do what macOS does\": rules are not used." = "\"一般\"タブが\"macOSの動作に従う\"に設定されているため、ルールは使われません。";
 "The apps and services that stop your Mac from sleeping on its own, and since when." = "Macの自動スリープを妨げているアプリとサービス、およびその開始時期です。";
 "The background service could not be installed: %@" = "バックグラウンドサービスをインストールできませんでした: %@";
 "The background service does not see the app" = "バックグラウンドサービスがアプリを認識していません";
@@ -328,8 +328,8 @@
 "The battery fell below %lld %%." = "バッテリー残量が%lld%%を下回りました。";
 "The battery fell to %lld %%, so your Mac hibernated." = "バッテリー残量が%lld%%まで下がったため、Macはハイバネーションに入りました。";
 "The diagnostics are attached." = "診断情報を添付しています。";
-"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "診断情報には、設定（監視中のアプリ名とコマンド名を含む）、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴、直近1時間のSleep Stewardのログが含まれます。Sleep Stewardが自動で送信することはありません。レポートを確認してからご自身で送信します。";
-"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "診断情報には、設定、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴、直近1時間のSleep Stewardのログが含まれます。Sleep Stewardが自動で送信することはありません。レポートを確認してからご自身で送信します。";
+"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "診断情報には、設定（監視中のアプリ名とコマンド名を含む）、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴、直近1時間のSleep Stewardのログが含まれます。Sleep Stewardが自動で送信することはありません。レポートを確認してからご自身で送信します。";
+"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "診断情報には、設定、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴、直近1時間のSleep Stewardのログが含まれます。Sleep Stewardが自動で送信することはありません。レポートを確認してからご自身で送信します。";
 "The power adapter was disconnected while the lid was closed." = "ふたを閉じた状態で電源アダプタが外されました。";
 "Then" = "実行する操作";
 "These stop your Mac from sleeping on its own." = "これらがMacの自動スリープを妨げています。";
@@ -337,14 +337,14 @@
 "Time" = "時刻";
 "Time Machine backup" = "Time Machineバックアップ";
 "To" = "終了";
-"To change these settings later, open Sleep Steward again from the Applications folder." = "あとでこれらの設定を変更するには、“アプリケーション”フォルダからSleep Stewardをもう一度開いてください。";
+"To change these settings later, open Sleep Steward again from the Applications folder." = "あとでこれらの設定を変更するには、\"アプリケーション\"フォルダからSleep Stewardをもう一度開いてください。";
 "To do this, it saves its memory to disk and turns itself off (this is called hibernation), so the battery is still charged days later. Waking up then takes a few seconds longer." = "そのために、Macはメモリの内容をディスクに保存して電源を切ります（ハイバネーション）。数日後でもバッテリーは残っています。そのぶん、復帰には数秒長くかかります。";
-"To open the settings, open Sleep Steward from the Applications folder." = "設定を開くには、“アプリケーション”フォルダからSleep Stewardを開いてください。";
+"To open the settings, open Sleep Steward from the Applications folder." = "設定を開くには、\"アプリケーション\"フォルダからSleep Stewardを開いてください。";
 "To put your Mac to sleep and stop it using the battery, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Macをスリープさせてバッテリー消費を止めるために、Sleep Stewardは小さなバックグラウンドサービスを使います。macOSが一度だけ許可を求めます。";
 "Today" = "今日";
 "Tomorrow" = "明日";
-"Turn Sleep Steward on in System Settings > General > Login Items & Extensions, so that it can work." = "Sleep Stewardを使うには、“システム設定”>“一般”>“ログイン項目と機能拡張”でオンにしてください。";
-"Turn Sleep Steward on in System Settings > General > Login Items & Extensions." = "“システム設定”>“一般”>“ログイン項目と機能拡張”でSleep Stewardをオンにしてください。";
+"Turn Sleep Steward on in System Settings > General > Login Items & Extensions, so that it can work." = "Sleep Stewardを使うには、\"システム設定\">\"一般\">\"ログイン項目と機能拡張\"でオンにしてください。";
+"Turn Sleep Steward on in System Settings > General > Login Items & Extensions." = "\"システム設定\">\"一般\">\"ログイン項目と機能拡張\"でSleep Stewardをオンにしてください。";
 "Turn Off Stay Awake" = "スリープ防止をオフ";
 "Type the name of the program, as in Terminal. Your Mac stays awake while it works." = "ターミナルと同じようにプログラム名を入力してください。そのプログラムが作業している間、Macはスリープしません。";
 "Uninstall" = "アンインストール";
@@ -379,7 +379,7 @@
 "When I close the lid" = "ふたを閉じたら";
 "When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "MacBookを電源と外部ディスプレイに接続していると、ふたを閉じてもmacOSはMacをスリープさせません（クラムシェルモード）。システム設定には、これをオフにする項目はありません。";
 "When all of these are true" = "次のすべてを満たす場合";
-"When no rule matches, the settings of the General tab apply." = "一致するルールがないときは、“一般”タブの設定が適用されます。";
+"When no rule matches, the settings of the General tab apply." = "一致するルールがないときは、\"一般\"タブの設定が適用されます。";
 "When you close the lid, macOS decides, as if Sleep Steward were not installed." = "ふたを閉じると、Sleep Stewardがない場合と同じように、macOSが判断します。";
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "ふたを閉じると、ディスプレイを接続していてもMacはスリープします。";
 "When you close the lid, your Mac stays awake." = "ふたを閉じてもMacはスリープしません。";
@@ -389,7 +389,7 @@
 "While AI agents work, it stays awake with the lid open." = "AIエージェントの作業中は、ふたが開いていればスリープしません。";
 "While AI agents work, it stays awake." = "AIエージェントの作業中は、スリープしません。";
 "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "Sleep Stewardがふたを閉じたMacのスリープを防いでいる間。外部ディスプレイがあるときは除きます（作業中の可能性があるためです）。";
-"While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "Sleep StewardがMacを起こしている間は、アップルメニュー >“スリープ”がグレー表示になります。Sleep Stewardメニューの“今すぐスリープ”を使ってください。";
+"While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "Sleep StewardがMacを起こしている間は、アップルメニュー >\"スリープ\"がグレー表示になります。Sleep Stewardメニューの\"今すぐスリープ\"を使ってください。";
 "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "どれかが作業している間は、ふたを閉じてもMacはスリープしません。すべて終わってから約%lld秒後に通常どおりスリープします（再開に備えるためです）。";
 "While your Mac slept" = "Macのスリープ中";
 "While your chosen apps work, it stays awake with the lid open." = "選んだアプリの作業中は、ふたが開いていればスリープしません。";
@@ -399,25 +399,25 @@
 "Sleep Steward can put the Mac to sleep as soon as the lid closes, as when nothing is connected. Open the lid or press a key to wake it." = "Sleep Stewardを使うと、何も接続していないときと同じように、ふたを閉じたらMacをスリープさせることができます。復帰するには、ふたを開けるかキーを押します。";
 "With an external screen" = "外部ディスプレイあり";
 "With the lid closed, a very hot Mac goes to sleep to cool down." = "ふたを閉じた状態でMacが非常に熱くなると、冷ますためにスリープします。";
-"With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "ふたを閉じている場合は、“安全”タブの保護機能が適用されます: バッテリー残量低下、高温、電源アダプタの取り外し、最長時間。";
+"With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time." = "ふたを閉じている場合は、\"安全\"タブの保護機能が適用されます: バッテリー残量低下、高温、電源アダプタの取り外し、最長時間。";
 "With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in." = "ふたを閉じた状態でMacのスリープを防止できるのは、電源アダプタと外部ディスプレイを接続している場合のみです。";
 "With the lid closed, Sleep Steward can keep your Mac awake only with the power adapter and an external screen plugged in: this rule applies only then." = "ふたを閉じた状態でSleep StewardがMacのスリープを防止できるのは、電源アダプタと外部ディスプレイが接続されているときだけです。このルールはその場合にのみ適用されます。";
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "これをオフにすると、熱くなりすぎても、ふたを閉じたMacはスリープしません。";
-"With your agreement, Sleep Steward adds a small hook to each agent’s settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "同意を得たうえで、Sleep Stewardは各エージェントの設定に小さなフックを追加します。エージェントはタスクの開始と終了をSleep Stewardに知らせます。Sleep Stewardはエージェントがまだ作業中かも確認するため、クラッシュしたエージェントがMacのスリープを妨げ続けることはありません。";
+"With your agreement, Sleep Steward adds a small hook to each agent's settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "同意を得たうえで、Sleep Stewardは各エージェントの設定に小さなフックを追加します。エージェントはタスクの開始と終了をSleep Stewardに知らせます。Sleep Stewardはエージェントがまだ作業中かも確認するため、クラッシュしたエージェントがMacのスリープを妨げ続けることはありません。";
 "Without an external screen" = "外部ディスプレイなし";
-"Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "ディスプレイと電源アダプタの両方がそろっていないと、このルールの適用中は、ふたを開けていてもMacは自動でスリープせず、アップルメニュー >“スリープ”も機能しません。Sleep Stewardメニューの“今すぐスリープ”を使ってください。";
+"Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "ディスプレイと電源アダプタの両方がそろっていないと、このルールの適用中は、ふたを開けていてもMacは自動でスリープせず、アップルメニュー >\"スリープ\"も機能しません。Sleep Stewardメニューの\"今すぐスリープ\"を使ってください。";
 "Without them, you are not told when a safety guard lets your Mac sleep." = "通知がないと、保護機能がMacをスリープさせたことがわかりません。";
 "Woke up" = "復帰した";
 "Woke up with the lid closed" = "ふたを閉じた状態で復帰した";
-/* “作業中”, the word used for agents and apps elsewhere. */
+/* \"作業中\", the word used for agents and apps elsewhere. */
 "Working now" = "作業中";
 "Xcode Builds" = "Xcodeのビルド";
 "Yesterday" = "昨日";
-"You can change and fine-tune this at any time in Settings." = "この設定は、いつでも“設定”で変更・調整できます。";
-"You can choose another delay in Settings, from immediately to 4 hours." = "“設定”では、すぐから4時間まで、ほかの時間も選べます。";
+"You can change and fine-tune this at any time in Settings." = "この設定は、いつでも\"設定\"で変更・調整できます。";
+"You can choose another delay in Settings, from immediately to 4 hours." = "\"設定\"では、すぐから4時間まで、ほかの時間も選べます。";
 "Your Mac can sleep again." = "Macは再びスリープできます。";
 "Your Mac only sleeps. It wakes up at once, but the battery slowly runs down." = "Macはスリープするだけです。すぐに復帰しますが、バッテリーは少しずつ減ります。";
-"Your Mac stays awake with the lid closed. Do not put it in a bag. The guards of the Safety tab still apply." = "ふたを閉じてもMacはスリープしません。バッグに入れないでください。“安全”タブの保護機能は引き続き適用されます。";
+"Your Mac stays awake with the lid closed. Do not put it in a bag. The guards of the Safety tab still apply." = "ふたを閉じてもMacはスリープしません。バッグに入れないでください。\"安全\"タブの保護機能は引き続き適用されます。";
 "Your Mac went to sleep" = "Macがスリープしました";
 "Your e-mail is ready in Mail. Read it, then send it." = "Mailにメールを用意しました。内容を確認して送信してください。";
 "Your e-mail is ready. Read it, then send it. Diagnostics missing? Paste them with ⌘V." = "メールを用意しました。内容を確認して送信してください。診断情報がない場合は、⌘Vでペーストしてください。";
@@ -425,9 +425,9 @@
 "apps working" = "アプリが作業中";
 "asleep %@" = "スリープ %@";
 "battery %lld %% → %lld %%" = "バッテリー %lld%% → %lld%%";
-"battery %lld %% → %lld %% (−%lld %%)" = "バッテリー %lld%% → %lld%%（−%lld%%）";
+"battery %lld %% → %lld %% (-%lld %%)" = "バッテリー %lld%% → %lld%%（-%lld%%）";
 "battery too low" = "バッテリー残量不足";
-"battery −%lld%%" = "バッテリー −%lld%%";
+"battery -%lld%%" = "バッテリー -%lld%%";
 "for %@" = "%@前から";
 "hibernated" = "ハイバネーション";
 "just now" = "たった今";
@@ -449,7 +449,7 @@
 "settings or conditions changed" = "設定または条件の変更";
 "trackpad" = "トラックパッド";
 "work finished" = "作業完了";
-"“disablesleep” is on: your Mac cannot sleep. If no other tool needs it, turn it off in Terminal: %@" = "“disablesleep”がオンのため、Macはスリープできません。ほかのツールで必要でなければ、ターミナルでオフにしてください: %@";
+"\"disablesleep\" is on: your Mac cannot sleep. If no other tool needs it, turn it off in Terminal: %@" = "\"disablesleep\"がオンのため、Macはスリープできません。ほかのツールで必要でなければ、ターミナルでオフにしてください: %@";
 
 /* Diagnostics: reset settings */
 "Reset settings" = "設定をリセット";
@@ -457,15 +457,15 @@
 "Reset…" = "リセット…";
 "Reset all settings?" = "すべての設定をリセットしますか？";
 "Reset" = "リセット";
-/* Apple-style “ ” quotes, as in every other string. */
-"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. Sleep Steward removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、監視するアプリ、安全のための制限、メニューバーのオプション、“ログイン時に開く”など、すべての設定がデフォルトに戻ります。Sleep StewardはAIエージェントのフックを削除し、実行中の“スリープ防止”を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
-/* Apple-style “ ” quotes, as in every other string. */
-"Rules, safety limits, menu bar options and every other setting go back to their defaults. Sleep Steward turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。Sleep Stewardは“ログイン時に開く”をオフにして、実行中の“スリープ防止”を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
+/* Apple-style \" \" quotes, as in every other string. */
+"Rules, watched apps, safety limits, menu bar options, Open at Login and every other setting go back to their defaults. Sleep Steward removes its AI agent hooks and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、監視するアプリ、安全のための制限、メニューバーのオプション、\"ログイン時に開く\"など、すべての設定がデフォルトに戻ります。Sleep StewardはAIエージェントのフックを削除し、実行中の\"スリープ防止\"を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
+/* Apple-style \" \" quotes, as in every other string. */
+"Rules, safety limits, menu bar options and every other setting go back to their defaults. Sleep Steward turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens." = "ルール、安全のための制限、メニューバーのオプションなど、すべての設定がデフォルトに戻ります。Sleep Stewardは\"ログイン時に開く\"をオフにして、実行中の\"スリープ防止\"を終了します。スリープの履歴は残ります。そのあとようこそアシスタントが開きます。";
 
 /* First-run assistant and agent warnings (rc.2 feedback) */
 "Step %lld of %lld" = "ステップ%lld/%lld";
 "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, Sleep Steward puts it to sleep." = "ふたを閉じた状態では、特にバッグの中ではMacが熱くなることがあります。熱くなりすぎた場合は、Sleep Stewardがスリープさせます。";
-"With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "ふたを閉じた状態ではMacが熱くなることがあります。熱くなりすぎると、“安全”タブの設定によりスリープします。";
+"With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot." = "ふたを閉じた状態ではMacが熱くなることがあります。熱くなりすぎると、\"安全\"タブの設定によりスリープします。";
 "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "AIエージェントや選んだアプリの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";
 "While AI agents work, it stays awake; with the lid closed, only on the power adapter." = "AIエージェントの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "選んだアプリの作業中は、スリープしません。ふたを閉じている場合は、電源アダプタ接続時のみです。";
@@ -475,20 +475,20 @@
 "Sleep prevented for %lld h" = "スリープ防止中（%lld時間）";
 "Sleep prevented for %lld h %lld min" = "スリープ防止中（%lld時間%lld分）";
 "Stay awake when a screen is plugged in" = "ディスプレイ接続時はスリープしない";
-/* “アプリ”, as in every other string. */
+/* \"アプリ\", as in every other string. */
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or Sleep Steward keeps it awake." = "ディスプレイを接続していれば、バッテリー駆動でも、ふたを閉じてもMacは動作を続けます。ただし、アプリまたはSleep Stewardがスリープを防いでいない限り、macOSで設定した時間操作がなければスリープします。";
 
 /* Global keyboard shortcuts */
 "Keyboard shortcuts" = "キーボードショートカット";
-/* “アプリ”, as in every other string. */
+/* \"アプリ\", as in every other string. */
 "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S：今すぐスリープ。⇧⌃⌘S：今すぐハイバネーション。どのアプリでも使えます。";
-/* “アプリ”, as in every other string. */
+/* \"アプリ\", as in every other string. */
 "⌃⌘S: Sleep Now. In every app." = "⌃⌘S：今すぐスリープ。どのアプリでも使えます。";
 "These settings apply when the lid is closed" = "これらの設定は、ふたを閉じているときに適用されます";
 
 /* Battery warning */
 "Don't Sleep" = "スリープしない";
-"The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "バッテリー残量が%lld%%に近づいています。その時点でSleep StewardはMacをスリープさせます。電源アダプタを接続するまでスリープさせないには、“スリープしない”を選んでください。";
+"The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "バッテリー残量が%lld%%に近づいています。その時点でSleep StewardはMacをスリープさせます。電源アダプタを接続するまでスリープさせないには、\"スリープしない\"を選んでください。";
 "Your Mac will sleep soon (at %lld %% battery)" = "まもなくMacがスリープします（バッテリー残量%lld%%）";
 "Menu bar" = "メニューバー";
 "Language" = "言語";
@@ -502,18 +502,18 @@
 /* Full-width parentheses. */
 "Hibernate (%lld)" = "ハイバネーション（%lld）";
 "Hibernate (%lld ⏸)" = "ハイバネーション（%lld ⏸）";
-/* “ふた” in hiragana, as macOS writes it. */
+/* \"ふた\" in hiragana, as macOS writes it. */
 "Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "ルールでは、特定の状況でふたを閉じたときの動作を選べます。たとえば、ディスプレイ接続時、バッテリー使用時、特定の時間帯などです。";
 "The first rule that matches applies." = "最初に一致したルールが適用されます。";
 "Screen lock" = "画面ロック";
 "Lock the screen when your Mac sleeps" = "Macがスリープするときに画面をロック";
-/* Apple-style “ ” quotes, as in every other string. “復帰”, the app’s term for waking. */
+/* Apple-style \" \" quotes, as in every other string. \"復帰\", the app's term for waking. */
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "ふたを閉じたときや外部ディスプレイを接続したときのMacBookのスリープ動作を細かく設定できます。";
 "Now" = "現在";
 
 /* Mac App Store edition only. */
-"Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "ふたを閉じた状態では、“スリープ防止”とルールでスリープを防止できるのは、電源アダプタと外部ディスプレイが接続されているときだけです。";
+"Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in." = "ふたを閉じた状態では、\"スリープ防止\"とルールでスリープを防止できるのは、電源アダプタと外部ディスプレイが接続されているときだけです。";
 "Could not stay awake with the lid closed" = "ふたを閉じた状態でスリープを防止できませんでした";
 "Needs an external screen and the power adapter" = "外部ディスプレイと電源アダプタが必要です";
 "Quit the apps using them or eject the disks yourself: Sleep Steward keeps trying." = "使用中のアプリを終了するか、ディスクを取り出してください。Sleep Stewardは繰り返し試みます。";
@@ -522,9 +522,9 @@
 "In use by %@" = "%@が使用中";
 "In use" = "使用中";
 "About hibernation" = "ハイバネーションについて";
-"Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "Sleep Stewardに届くのは技術的な情報だけです。イベント（タスクの開始、終了など）、セッション識別子、エージェントのプロセス番号、そして最後に書き込まれた時刻を確認するためのトランスクリプトファイルの場所です。";
-"Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "あなたのメッセージやエージェントの回答が送信されたり読まれたりすることはなく、何もMacの外に出ません。";
-"You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows Sleep Steward’s notifications." = "macOSがSleep Stewardの通知を許可するまで、バッテリーのためにMacがスリープする前の警告はなく、スリープを止めることもできません。";
+"Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent's process number and the location of its transcript file, to see when it was last written." = "Sleep Stewardに届くのは技術的な情報だけです。イベント（タスクの開始、終了など）、セッション識別子、エージェントのプロセス番号、そして最後に書き込まれた時刻を確認するためのトランスクリプトファイルの場所です。";
+"Your messages and the agent's answers are never sent or read, and nothing leaves your Mac." = "あなたのメッセージやエージェントの回答が送信されたり読まれたりすることはなく、何もMacの外に出ません。";
+"You are not warned before your Mac sleeps for its battery, and cannot choose Don't Sleep, until macOS allows Sleep Steward's notifications." = "macOSがSleep Stewardの通知を許可するまで、バッテリーのためにMacがスリープする前の警告はなく、スリープを止めることもできません。";
 "A disk was not mounted again" = "ディスクを再マウントできませんでした";
 "Allow in the Background" = "バックグラウンドでの実行を許可";
 "2. Under Allow in the Background, turn on Sleep Steward:" = "2.「バックグラウンドでの実行を許可」でSleep Stewardをオンにします：";
@@ -588,7 +588,7 @@
 
 /* ClamStop 1.x installed too (FormerApp) */
 "ClamStop is still installed" = "ClamStopがまだインストールされています";
-"ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash." = "ClamStopとSleep Stewardの両方がスリープを制御してしまいます。ClamStopを開き、「アプリ」タブで「ClamStopをアンインストール…」をクリックしてから、ClamStopをゴミ箱に入れてください。";
+"ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click \"Uninstall ClamStop…\" in its App tab, then move ClamStop to the Trash." = "ClamStopとSleep Stewardの両方がスリープを制御してしまいます。ClamStopを開き、「アプリ」タブで「ClamStopをアンインストール…」をクリックしてから、ClamStopをゴミ箱に入れてください。";
 "Open ClamStop" = "ClamStopを開く";
 "Not Now" = "今はしない";
 
@@ -602,7 +602,7 @@
 "Copy" = "コピー";
 "Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "%@のスリープ、ハイバネーション、時間のかかる処理中のスリープ防止を細かく設定できます。";
 "For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "Claude Code、Codex、Cursorなど向け。作業が終わるまで%@は動作を続け、終わると通常どおりスリープします。";
-"For Stay Awake from the menu." = "メニューの“スリープ防止”に適用されます。";
+"For Stay Awake from the menu." = "メニューの\"スリープ防止\"に適用されます。";
 "Hibernates after %lld hours asleep" = "スリープから%lld時間後にハイバネーション";
 "Hibernates after %lld minutes asleep" = "スリープから%lld分後にハイバネーション";
 "Hibernates after 1 hour asleep" = "スリープから1時間後にハイバネーション";
@@ -615,15 +615,15 @@
 "Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Sleep Stewardをもう一度開くまで、%@のスリープはmacOSに従います。ハイバネーションも、AIエージェントやアプリのためのスリープ防止も行われません。";
 "When your %@ has been asleep for a while, should it turn itself off?" = "%@がしばらくスリープしたら、電源を切りますか？";
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "AIエージェントの作業中は、タスクが終わるまで%@はスリープせず、終わると通常どおりスリープします。";
-"You can choose another delay in Settings, from 5 minutes to 4 hours." = "“設定”では、5分から4時間まで、ほかの時間も選べます。";
+"You can choose another delay in Settings, from 5 minutes to 4 hours." = "\"設定\"では、5分から4時間まで、ほかの時間も選べます。";
 "Your %@ only sleeps. It wakes up at once, but keeps drawing a little power." = "%@はスリープするだけです。すぐに復帰しますが、少し電力を使い続けます。";
 "While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "どれかが作業している間は、Macはスリープしません。すべて終わってから約%lld秒後に通常どおりスリープします（再開に備えるためです）。";
 
 /* Desktop Mac fixes (2.0.0-adhoc.4) */
 "Sleep when inactive" = "使用していないときのスリープ";
-"Open Lock Screen Settings" = "“ロック画面”設定を開く";
-"With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings." = "ふたを開けているときは、ディスプレイがオフになるとMacはスリープします。“ロック画面”設定で設定します。";
-"Your %@ sleeps when its screen turns off, as set in Lock Screen settings: “Turn display off when inactive”." = "%@は、ディスプレイがオフになるとスリープします。“ロック画面”設定の“使用していない場合はディスプレイをオフにする”で設定します。";
+"Open Lock Screen Settings" = "\"ロック画面\"設定を開く";
+"With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings." = "ふたを開けているときは、ディスプレイがオフになるとMacはスリープします。\"ロック画面\"設定で設定します。";
+"Your %@ sleeps when its screen turns off, as set in Lock Screen settings: \"Turn display off when inactive\"." = "%@は、ディスプレイがオフになるとスリープします。\"ロック画面\"設定の\"使用していない場合はディスプレイをオフにする\"で設定します。";
 "Sleeps when its screen turns off" = "ディスプレイがオフになるとスリープ";
 "Your %@ sleeps when its screen turns off." = "%@は、ディスプレイがオフになるとスリープします。";
 "Your %@ sleeps when its screen turns off, unless an app prevents it." = "アプリが妨げない限り、%@はディスプレイがオフになるとスリープします。";
@@ -634,7 +634,7 @@
 "1. Remove the old copy" = "1. 古いコピーを削除";
 "2. Turn on Sleep Steward" = "2. Sleep Stewardをオンにする";
 "Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、「バックグラウンドでの実行を許可」でSleep Stewardをオンにしてください:";
-"Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、“アプリのバックグラウンドでのアクティビティ”でSleep Stewardをオンにしてください:";
+"Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、\"アプリのバックグラウンドでのアクティビティ\"でSleep Stewardをオンにしてください:";
 "Welcome to Sleep Steward %@" = "Sleep Steward %@へようこそ";
 "Change…" = "変更…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "%@はスリープ解除時に本人確認を求めます。スリープの前に、ロック画面が1秒間表示されます。";
@@ -642,7 +642,7 @@
 "Uninstall…" = "アンインストール…";
 "Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Sleep StewardとMacに追加したものをすべて削除し、スリープ設定をデフォルトに戻します。アプリをゴミ箱に入れるだけでは、バックグラウンドサービスが残ります。";
 "An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "古いSleep Stewardのコピーがゴミ箱にあり、macOSがバックグラウンドサービスを起動できないことがあります。ゴミ箱でSleepSteward.appをControlキーを押しながらクリックするか右クリックし、「すぐに削除」を選択してください。";
-"The sleep report is a notification. Allow Sleep Steward’s notifications in System Settings, then turn the report on." = "スリープレポートは通知として表示されます。システム設定でSleep Stewardの通知を許可してから、レポートをオンにしてください。";
+"The sleep report is a notification. Allow Sleep Steward's notifications in System Settings, then turn the report on." = "スリープレポートは通知として表示されます。システム設定でSleep Stewardの通知を許可してから、レポートをオンにしてください。";
 "Suggest an improvement" = "改善を提案";
 "Ideas are voted on in GitHub Discussions: vote for the ones you want, or propose your own. You can also send yours by email." = "アイデアはGitHub Discussionsで投票されます。ほしいものに投票するか、自分のアイデアを提案してください。メールで送ることもできます。";
 "GitHub needs an account, and its discussions are public." = "GitHubにはアカウントが必要で、ディスカッションは公開されます。";

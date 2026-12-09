@@ -63,7 +63,7 @@ struct WelcomeView: View {
                     symbol: "sparkles",
                     title: "Stay awake while AI agents work, then sleep",
                     detail: "For Claude Code, Codex, Cursor and others: your Mac keeps working, even with the lid closed, and sleeps when they are done.",
-                    info: "Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work.",
+                    info: "Sleep Steward adds a small hook to the agents' settings so they can tell it when they work.",
                     warning: "With the lid closed, your Mac can get hot, especially in a bag. If it gets too hot, Sleep Steward puts it to sleep.",
                     isSelected: model.firstRunChoice == .agents
                 ) { model.firstRunChoice = .agents }
@@ -96,7 +96,7 @@ struct WelcomeView: View {
                     symbol: "sparkles",
                     title: "Stay awake while AI agents work, then sleep",
                     detail: "For Claude Code, Codex, Cursor and others: your \(Mac.name) keeps working until they are done, then sleeps as usual.",
-                    info: "Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work.",
+                    info: "Sleep Steward adds a small hook to the agents' settings so they can tell it when they work.",
                     isSelected: model.firstRunChoice == .agents
                 ) { model.firstRunChoice = .agents }
                 ChoiceCard(

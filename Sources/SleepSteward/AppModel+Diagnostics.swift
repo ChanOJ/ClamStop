@@ -34,7 +34,7 @@ extension AppModel {
 
     /// What to do about ClamStop 1.x, in the health check and the alert at launch.
     static var formerAppAdvice: String {
-        String(localized: "ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click “Uninstall ClamStop…” in its App tab, then move ClamStop to the Trash.")
+        String(localized: "ClamStop and Sleep Steward would both act on sleep. Open ClamStop, click \"Uninstall ClamStop…\" in its App tab, then move ClamStop to the Trash.")
     }
 
     func openFormerApp() {

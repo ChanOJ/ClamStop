@@ -202,7 +202,7 @@ struct GeneralTab: View {
         OptionRow(title: "Sleep when inactive",
                   note: Mac.hasLid
                       ? "With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings."
-                      : "Your \(Mac.name) sleeps when its screen turns off, as set in Lock Screen settings: “Turn display off when inactive”.") {
+                      : "Your \(Mac.name) sleeps when its screen turns off, as set in Lock Screen settings: \"Turn display off when inactive\".") {
             HStack(spacing: 10) {
                 if let minutes = model.healthFacts.system?.displaySleepMinutes {
                     Text(Self.inactiveDelay(minutes)).foregroundStyle(.secondary)

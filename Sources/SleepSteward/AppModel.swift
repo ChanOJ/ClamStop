@@ -437,7 +437,7 @@ final class AppModel: ObservableObject {
                 status = try await body(client)
                 serviceState = .running
             } catch {
-                errorMessage = String(localized: "Sleep Steward’s background service is not responding.")
+                errorMessage = String(localized: "Sleep Steward's background service is not responding.")
                 refresh()
             }
         }

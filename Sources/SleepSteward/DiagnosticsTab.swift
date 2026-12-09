@@ -93,7 +93,7 @@ private struct JournalSection: View {
                         Button("Open Notification Settings…") { model.openNotificationSettings() }
                         Button("Cancel", role: .cancel) {}
                     } message: {
-                        Text("The sleep report is a notification. Allow Sleep Steward’s notifications in System Settings, then turn the report on.")
+                        Text("The sleep report is a notification. Allow Sleep Steward's notifications in System Settings, then turn the report on.")
                     }
             }
         }
@@ -109,8 +109,8 @@ private struct ReportSection: View {
                 Text("Report a problem")
                     .accessibilityAddTraits(.isHeader)
                 Footnote(Edition.current.hasBackgroundService
-                         ? "The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it."
-                         : "The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward’s log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it.")
+                         ? "The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it."
+                         : "The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it.")
                 if Edition.current == .full {
                     Footnote("GitHub needs an account, and its issues are public.")
                 }
@@ -228,7 +228,7 @@ private struct HealthRow: View {
             }
         case .agentHooks:
             return ok ? String(localized: "No AI agent is missing its hook")
-                : String(localized: "AI agents without Sleep Steward’s hook")
+                : String(localized: "AI agents without Sleep Steward's hook")
         case .openAtLogin:
             return ok ? String(localized: "Sleep Steward opens at login")
                 : String(localized: "Sleep Steward does not open at login")
@@ -262,9 +262,9 @@ private struct HealthRow: View {
             guard Edition.current.hasBackgroundService else {
                 return String(localized: "Another tool or setting turned sleep off on this Mac.")
             }
-            return String(localized: "“disablesleep” is on: your Mac cannot sleep. If no other tool needs it, turn it off in Terminal: \(Self.enableSleepCommand)")
+            return String(localized: "\"disablesleep\" is on: your Mac cannot sleep. If no other tool needs it, turn it off in Terminal: \(Self.enableSleepCommand)")
         case .hibernateMode:
-            return String(localized: "Sleep Steward changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: \(hibernateCommand)")
+            return String(localized: "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: \(hibernateCommand)")
         case .scheduledWake:
             return String(localized: "The background service removes it when it starts.")
         case .notifications:
