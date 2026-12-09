@@ -644,3 +644,4 @@
 "Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、「バックグラウンドでの実行を許可」でSleep Stewardをオンにしてください:";
 "Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、“アプリのバックグラウンドでのアクティビティ”でSleep Stewardをオンにしてください:";
 "Welcome to Sleep Steward %@" = "Sleep Steward %@へようこそ";
+"Change…" = "変更…";

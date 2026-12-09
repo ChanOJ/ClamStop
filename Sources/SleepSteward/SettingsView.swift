@@ -214,6 +214,33 @@ struct GeneralTab: View {
     private var settings: SleepStewardSettings { model.settings }
 
     /// With separate battery settings, this delay applies on power adapter only.
+    /// macOS sleeps the Mac when its screen turns off; the delay is in Lock Screen settings,
+    /// which the person did not find on the Mac mini (2026-12-08). Its value shows on the row.
+    private var inactiveRow: some View {
+        OptionRow(title: "Sleep when inactive",
+                  note: Mac.hasLid
+                      ? "With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings."
+                      : "Your \(Mac.name) sleeps when its screen turns off, as set in Lock Screen settings: “Turn display off when inactive”.") {
+            HStack(spacing: 10) {
+                if let minutes = model.healthFacts.system?.displaySleepMinutes {
+                    Text(Self.inactiveDelay(minutes)).foregroundStyle(.secondary)
+                }
+                // Short, so that the value fits beside it; the note names Lock Screen settings.
+                Button("Change…") { model.openLockScreenSettings() }
+                    .help(String(localized: "Open Lock Screen Settings"))
+            }
+        }
+    }
+
+    /// "10 minutes", "1 hour", "Never".
+    static func inactiveDelay(_ minutes: Int) -> String {
+        guard minutes > 0 else { return String(localized: "Never") }
+        let formatter = DateComponentsFormatter()
+        formatter.unitsStyle = .full
+        formatter.allowedUnits = [.hour, .minute]
+        return formatter.string(from: TimeInterval(minutes * 60)) ?? "\(minutes)"
+    }
+
     private var hibernateTitle: LocalizedStringKey {
         settings.separateBatterySettings && Mac.hasLid ? "Hibernate on power adapter" : "Hibernate"
     }
@@ -225,6 +252,8 @@ struct GeneralTab: View {
             }
 
             Section {
+                // On a desktop Mac, the first thing to know: when it sleeps (owner, Mac mini 2026-12-09).
+                if Edition.current == .full, !Mac.hasLid { inactiveRow }
                 if Mac.hasLid {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
@@ -267,16 +296,7 @@ struct GeneralTab: View {
                               note: "Whatever puts it to sleep, Sleep Steward or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first.",
                               isOn: warnsAboutKeychain($lockBeforeSleep))
                 }
-                if Edition.current == .full {
-                    // macOS sleeps the Mac when its screen turns off; the delay is in Lock Screen
-                    // settings, which the person did not find on the Mac mini (2026-12-08).
-                    OptionRow(title: "Sleep when inactive",
-                              note: Mac.hasLid
-                                  ? "With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings."
-                                  : "Your \(Mac.name) sleeps when its screen turns off, as set in Lock Screen settings: “Turn display off when inactive”.") {
-                        Button("Open Lock Screen Settings") { model.openLockScreenSettings() }
-                    }
-                }
+                if Edition.current == .full, Mac.hasLid { inactiveRow }
             }
 
             if Mac.hasLid { BatterySection(model: model) }
