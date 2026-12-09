@@ -211,7 +211,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// First-run assistant (first launch only).
     func showWelcome() {
         if welcomeWindow == nil {
-            welcomeWindow = FittedWindow(title: String(localized: "Welcome to Sleep Steward"), model: model,
+            // The version in this title only: what was installed shows at once (owner, 2026-12-09).
+            let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+            welcomeWindow = FittedWindow(title: String(localized: "Welcome to Sleep Steward \(version)"), model: model,
                                          rootView: WelcomeView(model: model) { [weak self] in
                                              self?.welcomeWindow?.close()
                                          })

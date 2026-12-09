@@ -373,7 +373,6 @@
 "Watched apps working" = "監視中のアプリが作業中";
 "Website" = "Webサイト";
 "Weekends" = "週末";
-"Welcome to Sleep Steward" = "Sleep Stewardへようこそ";
 "Went to sleep" = "スリープした";
 "What Keeps My Mac Awake?" = "Macのスリープを妨げているもの";
 "What could stop Sleep Steward from working on this Mac." = "このMacでSleep Stewardの動作を妨げる可能性があるもの。";
@@ -644,3 +643,4 @@
 "2. Turn on Sleep Steward" = "2. Sleep Stewardをオンにする";
 "Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、「バックグラウンドでの実行を許可」でSleep Stewardをオンにしてください:";
 "Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、“アプリのバックグラウンドでのアクティビティ”でSleep Stewardをオンにしてください:";
+"Welcome to Sleep Steward %@" = "Sleep Steward %@へようこそ";

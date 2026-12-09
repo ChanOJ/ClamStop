@@ -383,7 +383,6 @@
 "Website" = "Sitio web";
 "Weekends" = "Fines de semana";
 /* Avoids the gendered “Bienvenido”. */
-"Welcome to Sleep Steward" = "Te damos la bienvenida a Sleep Steward";
 "Went to sleep" = "Ha entrado en reposo";
 "What Keeps My Mac Awake?" = "¿Qué mantiene activo mi Mac?";
 "What could stop Sleep Steward from working on this Mac." = "Lo que podría impedir que Sleep Steward funcione en este Mac.";
@@ -654,3 +653,4 @@
 "2. Turn on Sleep Steward" = "2. Activa Sleep Steward";
 "Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "Haz clic en “Abrir Ajustes del Sistema” y, en “Permitir en segundo plano”, activa Sleep Steward:";
 "Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "Haz clic en “Abrir Ajustes del Sistema” y, en “Actividad de apps en segundo plano”, activa Sleep Steward:";
+"Welcome to Sleep Steward %@" = "Te damos la bienvenida a Sleep Steward %@";

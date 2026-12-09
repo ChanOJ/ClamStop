@@ -386,7 +386,6 @@
 "Watched apps working" = "Apps surveillées en activité";
 "Website" = "Site web";
 "Weekends" = "Week-ends";
-"Welcome to Sleep Steward" = "Bienvenue dans Sleep Steward";
 "Went to sleep" = "Mise en veille";
 "What Keeps My Mac Awake?" = "Qu’est-ce qui maintient mon Mac en éveil ?";
 "What could stop Sleep Steward from working on this Mac." = "Ce qui pourrait empêcher Sleep Steward de fonctionner sur ce Mac.";
@@ -651,3 +650,4 @@
 "2. Turn on Sleep Steward" = "2. Activez Sleep Steward";
 "Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "Cliquez sur « Ouvrir les Réglages Système », puis sous « Autoriser en arrière-plan », activez Sleep Steward :";
 "Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "Cliquez sur « Ouvrir les Réglages Système », puis sous « Activité des apps en arrière-plan », activez Sleep Steward :";
+"Welcome to Sleep Steward %@" = "Bienvenue dans Sleep Steward %@";

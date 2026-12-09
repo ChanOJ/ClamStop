@@ -374,7 +374,6 @@
 "Watched apps working" = "监视的 App 正在工作";
 "Website" = "网站";
 "Weekends" = "周末";
-"Welcome to Sleep Steward" = "欢迎使用 Sleep Steward";
 "Went to sleep" = "进入睡眠";
 "What Keeps My Mac Awake?" = "什么在阻止我的 Mac 睡眠？";
 "What could stop Sleep Steward from working on this Mac." = "可能导致 Sleep Steward 在这台 Mac 上无法工作的问题。";
@@ -642,3 +641,4 @@
 "2. Turn on Sleep Steward" = "2. 打开 Sleep Steward";
 "Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "点按“打开系统设置”，然后在“允许在后台”下打开 Sleep Steward：";
 "Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "点按“打开系统设置”，然后在“后台App活动”下打开 Sleep Steward：";
+"Welcome to Sleep Steward %@" = "欢迎使用 Sleep Steward %@";
