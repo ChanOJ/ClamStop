@@ -48,6 +48,11 @@ itself with Sparkle. `brew upgrade` upgrades an installed copy older than the ca
 stops the daemon and, after 1.0.0, suspends the agent hooks ([architecture.md](architecture.md),
 AI agents).
 
+Since Homebrew 7, a cask of another tap loads only once trusted: `brew trust --cask
+chanoj/tap/sleep-steward` (kept in `~/.homebrew/trust.json`, per cask; the official taps need
+none). Without it, `brew info` and `brew install` refuse "from untrusted tap" (seen 2026-12-09,
+Homebrew 7.0.20). The README, the website and the tap's README give the command.
+
 Seen on 2026-12-01 (Homebrew 7.0.18, macOS 27.2, Sleep Steward 1.0.0 from the public tap):
 
 - `brew install --cask chanoj/tap/sleep-steward`, the app removed beforehand, installs it.

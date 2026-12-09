@@ -127,7 +127,8 @@
         <li>バックグラウンドサービスを許可します。<strong>システム設定 &gt; 一般 &gt; ログイン項目と機能拡張</strong>（macOS 14では<strong>ログイン項目</strong>）で<strong>Sleep Steward</strong>のスイッチをオンにして認証します。</li>
       </ol>
       <p><a href="https://brew.sh" target="_blank" rel="noopener noreferrer">Homebrew</a>でインストールすることもできます。その後、最後の2つの手順を行います。</p>
-      <pre class="command"><code>brew install --cask chanoj/tap/sleep-steward</code></pre>
+      <pre class="command"><code>brew trust --cask chanoj/tap/sleep-steward
+brew install --cask chanoj/tap/sleep-steward</code></pre>
       <p>リリースはAppleのDeveloper IDで署名され、Appleの公証を受けています。 Sleep Stewardは週に1回アップデートを確認します（オフにできます）。メニューの&quot;アップデートを確認…&quot;からも確認できます。</p>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/SleepSteward/releases/latest/download/SleepSteward.dmg" target="_blank" rel="noopener noreferrer">Sleep Stewardをダウンロード</a>

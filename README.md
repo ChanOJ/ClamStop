@@ -42,6 +42,12 @@ Website: <https://chanoj.github.io/SleepSteward/>.
 
 ### Homebrew
 
+Homebrew loads a cask from another tap than its own only once you trust it:
+
+```bash
+brew trust --cask chanoj/tap/sleep-steward
+```
+
 ```bash
 brew install --cask chanoj/tap/sleep-steward
 ```
