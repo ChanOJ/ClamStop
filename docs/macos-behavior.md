@@ -197,3 +197,10 @@ strings were read from `LockScreen.appex` `Localizable.loctable`.
 - Finder keeps dark icon labels on the DMG's light background in dark mode.
 - With the Command Line Tools only, the SwiftUI `@State` macro is unavailable, SwiftPM does not
   pass the Swift Testing macro plugin path, and String Catalogs cannot be compiled.
+- The Apps launcher (macOS 27) shows one app per bundle identifier: a development build in `dist/`
+  registered with Launch Services hid the installed copy (MacBook, macOS 27.2, 2026-12-09).
+  `scripts/build-app.sh` takes its build out of the register when it ends.
+- A bundle's localized name (`CFBundleDisplayName` in `InfoPlist.strings`, with
+  `LSHasLocalizedDisplayName`) is shown by Finder and the Apps launcher only when the
+  `CFBundleDisplayName` of `Info.plist` equals the file name: "SleepSteward" in `Info.plist` gives
+  "Sleep Steward" (MacBook, macOS 27.2, 2026-12-09).
