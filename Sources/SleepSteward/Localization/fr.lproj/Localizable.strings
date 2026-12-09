@@ -87,7 +87,6 @@
 "Sleep Steward has not heard from Codex yet. This warning goes away at the first Codex task." = "Sleep Steward n’a pas encore eu de nouvelles de Codex. Cet avertissement disparaît à la première tâche Codex.";
 "Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work." = "Sleep Steward ajoute un petit hook aux réglages des agents pour qu’ils lui signalent quand ils travaillent.";
 "Sleep Steward cannot know when these work: %@." = "Sleep Steward ne peut pas savoir quand ceux-ci travaillent : %@.";
-"Sleep Steward checks GitHub once a day. Nothing about this Mac is sent." = "Sleep Steward consulte GitHub une fois par jour. Aucune information sur ce Mac n’est envoyée.";
 "Sleep Steward does not open at login" = "Sleep Steward ne s’ouvre pas avec la session";
 "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "D’ici là, Sleep Steward ne fait rien. Quittez Sleep Steward, puis rouvrez-le.";
 "Sleep Steward does nothing when you close the lid." = "Sleep Steward ne fait rien quand vous fermez le capot.";
@@ -362,7 +361,6 @@
 "Type the name of the program, as in Terminal. Your Mac stays awake while it works." = "Saisissez le nom du programme, comme dans Terminal. Votre Mac reste en éveil tant qu’il travaille.";
 "Uninstall" = "Désinstaller";
 "Uninstall Sleep Steward?" = "Désinstaller Sleep Steward ?";
-"Uninstall Sleep Steward…" = "Désinstaller Sleep Steward…";
 "Until %@" = "Jusqu’à %@";
 "Until I Turn It Off" = "Jusqu’à ce que je l’arrête";
 "Until you open Sleep Steward again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in." = "Tant que Sleep Steward n’est pas rouvert, votre Mac se met en veille selon macOS, y compris capot fermé avec un écran branché.";
@@ -650,4 +648,8 @@
 "Welcome to Sleep Steward %@" = "Bienvenue dans Sleep Steward %@";
 "Change…" = "Modifier…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "Votre %@ vous demandera de vous identifier au réveil. L’écran de verrouillage s’affiche d’abord une seconde avant la mise en veille.";
-"macOS did not let Sleep Steward remove it. In the Trash, Control-click SleepSteward.app, then choose Delete Immediately." = "macOS n’a pas laissé Sleep Steward la supprimer. Dans la Corbeille, faites un Contrôle-clic sur SleepSteward.app, puis choisissez Supprimer immédiatement.";
+"macOS did not let Sleep Steward remove it. In the Trash, Control-click or right-click SleepSteward.app, then choose Delete Immediately." = "macOS n’a pas laissé Sleep Steward la supprimer. Dans la Corbeille, faites un Contrôle-clic ou un clic droit sur SleepSteward.app, puis choisissez Supprimer immédiatement.";
+"Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward consulte GitHub une fois par semaine. Aucune information sur ce Mac n’est envoyée.";
+"Uninstall…" = "Désinstaller…";
+"Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Supprime Sleep Steward et tout ce qu’il a ajouté à votre Mac, puis rétablit les réglages de veille par défaut. Placer l’app dans la Corbeille ne suffit pas : son service en arrière-plan resterait.";
+"Removing" = "Suppression";

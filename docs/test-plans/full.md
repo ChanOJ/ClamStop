@@ -248,9 +248,10 @@ Flags: `--preview-settings --tab app`
 - **F-APP-1** MUST: "App": "Open at login" (Recommended), "Language" ("System Language"),
   "Keyboard shortcuts" whose note lists Sleep Now and Hibernate Now.
 - **F-APP-2** MUST: "Updates": "Automatically check for updates" (Recommended), "Version x.y.z (n)",
-  "Check for Updates…", footnote that Sleep Steward checks GitHub once a day.
-- **F-APP-3** MUST: "Uninstall Sleep Steward…" alone in its section: no service state (it is in
-  Diagnostics).
+  "Check for Updates…", footnote that Sleep Steward checks GitHub once a week.
+- **F-APP-3** MUST: "Uninstall…" with, on its left, the note that it removes everything Sleep
+  Steward added (moving the app to the Trash leaves its background service); no service state (it
+  is in Diagnostics).
 - **F-APP-4** MUST: donation footnote and the "Buy me a coffee" link.
 
 ## About tab

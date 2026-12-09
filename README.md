@@ -261,8 +261,7 @@ written `~`. Sleep Steward sends nothing by itself: you read the report and send
 
 ### App and notifications
 
-- App tab: opening at login, the language, the keyboard shortcuts, updates and the background
-  service. About tab: version, links and credits.
+- App tab: opening at login, the language, the keyboard shortcuts, updates and Uninstall. About tab: version, links and credits.
 - Sleep Steward works only while the app runs. Once you quit it (it asks first while Stay Awake is on),
   your Mac sleeps as macOS decides, as if Sleep Steward were not installed, until you open it again.
 - Notifications: when a Stay Awake session ends on its own, when a Safety guard puts the Mac to
@@ -273,7 +272,7 @@ written `~`. Sleep Steward sends nothing by itself: you read the report and send
 
 1. Open the Sleep Steward settings (menu bar icon > **Settings…**, or open the app again from the
    Applications folder).
-2. Click **Uninstall Sleep Steward…**, then **Uninstall**. Sleep Steward restores the default sleep
+2. Click **Uninstall…**, then **Uninstall**. Sleep Steward restores the default sleep
    settings, deletes the files of its background service, removes that service and the login
    item, then quits.
 3. Sleep Steward moves itself to the Trash (macOS may ask for your password or Touch ID). If the

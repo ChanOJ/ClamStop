@@ -81,7 +81,6 @@
 "Sleep Steward has not heard from Codex yet. This warning goes away at the first Codex task." = "Sleep Steward 尚未收到 Codex 的任何消息。首个 Codex 任务开始后，此警告会消失。";
 "Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work." = "Sleep Steward 会在代理的设置中添加一个小钩子，让它们告知自己何时在工作。";
 "Sleep Steward cannot know when these work: %@." = "Sleep Steward 无法得知这些代理何时在工作：%@。";
-"Sleep Steward checks GitHub once a day. Nothing about this Mac is sent." = "Sleep Steward 每天检查一次 GitHub。不会发送这台 Mac 的任何信息。";
 "Sleep Steward does not open at login" = "Sleep Steward 未设为登录时打开";
 "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "在此之前，Sleep Steward 不会执行任何操作。请退出 Sleep Steward 后重新打开。";
 "Sleep Steward does nothing when you close the lid." = "合盖时，Sleep Steward 不执行任何操作。";
@@ -351,7 +350,6 @@
 "Type the name of the program, as in Terminal. Your Mac stays awake while it works." = "像在终端中一样输入程序名称。该程序工作时，你的 Mac 保持唤醒。";
 "Uninstall" = "卸载";
 "Uninstall Sleep Steward?" = "要卸载 Sleep Steward 吗？";
-"Uninstall Sleep Steward…" = "卸载 Sleep Steward…";
 "Until %@" = "直到 %@";
 "Until I Turn It Off" = "直到我将其关闭";
 "Until you open Sleep Steward again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in." = "在你重新打开 Sleep Steward 之前，你的 Mac 按 macOS 默认方式睡眠，连接显示器时合盖也是如此。";
@@ -641,4 +639,8 @@
 "Welcome to Sleep Steward %@" = "欢迎使用 Sleep Steward %@";
 "Change…" = "更改…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "%@ 唤醒时会要求你验证身份。进入睡眠前，锁定屏幕会先显示一秒钟。";
-"macOS did not let Sleep Steward remove it. In the Trash, Control-click SleepSteward.app, then choose Delete Immediately." = "macOS 不允许 Sleep Steward 移除它。在废纸篓中按住 Control 键点按 SleepSteward.app，然后选取“立即删除”。";
+"macOS did not let Sleep Steward remove it. In the Trash, Control-click or right-click SleepSteward.app, then choose Delete Immediately." = "macOS 不允许 Sleep Steward 移除它。在废纸篓中按住 Control 键点按或右键点按 SleepSteward.app，然后选取“立即删除”。";
+"Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward 每周检查一次 GitHub。不会发送这台 Mac 的任何信息。";
+"Uninstall…" = "卸载…";
+"Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "移除 Sleep Steward 及其添加到你 Mac 上的所有内容，并恢复默认睡眠设置。仅将 App 移到废纸篓，其后台服务仍会保留。";
+"Removing" = "正在移除";

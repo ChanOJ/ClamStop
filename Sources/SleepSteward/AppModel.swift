@@ -164,6 +164,8 @@ final class AppModel: ObservableObject {
     var oldCopyInTrash: Bool { !oldCopiesInTrash.isEmpty }
     /// macOS refused "Remove from Trash": the note asks the person to delete the copy in the Finder.
     @Published var trashRemovalRefused = false
+    /// While "Remove from Trash" works (about 2 s with the `lsregister` dump): a spinner shows.
+    @Published private(set) var removingFromTrash = false
 
     /// Back from the Finder: forget the copies the person deleted (no new `lsregister` dump).
     func recheckOldCopiesInTrash() {
@@ -551,7 +553,9 @@ final class AppModel: ObservableObject {
     /// refused (MacBook, v2.0.0-rc.1, 2026-12-09): the note then tells the person how to delete it in
     /// the Finder. The Trash is then looked at again; what is left is shown in the Finder.
     func removeOldCopiesFromTrash() {
+        removingFromTrash = true
         Task {
+            defer { removingFromTrash = false }
             for copy in oldCopiesInTrash {
                 do {
                     try FileManager.default.removeItem(at: copy)
@@ -561,8 +565,9 @@ final class AppModel: ObservableObject {
                 }
             }
             oldCopiesInTrash = oldCopiesInTrash.filter { FileManager.default.fileExists(atPath: $0.path) }
-            await forgetStaleCopies()
+            // What is left shows at once: the next dump takes about 2 s.
             if oldCopyInTrash { showOldCopiesInTrash() }
+            await forgetStaleCopies()
             refresh()
         }
     }

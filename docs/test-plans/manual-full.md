@@ -185,12 +185,12 @@ plugged in" chosen, and some audio playing (Music).
   Applications: the settings open.
 - **Open at login and language** (changed): restart the Mac; change the language in the App tab,
   then "Restart Sleep Steward".
-- **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall Sleep Steward…; the
+- **Uninstall** (uninstall or defaults changed): Settings > App > Uninstall…; the
   assistant checks `hibernatemode` as before the install, no scheduled wake, `disablesleep 0`, hooks
   removed, service gone, SleepSteward.app in the Trash (macOS may ask for Touch ID or the
   password; if the move fails, the app is shown in the Finder instead); then reinstalls.
   With the service stopped first (`sudo launchctl bootout system/io.github.chanoj.sleepsteward.daemon`),
-  Uninstall Sleep Steward… stops on the alert "Sleep Steward could not restore the sleep settings";
+  Uninstall… stops on the alert "Sleep Steward could not restore the sleep settings";
   Copy Command puts the `--restore-defaults` command on the clipboard; Uninstall Anyway leaves the
   clipboard unchanged and shows the app in the Finder instead of moving it to the Trash (the
   command runs from inside the app). With a daemon that never started (no
@@ -249,6 +249,6 @@ Never run there before. Note `pmset -g` first: a desktop's default `hibernatemod
    after the idle delay; its time is that of `pmset -g log`'s "Entering Sleep state" line, not of
    the screens turning off. "Woke up" says "Keyboard, mouse or trackpad" for a key or a click
    (two clicks: "woke briefly 1 time" too), "Power button" for the power button.
-8. Uninstall Sleep Steward…: `pmset -g` as noted before the install (not only `hibernatemode 3`), no
+8. Uninstall…: `pmset -g` as noted before the install (not only `hibernatemode 3`), no
    scheduled wake, service gone.
 

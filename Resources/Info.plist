@@ -45,6 +45,9 @@
 	<string>https://github.com/ChanOJ/SleepSteward/releases/latest/download/sleepsteward-appcast.xml</string>
 	<!-- The feed itself is signed (scripts/make-appcast.sh), and a download is checked before
 	     it is opened. -->
+	<!-- Check for updates once a week (owner, 2026-12-09), not Sparkle's daily default. -->
+	<key>SUScheduledCheckInterval</key>
+	<integer>604800</integer>
 	<!-- Check for updates by default, without Sparkle's first-launch question. -->
 	<key>SUEnableAutomaticChecks</key>
 	<true/>

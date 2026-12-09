@@ -82,7 +82,6 @@
 "Sleep Steward has not heard from Codex yet. This warning goes away at the first Codex task." = "Sleep StewardはまだCodexから通知を受け取っていません。この警告は、Codexの最初のタスクで消えます。";
 "Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work." = "Sleep Stewardはエージェントの設定に小さなフックを追加し、作業中であることを知らせてもらいます。";
 "Sleep Steward cannot know when these work: %@." = "Sleep Stewardは次のエージェントの作業状況を把握できません: %@。";
-"Sleep Steward checks GitHub once a day. Nothing about this Mac is sent." = "Sleep Stewardは1日1回GitHubを確認します。このMacの情報は送信されません。";
 "Sleep Steward does not open at login" = "Sleep Stewardはログイン時に開きません";
 "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "それまでSleep Stewardは何もしません。Sleep Stewardを終了して、もう一度開いてください。";
 "Sleep Steward does nothing when you close the lid." = "ふたを閉じても、Sleep Stewardは何もしません。";
@@ -350,7 +349,6 @@
 "Type the name of the program, as in Terminal. Your Mac stays awake while it works." = "ターミナルと同じようにプログラム名を入力してください。そのプログラムが作業している間、Macはスリープしません。";
 "Uninstall" = "アンインストール";
 "Uninstall Sleep Steward?" = "Sleep Stewardをアンインストールしますか？";
-"Uninstall Sleep Steward…" = "Sleep Stewardをアンインストール…";
 "Until %@" = "%@まで";
 "Until I Turn It Off" = "オフにするまで";
 "Until you open Sleep Steward again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in." = "Sleep Stewardをもう一度開くまで、ディスプレイ接続中にふたを閉じた場合も含め、MacのスリープはmacOSに従います。";
@@ -643,4 +641,8 @@
 "Welcome to Sleep Steward %@" = "Sleep Steward %@へようこそ";
 "Change…" = "変更…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "%@はスリープ解除時に本人確認を求めます。スリープの前に、ロック画面が1秒間表示されます。";
-"macOS did not let Sleep Steward remove it. In the Trash, Control-click SleepSteward.app, then choose Delete Immediately." = "macOSによりSleep Stewardは削除できませんでした。ゴミ箱でSleepSteward.appをControlキーを押しながらクリックし、「すぐに削除」を選択してください。";
+"macOS did not let Sleep Steward remove it. In the Trash, Control-click or right-click SleepSteward.app, then choose Delete Immediately." = "macOSによりSleep Stewardは削除できませんでした。ゴミ箱でSleepSteward.appをControlキーを押しながらクリックするか右クリックし、「すぐに削除」を選択してください。";
+"Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Stewardは週に1回GitHubを確認します。このMacの情報は送信されません。";
+"Uninstall…" = "アンインストール…";
+"Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Sleep StewardとMacに追加したものをすべて削除し、スリープ設定をデフォルトに戻します。アプリをゴミ箱に入れるだけでは、バックグラウンドサービスが残ります。";
+"Removing" = "削除中";

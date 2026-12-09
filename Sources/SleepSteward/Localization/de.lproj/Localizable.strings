@@ -85,7 +85,6 @@
 "Sleep Steward has not heard from Codex yet. This warning goes away at the first Codex task." = "Sleep Steward hat noch nichts von Codex gehört. Diese Warnung verschwindet bei der ersten Codex-Aufgabe.";
 "Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work." = "Sleep Steward trägt einen kleinen Hook in die Einstellungen der Agenten ein, damit sie melden können, wann sie arbeiten.";
 "Sleep Steward cannot know when these work: %@." = "Sleep Steward kann nicht erkennen, wann diese arbeiten: %@.";
-"Sleep Steward checks GitHub once a day. Nothing about this Mac is sent." = "Sleep Steward prüft GitHub einmal am Tag. Es werden keine Angaben über diesen Mac gesendet.";
 "Sleep Steward does not open at login" = "Sleep Steward wird bei der Anmeldung nicht geöffnet";
 "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "Solange das so ist, tut Sleep Steward nichts. Beende Sleep Steward und öffne es erneut.";
 "Sleep Steward does nothing when you close the lid." = "Sleep Steward tut nichts, wenn du den Deckel schließt.";
@@ -358,7 +357,6 @@
 "Type the name of the program, as in Terminal. Your Mac stays awake while it works." = "Gib den Namen des Programms ein, wie im Terminal. Dein Mac bleibt wach, solange es arbeitet.";
 "Uninstall" = "Deinstallieren";
 "Uninstall Sleep Steward?" = "Sleep Steward deinstallieren?";
-"Uninstall Sleep Steward…" = "Sleep Steward deinstallieren …";
 "Until %@" = "Bis %@";
 "Until I Turn It Off" = "Bis ich es ausschalte";
 "Until you open Sleep Steward again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in." = "Bis du Sleep Steward wieder öffnest, richtet sich der Ruhezustand deines Mac nach macOS, auch beim Zuklappen mit angeschlossenem Bildschirm.";
@@ -648,4 +646,8 @@
 "Welcome to Sleep Steward %@" = "Willkommen bei Sleep Steward %@";
 "Change…" = "Ändern …";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "Dein %@ fragt beim Aufwachen nach deiner Anmeldung. Der Sperrbildschirm erscheint vor dem Ruhezustand zuerst eine Sekunde lang.";
-"macOS did not let Sleep Steward remove it. In the Trash, Control-click SleepSteward.app, then choose Delete Immediately." = "macOS hat Sleep Steward das Entfernen nicht erlaubt. Klicke im Papierkorb bei gedrückter Ctrl-Taste auf SleepSteward.app und wähle dann „Sofort löschen“.";
+"macOS did not let Sleep Steward remove it. In the Trash, Control-click or right-click SleepSteward.app, then choose Delete Immediately." = "macOS hat Sleep Steward das Entfernen nicht erlaubt. Klicke im Papierkorb bei gedrückter Ctrl-Taste oder mit der rechten Maustaste auf SleepSteward.app und wähle dann „Sofort löschen“.";
+"Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward prüft GitHub einmal pro Woche. Es werden keine Angaben über diesen Mac gesendet.";
+"Uninstall…" = "Deinstallieren …";
+"Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Entfernt Sleep Steward und alles, was es deinem Mac hinzugefügt hat, und stellt die Standardeinstellungen für den Ruhezustand wieder her. Legst du die App nur in den Papierkorb, bleibt ihr Hintergrunddienst zurück.";
+"Removing" = "Wird entfernt";

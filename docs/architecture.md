@@ -205,7 +205,7 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   changed. The next launch from an Applications folder puts them back, and Codex shows its warning
   again. For the Homebrew cask, which runs it on uninstall and on every upgrade (Homebrew cannot
   tell them apart): a plain uninstall leaves no hook behind, a reinstall brings them back.
-  The agents switch, Diagnostics' **Install Hooks** and **Uninstall Sleep Steward…** forget the list. Earlier
+  The agents switch, Diagnostics' **Install Hooks** and **Uninstall…** forget the list. Earlier
   versions take the option for a normal launch: never run it on them. Removal tried on
   2026-12-01 on an ad-hoc copy with a test bundle id and a temporary home folder
   (`CFFIXED_USER_HOME`); putting back only in unit tests.

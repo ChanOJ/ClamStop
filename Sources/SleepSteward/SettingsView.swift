@@ -428,9 +428,13 @@ private struct ServiceSection: View {
 
     var body: some View {
         Section {
-            HStack {
-                Spacer()
-                Button("Uninstall Sleep Steward…", role: .destructive) { model.confirmUninstall = true }
+            HStack(spacing: 16) {
+                Text("Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Button("Uninstall…", role: .destructive) { model.confirmUninstall = true }
             }
         } footer: {
             if Edition.current == .full {
