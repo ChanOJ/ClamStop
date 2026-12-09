@@ -23,11 +23,14 @@ public struct SystemSleepState: Equatable, Sendable {
     public var scheduledWakes: [Date]
     /// A portable Mac: its default `hibernatemode` is 3, a desktop's 0.
     public var portable: Bool
+    /// "Turn display off when inactive" for the power source in use, in minutes; 0 is never.
+    public var displaySleepMinutes: Int?
 
     public init(sleepDisabled: Bool? = nil, hibernateMode: Int? = nil, scheduledWakes: [Date] = [],
-                portable: Bool = true) {
+                portable: Bool = true, displaySleepMinutes: Int? = nil) {
         self.sleepDisabled = sleepDisabled
         self.hibernateMode = hibernateMode
+        self.displaySleepMinutes = displaySleepMinutes
         self.scheduledWakes = scheduledWakes
         self.portable = portable
     }
@@ -45,7 +48,8 @@ public struct SystemSleepState: Equatable, Sendable {
         // `SleepDisabled` only shows once it has been set; absent means sleep works.
         self.init(sleepDisabled: values.isEmpty ? nil : values["SleepDisabled"] == "1",
                   hibernateMode: values["hibernatemode"].flatMap(Int.init),
-                  scheduledWakes: scheduledWakes, portable: portable)
+                  scheduledWakes: scheduledWakes, portable: portable,
+                  displaySleepMinutes: values["displaysleep"].flatMap(Int.init))
     }
 }
 

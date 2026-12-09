@@ -112,8 +112,10 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         Currently in use:
          hibernatemode        25
          sleep                1 (sleep prevented by caffeinate)
+         displaysleep         10
         """
         let state = SystemSleepState(pmsetOutput: output)
+        #expect(state.displaySleepMinutes == 10)
         #expect(state.sleepDisabled == true)
         #expect(state.hibernateMode == 25)
         #expect(SystemSleepState(pmsetOutput: "Currently in use:\n hibernatemode 3").sleepDisabled == false)

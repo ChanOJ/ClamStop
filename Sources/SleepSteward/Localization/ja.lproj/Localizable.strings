@@ -512,7 +512,6 @@
 "Screen lock" = "画面ロック";
 "Lock the screen when your Mac sleeps" = "Macがスリープするときに画面をロック";
 /* Apple-style “ ” quotes, as in every other string. “復帰”, the app’s term for waking. */
-"Whatever puts it to sleep, Sleep Steward or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "Sleep StewardとmacOSのどちらによるスリープでも、復帰時にパスワードが求められます。“今すぐスリープ”と“今すぐハイバネーション”では、先にロック画面が1秒間表示されます。";
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "ふたを閉じたときや外部ディスプレイを接続したときのMacBookのスリープ動作を細かく設定できます。";
 "Now" = "現在";
@@ -644,3 +643,5 @@
 "Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、「バックグラウンドでの実行を許可」でSleep Stewardをオンにしてください:";
 "Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、“アプリのバックグラウンドでのアクティビティ”でSleep Stewardをオンにしてください:";
 "Welcome to Sleep Steward %@" = "Sleep Steward %@へようこそ";
+"Change…" = "変更…";
+"Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "%@はスリープ解除時に本人確認を求めます。スリープの前に、ロック画面が1秒間表示されます。";

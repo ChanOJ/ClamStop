@@ -88,7 +88,7 @@ extension AppModel {
         if Self.previewSettings {
             systemState = SystemSleepState(sleepDisabled: Edition.current.hasBackgroundService,
                                            hibernateMode: HibernateMode.default(),
-                                           portable: Mac.hasLid)
+                                           portable: Mac.hasLid, displaySleepMinutes: 10)
             // Development aid (`--notifications-denied`): the warning signs next to the settings.
             notificationAccess = CommandLine.arguments.contains("--notifications-denied") ? .denied : .allowed
             launchAtLogin = true

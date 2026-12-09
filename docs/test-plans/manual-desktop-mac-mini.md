@@ -133,8 +133,10 @@ defaults delete io.github.chanoj.sleepsteward sleepReportMinimumMinutes
    hibernation delays, and "Lock the screen when your Mac sleeps" is in General; the menu header
    says "Sleeps when its screen turns off" (with no agent working: an agent's hook replaces that
    line) and "Hibernates after …", no lid or battery line; About's tagline and every text name the
-   "Mac mini", never "Macmini8,1". General's "Sleep when inactive" > "Open Lock Screen Settings"
-   opens System Settings > Lock Screen. Record every lid or battery mention left (ⓘ popovers
+   "Mac mini", never "Macmini8,1". General's "Sleep when inactive" is the section's first row,
+   shows the "Turn display off when inactive" value (as `pmset -g` `displaysleep`, "Never" for 0),
+   and its "Change…" button opens System Settings > Lock Screen; back from there, a changed value
+   shows. Record every lid or battery mention left (ⓘ popovers
    included). The assistant cannot check these windows itself: `--preview-settings --desktop`
    shows the desktop layout but runs on its own Mac; Accessibility access for `osascript` is not
    granted on the Mac mini.

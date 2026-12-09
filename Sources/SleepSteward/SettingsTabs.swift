@@ -150,7 +150,7 @@ struct SafetyTab: View {
             if Edition.current == .full {
                 Section {
                     ToggleRow(title: "Lock the screen when your Mac sleeps",
-                              note: "Whatever puts it to sleep, Sleep Steward or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first.",
+                              note: "Your \(Mac.name) asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps.",
                               isOn: warnsAboutKeychain($lockBeforeSleep))
                     ToggleRow(title: "Lock the screen when the lid closes",
                               note: "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
