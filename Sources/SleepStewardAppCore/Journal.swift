@@ -10,6 +10,17 @@ public struct JournalEntry: Equatable, Sendable, Identifiable {
     public var event: SleepEvent
     /// The sleep that this wake (or lid opening) ended.
     public var asleep: SleepSession?
+    /// A sleep that was a hibernation: shown as "Hibernated", in place of the line Sleep Steward
+    /// journaled when it got the Mac ready to hibernate (seconds earlier, before the screens
+    /// turned off).
+    public var hibernation = false
+
+    public init(id: Int, event: SleepEvent, asleep: SleepSession? = nil, hibernation: Bool = false) {
+        self.id = id
+        self.event = event
+        self.asleep = asleep
+        self.hibernation = hibernation
+    }
 }
 
 public struct JournalDay: Equatable, Sendable, Identifiable {
@@ -53,6 +64,14 @@ extension SleepLog {
             }
             entries[index].asleep = session
         }
+        var preparations: Set<Int> = []
+        for (index, event) in events.enumerated() where event.kind == .hibernate {
+            if let sleep = hibernationSleep(after: index, in: events) {
+                entries[sleep].hibernation = true
+                preparations.insert(index)
+            }
+        }
+        entries.removeAll { preparations.contains($0.id) }
         var days: [JournalDay] = []
         for entry in entries.reversed() {
             let day = calendar.startOfDay(for: entry.event.date)
@@ -63,6 +82,17 @@ extension SleepLog {
             }
         }
         return days
+    }
+
+    /// The sleep that the hibernation journaled at `index` led to: the next sleep, unless a wake,
+    /// a cancel or another hibernation came first, or the daemon gave up waiting for it.
+    static func hibernationSleep(after index: Int, in events: [SleepEvent]) -> Int? {
+        let ends: Set<SleepEvent.Kind> = [.sleep, .wake, .lidOpened, .hibernate, .hibernateCancelled]
+        guard let next = events[(index + 1)...].firstIndex(where: { ends.contains($0.kind) }),
+              events[next].kind == .sleep,
+              events[next].date.timeIntervalSince(events[index].date) <= PowerController.hibernationTimeout
+        else { return nil }
+        return next
     }
 
     /// Group events into sleep sessions, newest first. A session ends at a wake with the lid open
@@ -86,13 +116,17 @@ extension SleepLog {
             startBattery = nil
         }
 
-        for event in events {
+        // Hibernate Now: the hibernation is journaled before the sleep that starts the session.
+        let hibernationSleeps = Set(events.indices.filter { events[$0].kind == .hibernate }
+            .compactMap { hibernationSleep(after: $0, in: events) })
+        for (index, event) in events.enumerated() {
             switch event.kind {
             case .sleep:
                 if current == nil {
                     current = SleepSession(start: event.date, end: nil, hibernated: false, batteryUsed: nil, wakes: 0)
                     startBattery = event.batteryPercent
                 }
+                if hibernationSleeps.contains(index) { current?.hibernated = true }
             case .hibernate:
                 current?.hibernated = true
             case .wake:

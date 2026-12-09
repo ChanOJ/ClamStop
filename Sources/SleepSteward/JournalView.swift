@@ -151,7 +151,7 @@ private struct JournalRow: View {
         switch entry.event.kind {
         case .lidClosed: String(localized: "Lid closed")
         case .lidOpened: String(localized: "Lid opened")
-        case .sleep: String(localized: "Went to sleep")
+        case .sleep: entry.hibernation ? String(localized: "Hibernated") : String(localized: "Went to sleep")
         case .hibernate: String(localized: "Hibernated")
         case .hibernateCancelled: String(localized: "Hibernation cancelled")
         case .sleepRequested: String(localized: "Sleep Now requested in Sleep Steward")

@@ -219,7 +219,7 @@ Flags: `--preview-settings --journal`
 
 - **F-JRN-1** MUST: title "Sleep Journal"; columns Time, Activity, Battery; groups "Today" and
   "Yesterday"; footer "Kept for 30 days, on this Mac only."
-- **F-JRN-2** MUST: entries "Hibernated", a "Woke up" line with "resumed from disk" and "woke
+- **F-JRN-2** MUST: entries "Hibernated" (one with the details of a sleep, no "Went to sleep" just after it), a "Woke up" line with "resumed from disk" and "woke
   briefly 1 time" in its details, another with "resumed from memory", "Staying awake with the lid
   closed" with "AI agents working", "Mac hot", "Stopped staying awake" with "Battery too low · Mac
   hot".

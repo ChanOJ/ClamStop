@@ -99,7 +99,9 @@ extension AppModel {
             event(41_000, .lidClosed, 79),
             event(40_998, .screenLocked, 79),
             event(40_990, .sleep, 79, cause: .lid),
-            event(37_390, .hibernate, 79),
+            event(37_410, .wake, 79, SleepLog.wakeLidClosed, .scheduled, fromDisk: false),
+            event(37_400, .hibernate, 79),  // shown on the sleep 15 s later
+            event(37_385, .sleep, 79, cause: .sleepSteward),
             event(6_660, .lidOpened, 76),
             event(6_659, .wake, 76, SleepLog.wakeLidOpen, .lid, fromDisk: true, darkWakes: 1),
             event(6_650, .diskRemoved, 76, names: ["Backup"]),

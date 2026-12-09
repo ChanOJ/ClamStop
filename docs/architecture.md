@@ -304,6 +304,12 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   seconds are read too), shown in local time with seconds; the diagnostics report writes local
   time with its offset. The journal is kept sorted by date (`SleepLog.sorted`, stable: events of
   the same millisecond keep the order they were recorded in; the user's request, 2026-12-05).
+- The daemon journals `.hibernate` when it gets the Mac ready to hibernate, before macOS turns the
+  screens off and sleeps (5 s later on the MacBook, 15 s on the Mac mini). The journal shows no
+  line for it: the sleep it led to (`SleepLog.hibernationSleep`: the next sleep within
+  `hibernationTimeout`, with no wake, cancel or other hibernation between) reads "Hibernated", and
+  its session counts as hibernated, Hibernate Now included (the owner's request, 2026-12-09). A
+  hibernation with no such sleep keeps its own "Hibernated" line.
   At most 5 000 events, 30 days.
 - Since 1.1.0 (`SleepEvent.Kind`, pure logic in `JournalSources.swift`), only what macOS reports
   reliably without the unified log (`log show` is refused on a standard account):
