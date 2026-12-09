@@ -135,7 +135,10 @@ in Proton Pass; commit none.
    links to it: no data collected, no network use, e-mail reports sent by the user only) and
    `https://chanoj.github.io/ClamStop/help/` (ClamStop Lite help with a contact address: the
    support URL). Neither links to a download or donation page. Check that both answer before
-   submitting.
+   submitting. Since the repository became `ChanOJ/SleepSteward` (2026-12-09) they live at
+   `https://chanoj.github.io/SleepSteward/privacy/` and `.../help/`; the old addresses, still in
+   App Store Connect and in build 81, redirect there from the `ClamStop/` folder of the
+   `ChanOJ.github.io` repository. Both pages keep the name ClamStop Lite until Apple approves it.
 2. Store strings: translated (they ship in the same `.lproj` folders).
 
 ### 1. Identifier, certificates, profile (developer.apple.com/account)
@@ -175,34 +178,34 @@ in Proton Pass; commit none.
 1. **Users and Access > Integrations > App Store Connect API > Team Keys > +**: name
    `ClamStop App Store upload`, access **Developer** > **Generate**. Note the Issuer ID and Key ID,
    download the `.p8` (only once).
-2. GitHub, `ChanOJ/ClamStop` > **Settings > Environments > New environment** `appstore`:
+2. GitHub, `ChanOJ/SleepSteward` > **Settings > Environments > New environment** `appstore`:
    **Required reviewers** (yourself); **Deployment branches and tags** > Selected: `main`, `v*`.
    Do this before adding any secret.
 3. In the Terminal app (files in `Downloads`; commands without `<` or a pipe prompt for the
    value):
 
    ```bash
-   base64 -i ~/Downloads/AppStore.p12 | gh secret set APPSTORE_CERTIFICATES_P12_BASE64 --repo ChanOJ/ClamStop --env appstore
+   base64 -i ~/Downloads/AppStore.p12 | gh secret set APPSTORE_CERTIFICATES_P12_BASE64 --repo ChanOJ/SleepSteward --env appstore
    ```
 
    ```bash
-   gh secret set APPSTORE_CERTIFICATES_PASSWORD --repo ChanOJ/ClamStop --env appstore
+   gh secret set APPSTORE_CERTIFICATES_PASSWORD --repo ChanOJ/SleepSteward --env appstore
    ```
 
    ```bash
-   base64 -i ~/Downloads/ClamStop_Mac_App_Store.provisionprofile | gh secret set APPSTORE_PROFILE_BASE64 --repo ChanOJ/ClamStop --env appstore
+   base64 -i ~/Downloads/ClamStop_Mac_App_Store.provisionprofile | gh secret set APPSTORE_PROFILE_BASE64 --repo ChanOJ/SleepSteward --env appstore
    ```
 
    ```bash
-   base64 -i ~/Downloads/AuthKey_*.p8 | gh secret set APPSTORE_API_KEY_P8_BASE64 --repo ChanOJ/ClamStop --env appstore
+   base64 -i ~/Downloads/AuthKey_*.p8 | gh secret set APPSTORE_API_KEY_P8_BASE64 --repo ChanOJ/SleepSteward --env appstore
    ```
 
    ```bash
-   gh secret set APPSTORE_API_KEY_ID --repo ChanOJ/ClamStop --env appstore
+   gh secret set APPSTORE_API_KEY_ID --repo ChanOJ/SleepSteward --env appstore
    ```
 
    ```bash
-   gh secret set APPSTORE_API_ISSUER_ID --repo ChanOJ/ClamStop --env appstore
+   gh secret set APPSTORE_API_ISSUER_ID --repo ChanOJ/SleepSteward --env appstore
    ```
 
    With several `AuthKey_*.p8` in `Downloads` (the notarization key), name the new file instead

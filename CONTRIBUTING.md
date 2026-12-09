@@ -3,9 +3,9 @@
 Thank you for helping. Sleep Steward is a small project: please open an issue or an idea before a large
 change, so that we can agree on it first.
 
-- **Bugs**: [Issues](https://github.com/ChanOJ/ClamStop/issues). The app fills one for you:
+- **Bugs**: [Issues](https://github.com/ChanOJ/SleepSteward/issues). The app fills one for you:
   Diagnostics tab > **Report on GitHub…**.
-- **Ideas**: [Discussions > Ideas](https://github.com/ChanOJ/ClamStop/discussions/categories/ideas).
+- **Ideas**: [Discussions > Ideas](https://github.com/ChanOJ/SleepSteward/discussions/categories/ideas).
 - **Security issues**: never in public, see [SECURITY.md](SECURITY.md).
 
 ## Pull requests

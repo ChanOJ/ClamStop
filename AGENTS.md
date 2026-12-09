@@ -2,7 +2,7 @@
 
 Open source (MIT) macOS menu bar app: on lid close, force sleep even in clamshell mode, then
 hibernate after a configurable delay (on a desktop Mac, after any sleep); stay awake while AI
-agents or chosen apps work. GitHub: `ChanOJ/ClamStop` (public). Minimum macOS 14 Sonoma.
+agents or chosen apps work. GitHub: `ChanOJ/SleepSteward` (public). Minimum macOS 14 Sonoma.
 Two editions: Sleep Steward (Developer ID, root daemon) and ClamStop Lite (Mac App Store,
 sandboxed, keeps its name until Apple approves it). Renamed from ClamStop on 2026-12-08 as a
 separate app: no migration from ClamStop 1.1.0 (other bundle id, daemon, preferences, hooks); a
