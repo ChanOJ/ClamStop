@@ -91,6 +91,8 @@ enum KnownApps {
         let name: String
         /// Beginning of the app bundle's name (Premiere Pro carries the year).
         var appName: String?
+        /// A longer bundle name that belongs to another candidate (Lightroom Classic for Lightroom).
+        var notAppName: String?
         var executables: [String] = []
         /// Files whose presence shows the commands are installed.
         var commandFiles: [String] = []
@@ -120,6 +122,9 @@ enum KnownApps {
         Candidate(name: "DaVinci Resolve", appName: "DaVinci Resolve"),
         Candidate(name: "Premiere Pro", appName: "Adobe Premiere Pro"),
         Candidate(name: "Blender", appName: "Blender"),
+        Candidate(name: "Capture One", appName: "Capture One"),
+        Candidate(name: "Lightroom Classic", appName: "Adobe Lightroom Classic"),
+        Candidate(name: "Lightroom", appName: "Adobe Lightroom", notAppName: "Adobe Lightroom Classic"),
         // AI agents and model runners without a hook for the start of a task: followed like any
         // app. GPU runners barely use the processor (docs/research/watched-apps-gpu.md).
         Candidate(name: "Aider", executables: ["aider"], commandFiles: commands("aider"), ai: true),
@@ -167,7 +172,10 @@ enum KnownApps {
         }
         return candidates.compactMap { candidate in
             let bundle = candidate.appName.flatMap { name in
-                bundles.first { $0.deletingPathExtension().lastPathComponent.hasPrefix(name) }
+                bundles.first {
+                    let bundleName = $0.deletingPathExtension().lastPathComponent
+                    return bundleName.hasPrefix(name) && !(candidate.notAppName.map(bundleName.hasPrefix) ?? false)
+                }
             }
             guard bundle != nil || candidate.commandFiles.contains(where: fm.fileExists) else { return nil }
             return WatchedApp(name: candidate.name, bundlePath: bundle?.path, executables: candidate.executables)

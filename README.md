@@ -167,7 +167,7 @@ hooks as the app is not documented.
 
 Choose apps or commands in the Stay Awake tab (the list is empty at first): ready-made entries for
 those found on this Mac among HandBrake, Final Cut Pro, Compressor, DaVinci Resolve, Premiere Pro,
-Blender, Aider, ffmpeg, Xcode builds, Ollama and LM Studio, any other app, or a command by the name
+Blender, Capture One, Lightroom, Aider, ffmpeg, Xcode builds, Ollama and LM Studio, any other app, or a command by the name
 of its program (`rsync`) or of its Python or Node.js script.
 
 - An app works while it, or a process it started, keeps the Mac from sleeping on its own (a power
