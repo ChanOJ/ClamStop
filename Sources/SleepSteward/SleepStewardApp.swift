@@ -200,7 +200,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 guard SettingsTab.allCases.indices.contains(digit - 1) else { return false }
                 let tab = SettingsTab.allCases[digit - 1]
                 model.settingsTab = tab
-                VoiceOver.say(String(localized: "\(tab.spokenTitle) tab"))
+                VoiceOver.say(String(localized: "\(tab.title) tab"))
                 return true
             }
         }
