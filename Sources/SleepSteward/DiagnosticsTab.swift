@@ -265,7 +265,7 @@ private struct HealthRow: View {
     @ViewBuilder private var fix: some View {
         switch check.kind {
         case .service where model.serviceState == .requiresApproval:
-            Button("Open Login Items Settings…") { model.openLoginItemsSettings() }
+            Button("Open System Settings…") { model.openLoginItemsSettings() }
         case .service where model.serviceState == .notRegistered || model.serviceState == .notResponding:
             Button("Reinstall Background Service") { model.reinstallService() }
         case .scheduledWake:

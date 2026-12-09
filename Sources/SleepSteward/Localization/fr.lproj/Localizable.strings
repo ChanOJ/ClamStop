@@ -236,7 +236,7 @@
 /* macOS’s French wording for running on the power adapter. */
 "On power adapter" = "Sur secteur";
 "Only while staying awake with the lid closed." = "Seulement pendant le maintien en éveil capot fermé.";
-"Open Login Items Settings…" = "Ouvrir les réglages d’ouverture…";
+"Open System Settings…" = "Ouvrir les Réglages Système…";
 "Open Notification Settings…" = "Ouvrir les réglages Notifications…";
 "Open System Settings" = "Ouvrir les Réglages Système";
 "Open at Login" = "Ouvrir avec la session";

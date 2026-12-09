@@ -427,7 +427,7 @@ The approval notice comes from the app's own view of the service.
 
 The app looks every second, posts the approval notification again after
 `ServiceWait.reminderDelay` (5 min) if the switch is still off, and after twice the delay looks
-every 5 s (every second again after "Open Login Items Settings…").
+every 5 s (every second again after "Open System Settings…").
 
 ### First run
 

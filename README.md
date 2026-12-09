@@ -62,7 +62,7 @@ background service, which macOS asks you to approve.
 
 1. At first launch, Sleep Steward registers the service. The settings window shows
    "Waiting for approval in System Settings".
-2. Click **Open Login Items Settings…**, or open **System Settings > General > Login Items &
+2. Click **Open System Settings…**, or open **System Settings > General > Login Items &
    Extensions** (**Login Items** on macOS 14).
 3. Under **Background App Activity** (**Allow in the Background** on older macOS versions),
    turn the **Sleep Steward** switch on, so that it turns blue, and authenticate as an administrator:

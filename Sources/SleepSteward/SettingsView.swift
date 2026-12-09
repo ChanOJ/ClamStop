@@ -444,7 +444,7 @@ private struct ServiceSection: View {
                 Footnote("Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on.")
                 ApprovalIllustration()
                 HStack {
-                    Button("Open Login Items Settings…") { model.openLoginItemsSettings() }
+                    Button("Open System Settings…") { model.openLoginItemsSettings() }
                     Button("Reinstall Background Service") { model.reinstallService() }
                 }
                 Footnote("Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked.")
@@ -453,7 +453,7 @@ private struct ServiceSection: View {
             case .notResponding:
                 HStack {
                     Button("Reinstall Background Service") { model.reinstallService() }
-                    Button("Open Login Items Settings…") { model.openLoginItemsSettings() }
+                    Button("Open System Settings…") { model.openLoginItemsSettings() }
                 }
             default:
                 EmptyView()

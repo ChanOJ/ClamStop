@@ -229,7 +229,7 @@
 "On battery: stops using the battery right away" = "バッテリー使用時: すぐにバッテリー消費を停止";
 "On power adapter" = "電源アダプタ使用時";
 "Only while staying awake with the lid closed." = "ふたを閉じてスリープを防いでいる間のみ。";
-"Open Login Items Settings…" = "ログイン項目の設定を開く…";
+"Open System Settings…" = "システム設定を開く…";
 "Open Notification Settings…" = "通知の設定を開く…";
 "Open System Settings" = "システム設定を開く";
 "Open at Login" = "ログイン時に開く";
