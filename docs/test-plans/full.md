@@ -305,7 +305,7 @@ The icon itself is drawn by `--export-icons` and checked by eye in the menu bar 
   prevented for 14 min", then "Kept awake by Time Machine backup and caffeinate" (service name
   translated, app name kept).
 - **F-MNU-6** MUST (`--preview-approval --dump-menu`): header "Waiting for approval in System
-  Settings", then "Open Login Items Settings…" before the other items.
+  Settings", then "Open System Settings…" before the other items.
 - **F-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;
   the header says until when it stays awake.
 - **F-MNU-3** MUST: every item translated (no English left in de, es, fr, ja, zh-Hans), no item

@@ -228,7 +228,7 @@
 "On battery: stops using the battery right away" = "使用电池时：立即停止耗电";
 "On power adapter" = "使用电源适配器时";
 "Only while staying awake with the lid closed." = "仅在合盖保持唤醒期间。";
-"Open Login Items Settings…" = "打开登录项设置…";
+"Open System Settings…" = "打开系统设置…";
 "Open Notification Settings…" = "打开通知设置…";
 "Open System Settings" = "打开系统设置";
 "Open at Login" = "登录时打开";

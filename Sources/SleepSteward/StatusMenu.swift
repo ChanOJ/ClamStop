@@ -117,7 +117,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         menu.addItem(.separator())
         // "Waiting for approval": the header cannot be clicked, so the way there comes first.
         if model.serviceState == .requiresApproval {
-            menu.addItem(ActionMenuItem(String(localized: "Open Login Items Settings…")) { [model] in
+            menu.addItem(ActionMenuItem(String(localized: "Open System Settings…")) { [model] in
                 model.openLoginItemsSettings()
             })
             menu.addItem(.separator())

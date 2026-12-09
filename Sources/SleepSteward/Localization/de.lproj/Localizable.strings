@@ -234,7 +234,7 @@
 "On battery: stops using the battery right away" = "Batteriebetrieb: sofort kein Batterieverbrauch mehr";
 "On power adapter" = "Am Netzteil";
 "Only while staying awake with the lid closed." = "Nur beim Wachbleiben mit geschlossenem Deckel.";
-"Open Login Items Settings…" = "Anmeldeobjekte öffnen …";
+"Open System Settings…" = "Systemeinstellungen öffnen …";
 "Open Notification Settings…" = "Mitteilungseinstellungen öffnen …";
 "Open System Settings" = "Systemeinstellungen öffnen";
 /* One spelling for the setting: “Bei der Anmeldung öffnen”. */
