@@ -9,7 +9,7 @@ struct OldCopyInTrashNote: View {
     var body: some View {
         if model.oldCopyInTrash, !model.serviceRunning {
             VStack(alignment: .leading, spacing: 10) {
-                Label("An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose Delete Immediately.",
+                Label("An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\".",
                       systemImage: "exclamationmark.triangle.fill")
                     .symbolRenderingMode(.multicolor)
                     .fixedSize(horizontal: false, vertical: true)

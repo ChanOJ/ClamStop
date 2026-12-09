@@ -641,7 +641,7 @@
 "Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Stewardは週に1回GitHubを確認します。このMacの情報は送信されません。";
 "Uninstall…" = "アンインストール…";
 "Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Sleep StewardとMacに追加したものをすべて削除し、スリープ設定をデフォルトに戻します。アプリをゴミ箱に入れるだけでは、バックグラウンドサービスが残ります。";
-"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose Delete Immediately." = "古いSleep Stewardのコピーがゴミ箱にあり、macOSがバックグラウンドサービスを起動できないことがあります。ゴミ箱でSleepSteward.appをControlキーを押しながらクリックするか右クリックし、「すぐに削除」を選択してください。";
+"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "古いSleep Stewardのコピーがゴミ箱にあり、macOSがバックグラウンドサービスを起動できないことがあります。ゴミ箱でSleepSteward.appをControlキーを押しながらクリックするか右クリックし、「すぐに削除」を選択してください。";
 "The sleep report is a notification. Allow Sleep Steward’s notifications in System Settings, then turn the report on." = "スリープレポートは通知として表示されます。システム設定でSleep Stewardの通知を許可してから、レポートをオンにしてください。";
 "Suggest an improvement" = "改善を提案";
 "Ideas are voted on in GitHub Discussions: vote for the ones you want, or propose your own. You can also send yours by email." = "アイデアはGitHub Discussionsで投票されます。ほしいものに投票するか、自分のアイデアを提案してください。メールで送ることもできます。";
