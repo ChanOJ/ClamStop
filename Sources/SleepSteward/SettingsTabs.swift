@@ -201,7 +201,7 @@ private struct BatteryLevelSection: View {
                 HStack(spacing: 6) {
                     if model.settings.batteryFloorPercent != SleepStewardSettings.noBatteryFloor {
                         NotificationWarning(model: model, id: "batteryFloor",
-                                            message: "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows Sleep Steward’s notifications.")
+                                            message: "You are not warned before your Mac sleeps for its battery, and cannot choose Don't Sleep, until macOS allows Sleep Steward's notifications.")
                     }
                     Picker("Sleep when the battery falls below", selection: setting(model, \.batteryFloorPercent)) {
                         Text("Disabled").tag(SleepStewardSettings.noBatteryFloor)
@@ -245,10 +245,10 @@ struct AgentHelpView: View {
                 Text("While an AI agent is working, your \(Mac.name) stays awake until the task ends, then goes to sleep as usual.")
             }
             Text("Supported: \(AgentKind.allCases.map(\.displayName).formatted(.list(type: .and))).")
-            Text("With your agreement, Sleep Steward adds a small hook to each agent’s settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
+            Text("With your agreement, Sleep Steward adds a small hook to each agent's settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
             Text("Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below.")
-            Text("Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written.")
-            Text("Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac.")
+            Text("Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent's process number and the location of its transcript file, to see when it was last written.")
+            Text("Your messages and the agent's answers are never sent or read, and nothing leaves your Mac.")
             if Mac.hasLid {
                 Text("With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time.")
             }

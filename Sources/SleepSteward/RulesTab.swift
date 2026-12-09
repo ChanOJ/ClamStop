@@ -24,7 +24,7 @@ struct RulesTab: View {
                 }
             } footer: {
                 if !settings.enabled {
-                    Footnote("The General tab is set to “Do what macOS does”: rules are not used.")
+                    Footnote("The General tab is set to \"Do what macOS does\": rules are not used.")
                 } else {
                     Footnote("When no rule matches, the settings of the General tab apply.")
                 }
@@ -221,7 +221,7 @@ struct RuleEditor: View {
         Footnote("Your Mac stays awake with the lid closed. Do not put it in a bag. The guards of the Safety tab still apply.")
         let neverOnBattery = model.settings.onlyWhileCharging
         if neverOnBattery, draft.power != .adapter {
-            warning("On battery, your Mac still goes to sleep: “Sleep when the power adapter is unplugged” is on in the Safety tab.")
+            warning("On battery, your Mac still goes to sleep: \"Sleep when the power adapter is unplugged\" is on in the Safety tab.")
         }
         // Nothing is held for a rule the guard stops anyway, nor with a screen and the adapter.
         if !(draft.power == .adapter && draft.display == .connected), !(neverOnBattery && draft.power == .battery) {
@@ -303,7 +303,7 @@ enum RuleText {
         }
     }
 
-    /// "External screen, on power adapter, every day 22:00–07:00".
+    /// "External screen, on power adapter, every day 22:00-07:00".
     static func conditions(_ rule: Rule) -> String {
         var parts: [String] = []
         switch rule.display {
@@ -319,7 +319,7 @@ enum RuleText {
         if let window = rule.time {
             let range = window.start == window.end
                 ? String(localized: "all day")
-                : "\(time(window.start))–\(time(window.end))"
+                : "\(time(window.start))-\(time(window.end))"
             parts.append("\(days(window.days)) \(range)")
         }
         return parts.joined(separator: " · ")

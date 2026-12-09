@@ -43,7 +43,8 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 
 ## Texts that must stay in step
 
-- Public text (README, code comments, UI strings) uses neutral, inclusive wording.
+- Public text (README, code comments, UI strings) uses neutral, inclusive wording, and only
+  keyboard characters: straight quotes and apostrophes (details in `docs/localization.md`).
 - `docs/brand.md` is the source of every public text about Sleep Steward (website, README, app,
   App Store, GitHub, Homebrew tap, mach73.eu, directories): read it before writing one, and change
   it first when the message changes. Surfaces not aligned yet are noted at its top.
@@ -51,8 +52,7 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
   macOS keeps a MacBook awake on the power adapter with an external display, and that System
   Settings has no option to turn this off. Keep the power adapter condition in any such claim.
 - Public text does not promote the audio pause option (seen as a fix for unwanted behavior).
-- Website style: that of mach73.eu with Sleep Steward's colors; straight apostrophe `'` everywhere,
-  never the curly one; no pause button on the rotating titles. Check the mobile width first.
+- Website style: that of mach73.eu with Sleep Steward's colors; no pause button on the rotating titles. Check the mobile width first.
 - `README.md` opens with the lead and the summary of `docs/brand.md`; the ⓘ help popover
   (`LidHelpView` in `Sources/SleepSteward/SettingsView.swift`) opens with its lid explanation.
 - The About tagline (`WelcomeView.swift`, full and Lite variants, every language) is also the lead

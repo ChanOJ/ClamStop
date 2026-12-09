@@ -29,9 +29,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Après %lld minute de veille, il n’utilise plus du tout la batterie (hibernation).</string>
+			<string>Après %lld minute de veille, il n'utilise plus du tout la batterie (hibernation).</string>
 			<key>other</key>
-			<string>Après %lld minutes de veille, il n’utilise plus du tout la batterie (hibernation).</string>
+			<string>Après %lld minutes de veille, il n'utilise plus du tout la batterie (hibernation).</string>
 		</dict>
 	</dict>
 	<key>For %lld Minutes</key>

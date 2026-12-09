@@ -323,7 +323,7 @@ private struct JournalRow: View {
     }
 
     private func duration(from start: Date, to end: Date) -> String {
-        abbreviatedDuration(max(60, end.timeIntervalSince(start))) ?? "–"
+        abbreviatedDuration(max(60, end.timeIntervalSince(start))) ?? "-"
     }
 }
 

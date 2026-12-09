@@ -26,7 +26,10 @@ every language are below and in `AGENTS.md` ("Localization").
 - Agent and app states (Idle, Working now, Finishing, Not running) are shared by AI agents and
   apps, and the watched list also holds commands: use invariable wording, no gender agreement.
 - Journal events are dated events: noun phrases or a past form, the same within one language.
-- Quotes around interface names: one style per language, never mixed.
+- Only characters a QWERTY or AZERTY keyboard types (owner, 2026-12-09): straight quotes `"` and
+  apostrophes `'` in every language, `-` rather than en or em dashes. Kept: the ellipsis `…` of
+  menu and button names (macOS convention), and Chinese and Japanese punctuation their input
+  methods type (`。`, `，`, `「 」`). Interface names go between straight quotes.
 - The maintainer is never named or gendered ("Buy me a coffee", thanks).
 - Local second opinions (Ollama) often contradict macOS's own wording: macOS's term wins.
 
@@ -93,7 +96,7 @@ every language are below and in `AGENTS.md` ("Localization").
 | About | Acerca de | Información |
 | Welcome | Te damos la bienvenida | Bienvenido |
 | Done | Aceptar (to check against macOS: "OK" or "Listo"?) | |
-| Quotes | “ ” | « » |
+| Quotes | straight `"` | « », “ ” |
 | Keychain dialog button | “Permitir siempre” (macOS's own label) | Always Allow (untranslated) |
 
 ## Japanese
@@ -113,7 +116,7 @@ every language are below and in `AGENTS.md` ("Localization").
 | Mount / unmount a disk | マウント / マウント解除 | |
 | Session locked (journal) | セッションがロックされた / ロックが解除された | 画面がロックされた |
 | Journal causes | Appleメニュー, 一定時間操作なし, 電源ボタン, キーボード、マウス、またはトラックパッド, メンテナンス | |
-| Punctuation | full-width ？ and （ ）; quotes “ ” | 「 」 mixed with “ ” |
+| Punctuation | full-width ？ and （ ）; quotes `"` or 「 」, not mixed in one sentence | “ ” |
 | Keychain dialog button | 「常に許可」(macOSのダイアログのラベル) | Always Allow (untranslated) |
 
 ## Simplified Chinese (你)

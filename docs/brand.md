@@ -174,25 +174,25 @@ ClamStop Lite works while it runs: turn on "Open at login" to keep it ready. Req
 ```
 
 ```text
-Gardez votre Mac allumé depuis la barre des menus, pour une durée choisie ou jusqu’à une heure précise.
+Gardez votre Mac allumé depuis la barre des menus, pour une durée choisie ou jusqu'à une heure précise.
 
-Quand vous avez terminé, fermer le capot peut le mettre en veille, même avec un écran externe branché. Des règles peuvent en décider autrement, selon l’adaptateur secteur, l’écran et l’heure.
+Quand vous avez terminé, fermer le capot peut le mettre en veille, même avec un écran externe branché. Des règles peuvent en décider autrement, selon l'adaptateur secteur, l'écran et l'heure.
 
 ALLUMÉ QUAND VOUS EN AVEZ BESOIN
-• Depuis la barre des menus : quelques minutes, quelques heures, jusqu’à une heure précise ou jusqu’à nouvel ordre
+• Depuis la barre des menus : quelques minutes, quelques heures, jusqu'à une heure précise ou jusqu'à nouvel ordre
 • Écrans laissés en veille ou gardés allumés
-• Capot fermé, votre Mac ne reste allumé qu’avec l’adaptateur secteur et un écran externe branchés
+• Capot fermé, votre Mac ne reste allumé qu'avec l'adaptateur secteur et un écran externe branchés
 
 MISE EN VEILLE À LA FERMETURE DU CAPOT
-• Même avec un écran, un clavier et l’adaptateur secteur branchés
+• Même avec un écran, un clavier et l'adaptateur secteur branchés
 • Des choix différents sur secteur et sur batterie
 
 RÈGLES
-• Selon l’écran externe, l’alimentation, l’heure et le jour de la semaine
+• Selon l'écran externe, l'alimentation, l'heure et le jour de la semaine
 
 PROTECTIONS
 • Mise en veille quand le Mac chauffe beaucoup
-• Une durée maximale d’éveil
+• Une durée maximale d'éveil
 
 POUR COMPRENDRE CE QUI SE PASSE
 • Ce qui maintient votre Mac allumé, et depuis quand
@@ -202,7 +202,7 @@ POUR COMPRENDRE CE QUI SE PASSE
 VIE PRIVÉE
 Aucun compte, aucun pistage, aucune donnée collectée, aucune connexion au réseau.
 
-ClamStop Lite agit tant qu’il est ouvert : activez « Ouvrir avec la session » pour l’avoir toujours prêt. Nécessite macOS 14 ou version ultérieure.
+ClamStop Lite agit tant qu'il est ouvert : activez "Ouvrir avec la session" pour l'avoir toujours prêt. Nécessite macOS 14 ou version ultérieure.
 ```
 
 ### Keywords (100 bytes; the name and subtitle are indexed already)

@@ -65,7 +65,7 @@ struct AwakeView: View {
                 if list.sleepDisabledElsewhere {
                     heading("macOS setting")
                     AwakeRow(icon: .symbol("exclamationmark.triangle.fill", .orange),
-                             title: String(localized: "Sleep is turned off (“disablesleep”)"),
+                             title: String(localized: "Sleep is turned off (\"disablesleep\")"),
                              note: String(localized: "See the health check in the Diagnostics tab."),
                              since: nil)
                 }
@@ -206,6 +206,6 @@ private struct AwakeRow: View {
     private static func age(_ since: Date) -> String {
         let seconds = Date().timeIntervalSince(since)
         guard seconds >= 60 else { return String(localized: "just now") }
-        return String(localized: "for \(abbreviatedDuration(seconds) ?? "–")")
+        return String(localized: "for \(abbreviatedDuration(seconds) ?? "-")")
     }
 }
