@@ -213,7 +213,6 @@ struct GeneralTab: View {
 
     private var settings: SleepStewardSettings { model.settings }
 
-    /// With separate battery settings, this delay applies on power adapter only.
     /// macOS sleeps the Mac when its screen turns off; the delay is in Lock Screen settings,
     /// which the person did not find on the Mac mini (2026-12-08). Its value shows on the row.
     private var inactiveRow: some View {
@@ -241,6 +240,7 @@ struct GeneralTab: View {
         return formatter.string(from: TimeInterval(minutes * 60)) ?? "\(minutes)"
     }
 
+    /// With separate battery settings, this delay applies on power adapter only.
     private var hibernateTitle: LocalizedStringKey {
         settings.separateBatterySettings && Mac.hasLid ? "Hibernate on power adapter" : "Hibernate"
     }

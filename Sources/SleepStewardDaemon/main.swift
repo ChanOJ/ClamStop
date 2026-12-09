@@ -26,7 +26,8 @@ final class DaemonService {
     private var journalState: JournalState
     private var hibernateModes = HibernateModeWatch()
     private var lastOnPowerAdapter: Bool?
-    /// The app process that said it was quitting (`appEvent`).
+    /// The app process that said it was quitting (`appEvent`), so that its end is not journaled as
+    /// unexpected.
     private var appQuitting: pid_t = 0
     /// A `sleepPrevented` event was written for the current idle stretch.
     private var sleepPreventedNoted = false

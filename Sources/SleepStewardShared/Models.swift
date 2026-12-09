@@ -136,10 +136,12 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
             keepScreensOn: try c.decodeIfPresent(Bool.self, forKey: .keepScreensOn) ?? d.keepScreensOn)
     }
 
+    /// A hibernation delay between `never` and `maxDelayMinutes`.
     public static func clampDelay(_ minutes: Int) -> Int {
         min(max(minutes, never), maxDelayMinutes)
     }
 
+    /// A battery percentage between 5 and 50.
     public static func clampPercent(_ percent: Int) -> Int {
         min(max(percent, 5), 50)
     }
@@ -273,6 +275,7 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
         case keepingAwake = "keepingAwakeForAgents"
     }
 
+    /// The status as JSON for XPC; empty when encoding fails (the app then reads no status).
     public func encoded() -> Data {
         (try? JSONEncoder().encode(self)) ?? Data()
     }

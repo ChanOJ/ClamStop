@@ -349,14 +349,18 @@ extension AppModel {
 
 /// First-run screen 1 choice (spec section 5).
 enum FirstRunChoice {
+    /// Sleep with the lid closed, even with a screen plugged in; on a desktop Mac, sleep as usual.
     case sleep
     /// A rule: stay awake with an external screen, on battery too (within the Safety guards).
     case screen
+    /// Stay awake while AI agents work (installs their hooks), then sleep.
     case agents
     /// Store edition only.
     case macOS
 }
 
+/// What the first-run assistant chose, applied once the background service answers
+/// (`AppModel.pendingFirstRun`).
 struct FirstRunResult {
     var choice: FirstRunChoice
     var hibernateDelayMinutes: Int

@@ -16,8 +16,8 @@ change, so that we can agree on it first.
    reports missing ones; terms in [docs/localization.md](docs/localization.md)).
 4. Write in English, with neutral, inclusive wording.
 
-Before opening the pull request, check that it carries, in the same change ([AGENTS.md](AGENTS.md)
-has the details):
+Before opening the pull request, check that it carries, in the same change (the pull request
+template lists these; [AGENTS.md](AGENTS.md) has the details):
 
 - the translations of every new or changed string;
 - the section of `docs/architecture.md` for the feature, and any fact found in
