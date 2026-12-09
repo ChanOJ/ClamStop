@@ -151,6 +151,10 @@ struct WelcomeView: View {
 
     // MARK: Screen 2
 
+    private func stepTitle(_ title: LocalizedStringKey) -> some View {
+        Text(title).font(.headline).padding(.top, 6)
+    }
+
     private var approvalStep: some View {
         VStack(alignment: .leading, spacing: 16) {
             if Self.portable {
@@ -160,11 +164,21 @@ struct WelcomeView: View {
                 heading("Allow Sleep Steward in System Settings",
                         detail: "To put your \(Mac.name) to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once.")
             }
-            VStack(alignment: .leading, spacing: 6) {
-                Text("1. Click Open System Settings.")
+            if model.oldCopyInTrash, !model.serviceRunning {
+                // Two steps: the old copy first, then the approval (owner's mockup, 2026-12-09).
+                stepTitle("1. Remove the old copy")
+                OldCopyInTrashNote(model: model)
+                stepTitle("2. Turn on Sleep Steward")
                 ApprovalIllustration.usesOldSectionName
-                    ? Text("2. Under Allow in the Background, turn on Sleep Steward:")
-                    : Text("2. Under Background App Activity, turn on Sleep Steward:")
+                    ? Text("Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:")
+                    : Text("Click Open System Settings, then under Background App Activity, turn on Sleep Steward:")
+            } else {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("1. Click Open System Settings.")
+                    ApprovalIllustration.usesOldSectionName
+                        ? Text("2. Under Allow in the Background, turn on Sleep Steward:")
+                        : Text("2. Under Background App Activity, turn on Sleep Steward:")
+                }
             }
             ApprovalIllustration()
             HStack(spacing: 12) {

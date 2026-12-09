@@ -44,7 +44,7 @@ Sleep Steward wake (`pmset -g`, `pmset -g sched`). Quitting the app to install e
   installed app's icon disappear. Add new development flags to `developmentRunFlags`.
 - Settings: `--preview-settings --tab general|sessions|rules|safety|diagnostics|app|about`
   (+ `--snapshot <png>`, `--show-help agent|history`, `--welcome 1|2|3 [agents]`, `--until`,
-  `--awake`, `--journal`; `--desktop` shows the desktop Mac variant). Both appearances: `--preview-approval --appearance light|dark
+  `--awake`, `--journal`; `--desktop` shows the desktop Mac variant). Both appearances: `--preview-approval [--old-copy-in-trash] --appearance light|dark
   --snapshot <png>` (no registration, no Screen Recording permission). Add `--dump-accessibility`
   to a `--snapshot` run to print what VoiceOver gets.
 - Menu: `--export-menu-header <png>`; `--preview-settings [--preview-session | --preview-blockers] --dump-menu <txt>`

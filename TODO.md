@@ -38,17 +38,17 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   uninstall). Left: run [docs/test-plans/manual-desktop-mac-mini.md](docs/test-plans/manual-desktop-mac-mini.md)
   on `2.0.0-adhoc.4` (adhoc.3 passed on 2026-12-08 except the Mac name, fixed); ClamStop Lite on a desktop (decide after Lite's approval: 4 variants,
   full or Lite on a laptop or a desktop).
-- Mac mini, 2.0.0-adhoc.6 (2026-12-08): the daemon would not start after the approval
-  (`launchctl`: OS_REASON_CODESIGNING, exit 78), after `--reinstall-service` and again after a
-  clean uninstall and reinstall; adhoc.3 started there the same way. A restart is being tried;
-  if it does not help, look at what changed in the daemon's build since adhoc.3. Also there: the
-  uninstall warned about the hibernate setting while the daemon was down, though nothing had
-  changed (`hibernatemode 25`).
-- Raised hand badge when another app keeps the Mac awake (done 2026-12-08; macOS services left
-  out but Time Machine): check on the MacBook that no app shows it all the time.
-- Sleep journal (done 2026-12-08, check on a real Mac with the next ad-hoc build): screen times
-  match `pmset -g log`; a power button wake comes before "Session unlocked"; "Hibernate Now
-  requested" is dated when asked, followed by "Hibernation cancelled" when cancelled.
+- Mac mini (2026-12-09): launchd refused the daemon (exit 78, "needs LWCR update") because older
+  copies were in the Trash; emptying it fixed it (details in
+  [docs/macos-behavior.md](docs/macos-behavior.md)). The app now shows that case and forgets
+  stale copies; the welcome no longer lets hooks in before its choice; uninstall copies the
+  restore command only on Copy Command. Left there: sections 3, 3b, the raised hand and 6 of the
+  Mac mini plan on the signed 0.0.0 build (running); later, an install with an old copy in the
+  Trash to see the note (manual-full "Old copy in the Trash").
+- Sleep journal and raised hand badge (checked on the MacBook 2026-12-08): screen times match
+  `pmset -g log`, Hibernate Now requested then cancelled is journaled, the Touch ID wake comes
+  before the unlock, no app shows the hand all the time. Left: install a build with the power
+  button fix (#185, daemon changed) and check a power button wake reads "Power button".
 - AI agents (research of 2026-12-08, [docs/research/ai-agents-2026-12.md](docs/research/ai-agents-2026-12.md)):
   hooks for Factory Droid, Qwen Code and Auggie (Claude Code-like formats), then Devin CLI, Junie,
   Kimi and goose; each needs a real payload first. Check what the Claude Code hook does when
@@ -75,8 +75,9 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   long answer or a research; if it does, offer it as an AI app watched while the switch is on.
 - Permission prompts may not pause an agent (not checked).
 - Watched apps on the GPU (done 2026-12-08): check with Ollama on the MacBook that a run alone
-  (no agent, no Stay Awake) keeps the Mac awake all night; check what an Intel Mac publishes
-  (`ioreg -r -c IOAccelerator -d 2 -l | grep -c accumulatedGPUTime` on the Mac mini).
+  (no agent, no Stay Awake) keeps the Mac awake all night (2026-12-08's night had Stay Awake on);
+  see the GPU reason once (Ollama was always caught by its processor time first). The Intel Mac
+  mini publishes `accumulatedGPUTime` (12 entries, 2026-12-08).
 - Document the "Disk Not Ejected Properly" behavior in [docs/macos-behavior.md](docs/macos-behavior.md)
   if it is not there.
 - Website wording leftovers: `features.*.text` fragments, `privacy.rights.text_html`.

@@ -578,7 +578,7 @@
 "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Macの動作：スリープと復帰、ディスプレイ。このMacにのみ30日間保存されます。";
 "Sleep Steward could not restore the sleep settings" = "Sleep Stewardはスリープ設定を元に戻せませんでした";
 "Uninstall Anyway" = "このままアンインストール";
-"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving Sleep Steward to the Trash:\n\n%@" = "バックグラウンドサービスが応答していません。ハイバネーションモードとスリープはSleep Stewardが設定したままになる可能性があります。このままアンインストールする場合は、Sleep Stewardをゴミ箱に入れる前に、クリップボードにコピーされたコマンドをターミナルで実行してください:\n\n%@";
+"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. Copy the command and run it in Terminal. If you uninstall anyway, Sleep Steward stays in place so that the command still works: move it to the Trash afterwards.\n\n%@" = "バックグラウンドサービスが応答していません。ハイバネーションモードとスリープはSleep Stewardが設定したままになる可能性があります。コマンドをコピーしてターミナルで実行してください。このままアンインストールする場合、コマンドが使えるようにSleep Stewardはその場所に残ります。実行後にゴミ箱に入れてください。\n\n%@";
 
 /* Sleep and wake causes (1.1.0) */
 "Sleep Now requested in Sleep Steward" = "Sleep Stewardで「今すぐスリープ」を要求した";
@@ -637,3 +637,10 @@
 
 /* Simpler AI agent setup (2.0.0) */
 "Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider、Ollama、LM StudioなどフックのないAIアプリは、下のアプリと同じように監視されます。";
+"Remove from Trash" = "ゴミ箱から削除";
+"Show in Trash" = "ゴミ箱に表示";
+"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Remove it from the Trash." = "古いSleep Stewardのコピーがゴミ箱にあり、macOSがバックグラウンドサービスを開始できない可能性があります。ゴミ箱から削除してください。";
+"1. Remove the old copy" = "1. 古いコピーを削除";
+"2. Turn on Sleep Steward" = "2. Sleep Stewardをオンにする";
+"Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、「バックグラウンドでの実行を許可」でSleep Stewardをオンにしてください:";
+"Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、“アプリのバックグラウンドでのアクティビティ”でSleep Stewardをオンにしてください:";

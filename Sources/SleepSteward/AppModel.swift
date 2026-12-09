@@ -68,6 +68,7 @@ enum DefaultsKey {
 final class AppModel: ObservableObject {
     @Published private(set) var serviceState: ServiceState = .checking {
         didSet {
+            if serviceState == .running { oldCopiesInTrash = [] }
             // Kept in the log (`notice`), to trace approvals and repairs after the fact.
             guard serviceState != oldValue else { return }
             // The first status arrives just before the state turns to running: the icon state
@@ -155,6 +156,10 @@ final class AppModel: ObservableObject {
     @Published var firstRunSkipsApproval = false
     /// Choices made in the first-run assistant, sent once the background service answers.
     var pendingFirstRun: FirstRunResult?
+    /// An older copy of the app is in the Trash: macOS may refuse the service until it is emptied
+    /// (`forgetStaleCopies`). Cleared once the service runs.
+    @Published private(set) var oldCopiesInTrash: [URL] = []
+    var oldCopyInTrash: Bool { !oldCopiesInTrash.isEmpty }
 
     let client = DaemonClient()
     private var journalObserver: JournalObserver?
@@ -193,6 +198,8 @@ final class AppModel: ObservableObject {
     var onShowAwake: () -> Void = {}
     /// Opens the first-run assistant again, after "Reset Settings".
     var onShowWelcome: () -> Void = {}
+    /// The first-run assistant is on screen: its choice is not made yet.
+    var welcomeIsOpen: () -> Bool = { false }
     var onSleepReport: (SleepReport) -> Void = { _ in }
     var onDisksLeftUnmounted: ([String]) -> Void = { _ in }
     var disksToMountAtWake: ExternalDisks?
@@ -211,6 +218,9 @@ final class AppModel: ObservableObject {
         }
         if Self.previewApproval {
             serviceState = .requiresApproval
+            if CommandLine.arguments.contains("--old-copy-in-trash") {
+                oldCopiesInTrash = [URL(fileURLWithPath: NSHomeDirectory() + "/.Trash/SleepSteward.app")]
+            }
             return
         }
         if CommandLine.arguments.contains("--reinstall-service") {
@@ -449,6 +459,13 @@ final class AppModel: ObservableObject {
     }
 
     func installService() {
+        Task {
+            await forgetStaleCopies()
+            registerService()
+        }
+    }
+
+    private func registerService() {
         do {
             try daemonService.register()
             registrationDenied = false
@@ -478,7 +495,8 @@ final class AppModel: ObservableObject {
         Task {
             try? await daemonService.unregister()
             client.invalidate()  // a connection to the old registration would hang
-            installService()
+            await forgetStaleCopies()
+            registerService()
         }
     }
 
@@ -488,6 +506,46 @@ final class AppModel: ObservableObject {
         guard serviceWait.repairIsDue(now: Date()) else { return }
         logger.notice("service switched on but not answering: registering it again")
         reinstallService()
+    }
+
+    /// Unregister from LaunchServices the copies of the app on ejected disk images or deleted, and
+    /// note one in the Trash (`StaleAppCopies`): macOS may refuse the service until the Trash is
+    /// emptied. Full edition only (a private tool, no sandbox).
+    func forgetStaleCopies() async {
+        #if !APPSTORE
+        guard Edition.current.hasBackgroundService, let id = Bundle.main.bundleIdentifier else { return }
+        let lsregister = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+        guard case .success(let dump) = await SystemProbe.run(lsregister, ["-dump"], timeout: 20) else { return }
+        let current = Bundle.main.bundleURL.path
+        let exists = FileManager.default.fileExists(atPath:)  // works in the Trash, unlike listing it
+        let found = StaleAppCopies.paths(inDump: dump, bundleID: id, current: current, exists: exists)
+        let inTrash = found.filter { StaleAppCopies.isInTrash($0) && exists($0) }
+        oldCopiesInTrash = inTrash.map { URL(fileURLWithPath: $0) }
+        let stale = found.filter { !inTrash.contains($0) }
+        for path in stale {
+            _ = await SystemProbe.run(lsregister, ["-u", path], timeout: 10)
+        }
+        if !stale.isEmpty { logger.notice("forgot \(stale.count) stale copies of the app") }
+        if oldCopyInTrash { logger.notice("an older copy of the app is in the Trash") }
+        #endif
+    }
+
+    /// Delete every copy of the app found in the Trash (there can be several: one per uninstall),
+    /// and nothing else: macOS then rebuilds the service's background item and starts it. Listing
+    /// the Trash is refused, deleting a known item in it is not (checked 2026-12-09). The Trash is
+    /// then looked at again; what is left is shown in the Finder.
+    func removeOldCopiesFromTrash() {
+        Task {
+            for copy in oldCopiesInTrash { try? FileManager.default.removeItem(at: copy) }
+            oldCopiesInTrash = oldCopiesInTrash.filter { FileManager.default.fileExists(atPath: $0.path) }
+            await forgetStaleCopies()
+            if oldCopyInTrash { showOldCopiesInTrash() }
+            refresh()
+        }
+    }
+
+    func showOldCopiesInTrash() {
+        NSWorkspace.shared.activateFileViewerSelecting(oldCopiesInTrash)
     }
 
     // MARK: Quit
@@ -577,8 +635,20 @@ final class AppModel: ObservableObject {
         "sudo \(Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/SleepStewardDaemon").path) --restore-defaults"
     }
 
-    /// - Parameter anyway: go on even though the sleep settings could not be restored; the
-    ///   command that restores them is then on the clipboard.
+    /// Only on the "Copy Command" button: never as a side effect of another button, the clipboard
+    /// may hold something of the user's (Mac mini test, 2026-12-09).
+    func copyRestoreDefaultsCommand() {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(restoreDefaultsCommand, forType: .string)
+        VoiceOver.say(String(localized: "Command copied"))
+    }
+
+    /// The daemon's folder (`FileStore.defaultDirectory`), made at its first start and removed by
+    /// the restore: without it the daemon never changed a setting, so there is nothing to restore.
+    private static let daemonStateFolder = "/Library/Application Support/SleepSteward"
+
+    /// - Parameter anyway: go on even though the sleep settings could not be restored; the app
+    ///   then stays in place, since the command that restores them is in it.
     func uninstall(anyway: Bool = false) {
         turningOnWithoutLid = true  // the restore turns Sleep Steward off: leave it off
         uninstalling = true
@@ -587,14 +657,14 @@ final class AppModel: ObservableObject {
             if serviceState == .running {
                 restored = (try? await client.restoreDefaults()) != nil
             }
+            // A daemon that never started changed nothing (Mac mini, 2026-12-09: launchd refused it).
+            if !restored, !FileManager.default.fileExists(atPath: Self.daemonStateFolder) { restored = true }
             // Never leave hibernatemode 25 or disablesleep 1 behind without saying so.
             if !restored, Edition.current.hasBackgroundService {
                 guard anyway else {
                     confirmUninstallWithoutRestore = true
                     return
                 }
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(restoreDefaultsCommand, forType: .string)
             }
             screenDimmer.restore()  // before its saved level is removed below
             client.invalidate()
@@ -609,7 +679,7 @@ final class AppModel: ObservableObject {
                 UserDefaults.standard.synchronize()
             }
             removeLibraryLeftovers()
-            // The restore command is in the app: once on the clipboard, the app stays in place.
+            // The restore command is in the app: when it is still to run, the app stays in place.
             await moveToTrash(revealOnly: !restored)
             NSApp.terminate(nil)
         }

@@ -583,7 +583,7 @@
 "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Was dein Mac getan hat: Ruhezustand und Aufwachen sowie Bildschirme. 30 Tage lang gespeichert, nur auf diesem Mac.";
 "Sleep Steward could not restore the sleep settings" = "Sleep Steward konnte die Einstellungen für den Ruhezustand nicht wiederherstellen";
 "Uninstall Anyway" = "Trotzdem deinstallieren";
-"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving Sleep Steward to the Trash:\n\n%@" = "Der Hintergrunddienst antwortet nicht: Tiefschlafmodus und Ruhezustand können so bleiben, wie Sleep Steward sie eingestellt hat. Wenn du trotzdem deinstallierst, führe den in die Zwischenablage kopierten Befehl im Terminal aus, bevor du Sleep Steward in den Papierkorb bewegst:\n\n%@";
+"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. Copy the command and run it in Terminal. If you uninstall anyway, Sleep Steward stays in place so that the command still works: move it to the Trash afterwards.\n\n%@" = "Der Hintergrunddienst antwortet nicht: Tiefschlafmodus und Ruhezustand können so bleiben, wie Sleep Steward sie eingestellt hat. Kopiere den Befehl und führe ihn im Terminal aus. Wenn du trotzdem deinstallierst, bleibt Sleep Steward an seinem Ort, damit der Befehl weiter funktioniert: Bewege es danach in den Papierkorb.\n\n%@";
 
 /* Sleep and wake causes (1.1.0) */
 "Sleep Now requested in Sleep Steward" = "„Jetzt in den Ruhezustand“ in Sleep Steward angefordert";
@@ -642,3 +642,10 @@
 
 /* Simpler AI agent setup (2.0.0) */
 "Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider, Ollama, LM Studio und andere KI-Apps ohne Hook werden wie die Apps unten überwacht.";
+"Remove from Trash" = "Aus dem Papierkorb löschen";
+"Show in Trash" = "Im Papierkorb zeigen";
+"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Remove it from the Trash." = "Eine ältere Kopie von Sleep Steward liegt im Papierkorb und kann verhindern, dass macOS den Hintergrunddienst startet. Lösche sie aus dem Papierkorb.";
+"1. Remove the old copy" = "1. Alte Kopie entfernen";
+"2. Turn on Sleep Steward" = "2. Sleep Steward aktivieren";
+"Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "Klicke auf „Systemeinstellungen öffnen“ und aktiviere dann unter „Im Hintergrund erlauben“ Sleep Steward:";
+"Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "Klicke auf „Systemeinstellungen öffnen“ und aktiviere dann unter „App-Hintergrundaktivitäten“ Sleep Steward:";

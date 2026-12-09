@@ -191,8 +191,20 @@ plugged in" chosen, and some audio playing (Music).
   password; if the move fails, the app is shown in the Finder instead); then reinstalls.
   With the service stopped first (`sudo launchctl bootout system/io.github.chanoj.sleepsteward.daemon`),
   Uninstall Sleep Steward… stops on the alert "Sleep Steward could not restore the sleep settings";
-  Uninstall Anyway copies the `--restore-defaults` command to the clipboard and shows the app in
-  the Finder instead of moving it to the Trash (the command runs from inside the app).
+  Copy Command puts the `--restore-defaults` command on the clipboard; Uninstall Anyway leaves the
+  clipboard unchanged and shows the app in the Finder instead of moving it to the Trash (the
+  command runs from inside the app). With a daemon that never started (no
+  `/Library/Application Support/SleepSteward`), uninstall shows no alert and moves the app to the
+  Trash.
+- **Old copy in the Trash** (registration changed): with an older SleepSteward.app in the Trash,
+  install a fresh copy; while the service does not start, the approval screen shows "1. Remove the old copy"
+  (the note, Remove from Trash, Show in Trash) then "2. Turn on Sleep Steward" (the System
+  Settings instructions, the picture, Open System Settings), and Settings >
+  App the note and its buttons. With two copies in the Trash, Show in Trash selects both; Remove
+  from Trash deletes both and nothing else in the Trash; the service then starts within a minute
+  and the steps go. Preview: `--preview-approval --old-copy-in-trash`.
+- **Welcome and hooks** (welcome or hooks changed): on a fresh install, until Done on the last
+  welcome screen, `~/.claude/settings.json` gets no Sleep Steward hook.
 - **Sleep journal sources** (journal changed): with the journal window open after each action,
   check its line: plug and unplug the adapter; lock and unlock the screen; let the screens turn
   off; plug in an external screen; mount, eject and unplug an external disk, then pull one out

@@ -60,7 +60,7 @@ enum SystemProbe {
 
     #if !APPSTORE
     /// Standard output of a command, stopped after `timeout`.
-    private static func run(_ path: String, _ arguments: [String],
+    static func run(_ path: String, _ arguments: [String],
                             timeout: TimeInterval) async -> Result<String, DiagnosticsReport.LogUnavailable> {
         await withCheckedContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {

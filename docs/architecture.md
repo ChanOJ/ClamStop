@@ -43,8 +43,20 @@ everything:
   cannot be read (two `pmset -g` failures), the Mac sleeps normally and the mode is left alone:
   Sleep Steward never guesses a mode to put back.
   When the service cannot restore the sleep settings at uninstall (not running, or the call fails), the app
-  stops and says so; Uninstall Anyway copies the `--restore-defaults` command (README) to the
-  clipboard.
+  stops and says so: its Copy Command button copies the `--restore-defaults` command (README), and
+  Uninstall Anyway leaves the clipboard alone (it may hold the user's own content). When the
+  daemon's folder `/Library/Application Support/SleepSteward` does not exist, the daemon never
+  started (or already restored), so there is nothing to restore and the uninstall goes on without
+  the alert (Mac mini 2026-12-09, where launchd refused the daemon).
+- **Stale copies at registration**: before registering the service (first launch, Install or
+  Reinstall Background Service, automatic repair), the app reads `lsregister -dump` and
+  unregisters its other copies on ejected disk images or deleted (`StaleAppCopies`). A copy in
+  the Trash is left alone but shown: while the service does not run, the approval screen and
+  Settings > App say to empty the Trash (`OldCopyInTrashNote`), since macOS refuses the new
+  daemon until then (`docs/macos-behavior.md`). Full edition only.
+- **Hooks and the welcome**: the service starts with "Stay awake while AI agents work" on, so the
+  app changes agent hooks by itself only once the welcome is closed and its choice applied
+  (`mayChangeAgentHooksAlone`).
 - **Desktop Mac** (`PowerEffects.hasLid` false, from `HibernateMode.isPortable`: no internal
   battery; there is no lid, `AppleClamshellState` stays false): delayed hibernation follows any
   sleep, not a lid-close one, with `SleepStewardSettings.hibernateDelay` (no lid plan). A full
