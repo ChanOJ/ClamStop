@@ -308,7 +308,11 @@ struct GeneralTab: View {
                 Picker("Menu bar icon", selection: $menuBarIconStyle) {
                     ForEach(MenuBarIconStyle.allCases) { style in
                         // One text with a space: a Label lost the space once the menu was closed.
-                        (Text(Image(nsImage: style.image(active: true))) + Text(verbatim: " ") + Text(style.title))
+                        // An image in a text sits on the baseline: centre it on the capitals.
+                        let image = style.image(active: true)
+                        let capHeight = NSFont.systemFont(ofSize: NSFont.systemFontSize).capHeight
+                        (Text(Image(nsImage: image)).baselineOffset((capHeight - image.size.height) / 2)
+                            + Text(verbatim: " ") + Text(style.title))
                             .tag(style)
                     }
                 }
