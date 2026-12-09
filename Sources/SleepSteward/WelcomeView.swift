@@ -68,14 +68,20 @@ struct WelcomeView: View {
                     isSelected: model.firstRunChoice == .agents
                 ) { model.firstRunChoice = .agents }
             }
-            HStack {
-                Spacer()
-                Button("Continue") {
-                    model.firstRunSkipsApproval = model.serviceRunning
-                    model.firstRunStep = model.firstRunSkipsApproval ? 3 : 2
-                }
-                    .keyboardShortcut(.defaultAction)
+            screenOneContinue
+        }
+    }
+
+    /// "Continue" of screen 1, portable or desktop: skips the approval screen when the service
+    /// already runs.
+    private var screenOneContinue: some View {
+        HStack {
+            Spacer()
+            Button("Continue") {
+                model.firstRunSkipsApproval = model.serviceRunning
+                model.firstRunStep = model.firstRunSkipsApproval ? 3 : 2
             }
+            .keyboardShortcut(.defaultAction)
         }
     }
 
@@ -100,14 +106,7 @@ struct WelcomeView: View {
                     isSelected: model.firstRunChoice == .sleep
                 ) { model.firstRunChoice = .sleep }
             }
-            HStack {
-                Spacer()
-                Button("Continue") {
-                    model.firstRunSkipsApproval = model.serviceRunning
-                    model.firstRunStep = model.firstRunSkipsApproval ? 3 : 2
-                }
-                    .keyboardShortcut(.defaultAction)
-            }
+            screenOneContinue
         }
     }
 

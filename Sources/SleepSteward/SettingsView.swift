@@ -49,14 +49,9 @@ struct SettingsRootView: View {
             Text(model.errorMessage ?? "")
         }
         .onAppear { model.refresh() }
-        // The health facts: for the badge of the Diagnostics tab and the warning signs next to the
-        // settings that need notifications.
-        .task { await model.readHealthFacts() }
-        .onChange(of: model.serviceState) { Task { await model.readHealthFacts() } }
-        // Back from System Settings.
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            Task { await model.readHealthFacts() }
-        }
+        // For the badge of the Diagnostics tab and the warning signs next to the settings that
+        // need notifications.
+        .readsHealthFacts(model)
     }
 
     /// What is left of the screen below the title bar and the tab bar.
@@ -99,20 +94,8 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var title: LocalizedStringKey {
-        switch self {
-        case .general: "General"
-        case .sessions: "Stay Awake"
-        case .rules: "Rules"
-        case .safety: "Safety"
-        case .diagnostics: "Diagnostics"
-        case .app: "App"
-        case .about: "About"
-        }
-    }
-
-    /// `title` as text, for VoiceOver announcements.
-    var spokenTitle: String {
+    /// Shown in the tab bar and spoken by VoiceOver.
+    var title: String {
         switch self {
         case .general: String(localized: "General")
         case .sessions: String(localized: "Stay Awake")
@@ -255,22 +238,21 @@ struct GeneralTab: View {
                 // First, on every Mac: when it sleeps (owner, Mac mini 2026-12-09).
                 if Edition.current == .full { inactiveRow }
                 if Mac.hasLid {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
-                        Picker("When I close the lid", selection: Binding(
-                            get: { settings.enabled },
-                            set: { model.setEnabled($0) }
-                        )) {
-                            Text("Sleep, even with a screen plugged in").tag(true)
-                            Text("Do what macOS does").tag(false)
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 6) {
+                            Picker("When I close the lid", selection: Binding(
+                                get: { settings.enabled },
+                                set: { model.setEnabled($0) }
+                            )) {
+                                lidActionOptions()
+                            }
+                            HelpButton("Why Sleep Steward?", isPresented: $model.showLidHelp) { LidHelpView() }
                         }
-                        HelpButton("Why Sleep Steward?", isPresented: $model.showLidHelp) { LidHelpView() }
+                        Footnote(settings.enabled
+                                 ? "Like a MacBook with nothing connected: close the lid and it sleeps."
+                                 : "Sleep Steward does nothing when you close the lid.")
                     }
-                    Footnote(settings.enabled
-                             ? "Like a MacBook with nothing connected: close the lid and it sleeps."
-                             : "Sleep Steward does nothing when you close the lid.")
-                }
-                .disabled(!model.serviceRunning)
+                    .disabled(!model.serviceRunning)
                 }
                 if Edition.current.hasBackgroundService {
                     VStack(alignment: .leading, spacing: 4) {
@@ -278,9 +260,7 @@ struct GeneralTab: View {
                             get: { model.delayMinutes },
                             set: { model.setDelay(minutes: $0) }
                         )) {
-                            ForEach(delayChoices(current: model.delayMinutes), id: \.self) { minutes in
-                                Text(AppModel.delayTitle(minutes)).tag(minutes)
-                            }
+                            delayOptions(current: model.delayMinutes)
                         }
                         if Mac.hasLid {
                             Footnote("After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation).")
@@ -424,14 +404,11 @@ private struct BatterySection: View {
                       isOn: setting(model, \.separateBatterySettings))
             if settings.separateBatterySettings {
                 Picker("On battery, when I close the lid", selection: setting(model, \.battery.enabled)) {
-                    Text("Sleep, even with a screen plugged in").tag(true)
-                    Text("Do what macOS does").tag(false)
+                    lidActionOptions()
                 }
                 if Edition.current.hasBackgroundService {
                     Picker("Hibernate on battery", selection: setting(model, \.battery.hibernateDelayMinutes)) {
-                        ForEach(delayChoices(current: settings.battery.hibernateDelayMinutes), id: \.self) { minutes in
-                            Text(AppModel.delayTitle(minutes)).tag(minutes)
-                        }
+                        delayOptions(current: settings.battery.hibernateDelayMinutes)
                     }
                     .disabled(!settings.battery.enabled)
                 }
@@ -512,6 +489,19 @@ struct DonationLink: View {
     }
 }
 
+/// The options of a lid action picker: sleep (`true`) or let macOS decide (`false`).
+@ViewBuilder func lidActionOptions() -> some View {
+    Text("Sleep, even with a screen plugged in").tag(true)
+    Text("Do what macOS does").tag(false)
+}
+
+/// The options of a hibernation delay picker (`delayChoices`).
+@MainActor @ViewBuilder func delayOptions(current: Int) -> some View {
+    ForEach(delayChoices(current: current), id: \.self) { minutes in
+        Text(AppModel.delayTitle(minutes)).tag(minutes)
+    }
+}
+
 /// Hibernation delays offered, plus the current value if it was set some other way; "Never" last.
 func delayChoices(current: Int) -> [Int] {
     // A desktop Mac hibernates at once with `hibernatemode 25`, its own setting: not offered.
@@ -538,6 +528,18 @@ struct Footnote: View {
             .fixedSize(horizontal: false, vertical: true)
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+extension View {
+    /// Read the health facts (`AppModel.readHealthFacts`) when shown, when the service state
+    /// changes, and when the app becomes active again (back from System Settings or Terminal).
+    func readsHealthFacts(_ model: AppModel) -> some View {
+        task { await model.readHealthFacts() }
+            .onChange(of: model.serviceState) { Task { await model.readHealthFacts() } }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                Task { await model.readHealthFacts() }
+            }
     }
 }
 

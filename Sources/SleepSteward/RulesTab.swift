@@ -31,8 +31,7 @@ struct RulesTab: View {
             }
             .disabled(!model.serviceRunning || !settings.enabled)
         }
-        .sheet(isPresented: Binding(get: { model.ruleDraft != nil },
-                                    set: { if !$0 { model.ruleDraft = nil } })) {
+        .sheet(item: $model.ruleDraft) { _ in
             RuleEditor(model: model)
         }
     }

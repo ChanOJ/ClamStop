@@ -38,12 +38,7 @@ struct DiagnosticsTab: View {
                 Text("Rules, safety limits, menu bar options and every other setting go back to their defaults. Sleep Steward turns off Open at Login and ends any Stay Awake session. The sleep journal is kept. The welcome assistant then opens.")
             }
         }
-        .task { await model.readHealthFacts() }
-        .onChange(of: model.serviceState) { Task { await model.readHealthFacts() } }
-        // Back from System Settings or Terminal.
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            Task { await model.readHealthFacts() }
-        }
+        .readsHealthFacts(model)
     }
 }
 
