@@ -31,7 +31,7 @@
   "why.sleep": "With nothing to wait for, closing the lid can put the Mac to sleep, even with an external display plugged in. Rules can decide otherwise, according to the power adapter, the screen and the time.",
   "why.battery": "After the delay you choose, a sleeping Mac can hibernate and stop drawing power, which spares the battery. With the lid closed, safety guards watch the heat, the power adapter and the battery.",
 
-  "shot.settings.alt": "Sleep Steward settings window, General tab: on battery, closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 15 minutes; menu bar settings below.",
+  "shot.settings.alt": "Sleep Steward settings window, General tab: closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 1 hour; menu bar settings below.",
   "shot.settings.caption": "Settings to suit every need.",
 
   "features.title": "Feature examples",

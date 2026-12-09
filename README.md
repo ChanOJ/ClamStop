@@ -20,17 +20,17 @@ Requires macOS 14 Sonoma or later (Apple silicon or Intel).
 Website: <https://chanoj.github.io/SleepSteward/>.
 
 <p align="center">
-<!-- The screenshots of the website, refreshed by scripts/screenshots.sh. -->
+<!-- Framed like a macOS window capture, refreshed by scripts/screenshots.sh. -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/img/settings-en-dark.png">
-  <img src="site/img/settings-en-light.png" width="480"
-       alt="Sleep Steward settings, General tab: the Mac sleeps when the lid closes, even with a screen plugged in, then hibernates after a delay set for power adapter and for battery">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.png">
+  <img src="docs/images/settings-light.png" width="564"
+       alt="Sleep Steward settings, General tab: the Mac sleeps when the lid closes, even with a screen plugged in, then hibernates after 1 hour">
 </picture>
 </p>
 
 <p align="center">
   <a href="#install">Install</a> · <a href="docs/user-guide.md">User guide</a> ·
-  <a href="#vote-for-features">Vote for features</a> · <a href="docs/user-guide.md#support">Support</a> ·
+  <a href="#vote-for-features">Vote for features</a> ·
   <a href="#license">License</a>
 </p>
 
