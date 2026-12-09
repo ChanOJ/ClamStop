@@ -321,6 +321,11 @@ The icon itself is drawn by `--export-icons` and checked by eye in the menu bar 
 - **F-MNU-5** MUST (`menu-blockers`, other apps keep the Mac awake, no agent): header "Sleep
   prevented for 14 min", then "Kept awake by Time Machine backup and caffeinate" (service name
   translated, app name kept).
+- **F-MNU-7** MUST (`--export-menu-header`): each grey header line starts with a grey symbol in
+  one column, no color: sparkles (AI agents and AI apps), the raised hand (other apps), the Apple
+  logo before "> Sleep is greyed out: use Sleep Now", a battery before "Stops using the battery…";
+  a cup for a Stay Awake session, an hourglass for an app added by hand, a laptop or a display for
+  the lid line, a list for a rule, a warning triangle for "Sleep is disabled".
 - **F-MNU-6** MUST (`--preview-approval --dump-menu`): header "Waiting for approval in System
   Settings", then "Open System Settings…" before the other items.
 - **F-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;

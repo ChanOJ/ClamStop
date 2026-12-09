@@ -47,7 +47,7 @@
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "当某个 App 自行阻止 Mac 睡眠或占用处理器或 GPU 时，即视为正在工作。合盖时，\"安全\"标签页中的保护措施同样适用。";
 "Animate the icon while staying awake" = "保持唤醒时让图标显示动画";
 "Another tool or setting turned sleep off on this Mac." = "其他工具或设置关闭了这台 Mac 的睡眠。";
-"Apple menu > Sleep is greyed out: use Sleep Now" = "苹果菜单 >\"睡眠\"已变灰：请使用\"立即睡眠\"";
+"> Sleep is greyed out: use Sleep Now" = ">\"睡眠\"已变灰：请使用\"立即睡眠\"";
 "Applies now" = "当前生效";
 "Apps" = "App";
 "Automatically check for updates" = "自动检查更新";

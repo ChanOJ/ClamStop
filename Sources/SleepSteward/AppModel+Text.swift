@@ -287,11 +287,33 @@ extension AppModel {
     }
 
     /// Grey line in the menu header while Sleep Steward holds `disablesleep 1`: macOS then greys
-    /// out the Sleep item of the Apple menu, so Sleep Now in this menu is the way to sleep.
+    /// out the Sleep item of the Apple menu, so Sleep Now in this menu is the way to sleep. The
+    /// header puts the Apple logo before it.
     var sleepMenuLine: String? {
         guard serviceRunning, status?.sleepDisabledBySleepSteward == true else { return nil }
-        return String(localized: "Apple menu > Sleep is greyed out: use Sleep Now")
+        return String(localized: "> Sleep is greyed out: use Sleep Now", comment: "After the Apple logo, for the Apple menu")
     }
+
+    /// Symbols before the grey lines of the menu header (owner, 2026-12-09): those of the menu bar
+    /// badges for what keeps the Mac awake.
+    var awakeLineSymbol: String? {
+        switch iconState {
+        case .awake(.agents): AwakeReason.agents.badgeSymbol
+        case .awake(.app): AwakeReason.app.badgeSymbol
+        default: nil
+        }
+    }
+
+    var statusLineSymbol: String? {
+        guard serviceState == .running, let status else { return nil }
+        if !status.settings.enabled, Mac.hasLid { return "laptopcomputer" }
+        if status.sleepDisabled && status.sleepDisabledBySleepSteward != true { return "exclamationmark.triangle.fill" }
+        if !Mac.hasLid { return "display" }
+        return status.lidPlan?.action == .stayAwake ? "list.bullet.rectangle" : "laptopcomputer"
+    }
+
+    /// Hibernation: a battery on a portable ("Stops using the battery…"), sleep on a desktop.
+    var menuDetailSymbol: String { Mac.hasLid ? "battery.75percent" : "powersleep" }
 
     /// Second line of the menu status, nil when there is nothing to add.
     var menuDetail: String? {

@@ -50,7 +50,7 @@
 /* Names the Mac: a checkbox label gives \"er\" no antecedent. */
 "Animate the icon while staying awake" = "Symbol animieren, solange der Mac wach bleibt";
 "Another tool or setting turned sleep off on this Mac." = "Ein anderes Programm oder eine Einstellung hat den Ruhezustand auf diesem Mac ausgeschaltet.";
-"Apple menu > Sleep is greyed out: use Sleep Now" = "Apple-Menü > \"Ruhezustand\" ist ausgegraut: \"Jetzt in den Ruhezustand\" verwenden";
+"> Sleep is greyed out: use Sleep Now" = "> \"Ruhezustand\" ist ausgegraut: \"Jetzt in den Ruhezustand\" verwenden";
 "Applies now" = "Gilt gerade";
 "Apps" = "Apps";
 "Automatically check for updates" = "Automatisch nach Updates suchen";

@@ -164,7 +164,7 @@ pmset -g | grep SleepDisabled
 
    `SleepDisabled 1` while the session runs.
 2. Open the Apple menu: the Sleep item is greyed out. Open the Sleep Steward menu: its header
-   carries the line "Apple menu > Sleep is greyed out: use Sleep Now".
+   carries the line "> Sleep is greyed out: use Sleep Now" after the Apple logo.
 3. Settings > Diagnostics > "What keeps my Mac awake?": under "Sleep Steward", the note "While
    Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the
    Sleep Steward menu."
