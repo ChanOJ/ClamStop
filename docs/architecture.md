@@ -53,9 +53,9 @@ everything:
   unregisters its other copies on ejected disk images or deleted (`StaleAppCopies`). A copy in
   the Trash is left alone but shown: while the service does not run, the approval screen and
   Settings > Diagnostics (under the approval row, with the approval steps; the App tab keeps only
-  Uninstall) say to remove it from the Trash (`OldCopyInTrashNote`). macOS refused the signed app's
-  "Remove from Trash" on the MacBook (rc.1, 2026-12-09): the error is logged and the note then
-  asks for Delete Immediately in the Finder, since macOS refuses the new
+  Uninstall) say to delete it in the Finder with Delete Immediately, with "Show in Trash"
+  (`OldCopyInTrashNote`): the signed app may not delete it itself (MacBook, rc.2, 2026-12-09), so
+  there is no "Remove from Trash" button. It matters since macOS can refuse the new
   daemon until then (`docs/macos-behavior.md`). Full edition only.
 - **Hooks and the welcome**: the service starts with "Stay awake while AI agents work" on, so the
   app changes agent hooks by itself only once the welcome is closed and its choice applied

@@ -535,7 +535,6 @@
 "About hibernation" = "Acerca de la hibernación";
 "Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "A Sleep Steward solo le llegan datos técnicos: el evento (tarea iniciada, terminada…), un identificador de sesión, el número de proceso del agente y la ubicación de su archivo de transcripción, para ver cuándo se escribió por última vez.";
 "Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "Tus mensajes y las respuestas del agente nunca se envían ni se leen, y nada sale de tu Mac.";
-"Sleep Steward cannot show the sleep report until macOS allows its notifications." = "Sleep Steward no puede mostrar el informe de reposo hasta que macOS permita sus notificaciones.";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows Sleep Steward’s notifications." = "Mientras macOS no permita las notificaciones de Sleep Steward, no se te avisa antes de que tu Mac entre en reposo por la batería ni puedes elegir que no lo haga.";
 "A disk was not mounted again" = "Un disco no se ha vuelto a activar";
 "Allow in the Background" = "Permitir en segundo plano";
@@ -641,9 +640,7 @@
 
 /* Simpler AI agent setup (2.0.0) */
 "Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider, Ollama, LM Studio y otras apps de IA sin hook se vigilan como las apps de abajo.";
-"Remove from Trash" = "Eliminar de la Papelera";
 "Show in Trash" = "Mostrar en la Papelera";
-"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Remove it from the Trash." = "Hay una copia antigua de Sleep Steward en la Papelera que puede impedir que macOS inicie el servicio en segundo plano. Elimínala de la Papelera.";
 "1. Remove the old copy" = "1. Elimina la copia antigua";
 "2. Turn on Sleep Steward" = "2. Activa Sleep Steward";
 "Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "Haz clic en “Abrir Ajustes del Sistema” y, en “Permitir en segundo plano”, activa Sleep Steward:";
@@ -651,8 +648,13 @@
 "Welcome to Sleep Steward %@" = "Te damos la bienvenida a Sleep Steward %@";
 "Change…" = "Cambiar…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "Tu %@ te pedirá que te identifiques al activarse. La pantalla de bloqueo aparece primero un segundo antes del reposo.";
-"macOS did not let Sleep Steward remove it. In the Trash, Control-click or right-click SleepSteward.app, then choose Delete Immediately." = "macOS no ha permitido que Sleep Steward la elimine. En la Papelera, haz clic con la tecla Control pulsada o clic derecho en SleepSteward.app y elige “Eliminar inmediatamente”.";
 "Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward consulta GitHub una vez a la semana. No se envía nada sobre este Mac.";
 "Uninstall…" = "Desinstalar…";
 "Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Elimina Sleep Steward y todo lo que añadió a tu Mac, y restaura los ajustes de reposo por omisión. Si solo mueves la app a la Papelera, su servicio en segundo plano se queda.";
-"Removing" = "Eliminando";
+"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "Hay una copia antigua de Sleep Steward en la Papelera que puede impedir que macOS inicie el servicio en segundo plano. En la Papelera, haz clic con la tecla Control pulsada o clic derecho en SleepSteward.app y elige “Eliminar inmediatamente”.";
+"The sleep report is a notification. Allow Sleep Steward’s notifications in System Settings, then turn the report on." = "El informe de reposo es una notificación. Permite las notificaciones de Sleep Steward en Ajustes del Sistema y activa después el informe.";
+"Suggest an improvement" = "Proponer una mejora";
+"Ideas are voted on in GitHub Discussions: vote for the ones you want, or propose your own. You can also send yours by email." = "Las ideas se votan en GitHub Discussions: vota las que quieras o propón la tuya. También puedes enviarla por correo electrónico.";
+"GitHub needs an account, and its discussions are public." = "GitHub requiere una cuenta, y sus debates son públicos.";
+"Suggest on GitHub…" = "Proponer en GitHub…";
+"Suggest by Email…" = "Proponer por correo…";

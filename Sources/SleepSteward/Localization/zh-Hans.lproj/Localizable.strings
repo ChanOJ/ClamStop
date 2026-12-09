@@ -522,7 +522,6 @@
 "About hibernation" = "关于休眠";
 "Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "Sleep Steward 只会收到技术信息：事件（任务开始、结束等）、会话标识符、代理的进程号，以及其对话记录文件的位置（用于查看最后写入时间）。";
 "Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "你的消息和代理的回答从不会被发送或读取，任何内容都不会离开你的 Mac。";
-"Sleep Steward cannot show the sleep report until macOS allows its notifications." = "在 macOS 允许 Sleep Steward 的通知之前，无法显示睡眠报告。";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows Sleep Steward’s notifications." = "在 macOS 允许 Sleep Steward 的通知之前，Mac 因电量进入睡眠前不会提醒你，你也无法选择不睡眠。";
 "A disk was not mounted again" = "有磁盘未能重新装载";
 "Allow in the Background" = "允许在后台";
@@ -629,9 +628,7 @@
 
 /* Simpler AI agent setup (2.0.0) */
 "Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider、Ollama、LM Studio 等没有钩子的 AI App 会像下方的 App 一样被监视。";
-"Remove from Trash" = "从废纸篓中删除";
 "Show in Trash" = "在废纸篓中显示";
-"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Remove it from the Trash." = "废纸篓中有一个旧的 Sleep Steward 副本，可能会阻止 macOS 启动后台服务。请将它从废纸篓中删除。";
 "1. Remove the old copy" = "1. 移除旧副本";
 "2. Turn on Sleep Steward" = "2. 打开 Sleep Steward";
 "Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "点按“打开系统设置”，然后在“允许在后台”下打开 Sleep Steward：";
@@ -639,8 +636,13 @@
 "Welcome to Sleep Steward %@" = "欢迎使用 Sleep Steward %@";
 "Change…" = "更改…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "%@ 唤醒时会要求你验证身份。进入睡眠前，锁定屏幕会先显示一秒钟。";
-"macOS did not let Sleep Steward remove it. In the Trash, Control-click or right-click SleepSteward.app, then choose Delete Immediately." = "macOS 不允许 Sleep Steward 移除它。在废纸篓中按住 Control 键点按或右键点按 SleepSteward.app，然后选取“立即删除”。";
 "Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward 每周检查一次 GitHub。不会发送这台 Mac 的任何信息。";
 "Uninstall…" = "卸载…";
 "Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "移除 Sleep Steward 及其添加到你 Mac 上的所有内容，并恢复默认睡眠设置。仅将 App 移到废纸篓，其后台服务仍会保留。";
-"Removing" = "正在移除";
+"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "废纸篓中有一个旧版 Sleep Steward 副本，可能会导致 macOS 无法启动后台服务。在废纸篓中按住 Control 键点按或右键点按 SleepSteward.app，然后选取“立即删除”。";
+"The sleep report is a notification. Allow Sleep Steward’s notifications in System Settings, then turn the report on." = "睡眠报告以通知形式显示。请在系统设置中允许 Sleep Steward 的通知，然后打开报告。";
+"Suggest an improvement" = "建议改进";
+"Ideas are voted on in GitHub Discussions: vote for the ones you want, or propose your own. You can also send yours by email." = "想法在 GitHub Discussions 中投票决定：为你想要的投票，或提出你自己的想法。你也可以通过电子邮件发送。";
+"GitHub needs an account, and its discussions are public." = "GitHub 需要账户，且其讨论是公开的。";
+"Suggest on GitHub…" = "在 GitHub 上建议…";
+"Suggest by Email…" = "通过电子邮件建议…";

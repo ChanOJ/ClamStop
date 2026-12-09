@@ -524,7 +524,6 @@
 "About hibernation" = "ハイバネーションについて";
 "Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent’s process number and the location of its transcript file, to see when it was last written." = "Sleep Stewardに届くのは技術的な情報だけです。イベント（タスクの開始、終了など）、セッション識別子、エージェントのプロセス番号、そして最後に書き込まれた時刻を確認するためのトランスクリプトファイルの場所です。";
 "Your messages and the agent’s answers are never sent or read, and nothing leaves your Mac." = "あなたのメッセージやエージェントの回答が送信されたり読まれたりすることはなく、何もMacの外に出ません。";
-"Sleep Steward cannot show the sleep report until macOS allows its notifications." = "macOSがSleep Stewardの通知を許可するまで、スリープレポートは表示できません。";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don’t Sleep, until macOS allows Sleep Steward’s notifications." = "macOSがSleep Stewardの通知を許可するまで、バッテリーのためにMacがスリープする前の警告はなく、スリープを止めることもできません。";
 "A disk was not mounted again" = "ディスクを再マウントできませんでした";
 "Allow in the Background" = "バックグラウンドでの実行を許可";
@@ -631,9 +630,7 @@
 
 /* Simpler AI agent setup (2.0.0) */
 "Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider、Ollama、LM StudioなどフックのないAIアプリは、下のアプリと同じように監視されます。";
-"Remove from Trash" = "ゴミ箱から削除";
 "Show in Trash" = "ゴミ箱に表示";
-"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Remove it from the Trash." = "古いSleep Stewardのコピーがゴミ箱にあり、macOSがバックグラウンドサービスを開始できない可能性があります。ゴミ箱から削除してください。";
 "1. Remove the old copy" = "1. 古いコピーを削除";
 "2. Turn on Sleep Steward" = "2. Sleep Stewardをオンにする";
 "Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、「バックグラウンドでの実行を許可」でSleep Stewardをオンにしてください:";
@@ -641,8 +638,13 @@
 "Welcome to Sleep Steward %@" = "Sleep Steward %@へようこそ";
 "Change…" = "変更…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "%@はスリープ解除時に本人確認を求めます。スリープの前に、ロック画面が1秒間表示されます。";
-"macOS did not let Sleep Steward remove it. In the Trash, Control-click or right-click SleepSteward.app, then choose Delete Immediately." = "macOSによりSleep Stewardは削除できませんでした。ゴミ箱でSleepSteward.appをControlキーを押しながらクリックするか右クリックし、「すぐに削除」を選択してください。";
 "Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Stewardは週に1回GitHubを確認します。このMacの情報は送信されません。";
 "Uninstall…" = "アンインストール…";
 "Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Sleep StewardとMacに追加したものをすべて削除し、スリープ設定をデフォルトに戻します。アプリをゴミ箱に入れるだけでは、バックグラウンドサービスが残ります。";
-"Removing" = "削除中";
+"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "古いSleep Stewardのコピーがゴミ箱にあり、macOSがバックグラウンドサービスを起動できないことがあります。ゴミ箱でSleepSteward.appをControlキーを押しながらクリックするか右クリックし、「すぐに削除」を選択してください。";
+"The sleep report is a notification. Allow Sleep Steward’s notifications in System Settings, then turn the report on." = "スリープレポートは通知として表示されます。システム設定でSleep Stewardの通知を許可してから、レポートをオンにしてください。";
+"Suggest an improvement" = "改善を提案";
+"Ideas are voted on in GitHub Discussions: vote for the ones you want, or propose your own. You can also send yours by email." = "アイデアはGitHub Discussionsで投票されます。ほしいものに投票するか、自分のアイデアを提案してください。メールで送ることもできます。";
+"GitHub needs an account, and its discussions are public." = "GitHubにはアカウントが必要で、ディスカッションは公開されます。";
+"Suggest on GitHub…" = "GitHubで提案…";
+"Suggest by Email…" = "メールで提案…";
