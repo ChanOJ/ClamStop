@@ -53,10 +53,16 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   hooks for Factory Droid, Qwen Code and Auggie (Claude Code-like formats), then Devin CLI, Junie,
   Kimi and goose; each needs a real payload first. Check what the Claude Code hook does when
   Continue CLI or Devin CLI runs it (no Claude Code process above it).
-- Hibernate Now alert: a click outside the buttons pauses the countdown ("Hibernate (6 ⏸)"),
-  another resumes it.
 - Mac App Store edition: next build with the description and keywords of
   [docs/brand.md](docs/brand.md) section 8 (locked while 1.0.0 is in review).
+- 2026-12-08: OpenCode and Amp have JavaScript plugins only (no shell hook): a small plugin that
+  reports working and done, like a hook, would beat watching their CPU (an agent mostly waits on
+  the network).
+- 2026-12-08: README, after the examples of [opencode](https://github.com/anomalyco/opencode/) and
+  [clamshut](https://github.com/IshaanChamoli/clamshut): a README in each language of the app; a
+  much shorter one, pointing to other Markdown files for the rest; how to build and install it right
+  after the intro; an animated GIF like clamshut's showing what Sleep Steward does; a centered top
+  (app icon at 2x or 3x first, then the title, the lead and the screenshot or GIF).
 
 ## Later
 
@@ -65,7 +71,8 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 - Encrypted volume remount on macOS 15: DiskArbitration, DiskManagement and Disk Utility's
   keychain route not tried.
 - Richer journal: sleep blocked and by whom, unclean boots, wake causes beyond `pmset -g log`.
-- Help popover: chat apps (Claude's Chat tab) are not detected.
+- Chat apps (Claude's Chat tab, ChatGPT): check whether the app holds a sleep assertion during a
+  long answer or a research; if it does, offer it as an AI app watched while the switch is on.
 - Permission prompts may not pause an agent (not checked).
 - Watched apps on the GPU (done 2026-12-08): check with Ollama on the MacBook that a run alone
   (no agent, no Stay Awake) keeps the Mac awake all night; check what an Intel Mac publishes
