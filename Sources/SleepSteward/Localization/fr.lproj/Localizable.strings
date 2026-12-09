@@ -520,7 +520,6 @@
 "The first rule that matches applies." = "La première règle qui correspond s’applique.";
 "Screen lock" = "Verrouillage de l’écran";
 "Lock the screen when your Mac sleeps" = "Verrouiller l’écran quand votre Mac se met en veille";
-"Whatever puts it to sleep, Sleep Steward or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "Quelle que soit la cause, Sleep Steward ou macOS : votre mot de passe est demandé au réveil. Avec « Suspendre l’activité » et « Mettre en hibernation », l’écran de verrouillage s’affiche d’abord une seconde.";
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "Réglez finement la mise en veille de votre MacBook quand vous fermez le capot, branchez un écran externe ou laissez tourner de longues tâches.";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Réglez finement la mise en veille de votre MacBook quand vous fermez le capot ou branchez un écran externe.";
 "Now" = "Maintenant";
@@ -652,3 +651,4 @@
 "Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "Cliquez sur « Ouvrir les Réglages Système », puis sous « Activité des apps en arrière-plan », activez Sleep Steward :";
 "Welcome to Sleep Steward %@" = "Bienvenue dans Sleep Steward %@";
 "Change…" = "Modifier…";
+"Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "Votre %@ vous demandera de vous identifier au réveil. L’écran de verrouillage s’affiche d’abord une seconde avant la mise en veille.";

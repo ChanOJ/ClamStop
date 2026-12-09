@@ -252,8 +252,8 @@ struct GeneralTab: View {
             }
 
             Section {
-                // On a desktop Mac, the first thing to know: when it sleeps (owner, Mac mini 2026-12-09).
-                if Edition.current == .full, !Mac.hasLid { inactiveRow }
+                // First, on every Mac: when it sleeps (owner, Mac mini 2026-12-09).
+                if Edition.current == .full { inactiveRow }
                 if Mac.hasLid {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
@@ -293,10 +293,9 @@ struct GeneralTab: View {
                 }
                 if Edition.current == .full, !Mac.hasLid {
                     ToggleRow(title: "Lock the screen when your Mac sleeps",
-                              note: "Whatever puts it to sleep, Sleep Steward or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first.",
+                              note: "Your \(Mac.name) asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps.",
                               isOn: warnsAboutKeychain($lockBeforeSleep))
                 }
-                if Edition.current == .full, Mac.hasLid { inactiveRow }
             }
 
             if Mac.hasLid { BatterySection(model: model) }
@@ -308,12 +307,9 @@ struct GeneralTab: View {
                 .toggleStyle(.switch)
                 Picker("Menu bar icon", selection: $menuBarIconStyle) {
                     ForEach(MenuBarIconStyle.allCases) { style in
-                        Label {
-                            Text(style.title)
-                        } icon: {
-                            Image(nsImage: style.image(active: true))
-                        }
-                        .tag(style)
+                        // One text with a space: a Label lost the space once the menu was closed.
+                        (Text(Image(nsImage: style.image(active: true))) + Text(verbatim: " ") + Text(style.title))
+                            .tag(style)
                     }
                 }
                 .disabled(!showMenuBarIcon)

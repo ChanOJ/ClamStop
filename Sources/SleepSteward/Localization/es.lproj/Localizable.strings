@@ -523,7 +523,6 @@
 "Screen lock" = "Bloqueo de pantalla";
 "Lock the screen when your Mac sleeps" = "Bloquear la pantalla cuando el Mac entre en reposo";
 /* Quotes “ ” as in every other string. */
-"Whatever puts it to sleep, Sleep Steward or macOS, so your password is asked on wake. With Sleep Now and Hibernate Now, the lock screen shows for a second first." = "Lo provoque Sleep Steward o macOS: se pide tu contraseña al reactivarlo. Con “Reposo ahora” e “Hibernar ahora”, la pantalla de bloqueo aparece primero un segundo.";
 "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una pantalla externa o dejar tareas largas en marcha.";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa o conectar una pantalla externa.";
 "Now" = "Ahora";
@@ -655,3 +654,4 @@
 "Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "Haz clic en “Abrir Ajustes del Sistema” y, en “Actividad de apps en segundo plano”, activa Sleep Steward:";
 "Welcome to Sleep Steward %@" = "Te damos la bienvenida a Sleep Steward %@";
 "Change…" = "Cambiar…";
+"Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "Tu %@ te pedirá que te identifiques al activarse. La pantalla de bloqueo aparece primero un segundo antes del reposo.";

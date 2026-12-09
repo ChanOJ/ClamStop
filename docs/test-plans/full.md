@@ -329,7 +329,7 @@ the shot without the suffix. The Mac is named "Mac mini" in the texts.
 - **F-DSK-5** MUST (`journal-desktop`): no Battery column; a "Copy" button at the bottom.
 - **F-DSK-7** MUST (`general-desktop`, `general`): "Sleep when inactive" with its value ("10
   minutes" in previews) and "Change…" (help: "Open Lock Screen Settings"); first row of the section
-  on a desktop, last on a laptop; on a desktop its note quotes "Turn display off when inactive".
+  on every Mac; on a desktop its note quotes "Turn display off when inactive".
 - **F-DSK-6** MUST (`menu-desktop`): header line "Hibernates after 1 hour asleep", no lid or
   battery line.
 
