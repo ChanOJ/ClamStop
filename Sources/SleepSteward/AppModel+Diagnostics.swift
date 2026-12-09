@@ -103,6 +103,10 @@ extension AppModel {
         case .notDetermined: notificationAccess = .notAsked
         default: notificationAccess = .allowed
         }
+        if notificationAccess == .allowed, sleepReportWaitsForNotifications {
+            sleepReportWaitsForNotifications = false
+            UserDefaults.standard.set(true, forKey: DefaultsKey.sleepReport)
+        }
     }
 
     /// The checks take no visible time: untick them all, then tick them again one at a time, so

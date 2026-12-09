@@ -129,6 +129,9 @@ final class AppModel: ObservableObject {
     @Published var notificationHelp: String?
     /// "Sleep report" turned on while macOS has Sleep Steward's notifications off.
     @Published var sleepReportNeedsNotifications = false
+    /// Sent from that alert to System Settings: the report turns on once notifications are
+    /// allowed (owner, 2026-12-09).
+    var sleepReportWaitsForNotifications = false
     @Published var agentHookStates: [AgentKind: AgentHookSettings.State] = [:]
     @Published var sleepLog: [SleepEvent] = []
     /// End time chosen in the "Stay awake until…" window.
