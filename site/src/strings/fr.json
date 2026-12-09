@@ -86,7 +86,7 @@
 
   "requirements.title": "Configuration requise",
   "requirements.macos": "macOS 14 Sonoma ou ultérieur.",
-  "requirements.hardware": "Un MacBook avec puce Apple ou processeur Intel.",
+  "requirements.hardware": "Un Mac avec puce Apple ou processeur Intel : un MacBook, ou un Mac mini, un iMac, un Mac Studio ou un Mac Pro.",
   "requirements.admin": "Des droits d'administration, une seule fois, pour autoriser le service en arrière-plan.",
 
   "install.steps": "Étapes",

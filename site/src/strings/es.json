@@ -86,7 +86,7 @@
 
   "requirements.title": "Requisitos",
   "requirements.macos": "macOS 14 Sonoma o posterior.",
-  "requirements.hardware": "Un MacBook con chip de Apple o procesador Intel.",
+  "requirements.hardware": "Un Mac con chip de Apple o procesador Intel: un MacBook, o un Mac mini, iMac, Mac Studio o Mac Pro.",
   "requirements.admin": "Permisos de administración, una sola vez, para permitir el servicio en segundo plano.",
 
   "install.steps": "Pasos",

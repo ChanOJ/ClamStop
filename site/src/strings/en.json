@@ -86,7 +86,7 @@
 
   "requirements.title": "Requirements",
   "requirements.macos": "macOS 14 Sonoma or later.",
-  "requirements.hardware": "A MacBook with Apple silicon or an Intel processor.",
+  "requirements.hardware": "A Mac with Apple silicon or an Intel processor: a MacBook, or a Mac mini, iMac, Mac Studio or Mac Pro.",
   "requirements.admin": "Administrator rights, once, to allow the background service.",
 
   "install.steps": "Steps",

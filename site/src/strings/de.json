@@ -86,7 +86,7 @@
 
   "requirements.title": "Voraussetzungen",
   "requirements.macos": "macOS 14 Sonoma oder neuer.",
-  "requirements.hardware": "Ein MacBook mit Apple Chip oder Intel-Prozessor.",
+  "requirements.hardware": "Ein Mac mit Apple Chip oder Intel-Prozessor: ein MacBook oder ein Mac mini, iMac, Mac Studio oder Mac Pro.",
   "requirements.admin": "Einmalig Administratorrechte, um den Hintergrunddienst zu erlauben.",
 
   "install.steps": "Schritte",
