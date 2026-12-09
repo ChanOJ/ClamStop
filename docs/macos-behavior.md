@@ -94,6 +94,19 @@ Energy > "Prevent automatic sleeping when the display is off" sets `sleep 0`. Th
 `IODeviceTree:/product` ("MacBook Pro (16-inch, M5 Pro)") and none on the platform device. The
 strings were read from `LockScreen.appex` `Localizable.loctable`.
 
+### Login window loop after a hibernation, FileVault on (Mac mini, 2026-12-09)
+
+Mac mini 2018 (Intel, macOS 15), FileVault on, Apple Magic Keyboard (Bluetooth), rc.4: Hibernate
+Now (`hibernatemode 25`), asleep 6 min, woken by a key. The Mac resumed from the hibernation image;
+loginwindow logged "MKBUnlockDevice returned: -3" and "we stopped at EFI loginwindow but user does
+NOT match", then looped (account list, one account, back again) with SceneKit "Failed to create
+display link" errors; WindowServer and loginwindow logged nothing after about a minute, and the
+owner had to hold the power button. No panic, hang or spin report. Sleep Steward's daemon wrote
+two routine lines meanwhile. The same Hibernate Now on rc.3, woken with the power button, unlocked
+normally. Not proven to be macOS alone: the control test (Apple menu > Sleep in mode 25, keyboard
+wake) was not run (owner's choice). Logs of a previous boot need an administrator:
+`sudo log show --start ... --end ...`.
+
 ## External disks and hibernation
 
 1. **Hibernation cuts the power of the ports, sleep does not.** A volume still mounted when the
