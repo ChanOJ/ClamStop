@@ -152,7 +152,7 @@ xattr -cr "$APP"
 
 if [ -n "$appstore" ]; then
     # No updater; scripts/build-appstore.sh signs.
-    for key in SUFeedURL SUEnableAutomaticChecks SURequireSignedFeed SUVerifyUpdateBeforeExtraction SUPublicEDKey; do
+    for key in SUFeedURL SUEnableAutomaticChecks SUScheduledCheckInterval SURequireSignedFeed SUVerifyUpdateBeforeExtraction SUPublicEDKey; do
         plutil -remove "$key" "$plist" 2>/dev/null || true
     done
     log "Assembled $APP (not signed)"
