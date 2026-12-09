@@ -196,8 +196,10 @@ defaults read io.github.chanoj.sleepsteward keychainWarningShown
    after the sleep (the image is being written). Wake with a key.
 3. Settings > Diagnostics > Sleep journal > Show. Checks on a desktop: no Battery column; the
    "Copy" button at the bottom copies the shown days as text (paste it in TextEdit); no lid-opened or
-   lid-closed lines ever; wake lines carry no lid detail and no "lid" reason; "Went to sleep" says
-   "Asked by Sleep Steward" after Sleep Now and Hibernate Now, "Apple menu" after Apple menu >
+   lid-closed lines ever; wake lines carry no lid detail and no "lid" reason; after Hibernate Now,
+   "Hibernate Now requested", the screens and lock lines, then one "Hibernated" line (no "Went to
+   sleep" after it) and a wake with "hibernated" in its details; "Went to sleep" or "Hibernated"
+   says "Asked by Sleep Steward" after Sleep Now and Hibernate Now, "Apple menu" after Apple menu >
    Sleep, "Inactivity" after the idle delay; `pmset -g log` says "Wake from Standby" for both
    wakes on this Intel Mac (memory and disk alike), so the journal says neither "resumed from
    memory" nor "resumed from disk"; no lid-restore wording anywhere.

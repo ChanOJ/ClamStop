@@ -60,6 +60,36 @@ private func event(_ seconds: TimeInterval, _ kind: SleepEvent.Kind, battery: In
         #expect(entries.map { $0.asleep != nil } == [false, true, false])
     }
 
+    /// Hibernate Now on the Mac mini, 2026-12-09: the hibernation was journaled 16 s before the sleep.
+    @Test func aHibernationShowsOnTheSleepItLedTo() throws {
+        let events = [event(0, .hibernateRequested), event(6, .hibernate), event(7, .displaysOff),
+                      event(7, .screenLocked), event(22, .sleep), event(166, .wake)]
+        let entries = SleepLog.journal(from: events, calendar: utc).flatMap(\.entries)
+        #expect(entries.map(\.event.kind) == [.wake, .sleep, .screenLocked, .displaysOff, .hibernateRequested])
+        #expect(entries.map(\.hibernation) == [false, true, false, false, false])
+        let asleep = try #require(entries.first?.asleep)
+        #expect(asleep.hibernated)
+    }
+
+    /// Lid closed: sleep, the hibernation wake, then the hibernation.
+    @Test func theHibernationAfterTheWakeForIt() {
+        let events = [event(0, .sleep), event(3600, .wake, detail: SleepLog.wakeLidClosed),
+                      event(3610, .hibernate), event(3625, .sleep), event(9000, .lidOpened)]
+        let entries = SleepLog.journal(from: events, calendar: utc).flatMap(\.entries)
+        #expect(entries.map(\.event.kind) == [.lidOpened, .sleep, .wake, .sleep])
+        #expect(entries.map(\.hibernation) == [false, true, false, false])
+    }
+
+    /// No sleep followed (the daemon gave up, or the Mac woke first): the line stays.
+    @Test func aHibernationWithoutItsSleepStays() {
+        for events in [[event(0, .hibernate), event(300, .sleep)],
+                       [event(0, .hibernate), event(5, .wake), event(10, .sleep)]] {
+            let entries = SleepLog.journal(from: events, calendar: utc).flatMap(\.entries)
+            #expect(entries.contains { $0.event.kind == .hibernate })
+            #expect(entries.allSatisfy { !$0.hibernation })
+        }
+    }
+
     @Test func oldEntriesStillDecode() throws {
         let json = Data(#"[{"date":0,"kind":"wake","detail":"lid open"}]"#.utf8)
         let events = try JSONDecoder().decode([SleepEvent].self, from: json)
