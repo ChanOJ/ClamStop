@@ -519,7 +519,11 @@ final class AppModel: ObservableObject {
         let current = Bundle.main.bundleURL.path
         let exists = FileManager.default.fileExists(atPath:)  // works in the Trash, unlike listing it
         let found = StaleAppCopies.paths(inDump: dump, bundleID: id, current: current, exists: exists)
-        let inTrash = found.filter { StaleAppCopies.isInTrash($0) && exists($0) }
+        // The Trash's usual name too: LaunchServices may not know a copy moved there (MacBook,
+        // 2026-12-09, after an uninstall).
+        let usual = NSHomeDirectory() + "/.Trash/" + Bundle.main.bundleURL.lastPathComponent
+        let inTrash = (found + (found.contains(usual) ? [] : [usual]))
+            .filter { StaleAppCopies.isInTrash($0) && exists($0) }
         oldCopiesInTrash = inTrash.map { URL(fileURLWithPath: $0) }
         let stale = found.filter { !inTrash.contains($0) }
         for path in stale {

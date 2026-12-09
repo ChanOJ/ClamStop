@@ -44,7 +44,11 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   stale copies; the welcome no longer lets hooks in before its choice; uninstall copies the
   restore command only on Copy Command. Left there: sections 3, 3b, the raised hand and 6 of the
   Mac mini plan on the signed 0.0.0 build (running); later, an install with an old copy in the
-  Trash to see the note (manual-full "Old copy in the Trash").
+  Trash to see the note (manual-full "Old copy in the Trash"); on the MacBook the case did not
+  happen (same daemon binary, the service started at once, 2026-12-09).
+- Uninstall on the MacBook (2026-12-09): app to the Trash with no prompt, service, hooks, wakes,
+  Library leftovers gone, `hibernatemode 3`; an empty preferences file (42 bytes) stays in
+  ~/Library/Preferences (none on the Mac mini). Hooks arrive only at the welcome's Done.
 - Sleep journal and raised hand badge (checked on the MacBook 2026-12-08): screen times match
   `pmset -g log`, Hibernate Now requested then cancelled is journaled, the Touch ID wake comes
   before the unlock, no app shows the hand all the time. Left: install a build with the power
@@ -58,6 +62,10 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 - 2026-12-08: OpenCode and Amp have JavaScript plugins only (no shell hook): a small plugin that
   reports working and done, like a hook, would beat watching their CPU (an agent mostly waits on
   the network).
+- 2026-12-09: a user guide in Markdown (`docs/user-guide.md` or similar, linked from the shorter
+  README below), with the command line: `SleepSteward --get enabled|keep-awake-for-agents`
+  (read-only, no root, prints `true`/`false`; exit 1 when the service does not answer, 2 for an
+  unknown setting; the installed app's binary only), `--agent-hook`, `--suspend-agent-hooks`.
 - 2026-12-08: README, after the examples of [opencode](https://github.com/anomalyco/opencode/) and
   [clamshut](https://github.com/IshaanChamoli/clamshut): a README in each language of the app; a
   much shorter one, pointing to other Markdown files for the rest; how to build and install it right
