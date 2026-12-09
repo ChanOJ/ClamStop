@@ -78,7 +78,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             if item.isSeparatorItem { return indent + "---" }
             if let header = item.view as? NSHostingView<MenuHeaderView> {
                 let view = header.rootView
-                return ([indent + "[header] " + view.title] + view.lines.map { indent + "[header] " + $0 })
+                let lines: [String] = view.lines.map { (line: MenuHeaderView.Line) -> String in
+                    indent + "[header] " + (line.symbol.map { "(\($0)) " } ?? "") + line.text
+                }
+                return ([indent + "[header] " + view.title] + lines)
                     .joined(separator: "\n")
             }
             var line = indent + item.title
@@ -102,11 +105,18 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         // out when they override it); otherwise the lid line and hibernation.
         let header: MenuHeaderView
         if let title = model.sleepPreventedTitle {
-            header = MenuHeaderView(title: title, lines: [model.sessionLine, model.awakeLine, model.blockersLine,
-                                                          model.lidLineOverridden ? nil : model.statusLine,
-                                                          model.sleepMenuLine, model.menuDetail].compactMap { $0 })
+            let lines: [MenuHeaderView.Line?] = [
+                model.sessionLine.map { .init(symbol: AwakeReason.session.badgeSymbol, text: $0) },
+                model.awakeLine.map { .init(symbol: model.awakeLineSymbol, text: $0) },
+                model.blockersLine.map { .init(symbol: AwakeReason.others.badgeSymbol, text: $0) },
+                model.lidLineOverridden ? nil : .init(symbol: model.statusLineSymbol, text: model.statusLine),
+                model.sleepMenuLine.map { .init(symbol: "apple.logo", text: $0) },
+                model.menuDetail.map { .init(symbol: model.menuDetailSymbol, text: $0) },
+            ]
+            header = MenuHeaderView(title: title, lines: lines.compactMap { $0 })
         } else {
-            header = MenuHeaderView(title: model.statusLine, lines: [model.menuDetail].compactMap { $0 })
+            header = MenuHeaderView(title: model.statusLine,
+                                    lines: [model.menuDetail.map { .init(symbol: model.menuDetailSymbol, text: $0) }].compactMap { $0 })
         }
         let headerItem = NSMenuItem()
         let view = NSHostingView(rootView: header)
@@ -215,21 +225,35 @@ private final class MenuAction: NSObject {
 }
 
 /// Top of the menu: a bold title, like the headers of other menu bar apps, over the reasons in
-/// smaller grey lines kept together as one paragraph. Not an action.
+/// smaller grey lines, each after a symbol in one grey like the menu bar's (no color). Not an
+/// action.
 struct MenuHeaderView: View {
+    struct Line {
+        let symbol: String?
+        let text: String
+    }
+
     let title: String
-    let lines: [String]
+    let lines: [Line]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(verbatim: title)
                 .font(.system(size: NSFont.menuFont(ofSize: 0).pointSize, weight: .semibold))
-            if !lines.isEmpty {
-                Text(verbatim: lines.joined(separator: "\n"))
-                    .font(.system(size: NSFont.smallSystemFontSize))
-                    .foregroundStyle(.secondary)
-                    .lineSpacing(0)
+            VStack(alignment: .leading, spacing: 1) {
+                ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Image(systemName: line.symbol ?? "circle")
+                            .symbolRenderingMode(.monochrome)
+                            .opacity(line.symbol == nil ? 0 : 1)
+                            .frame(width: 20)
+                            .accessibilityHidden(true)
+                        Text(verbatim: line.text)
+                    }
+                }
             }
+            .font(.system(size: NSFont.smallSystemFontSize))
+            .foregroundStyle(.secondary)
         }
         .fixedSize()
         .padding(.horizontal, 14)

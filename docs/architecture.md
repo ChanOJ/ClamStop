@@ -392,7 +392,10 @@ by outermost app bundle, follows "on behalf of" and sets macOS services apart. R
 apps, never the assertions (they can hold titles or file names). Not verified in a sandboxed
 build. While the service holds `disablesleep` itself (`AwakeList.sleepDisabledBySleepSteward`),
 macOS greys out the Sleep item of the Apple menu: the window says so under the "Sleep Steward"
-section, and the menu header carries the same line — use Sleep Now in the Sleep Steward menu.
+section, and the menu header carries the same line (after the Apple logo) - use Sleep Now in the
+Sleep Steward menu. Each grey line of the menu header starts with a monochrome SF Symbol: the
+menu bar badge of what keeps the Mac awake, then the lid line, the Apple logo and the battery
+(`MenuHeaderView.Line`, owner's choice 2026-12-09).
 
 ### Diagnostics and problem reports (spec H4)
 

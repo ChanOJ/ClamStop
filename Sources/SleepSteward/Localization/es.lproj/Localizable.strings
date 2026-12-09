@@ -50,7 +50,7 @@
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador o la GPU. Con la tapa cerrada, se aplican las protecciones de la pestaña Seguridad.";
 "Animate the icon while staying awake" = "Animar el icono mientras se mantiene activo";
 "Another tool or setting turned sleep off on this Mac." = "Otra herramienta o ajuste ha desactivado el reposo en este Mac.";
-"Apple menu > Sleep is greyed out: use Sleep Now" = "La opción Reposo del menú Apple está desactivada: usa \"Reposo ahora\"";
+"> Sleep is greyed out: use Sleep Now" = "> \"Reposo\" está desactivado: usa \"Reposo ahora\"";
 "Applies now" = "Se aplica ahora";
 "Apps" = "Apps";
 "Automatically check for updates" = "Buscar actualizaciones automáticamente";

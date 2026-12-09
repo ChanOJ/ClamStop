@@ -48,7 +48,7 @@
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "アプリが自分でMacのスリープを防いでいるか、プロセッサまたはGPUを使っている間は、作業中とみなします。ふたを閉じている場合は、\"安全\"タブの保護機能が適用されます。";
 "Animate the icon while staying awake" = "スリープ防止中はアイコンをアニメーション表示";
 "Another tool or setting turned sleep off on this Mac." = "ほかのツールまたは設定によりこのMacのスリープがオフになっています。";
-"Apple menu > Sleep is greyed out: use Sleep Now" = "アップルメニュー >\"スリープ\"はグレー表示です。\"今すぐスリープ\"を使ってください";
+"> Sleep is greyed out: use Sleep Now" = ">\"スリープ\"はグレー表示です。\"今すぐスリープ\"を使ってください";
 "Applies now" = "適用中";
 "Apps" = "アプリ";
 "Automatically check for updates" = "アップデートを自動的に確認";

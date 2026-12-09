@@ -45,8 +45,15 @@ extension AppDelegate {
         if let path = Self.argument(after: "--export-menu-header") {
             // The menu header with sample lines, 2x, on the menu's background (review aid).
             let header = MenuHeaderView(title: String(localized: "Sleep prevented for \(12) min"),
-                                        lines: ["Staying awake while Claude Code works",
-                                                "Stops using the battery after 1 hour asleep"])
+                                        lines: [.init(symbol: AwakeReason.agents.badgeSymbol,
+                                                      text: String(localized: "Staying awake while \("Claude Code") works")),
+                                                .init(symbol: AwakeReason.others.badgeSymbol,
+                                                      text: String(localized: "Kept awake by \("Claude")")),
+                                                .init(symbol: "apple.logo",
+                                                      text: String(localized: "> Sleep is greyed out: use Sleep Now",
+                                                                   comment: "After the Apple logo, for the Apple menu")),
+                                                .init(symbol: "battery.75percent",
+                                                      text: String(localized: "Stops using the battery after 1 hour asleep"))])
                 .background(Color(nsColor: .windowBackgroundColor))
                 .environment(\.colorScheme, NSApp.effectiveAppearance.name == .darkAqua ? .dark : .light)
             let renderer = ImageRenderer(content: header)

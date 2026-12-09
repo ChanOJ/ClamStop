@@ -52,7 +52,7 @@
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "Une app est considérée en activité quand elle maintient d'elle-même votre Mac en éveil ou utilise le processeur ou le GPU. Capot fermé, les protections de l'onglet Sécurité s'appliquent.";
 "Animate the icon while staying awake" = "Animer l'icône pendant le maintien en éveil";
 "Another tool or setting turned sleep off on this Mac." = "Un autre outil ou réglage a désactivé la veille sur ce Mac.";
-"Apple menu > Sleep is greyed out: use Sleep Now" = "Menu Pomme > Suspendre l'activité est grisé : utilisez \"Suspendre l'activité\"";
+"> Sleep is greyed out: use Sleep Now" = "> \"Suspendre l'activité\" est grisé : utilisez \"Suspendre l'activité\" ici";
 "Applies now" = "En cours d'application";
 "Apps" = "Apps";
 "Automatically check for updates" = "Rechercher automatiquement les mises à jour";
