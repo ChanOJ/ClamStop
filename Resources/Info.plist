@@ -9,8 +9,12 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<!-- Finder and the Apps launcher show "Sleep Steward" (InfoPlist.strings) rather than the
+	     file name, only when this value is the file name (tested on macOS 27.2, 2026-12-09). -->
 	<key>CFBundleDisplayName</key>
-	<string>Sleep Steward</string>
+	<string>SleepSteward</string>
+	<key>LSHasLocalizedDisplayName</key>
+	<true/>
 	<key>CFBundleExecutable</key>
 	<string>SleepSteward</string>
 	<key>CFBundleIconFile</key>

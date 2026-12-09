@@ -123,6 +123,8 @@ plist="$CONTENTS/Info.plist"
 if [ -n "$appstore" ]; then
     plutil -replace CFBundleName -string "$bundle_name" "$plist"
     plutil -replace CFBundleDisplayName -string "$bundle_name" "$plist"
+    # The Store edition keeps its name as it is until Apple approves it.
+    plutil -remove LSHasLocalizedDisplayName "$plist"
 fi
 # CFBundleShortVersionString only accepts numbers: drop any pre-release suffix.
 plutil -replace CFBundleShortVersionString -string "${VERSION%%-*}" "$plist"
@@ -149,6 +151,13 @@ fi
 
 # Extended attributes (quarantine, Finder info) break code signatures.
 xattr -cr "$APP"
+
+# A build in dist/ registered with Launch Services hides the installed copy from the Apps
+# launcher, which shows one app per bundle identifier (MacBook, macOS 27.2, 2026-12-09). Taken
+# out of the register when the script ends, whatever registered it meanwhile (signing, a run).
+lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+unregister() { [ -x "$lsregister" ] && "$lsregister" -u "$APP" 2>/dev/null || true; }
+trap unregister EXIT
 
 if [ -n "$appstore" ]; then
     # No updater; scripts/build-appstore.sh signs.
