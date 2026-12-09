@@ -197,8 +197,9 @@ plugged in" chosen, and some audio playing (Music).
   `/Library/Application Support/SleepSteward`), uninstall shows no alert and moves the app to the
   Trash.
 - **Old copy in the Trash** (registration changed): with an older SleepSteward.app in the Trash,
-  install a fresh copy; while the service does not start, the approval screen shows Step 1
-  (the note, Remove from Trash, Show in Trash) and Step 2 (Open System Settings), and Settings >
+  install a fresh copy; while the service does not start, the approval screen shows "1. Remove the old copy"
+  (the note, Remove from Trash, Show in Trash) then "2. Turn on Sleep Steward" (the System
+  Settings instructions, the picture, Open System Settings), and Settings >
   App the note and its buttons. With two copies in the Trash, Show in Trash selects both; Remove
   from Trash deletes both and nothing else in the Trash; the service then starts within a minute
   and the steps go. Preview: `--preview-approval --old-copy-in-trash`.

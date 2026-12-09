@@ -637,8 +637,10 @@
 
 /* Simpler AI agent setup (2.0.0) */
 "Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider、Ollama、LM StudioなどフックのないAIアプリは、下のアプリと同じように監視されます。";
-"An older copy of Sleep Steward is in the Trash and stops macOS from starting the background service. Remove it from the Trash (no need to empty the whole Trash): the service then starts within a minute." = "古いSleep Stewardのコピーがゴミ箱にあり、macOSがバックグラウンドサービスを開始できません。ゴミ箱から削除してください(ゴミ箱全体を空にする必要はありません)。1分以内にサービスが開始されます。";
 "Remove from Trash" = "ゴミ箱から削除";
 "Show in Trash" = "ゴミ箱に表示";
-"Step 1: Remove the old copy" = "ステップ1: 古いコピーを削除";
-"Step 2: Allow Sleep Steward" = "ステップ2: Sleep Stewardを許可";
+"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Remove it from the Trash." = "古いSleep Stewardのコピーがゴミ箱にあり、macOSがバックグラウンドサービスを開始できない可能性があります。ゴミ箱から削除してください。";
+"1. Remove the old copy" = "1. 古いコピーを削除";
+"2. Turn on Sleep Steward" = "2. Sleep Stewardをオンにする";
+"Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、「バックグラウンドでの実行を許可」でSleep Stewardをオンにしてください:";
+"Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "「システム設定を開く」をクリックし、“アプリのバックグラウンドでのアクティビティ”でSleep Stewardをオンにしてください:";

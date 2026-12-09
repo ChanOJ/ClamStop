@@ -647,8 +647,10 @@
 
 /* Simpler AI agent setup (2.0.0) */
 "Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider, Ollama, LM Studio y otras apps de IA sin hook se vigilan como las apps de abajo.";
-"An older copy of Sleep Steward is in the Trash and stops macOS from starting the background service. Remove it from the Trash (no need to empty the whole Trash): the service then starts within a minute." = "Hay una copia antigua de Sleep Steward en la Papelera que impide que macOS inicie el servicio en segundo plano. Elimínala de la Papelera (no hace falta vaciarla entera): el servicio se iniciará en menos de un minuto.";
 "Remove from Trash" = "Eliminar de la Papelera";
 "Show in Trash" = "Mostrar en la Papelera";
-"Step 1: Remove the old copy" = "Paso 1: eliminar la copia antigua";
-"Step 2: Allow Sleep Steward" = "Paso 2: permitir Sleep Steward";
+"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Remove it from the Trash." = "Hay una copia antigua de Sleep Steward en la Papelera que puede impedir que macOS inicie el servicio en segundo plano. Elimínala de la Papelera.";
+"1. Remove the old copy" = "1. Elimina la copia antigua";
+"2. Turn on Sleep Steward" = "2. Activa Sleep Steward";
+"Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:" = "Haz clic en “Abrir Ajustes del Sistema” y, en “Permitir en segundo plano”, activa Sleep Steward:";
+"Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "Haz clic en “Abrir Ajustes del Sistema” y, en “Actividad de apps en segundo plano”, activa Sleep Steward:";
