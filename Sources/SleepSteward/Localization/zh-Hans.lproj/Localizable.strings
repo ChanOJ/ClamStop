@@ -641,3 +641,8 @@
 "Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "移除 Sleep Steward 及其添加到你 Mac 上的所有内容，并恢复默认睡眠设置。仅将 App 移到废纸篓，其后台服务仍会保留。";
 "An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose Delete Immediately." = "废纸篓中有一个旧版 Sleep Steward 副本，可能会导致 macOS 无法启动后台服务。在废纸篓中按住 Control 键点按或右键点按 SleepSteward.app，然后选取“立即删除”。";
 "The sleep report is a notification. Allow Sleep Steward’s notifications in System Settings, then turn the report on." = "睡眠报告以通知形式显示。请在系统设置中允许 Sleep Steward 的通知，然后打开报告。";
+"Suggest an improvement" = "建议改进";
+"Ideas are voted on in GitHub Discussions: vote for the ones you want, or propose your own. You can also send yours by email." = "想法在 GitHub Discussions 中投票决定：为你想要的投票，或提出你自己的想法。你也可以通过电子邮件发送。";
+"GitHub needs an account, and its discussions are public." = "GitHub 需要账户，且其讨论是公开的。";
+"Suggest on GitHub…" = "在 GitHub 上建议…";
+"Suggest by Email…" = "通过电子邮件建议…";

@@ -249,6 +249,10 @@ Flags: `--preview-settings --tab app`
   "Keyboard shortcuts" whose note lists Sleep Now and Hibernate Now.
 - **F-APP-2** MUST: "Updates": "Automatically check for updates" (Recommended), "Version x.y.z (n)",
   "Check for Updates…", footnote that Sleep Steward checks GitHub once a week.
+- **F-APP-2b** MUST: "Suggest an improvement" (like Diagnostics' "Report a problem"): the note on
+  votes in GitHub Discussions, "GitHub needs an account, and its discussions are public.",
+  "Suggest on GitHub…" (opens the Ideas category, most voted first) and "Suggest by Email…" (a
+  new e-mail to the report address, subject "Sleep Steward: an idea"). Full edition only.
 - **F-APP-3** MUST: "Uninstall…" with, on its left, the note that it removes everything Sleep
   Steward added (moving the app to the Trash leaves its background service); no service state (it
   is in Diagnostics).

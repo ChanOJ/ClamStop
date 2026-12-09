@@ -383,6 +383,8 @@ struct AppTab: View {
 
             UpdatesSettingsView(updater: .shared)
 
+            if Edition.current == .full { SuggestionSection() }
+
             if Edition.current.hasBackgroundService {
                 ServiceSection(model: model)
             }
@@ -421,6 +423,32 @@ private struct BatterySection: View {
     }
 }
 
+/// Ideas for new features (full edition), laid out like Diagnostics' "Report a problem": they are
+/// voted on in GitHub Discussions (owner, 2026-12-09).
+private struct SuggestionSection: View {
+    var body: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Suggest an improvement")
+                    .accessibilityAddTraits(.isHeader)
+                Footnote("Ideas are voted on in GitHub Discussions: vote for the ones you want, or propose your own. You can also send yours by email.")
+                Footnote("GitHub needs an account, and its discussions are public.")
+                HStack {
+                    Button("Suggest on GitHub…") { NSWorkspace.shared.open(Links.featureVote) }
+                    Button("Suggest by Email…") {
+                        // The subject stays in English, like problem reports.
+                        var mail = URLComponents()
+                        mail.scheme = "mailto"
+                        mail.path = Links.reportEmail
+                        mail.queryItems = [URLQueryItem(name: "subject", value: "Sleep Steward: an idea")]
+                        if let url = mail.url { NSWorkspace.shared.open(url) }
+                    }
+                }
+            }
+        }
+    }
+}
+
 /// Uninstall and the donation link (full edition). The service's state and the help to allow it are
 /// in Diagnostics, whose tab carries a badge (owner, 2026-12-09).
 private struct ServiceSection: View {
@@ -430,7 +458,7 @@ private struct ServiceSection: View {
         Section {
             HStack(spacing: 16) {
                 Text("Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind.")
-                    .font(.callout)
+                    .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
