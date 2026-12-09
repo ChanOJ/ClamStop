@@ -71,6 +71,8 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   much shorter one, pointing to other Markdown files for the rest; how to build and install it right
   after the intro; an animated GIF like clamshut's showing what Sleep Steward does; a centered top
   (app icon at 2x or 3x first, then the title, the lead and the screenshot or GIF).
+  2026-12-09: for the install section, take after [hidden](https://github.com/consolelabs/hidden)
+  (owner likes how it presents the App Store version next to the other ways to install).
 
 ## Later
 
