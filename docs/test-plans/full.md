@@ -76,6 +76,8 @@ Flags: `--preview-approval`
 
 - **F-APR-1** MUST: General tab with the summary "Waiting for approval in System Settings"; the
   lid and hibernation pop-up buttons greyed out.
+- **F-APR-2** MUST: in the Diagnostics tab, the window is no taller than the General tab; the
+  health check scrolls (tabs are capped at 680 points, less on a small screen).
 
 ## Stay Awake tab
 

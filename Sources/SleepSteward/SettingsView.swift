@@ -11,7 +11,7 @@ struct SettingsRootView: View {
         VStack(spacing: 0) {
             SettingsTabBar(selection: $model.settingsTab, diagnostics: model.healthFlag)
             Divider()
-            // A tab taller than the screen (General on a small one) scrolls.
+            // A tab taller than `tallestTab` or the screen scrolls.
             HeightCap(maximum: Self.maximumTabHeight) {
                 Group {
                     switch model.settingsTab {
@@ -54,7 +54,11 @@ struct SettingsRootView: View {
         .readsHealthFacts(model)
     }
 
-    /// What is left of the screen below the title bar and the tab bar.
+    /// Tabs taller than this scroll (Diagnostics, mostly while the service waits for approval),
+    /// so that the window keeps a steady height (owner, 2026-12-09). General just fits.
+    private static let tallestTab: CGFloat = 680
+
+    /// At most `tallestTab`, and what is left of the screen below the title bar and the tab bar.
     private static var maximumTabHeight: CGFloat {
         let screen = NSScreen.main?.visibleFrame.height ?? 800
         let chrome: CGFloat = 100
@@ -63,7 +67,7 @@ struct SettingsRootView: View {
         if let i = args.firstIndex(of: "--max-tab-height"), i + 1 < args.count, let value = Double(args[i + 1]) {
             return value
         }
-        return screen - chrome
+        return min(tallestTab, screen - chrome)
     }
 }
 
