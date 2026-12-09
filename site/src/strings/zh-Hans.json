@@ -86,7 +86,7 @@
 
   "requirements.title": "系统要求",
   "requirements.macos": "macOS 14 Sonoma 或更高版本。",
-  "requirements.hardware": "配备 Apple 芯片或 Intel 处理器的 MacBook。",
+  "requirements.hardware": "配备 Apple 芯片或 Intel 处理器的 Mac：MacBook、Mac mini、iMac、Mac Studio 或 Mac Pro。",
   "requirements.admin": "管理员权限（仅需一次），用于允许后台服务。",
 
   "install.steps": "步骤",

@@ -26,7 +26,7 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
     Console sitemap (`/SleepSteward/sitemap.xml`); `appstore-metadata.swift` once Lite is approved;
     the local folder `~/Code/ClamStop` last, with no session open in it. Stripe Payment Link renamed
     by the owner on 2026-12-08 (checked: "A voluntary tip for Sleep Steward, the free app.").
-  - After Lite's approval: its name, `CLAMSTOP_EDITION`, `Resources/AppStore/ClamStop.entitlements`.
+  - After Lite's approval: its name, `CLAMSTOP_EDITION`, `Resources/AppStore/ClamStop.entitlements`; show it again on the website (`LITE_ON_SALE` in `site/src/build.py`) and in `SECURITY.md` (commented out).
   - On the author's MacBook, ClamStop 1.1.0 and an ad-hoc Sleep Steward both run their daemon:
     uninstall one before the next lid tests.
 - 2026-12-08: desktop Mac variant (design in [docs/architecture.md](docs/architecture.md)

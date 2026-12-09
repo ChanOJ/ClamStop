@@ -20,12 +20,14 @@ The site has been online since 2026-11-28. On a fork, or after switching it off,
    `PUBLISH_SITE`, value `true`.
 3. **Actions > Pages > Run workflow** on `main`.
 
-The download buttons point to `releases/latest/download/ClamStop.dmg`, the fixed-name copy of
-the DMG that `scripts/publish-release.sh` uploads with each release. v1.0.0 does not have it: do
-not publish the site by hand before the next final release is out.
+The download buttons point to `releases/latest/download/SleepSteward.dmg`, the fixed-name copy of
+the DMG that `scripts/publish-release.sh` uploads with each release. Releases before 2.0.0 have
+`ClamStop.dmg` instead: do not publish the site by hand before 2.0.0 is out.
 
 Before that, check that a stable release has this file. The Sleep Steward
-Lite button leads to the App Store's home until it is on sale: then set `APP_STORE_URL` in
+Lite button leads to the App Store's home until it is on sale, and the home page leaves out
+ClamStop Lite (`LITE_ON_SALE = False`: the template parts between `<!-- lite -->` and
+`<!-- /lite -->`; owner's request, 2026-12-09). Once it is on sale: set `LITE_ON_SALE` and `APP_STORE_URL` in
 `build.py` to its product page and run the workflow.
 
 `site.js` is the only script of the site (no cookie, nothing sent):

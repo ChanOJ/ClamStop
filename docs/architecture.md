@@ -400,8 +400,9 @@ build. While the service holds `disablesleep` itself (`AwakeList.sleepDisabledBy
 macOS greys out the Sleep item of the Apple menu: the window says so under the "Sleep Steward"
 section, and the menu header carries the same line (after the Apple logo) - use Sleep Now in the
 Sleep Steward menu. Each grey line of the menu header starts with a monochrome SF Symbol: the
-menu bar badge of what keeps the Mac awake, then the lid line, the Apple logo and the battery
-(`MenuHeaderView.Line`, owner's choice 2026-12-09).
+menu bar badge of what keeps the Mac awake, then the lid line, the Apple logo and, for the
+hibernation line, the battery on a MacBook or a snowflake on a desktop Mac (`MenuHeaderView.Line`,
+owner's choices 2026-12-09).
 
 ### Diagnostics and problem reports (spec H4)
 

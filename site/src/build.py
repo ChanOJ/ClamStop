@@ -28,7 +28,7 @@ ABOUT_TAGLINES = re.compile(
     r'Text\(Edition\.current\.hasBackgroundService\s*\?\s*"([^"\\]+)"\s*:\s*"([^"\\]+)"\)')
 
 BASE_URL = "https://chanoj.github.io/SleepSteward/"
-BASE_PATH = "/ClamStop/"
+BASE_PATH = "/SleepSteward/"
 REPO_URL = "https://github.com/ChanOJ/SleepSteward"
 DEFAULT_LANG = "en"
 # Stripe Payment Link, same as Links.donation in the app and the link in README.md.
@@ -36,6 +36,11 @@ DONATION_URL = "https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200"
 # ClamStop Lite on the Mac App Store. Placeholder (the store's home) until it is on sale: put the
 # product page here then, build, and run the Pages workflow.
 APP_STORE_URL = "https://apps.apple.com/"
+# The home page leaves out ClamStop Lite (template parts between <!-- lite --> and <!-- /lite -->)
+# until it is on sale (owner's request, 2026-12-09); its help and privacy pages stay online, as
+# the App Store listing links to them. Set to True with APP_STORE_URL, build, and run Pages.
+LITE_ON_SALE = False
+LITE_PART = re.compile(r"<!-- lite -->.*?<!-- /lite -->\n?", re.S)
 # Contact of the help and privacy pages, same as Links.reportEmail in the app. Never written as
 # such in a page: see obfuscated_email.
 CONTACT_EMAIL = "clamstop.bmm1z@passmail.net"
@@ -303,7 +308,7 @@ def main():
             "@base_path": BASE_PATH,
             "@repo": REPO_URL,
             # The fixed-name asset of scripts/publish-release.sh (every release since 1.1.0).
-            "@download": f"{REPO_URL}/releases/latest/download/ClamStop.dmg",
+            "@download": f"{REPO_URL}/releases/latest/download/SleepSteward.dmg",
             "@releases": f"{REPO_URL}/releases",
             "@donation": DONATION_URL,
             "@contact": obfuscated_email(CONTACT_EMAIL, strings["mail.at"], strings["mail.dot"]),
@@ -327,6 +332,7 @@ def main():
         used = {"lang.name", "lang.switcher", "og.tagline",
                 "shot.settings.alt", "shot.settings.caption", "mail.at", "mail.dot"}
         page = render(template, strings, variables, used)
+        page = LITE_PART.sub("", page) if not LITE_ON_SALE else page.replace("<!-- lite -->", "").replace("<!-- /lite -->", "")
         pages = {"index.html": page}
         # GitHub Pages serves a single 404.html, from the root of the site.
         error_page = render(not_found, strings, variables, used)

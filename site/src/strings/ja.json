@@ -86,7 +86,7 @@
 
   "requirements.title": "動作環境",
   "requirements.macos": "macOS 14 Sonoma以降。",
-  "requirements.hardware": "AppleシリコンまたはIntelプロセッサ搭載のMacBook。",
+  "requirements.hardware": "AppleシリコンまたはIntelプロセッサ搭載のMac：MacBook、Mac mini、iMac、Mac Studio、Mac Pro。",
   "requirements.admin": "バックグラウンドサービスを許可するための管理者権限（一度だけ）。",
 
   "install.steps": "手順",
