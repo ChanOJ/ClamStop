@@ -91,6 +91,8 @@ enum KnownApps {
         let name: String
         /// Beginning of the app bundle's name (Premiere Pro carries the year).
         var appName: String?
+        /// A longer bundle name that belongs to another candidate (Lightroom Classic for Lightroom).
+        var notAppName: String?
         var executables: [String] = []
         /// Files whose presence shows the commands are installed.
         var commandFiles: [String] = []
@@ -120,6 +122,37 @@ enum KnownApps {
         Candidate(name: "DaVinci Resolve", appName: "DaVinci Resolve"),
         Candidate(name: "Premiere Pro", appName: "Adobe Premiere Pro"),
         Candidate(name: "Blender", appName: "Blender"),
+        Candidate(name: "Capture One", appName: "Capture One"),
+        Candidate(name: "Lightroom Classic", appName: "Adobe Lightroom Classic"),
+        Candidate(name: "Lightroom", appName: "Adobe Lightroom", notAppName: "Adobe Lightroom Classic"),
+        // Long jobs of popular apps (research of 2026-12-09): Adobe apps carry the year in their
+        // folder and bundle names, Capture One and MATLAB their version.
+        Candidate(name: "Media Encoder", appName: "Adobe Media Encoder"),
+        Candidate(name: "After Effects", appName: "Adobe After Effects", executables: ["aerender"]),
+        Candidate(name: "Photoshop", appName: "Adobe Photoshop"),
+        Candidate(name: "Cinema 4D", appName: "Cinema 4D"),
+        Candidate(name: "Shutter Encoder", appName: "Shutter Encoder"),
+        Candidate(name: "DxO PhotoLab", appName: "DxO PhotoLab"),
+        Candidate(name: "Logic Pro", appName: "Logic Pro"),
+        Candidate(name: "MakeMKV", appName: "MakeMKV", executables: ["makemkvcon"]),
+        Candidate(name: "Carbon Copy Cloner", appName: "Carbon Copy Cloner"),
+        Candidate(name: "SuperDuper!", appName: "SuperDuper!"),
+        Candidate(name: "Arq", appName: "Arq", executables: ["arqc"]),
+        Candidate(name: "Backblaze", appName: "Backblaze"),
+        Candidate(name: "Dropbox", appName: "Dropbox"),
+        Candidate(name: "Google Drive", appName: "Google Drive"),
+        Candidate(name: "OneDrive", appName: "OneDrive"),
+        Candidate(name: "Android Studio", appName: "Android Studio"),
+        Candidate(name: "Docker", appName: "Docker"),
+        // The editors live deeper, in /Applications/Unity/Hub/Editor/<version>.
+        Candidate(name: "Unity", appName: "Unity Hub", executables: ["Unity"]),
+        Candidate(name: "MATLAB", appName: "MATLAB"),
+        Candidate(name: "Parallels Desktop", appName: "Parallels Desktop"),
+        Candidate(name: "UTM", appName: "UTM"),
+        Candidate(name: "VMware Fusion", appName: "VMware Fusion"),
+        Candidate(name: "Steam", appName: "Steam"),
+        Candidate(name: "Transmission", appName: "Transmission"),
+        Candidate(name: "qBittorrent", appName: "qBittorrent"),
         // AI agents and model runners without a hook for the start of a task: followed like any
         // app. GPU runners barely use the processor (docs/research/watched-apps-gpu.md).
         Candidate(name: "Aider", executables: ["aider"], commandFiles: commands("aider"), ai: true),
@@ -142,6 +175,11 @@ enum KnownApps {
         ai("Msty Studio", app: "Msty"),
         ai("AnythingLLM", app: "AnythingLLM"),
         Candidate(name: "ffmpeg", executables: ["ffmpeg"], commandFiles: commands("ffmpeg")),
+        Candidate(name: "yt-dlp", executables: ["yt-dlp"], commandFiles: commands("yt-dlp")),
+        Candidate(name: "rsync", executables: ["rsync"], commandFiles: commands("rsync")),
+        Candidate(name: "rclone", executables: ["rclone"], commandFiles: commands("rclone")),
+        Candidate(name: "restic", executables: ["restic"], commandFiles: commands("restic")),
+        Candidate(name: "BorgBackup", executables: ["borg"], commandFiles: commands("borg")),
         Candidate(name: String(localized: "Xcode Builds"), executables: ["xcodebuild", "SWBBuildService", "XCBBuildService", "swift-build"],
                   commandFiles: ["/Applications/Xcode.app", "/Library/Developer/CommandLineTools/usr/bin/swift-build"]),
     ]
@@ -167,7 +205,10 @@ enum KnownApps {
         }
         return candidates.compactMap { candidate in
             let bundle = candidate.appName.flatMap { name in
-                bundles.first { $0.deletingPathExtension().lastPathComponent.hasPrefix(name) }
+                bundles.first {
+                    let bundleName = $0.deletingPathExtension().lastPathComponent
+                    return bundleName.hasPrefix(name) && !(candidate.notAppName.map(bundleName.hasPrefix) ?? false)
+                }
             }
             guard bundle != nil || candidate.commandFiles.contains(where: fm.fileExists) else { return nil }
             return WatchedApp(name: candidate.name, bundlePath: bundle?.path, executables: candidate.executables)
