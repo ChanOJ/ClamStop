@@ -59,7 +59,7 @@ Change `template.html`, `help.html`, `privacy.html`, `404.html`, `strings/*.json
 python3 site/src/build.py
 ```
 
-Preview (also the "site" entry of `.claude/launch.json`; open it from a phone with the Mac's LAN
+Preview (open it from a phone with the Mac's LAN
 address):
 
 ```bash
