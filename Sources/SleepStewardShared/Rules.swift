@@ -35,6 +35,8 @@ public struct TimeWindow: Codable, Equatable, Sendable {
         self.days = days
     }
 
+    /// Whether `time` falls in the window. Equal start and end mean the whole day. A window past
+    /// midnight belongs to the day it starts on: its part after midnight checks the day before.
     public func contains(_ time: LocalTime) -> Bool {
         if start == end { return days.contains(time.weekday) }
         if start < end {

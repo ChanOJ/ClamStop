@@ -607,6 +607,8 @@ public final class PowerController {
         effects.setIdleSleepPrevented(reason)
     }
 
+    /// Set `disablesleep 1`, unless something else did; recorded before it is set, so that a
+    /// restart releases it.
     private func preventSleep() {
         guard state.sleepDisabledBySleepSteward != true else { return }
         if effects.isSleepDisabled() {
@@ -981,6 +983,7 @@ public final class PowerController {
         cancelPendingWake()  // already fired; cancel in case it was coalesced
         if state.savedHibernateMode == nil {
             // Never guess the mode to put back: a wrong guess would overwrite the person's own.
+            // Read twice on purpose: one failed read must not cancel hibernation.
             guard let current = effects.currentHibernateMode() ?? effects.currentHibernateMode() else {
                 log("could not read hibernatemode; sleeping normally, hibernatemode unchanged")
                 update(phase: .idle, pendingWake: nil)

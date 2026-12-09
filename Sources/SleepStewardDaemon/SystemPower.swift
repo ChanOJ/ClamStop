@@ -195,6 +195,7 @@ final class SystemPower: PowerEffects {
                   name: "display sleep")
     }
 
+    /// Create, update or release one assertion: held while `reason` is set.
     private static func hold(_ assertion: inout IOPMAssertionID?, _ reason: IdleSleepReason?, type: String,
                              name: String) {
         let title = reason.map { "Sleep Steward: \($0.rawValue)" as CFString }

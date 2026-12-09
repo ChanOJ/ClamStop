@@ -35,6 +35,7 @@ enum Main {
             let delegate = AppDelegate()
             NSApplication.shared.setActivationPolicy(.accessory)
             NSApplication.shared.delegate = delegate
+            // `NSApplication.delegate` is weak: keep the delegate alive while the app runs.
             withExtendedLifetime(delegate) { NSApplication.shared.run() }
         }
     }

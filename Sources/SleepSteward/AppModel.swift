@@ -21,6 +21,8 @@ enum ServiceState: Equatable {
     case notResponding
 }
 
+/// The app's UserDefaults keys: `all` is what uninstall removes, `preferences` what Reset Settings
+/// removes.
 enum DefaultsKey {
     static let showMenuBarIcon = "showMenuBarIcon"
     static let hasLaunchedBefore = "hasLaunchedBefore"
@@ -195,12 +197,15 @@ final class AppModel: ObservableObject {
     var onApprovalReminder: () -> Void = {}
     /// Opens the sleep journal window (set by the app delegate).
     var onShowJournal: () -> Void = {}
+    /// Opens the "What Keeps My Mac Awake?" window (set by the app delegate).
     var onShowAwake: () -> Void = {}
     /// Opens the first-run assistant again, after "Reset Settings".
     var onShowWelcome: () -> Void = {}
     /// The first-run assistant is on screen: its choice is not made yet.
     var welcomeIsOpen: () -> Bool = { false }
+    /// Posts the sleep report notification (set by the app delegate).
     var onSleepReport: (SleepReport) -> Void = { _ in }
+    /// Disks unmounted before "Hibernate Now" that did not come back: notify (set by the app delegate).
     var onDisksLeftUnmounted: ([String]) -> Void = { _ in }
     var disksToMountAtWake: ExternalDisks?
 
@@ -632,8 +637,6 @@ final class AppModel: ObservableObject {
 
     // MARK: Uninstall
 
-    /// Restore the default power settings, remove the daemon and the login item, move the app to the
-    /// Trash (or reveal it), quit.
     /// The command that restores the sleep settings when the service did not (README, Uninstall).
     var restoreDefaultsCommand: String {
         "sudo \(Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/SleepStewardDaemon").path) --restore-defaults"
@@ -651,6 +654,8 @@ final class AppModel: ObservableObject {
     /// the restore: without it the daemon never changed a setting, so there is nothing to restore.
     private static let daemonStateFolder = "/Library/Application Support/SleepSteward"
 
+    /// Restore the default power settings, remove the daemon and the login item, move the app to the
+    /// Trash (or reveal it), quit.
     /// - Parameter anyway: go on even though the sleep settings could not be restored; the app
     ///   then stays in place, since the command that restores them is in it.
     func uninstall(anyway: Bool = false) {

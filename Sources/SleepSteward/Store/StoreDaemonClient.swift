@@ -25,10 +25,11 @@ final class DaemonClient {
     private var externalDisplay = false
     private var lastOnPowerAdapter: Bool?
 
+    /// Loads the settings and the sleep log, and journals the app's launch (or update): there is
+    /// no service to see the app start.
     init() {
         settings = files.loadSettings()
         sleepEvents = files.loadSleepLog()
-        // No service to see the app start: journal it here.
         guard !Main.isDevelopmentRun else { return }
         let version = SleepStewardVersion.current
         let previous = UserDefaults.standard.string(forKey: Self.lastVersionKey)
