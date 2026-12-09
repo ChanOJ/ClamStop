@@ -2,16 +2,16 @@
 
 "%@ asleep" = "%@ en reposo";
 "%@ tab" = "Pestaña %@";
-"%lld h" = "%lld h";
-"%lld h %lld min" = "%lld h %lld min";
-"%lld h %lld min left" = "quedan %lld h %lld min";
-"%lld h left" = "quedan %lld h";
+"%lld h" = "%lld h";
+"%lld h %lld min" = "%lld h %lld min";
+"%lld h %lld min left" = "quedan %lld h %lld min";
+"%lld h left" = "quedan %lld h";
 "%lld hours" = "%lld horas";
-"%lld min" = "%lld min";
-"%lld min left" = "quedan %lld min";
-"%lldh" = "%lld h";
-"%lldh %lldm" = "%lld h %lld min";
-"%lldm" = "%lld min";
+"%lld min" = "%lld min";
+"%lld min left" = "quedan %lld min";
+"%lldh" = "%lld h";
+"%lldh %lldm" = "%lld h %lld min";
+"%lldm" = "%lld min";
 "+30 min" = "+30 min";
 "1 hour" = "1 hora";
 "1. Click Open System Settings." = "1. Haz clic en \"Abrir Ajustes del Sistema\".";
@@ -62,7 +62,7 @@
 "Background service running" = "Servicio en segundo plano en ejecución";
 "Based on ideas from clamshut by Ishaan Chamoli (MIT license)." = "Basado en ideas de clamshut, de Ishaan Chamoli (licencia MIT).";
 "Battery" = "Batería";
-"Battery %lld %%" = "Batería %lld %%";
+"Battery %lld %%" = "Batería %lld %%";
 "Battery level for hibernation" = "Nivel de batería para hibernar";
 "Between two times" = "Entre dos horas";
 "Buy me a coffee" = "Invítame a un café";
@@ -166,7 +166,7 @@
 "Immediately" = "Inmediatamente";
 "Install Hooks" = "Instalar hooks";
 "Installing it again often helps." = "Instalarlo de nuevo suele ayudar.";
-"It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "Se ha mantenido activo con la tapa cerrada durante el tiempo máximo fijado en Seguridad (%lld h).";
+"It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "Se ha mantenido activo con la tapa cerrada durante el tiempo máximo fijado en Seguridad (%lld h).";
 "It was getting too hot with the lid closed." = "Se estaba calentando demasiado con la tapa cerrada.";
 "Keep them on" = "Dejarlas encendidas";
 "Keep your Mac awake until:" = "Mantener tu Mac activo hasta:";
@@ -333,8 +333,8 @@
 "The background service is from another version of Sleep Steward" = "El servicio en segundo plano es de otra versión de Sleep Steward";
 "The background service removes it when it starts." = "El servicio en segundo plano lo elimina al arrancar.";
 "The background service sees the app" = "El servicio en segundo plano detecta la app";
-"The battery fell below %lld %%." = "La batería ha bajado del %lld %%.";
-"The battery fell to %lld %%, so your Mac hibernated." = "La batería ha bajado al %lld %%, así que tu Mac ha hibernado.";
+"The battery fell below %lld %%." = "La batería ha bajado del %lld %%.";
+"The battery fell to %lld %%, so your Mac hibernated." = "La batería ha bajado al %lld %%, así que tu Mac ha hibernado.";
 "The diagnostics are attached." = "Se adjunta el diagnóstico.";
 "The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "El diagnóstico incluye tus ajustes (con los nombres de las apps y comandos vigilados), las comprobaciones anteriores, las apps que mantienen activo tu Mac, el registro de reposo y el registro de Sleep Steward de la última hora. Sleep Steward no envía nada por sí solo: tú lees el informe y lo envías.";
 "The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "El diagnóstico incluye tus ajustes, las comprobaciones anteriores, las apps que mantienen activo tu Mac, el registro de reposo y el registro de Sleep Steward de la última hora. Sleep Steward no envía nada por sí solo: tú lees el informe y lo envías.";
@@ -434,10 +434,10 @@
 "all day" = "todo el día";
 "apps working" = "apps trabajando";
 "asleep %@" = "en reposo %@";
-"battery %lld %% → %lld %%" = "batería %lld %% → %lld %%";
-"battery %lld %% → %lld %% (−%lld %%)" = "batería %lld %% → %lld %% (−%lld %%)";
+"battery %lld %% → %lld %%" = "batería %lld %% → %lld %%";
+"battery %lld %% → %lld %% (-%lld %%)" = "batería %lld %% → %lld %% (-%lld %%)";
 "battery too low" = "batería insuficiente";
-"battery −%lld%%" = "batería −%lld %%";
+"battery -%lld%%" = "batería -%lld %%";
 "for %@" = "desde hace %@";
 "hibernated" = "hibernado";
 "just now" = "ahora mismo";
@@ -450,7 +450,7 @@
 "macOS will ask for your keychain" = "macOS pedirá acceso a tu llavero";
 "network" = "red";
 "on power adapter" = "con adaptador de corriente";
-"on power adapter, battery %lld %%" = "con adaptador de corriente, batería %lld %%";
+"on power adapter, battery %lld %%" = "con adaptador de corriente, batería %lld %%";
 "other reason" = "otro motivo";
 "power adapter" = "adaptador de corriente";
 "power adapter unplugged" = "adaptador desconectado";
@@ -483,11 +483,11 @@
 
 /* Menu header */
 /* Natural status line; \"Reposo impedido\" is a literal calque. */
-"Sleep prevented for %lld min" = "Sin reposo desde hace %lld min";
+"Sleep prevented for %lld min" = "Sin reposo desde hace %lld min";
 /* Natural status line; \"Reposo impedido\" is a literal calque. */
-"Sleep prevented for %lld h" = "Sin reposo desde hace %lld h";
+"Sleep prevented for %lld h" = "Sin reposo desde hace %lld h";
 /* Natural status line; \"Reposo impedido\" is a literal calque. */
-"Sleep prevented for %lld h %lld min" = "Sin reposo desde hace %lld h %lld min";
+"Sleep prevented for %lld h %lld min" = "Sin reposo desde hace %lld h %lld min";
 "Stay awake when a screen is plugged in" = "Mantener activo si hay una pantalla conectada";
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or Sleep Steward keeps it awake." = "Con una pantalla conectada, tu Mac sigue trabajando con la tapa cerrada, incluso con batería. Aun así entra en reposo tras el tiempo de inactividad definido en macOS, salvo que una app o Sleep Steward lo mantenga activo.";
 
@@ -502,8 +502,8 @@
 /* Describes the Mac's state; \"No reposar\" read as an order to a person. */
 "Don't Sleep" = "No entrar en reposo";
 /* Quotes \" \" as in every other string. */
-"The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "La batería se acerca al %lld %%: entonces Sleep Steward deja que tu Mac entre en reposo. Elige \"No entrar en reposo\" para mantenerlo activo hasta que conectes el adaptador de corriente.";
-"Your Mac will sleep soon (at %lld %% battery)" = "Tu Mac entrará pronto en reposo (con un %lld %% de batería)";
+"The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "La batería se acerca al %lld %%: entonces Sleep Steward deja que tu Mac entre en reposo. Elige \"No entrar en reposo\" para mantenerlo activo hasta que conectes el adaptador de corriente.";
+"Your Mac will sleep soon (at %lld %% battery)" = "Tu Mac entrará pronto en reposo (con un %lld %% de batería)";
 "Menu bar" = "Barra de menús";
 "Language" = "Idioma";
 "System Language" = "Idioma del sistema";

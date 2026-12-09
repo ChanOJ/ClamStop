@@ -3,3 +3,21 @@
    The other languages are in the <lang>.lproj folders next to this one (scripts/build-app.sh
    copies every .lproj into the app). After adding or changing a string in the code, translate it
    in each of them: scripts/localization.py lists what is missing or unused. */
+"%lld h %lld min left" = "%lld h %lld min left";
+"%lld h %lld min" = "%lld h %lld min";
+"%lld h left" = "%lld h left";
+"%lld h" = "%lld h";
+"%lld min left" = "%lld min left";
+"%lld min" = "%lld min";
+"Battery %lld %%" = "Battery %lld %%";
+"It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "It stayed awake with the lid closed for the longest time set in Safety (%lld h).";
+"Sleep prevented for %lld h %lld min" = "Sleep prevented for %lld h %lld min";
+"Sleep prevented for %lld h" = "Sleep prevented for %lld h";
+"Sleep prevented for %lld min" = "Sleep prevented for %lld min";
+"The battery fell below %lld %%." = "The battery fell below %lld %%.";
+"The battery fell to %lld %%, so your Mac hibernated." = "The battery fell to %lld %%, so your Mac hibernated.";
+"The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter.";
+"Your Mac will sleep soon (at %lld %% battery)" = "Your Mac will sleep soon (at %lld %% battery)";
+"battery %lld %% → %lld %% (-%lld %%)" = "battery %lld %% → %lld %% (-%lld %%)";
+"battery %lld %% → %lld %%" = "battery %lld %% → %lld %%";
+"on power adapter, battery %lld %%" = "on power adapter, battery %lld %%";

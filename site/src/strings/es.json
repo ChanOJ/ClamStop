@@ -46,7 +46,7 @@
   "features.rules.title": "Reglas",
   "features.rules.text": "Decide qué pasa al cerrar la tapa (reposo, mantener activo o como macOS) según el adaptador de corriente, una pantalla externa, la hora y el día de la semana.",
   "features.safety.title": "Protecciones",
-  "features.safety.text": "Con la tapa cerrada, el Mac deja de mantenerse activo si se calienta mucho o si queda poca batería (por debajo del 20 % por omisión). También puedes exigir que esté conectado al adaptador de corriente, fijar un tiempo máximo o bloquear la pantalla al cerrar la tapa o cuando el Mac entre en reposo.",
+  "features.safety.text": "Con la tapa cerrada, el Mac deja de mantenerse activo si se calienta mucho o si queda poca batería (por debajo del 20 % por omisión). También puedes exigir que esté conectado al adaptador de corriente, fijar un tiempo máximo o bloquear la pantalla al cerrar la tapa o cuando el Mac entre en reposo.",
   "features.journal.title": "Saber qué ha pasado",
   "features.journal.text": "El registro de reposo muestra cuándo entró el Mac en reposo, cuándo y por qué se reactivó, y la batería consumida. Después de un reposo largo, puedes recibir un informe de reposo. Consulta también qué mantiene activo el Mac y qué podría impedir que Sleep Steward funcione.",
   "features.menu.title": "Al alcance de la mano",

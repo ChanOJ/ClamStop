@@ -46,7 +46,7 @@
   "features.rules.title": "Regeln",
   "features.rules.text": "Lege fest, ob der Mac beim Zuklappen in den Ruhezustand geht, wach bleibt oder sich wie von macOS vorgesehen verhält, abhängig von Netzteil, externem Bildschirm, Uhrzeit und Wochentag.",
   "features.safety.title": "Schutzfunktionen",
-  "features.safety.text": "Bei geschlossenem Deckel endet das Wachbleiben, wenn der Mac sehr heiß wird oder der Batteriestand niedrig ist (standardmäßig unter 20 %). Du kannst es außerdem nur mit Netzteil erlauben, die Wachzeit begrenzen oder den Bildschirm sperren lassen, wenn du den Deckel schließt oder der Mac in den Ruhezustand wechselt.",
+  "features.safety.text": "Bei geschlossenem Deckel endet das Wachbleiben, wenn der Mac sehr heiß wird oder der Batteriestand niedrig ist (standardmäßig unter 20 %). Du kannst es außerdem nur mit Netzteil erlauben, die Wachzeit begrenzen oder den Bildschirm sperren lassen, wenn du den Deckel schließt oder der Mac in den Ruhezustand wechselt.",
   "features.journal.title": "Wissen, was passiert ist",
   "features.journal.text": "Das Ruheprotokoll zeigt, wann der Mac im Ruhezustand war, wann und warum er aufgewacht ist und wie viel Batterieladung er verbraucht hat. Nach langem Ruhezustand kannst du einen Ruhezustandsbericht erhalten. Außerdem siehst du, was den Mac wach hält und was Sleep Steward am Funktionieren hindern könnte.",
   "features.menu.title": "Schnell zur Hand",

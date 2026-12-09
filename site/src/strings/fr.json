@@ -3,10 +3,10 @@
   "lang.switcher": "Langue",
   "mail.at": "arobase",
   "mail.dot": "point",
-  "meta.title": "Sleep Steward : votre MacBook allumé ou en veille, à vous de choisir",
-  "meta.description": "App gratuite et open source : votre MacBook reste allumé pendant le travail, peut se mettre en veille capot fermé, et hiberner pour préserver la batterie.",
+  "meta.title": "Sleep Steward : votre MacBook allumé ou en veille, à vous de choisir",
+  "meta.description": "App gratuite et open source : votre MacBook reste allumé pendant le travail, peut se mettre en veille capot fermé, et hiberner pour préserver la batterie.",
   "meta.og_locale": "fr_FR",
-  "meta.og_alt": "Sleep Steward : allumé tant qu'il y a du travail, en veille quand c'est terminé.",
+  "meta.og_alt": "Sleep Steward : allumé tant qu'il y a du travail, en veille quand c'est terminé.",
   "og.tagline": "Allumé tant qu'il y a du travail. En veille quand c'est terminé.",
 
   "nav.skip": "Aller au contenu",
@@ -27,7 +27,7 @@
   "hero.requirements": "macOS 14 Sonoma ou ultérieur · Puce Apple ou Intel · Gratuit et open source (MIT)",
 
   "why.title": "Pourquoi Sleep Steward ?",
-  "why.awake": "Gardez votre Mac allumé tant qu'il y a du travail : depuis la barre des menus, pour une durée choisie ou jusqu'à une heure précise, ou pendant que des agents IA, des apps ou des commandes choisies travaillent. Capot fermé, il se met en veille quand tout est terminé.",
+  "why.awake": "Gardez votre Mac allumé tant qu'il y a du travail : depuis la barre des menus, pour une durée choisie ou jusqu'à une heure précise, ou pendant que des agents IA, des apps ou des commandes choisies travaillent. Capot fermé, il se met en veille quand tout est terminé.",
   "why.sleep": "Quand il n'y a rien à attendre, fermer le capot peut mettre le Mac en veille, même avec un écran externe branché. Des règles peuvent en décider autrement, selon l'adaptateur secteur, l'écran et l'heure.",
   "why.battery": "Après le délai de votre choix, un Mac en veille peut passer en hibernation et ne plus rien consommer, ce qui préserve la batterie. Capot fermé, des protections surveillent la chaleur, le secteur et la batterie.",
 
@@ -36,7 +36,7 @@
 
   "features.title": "Exemples de fonctionnalités",
   "features.clamshell.title": "En veille, même avec un écran branché",
-  "features.clamshell.text": "Fermez le capot : le Mac peut se mettre en veille, quels que soient les appareils branchés, même pendant la lecture d'un son ou quand une app lui demande de rester allumé. Aucune app n'est fermée de force.",
+  "features.clamshell.text": "Fermez le capot : le Mac peut se mettre en veille, quels que soient les appareils branchés, même pendant la lecture d'un son ou quand une app lui demande de rester allumé. Aucune app n'est fermée de force.",
   "features.hibernate.title": "Hibernation différée",
   "features.hibernate.text": "Choisissez quand le Mac passe en hibernation : tout de suite, jamais, ou après un délai de veille que vous réglez entre 5 minutes et 4 heures, avec un autre choix sur batterie si vous le souhaitez. Quand la batterie est faible, Sleep Steward peut aussi l'y faire passer sans attendre.",
   "features.awake.title": "Allumé quand vous en avez besoin",
@@ -100,7 +100,7 @@
   "install.updates": "Une fois par jour, Sleep Steward cherche des mises à jour (vous pouvez désactiver cette recherche) ; le menu propose aussi \"Rechercher les mises à jour…\".",
 
   "faq.title": "Questions et réponses",
-  "faq.lid.q": "Pourquoi mon MacBook reste-t-il allumé capot fermé ?",
+  "faq.lid.q": "Pourquoi mon MacBook reste-t-il allumé capot fermé ?",
   "faq.lid.a": "Quand un MacBook est branché sur secteur et relié à un écran externe, macOS le maintient allumé après la fermeture du capot (mode clamshell). Réglages Système ne propose aucune option pour désactiver ce comportement. Sleep Steward peut mettre le Mac en veille dès que vous fermez le capot.",
   "faq.clamshell.q": "Et si je veux travailler capot fermé ?",
   "faq.clamshell.a": "Dans le menu de Sleep Steward, choisissez \"Maintenir en éveil\" et la durée voulue, ajoutez une règle pour quand vous êtes à votre bureau (l'assistant du premier lancement propose \"Rester en éveil si un écran est branché\") ou, dans les réglages, réglez \"À la fermeture du capot\" sur \"Comme macOS\".",

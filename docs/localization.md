@@ -27,7 +27,9 @@ every language are below and in `AGENTS.md` ("Localization").
   apps, and the watched list also holds commands: use invariable wording, no gender agreement.
 - Journal events are dated events: noun phrases or a past form, the same within one language.
 - Only characters a QWERTY or AZERTY keyboard types (owner, 2026-12-09): straight quotes `"` and
-  apostrophes `'` in every language, `-` rather than en or em dashes. Kept: the ellipsis `…` of
+  apostrophes `'` in every language, `-` rather than en or em dashes or the minus sign. A non-breaking space
+  wherever a space must not break a line (before `:` `;` `!` `?` in French, before `%`, between a
+  number and its unit), in every language. Kept: the ellipsis `…` of
   menu and button names (macOS convention), and Chinese and Japanese punctuation their input
   methods type (`。`, `，`, `「 」`). Interface names go between straight quotes.
 - The maintainer is never named or gendered ("Buy me a coffee", thanks).

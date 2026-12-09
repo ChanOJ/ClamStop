@@ -4,9 +4,9 @@
 "%@ tab" = "\"%@\"标签页";
 "%lld h" = "%lld小时";
 "%lld h %lld min" = "%lld小时%lld分钟";
-"%lld h %lld min left" = "还剩 %lld 小时 %lld 分钟";
-"%lld h left" = "还剩 %lld 小时";
-"%lld hours" = "%lld 小时";
+"%lld h %lld min left" = "还剩 %lld 小时 %lld 分钟";
+"%lld h left" = "还剩 %lld 小时";
+"%lld hours" = "%lld 小时";
 "%lld min" = "%lld分钟";
 "%lld min left" = "还剩 %lld 分钟";
 "%lldh" = "%lld时";
@@ -135,7 +135,7 @@
 "External screen" = "外接显示器";
 /* Invariable state, shared by apps and AI agents. */
 "Finishing" = "即将结束";
-"For %lld Hours" = "持续 %lld 小时";
+"For %lld Hours" = "持续 %lld 小时";
 "For %lld Minutes" = "持续 %lld 分钟";
 "For 1 Hour" = "持续 1 小时";
 "Codex runs a new hook only once you trust it: in the ChatGPT app, open Settings > Hooks and trust the Sleep Steward hooks; on the command line, type /hooks." = "只有在你信任新钩子后，Codex 才会运行它：在 ChatGPT App 中打开\"Settings > Hooks\"并信任 Sleep Steward 的钩子，在命令行中输入 /hooks。";
@@ -427,9 +427,9 @@
 "apps working" = "App 正在工作";
 "asleep %@" = "睡眠 %@";
 "battery %lld %% → %lld %%" = "电池 %lld%% → %lld%%";
-"battery %lld %% → %lld %% (−%lld %%)" = "电池 %lld%% → %lld%%（−%lld%%）";
+"battery %lld %% → %lld %% (-%lld %%)" = "电池 %lld%% → %lld%%（-%lld%%）";
 "battery too low" = "电量过低";
-"battery −%lld%%" = "电池 −%lld%%";
+"battery -%lld%%" = "电池 -%lld%%";
 "for %@" = "已持续 %@";
 "hibernated" = "已休眠";
 "just now" = "刚刚";
@@ -472,8 +472,8 @@
 
 /* Menu header */
 "Sleep prevented for %lld min" = "已阻止睡眠 %lld 分钟";
-"Sleep prevented for %lld h" = "已阻止睡眠 %lld 小时";
-"Sleep prevented for %lld h %lld min" = "已阻止睡眠 %lld 小时 %lld 分钟";
+"Sleep prevented for %lld h" = "已阻止睡眠 %lld 小时";
+"Sleep prevented for %lld h %lld min" = "已阻止睡眠 %lld 小时 %lld 分钟";
 /* \"连接了显示器\" as everywhere else. */
 "Stay awake when a screen is plugged in" = "连接显示器时保持唤醒";
 /* \"连接了显示器\" as everywhere else. */

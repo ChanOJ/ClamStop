@@ -48,7 +48,10 @@ extension AppModel {
         // lid open (idle-sleep assertion, outside a session).
         let holding = status.keepingAwake == true || status.sleepDisabledBySleepSteward == true
             || (status.idleSleepPrevented == true && status.session == nil)
-        let agentsHolding = !(status.agents ?? []).isEmpty && status.settings.keepAwakeForAgents && holding
+        // AI apps without a hook (Ollama, LM Studio…) come with "Stay awake while AI agents work":
+        // sparkles too; the hourglass is for the apps added by hand (owner, 2026-12-09).
+        let agentsHolding = (!(status.agents ?? []).isEmpty || !workingAIApps.isEmpty)
+            && status.settings.keepAwakeForAgents && holding
         // Same precedence as the menu lines: a Stay Awake session first, then AI agents, then apps.
         if status.session != nil { return .awake(.session) }
         if agentsHolding { return .awake(.agents) }
@@ -108,7 +111,13 @@ extension AppModel {
 
     /// Watched apps that hold the Mac awake.
     private var workingApps: [WatchedAppActivity] {
-        (status?.apps ?? []).filter(\.holdsTheMac)
+        (status?.apps ?? []).filter { $0.holdsTheMac && !isAIApp($0) }
+    }
+    private var workingAIApps: [WatchedAppActivity] {
+        (status?.apps ?? []).filter { $0.holdsTheMac && isAIApp($0) }
+    }
+    private func isAIApp(_ activity: WatchedAppActivity) -> Bool {
+        status?.settings.watchedApps.contains { $0.id == activity.id && KnownApps.isAI($0) } ?? false
     }
 
     /// Grey menu line saying why the Mac stays awake when AI agents or watched apps hold it:
@@ -119,8 +128,8 @@ extension AppModel {
         switch iconState {
         case .awake(.agents):
             let sessions = status?.agents ?? []
-            names = Set(sessions.map(\.agent.displayName)).sorted()
-            finishing = sessions.allSatisfy(\.finishing)
+            names = Set(sessions.map(\.agent.displayName) + workingAIApps.map(\.name)).sorted()
+            finishing = sessions.allSatisfy(\.finishing) && workingAIApps.allSatisfy { $0.state == .finishing }
         case .awake(.app):
             names = workingApps.map(\.name)
             finishing = workingApps.allSatisfy { $0.state == .finishing }

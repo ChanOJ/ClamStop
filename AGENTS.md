@@ -43,8 +43,7 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 
 ## Texts that must stay in step
 
-- Public text (README, code comments, UI strings) uses neutral, inclusive wording, and only
-  keyboard characters: straight quotes and apostrophes (details in `docs/localization.md`).
+- Public text (README, code comments, UI strings) uses neutral, inclusive wording.
 - `docs/brand.md` is the source of every public text about Sleep Steward (website, README, app,
   App Store, GitHub, Homebrew tap, mach73.eu, directories): read it before writing one, and change
   it first when the message changes. Surfaces not aligned yet are noted at its top.

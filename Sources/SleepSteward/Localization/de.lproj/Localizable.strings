@@ -2,17 +2,17 @@
 
 "%@ asleep" = "%@ im Ruhezustand";
 "%@ tab" = "Tab \"%@\"";
-"%lld h" = "%lld h";
-"%lld h %lld min" = "%lld h %lld min";
-"%lld h %lld min left" = "noch %lld h %lld min";
-"%lld h left" = "noch %lld h";
+"%lld h" = "%lld h";
+"%lld h %lld min" = "%lld h %lld min";
+"%lld h %lld min left" = "noch %lld h %lld min";
+"%lld h left" = "noch %lld h";
 "%lld hours" = "%lld Stunden";
-"%lld min" = "%lld min";
-"%lld min left" = "noch %lld min";
-"%lldh" = "%lld h";
+"%lld min" = "%lld min";
+"%lld min left" = "noch %lld min";
+"%lldh" = "%lld h";
 /* \"min\", not \"m\", which reads as metres in German. */
-"%lldh %lldm" = "%lld h %lld min";
-"%lldm" = "%lld min";
+"%lldh %lldm" = "%lld h %lld min";
+"%lldm" = "%lld min";
 "+30 min" = "+30 min";
 "1 hour" = "1 Stunde";
 "1. Click Open System Settings." = "1. Klicke auf \"Systemeinstellungen öffnen\".";
@@ -62,7 +62,7 @@
 "Background service running" = "Hintergrunddienst läuft";
 "Based on ideas from clamshut by Ishaan Chamoli (MIT license)." = "Beruht auf Ideen aus clamshut von Ishaan Chamoli (MIT-Lizenz).";
 "Battery" = "Batterie";
-"Battery %lld %%" = "Batterie %lld %%";
+"Battery %lld %%" = "Batterie %lld %%";
 "Battery level for hibernation" = "Batteriestand für den Tiefschlaf";
 "Between two times" = "Zwischen zwei Uhrzeiten";
 /* Informal du as in the rest of the app; \"mir\" is the maintainer. */
@@ -169,7 +169,7 @@
 "Immediately" = "Sofort";
 "Install Hooks" = "Hooks installieren";
 "Installing it again often helps." = "Eine Neuinstallation hilft oft.";
-"It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "Der Mac ist bei geschlossenem Deckel so lange wach geblieben wie unter \"Sicherheit\" höchstens eingestellt (%lld h).";
+"It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "Der Mac ist bei geschlossenem Deckel so lange wach geblieben wie unter \"Sicherheit\" höchstens eingestellt (%lld h).";
 "It was getting too hot with the lid closed." = "Bei geschlossenem Deckel wurde es zu heiß.";
 "Keep them on" = "Eingeschaltet lassen";
 "Keep your Mac awake until:" = "Deinen Mac wach halten bis:";
@@ -333,8 +333,8 @@
 "The background service is from another version of Sleep Steward" = "Der Hintergrunddienst stammt von einer anderen Version von Sleep Steward";
 "The background service removes it when it starts." = "Der Hintergrunddienst entfernt es beim Start.";
 "The background service sees the app" = "Der Hintergrunddienst sieht die App";
-"The battery fell below %lld %%." = "Der Batteriestand ist unter %lld %% gefallen.";
-"The battery fell to %lld %%, so your Mac hibernated." = "Der Batteriestand ist auf %lld %% gefallen, daher ist dein Mac in den Tiefschlaf gewechselt.";
+"The battery fell below %lld %%." = "Der Batteriestand ist unter %lld %% gefallen.";
+"The battery fell to %lld %%, so your Mac hibernated." = "Der Batteriestand ist auf %lld %% gefallen, daher ist dein Mac in den Tiefschlaf gewechselt.";
 "The diagnostics are attached." = "Die Diagnosedaten sind angehängt.";
 "The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Die Diagnosedaten enthalten deine Einstellungen (mit den Namen der überwachten Apps und Befehle), die Prüfungen oben, die Apps, die deinen Mac wach halten, das Ruheprotokoll und das Sleep-Steward-Log der letzten Stunde. Sleep Steward sendet nichts von selbst: Du liest den Bericht und schickst ihn ab.";
 "The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Die Diagnosedaten enthalten deine Einstellungen, die Prüfungen oben, die Apps, die deinen Mac wach halten, das Ruheprotokoll und das Sleep-Steward-Log der letzten Stunde. Sleep Steward sendet nichts von selbst: Du liest den Bericht und schickst ihn ab.";
@@ -434,10 +434,10 @@
 "all day" = "ganztägig";
 "apps working" = "Apps arbeiten";
 "asleep %@" = "%@ im Ruhezustand";
-"battery %lld %% → %lld %%" = "Batterie %lld %% → %lld %%";
-"battery %lld %% → %lld %% (−%lld %%)" = "Batterie %lld %% → %lld %% (−%lld %%)";
+"battery %lld %% → %lld %%" = "Batterie %lld %% → %lld %%";
+"battery %lld %% → %lld %% (-%lld %%)" = "Batterie %lld %% → %lld %% (-%lld %%)";
 "battery too low" = "Batterie zu schwach";
-"battery −%lld%%" = "Batterie −%lld %%";
+"battery -%lld%%" = "Batterie -%lld %%";
 "for %@" = "seit %@";
 "hibernated" = "im Tiefschlaf";
 "just now" = "gerade eben";
@@ -450,7 +450,7 @@
 "macOS will ask for your keychain" = "macOS fragt nach deinem Schlüsselbund";
 "network" = "Netzwerk";
 "on power adapter" = "am Netzteil";
-"on power adapter, battery %lld %%" = "am Netzteil, Batterie %lld %%";
+"on power adapter, battery %lld %%" = "am Netzteil, Batterie %lld %%";
 "other reason" = "anderer Grund";
 "power adapter" = "Netzteil";
 "power adapter unplugged" = "Netzteil getrennt";
@@ -480,9 +480,9 @@
 "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter." = "Solange deine ausgewählten Apps arbeiten, bleibt er wach, bei geschlossenem Deckel nur am Netzteil.";
 
 /* Menu header */
-"Sleep prevented for %lld min" = "Ruhezustand verhindert seit %lld min";
-"Sleep prevented for %lld h" = "Ruhezustand verhindert seit %lld h";
-"Sleep prevented for %lld h %lld min" = "Ruhezustand verhindert seit %lld h %lld min";
+"Sleep prevented for %lld min" = "Ruhezustand verhindert seit %lld min";
+"Sleep prevented for %lld h" = "Ruhezustand verhindert seit %lld h";
+"Sleep prevented for %lld h %lld min" = "Ruhezustand verhindert seit %lld h %lld min";
 "Stay awake when a screen is plugged in" = "Wach bleiben, wenn ein Bildschirm angeschlossen ist";
 /* \"Batteriebetrieb\" as in every other string. */
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or Sleep Steward keeps it awake." = "Mit angeschlossenem Bildschirm arbeitet dein Mac bei geschlossenem Deckel weiter, auch im Batteriebetrieb. Er geht trotzdem nach der in macOS eingestellten Inaktivitätszeit in den Ruhezustand, außer eine App oder Sleep Steward hält ihn wach.";
@@ -496,9 +496,9 @@
 /* Battery warning */
 "Don't Sleep" = "Nicht in den Ruhezustand";
 /* \"Batterie\", as macOS and the rest of the app (not \"Akku\"). */
-"The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "Der Batteriestand nähert sich %lld %%: Dann lässt Sleep Steward deinen Mac in den Ruhezustand wechseln. Wähle \"Nicht in den Ruhezustand\", um ihn wach zu halten, bis du das Netzteil anschließt.";
+"The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "Der Batteriestand nähert sich %lld %%: Dann lässt Sleep Steward deinen Mac in den Ruhezustand wechseln. Wähle \"Nicht in den Ruhezustand\", um ihn wach zu halten, bis du das Netzteil anschließt.";
 /* \"Batterie\", as macOS and the rest of the app (not \"Akku\"). */
-"Your Mac will sleep soon (at %lld %% battery)" = "Dein Mac wechselt bald in den Ruhezustand (bei %lld %% Batterie)";
+"Your Mac will sleep soon (at %lld %% battery)" = "Dein Mac wechselt bald in den Ruhezustand (bei %lld %% Batterie)";
 "Menu bar" = "Menüleiste";
 "Language" = "Sprache";
 "System Language" = "Systemsprache";

@@ -425,9 +425,9 @@
 "apps working" = "アプリが作業中";
 "asleep %@" = "スリープ %@";
 "battery %lld %% → %lld %%" = "バッテリー %lld%% → %lld%%";
-"battery %lld %% → %lld %% (−%lld %%)" = "バッテリー %lld%% → %lld%%（−%lld%%）";
+"battery %lld %% → %lld %% (-%lld %%)" = "バッテリー %lld%% → %lld%%（-%lld%%）";
 "battery too low" = "バッテリー残量不足";
-"battery −%lld%%" = "バッテリー −%lld%%";
+"battery -%lld%%" = "バッテリー -%lld%%";
 "for %@" = "%@前から";
 "hibernated" = "ハイバネーション";
 "just now" = "たった今";
