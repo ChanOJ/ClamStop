@@ -313,7 +313,7 @@ extension AppModel {
     }
 
     /// Hibernation: a battery on a portable ("Stops using the battery…"), sleep on a desktop.
-    var menuDetailSymbol: String { Mac.hasLid ? "battery.75percent" : "powersleep" }
+    var menuDetailSymbol: String { Mac.hasLid ? "battery.75percent" : "snowflake" }
 
     /// Second line of the menu status, nil when there is nothing to add.
     var menuDetail: String? {
