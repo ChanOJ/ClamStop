@@ -647,3 +647,4 @@
 
 /* Simpler AI agent setup (2.0.0) */
 "Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider, Ollama, LM Studio y otras apps de IA sin hook se vigilan como las apps de abajo.";
+"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Empty the Trash: the service then starts within a minute." = "Hay una copia antigua de Sleep Steward en la Papelera que puede impedir que macOS inicie el servicio en segundo plano. Vacía la Papelera: el servicio se iniciará en menos de un minuto.";

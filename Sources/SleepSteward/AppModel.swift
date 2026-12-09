@@ -68,6 +68,7 @@ enum DefaultsKey {
 final class AppModel: ObservableObject {
     @Published private(set) var serviceState: ServiceState = .checking {
         didSet {
+            if serviceState == .running { oldCopyInTrash = false }
             // Kept in the log (`notice`), to trace approvals and repairs after the fact.
             guard serviceState != oldValue else { return }
             // The first status arrives just before the state turns to running: the icon state
@@ -155,6 +156,9 @@ final class AppModel: ObservableObject {
     @Published var firstRunSkipsApproval = false
     /// Choices made in the first-run assistant, sent once the background service answers.
     var pendingFirstRun: FirstRunResult?
+    /// An older copy of the app is in the Trash: macOS may refuse the service until it is emptied
+    /// (`forgetStaleCopies`). Cleared once the service runs.
+    @Published private(set) var oldCopyInTrash = false
 
     let client = DaemonClient()
     private var journalObserver: JournalObserver?
@@ -193,6 +197,8 @@ final class AppModel: ObservableObject {
     var onShowAwake: () -> Void = {}
     /// Opens the first-run assistant again, after "Reset Settings".
     var onShowWelcome: () -> Void = {}
+    /// The first-run assistant is on screen: its choice is not made yet.
+    var welcomeIsOpen: () -> Bool = { false }
     var onSleepReport: (SleepReport) -> Void = { _ in }
     var onDisksLeftUnmounted: ([String]) -> Void = { _ in }
     var disksToMountAtWake: ExternalDisks?
@@ -211,6 +217,7 @@ final class AppModel: ObservableObject {
         }
         if Self.previewApproval {
             serviceState = .requiresApproval
+            oldCopyInTrash = CommandLine.arguments.contains("--old-copy-in-trash")
             return
         }
         if CommandLine.arguments.contains("--reinstall-service") {
@@ -449,6 +456,13 @@ final class AppModel: ObservableObject {
     }
 
     func installService() {
+        Task {
+            await forgetStaleCopies()
+            registerService()
+        }
+    }
+
+    private func registerService() {
         do {
             try daemonService.register()
             registrationDenied = false
@@ -478,7 +492,8 @@ final class AppModel: ObservableObject {
         Task {
             try? await daemonService.unregister()
             client.invalidate()  // a connection to the old registration would hang
-            installService()
+            await forgetStaleCopies()
+            registerService()
         }
     }
 
@@ -488,6 +503,28 @@ final class AppModel: ObservableObject {
         guard serviceWait.repairIsDue(now: Date()) else { return }
         logger.notice("service switched on but not answering: registering it again")
         reinstallService()
+    }
+
+    /// Unregister from LaunchServices the copies of the app on ejected disk images or deleted, and
+    /// note one in the Trash (`StaleAppCopies`): macOS may refuse the service until the Trash is
+    /// emptied. Full edition only (a private tool, no sandbox).
+    func forgetStaleCopies() async {
+        #if !APPSTORE
+        guard Edition.current.hasBackgroundService, let id = Bundle.main.bundleIdentifier else { return }
+        let lsregister = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+        guard case .success(let dump) = await SystemProbe.run(lsregister, ["-dump"], timeout: 20) else { return }
+        let current = Bundle.main.bundleURL.path
+        let exists = FileManager.default.fileExists(atPath:)  // works in the Trash, unlike listing it
+        let found = StaleAppCopies.paths(inDump: dump, bundleID: id, current: current, exists: exists)
+        let inTrash = found.filter { StaleAppCopies.isInTrash($0) && exists($0) }
+        oldCopyInTrash = !inTrash.isEmpty
+        let stale = found.filter { !inTrash.contains($0) }
+        for path in stale {
+            _ = await SystemProbe.run(lsregister, ["-u", path], timeout: 10)
+        }
+        if !stale.isEmpty { logger.notice("forgot \(stale.count) stale copies of the app") }
+        if oldCopyInTrash { logger.notice("an older copy of the app is in the Trash") }
+        #endif
     }
 
     // MARK: Quit

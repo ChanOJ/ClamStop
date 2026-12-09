@@ -38,14 +38,13 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   uninstall). Left: run [docs/test-plans/manual-desktop-mac-mini.md](docs/test-plans/manual-desktop-mac-mini.md)
   on `2.0.0-adhoc.4` (adhoc.3 passed on 2026-12-08 except the Mac name, fixed); ClamStop Lite on a desktop (decide after Lite's approval: 4 variants,
   full or Lite on a laptop or a desktop).
-- Mac mini (2026-12-09): launchd refuses the daemon ("needs LWCR update | has LWCR", exit 78,
-  the Login Items switch turns itself off) with adhoc.6 and with the Developer ID dry-run build
-  0.0.0, after a clean uninstall, `--reinstall-service` and a restart: a stale Background Task
-  Management record, not the build (adhoc.3 ran there). Only `sfltool resetbtm` would clear it:
-  the owner's call (it resets every app's login and background items). Until then, sections 3,
-  3b, the raised hand and 6 of the Mac mini plan are untested there; Sleep Steward is uninstalled
-  (`hibernatemode 25`). Uninstall no longer warns when the daemon never ran, nor touches the
-  clipboard unless asked (fixed 2026-12-09).
+- Mac mini (2026-12-09): launchd refused the daemon (exit 78, "needs LWCR update") because older
+  copies were in the Trash; emptying it fixed it (details in
+  [docs/macos-behavior.md](docs/macos-behavior.md)). The app now shows that case and forgets
+  stale copies; the welcome no longer lets hooks in before its choice; uninstall copies the
+  restore command only on Copy Command. Left there: sections 3, 3b, the raised hand and 6 of the
+  Mac mini plan on the signed 0.0.0 build (running); later, an install with an old copy in the
+  Trash to see the note (manual-full "Old copy in the Trash").
 - Sleep journal and raised hand badge (checked on the MacBook 2026-12-08): screen times match
   `pmset -g log`, Hibernate Now requested then cancelled is journaled, the Touch ID wake comes
   before the unlock, no app shows the hand all the time. Left: install a build with the power

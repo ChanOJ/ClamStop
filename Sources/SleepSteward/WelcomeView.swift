@@ -184,6 +184,7 @@ struct WelcomeView: View {
             Text("If Sleep Steward quits when you turn it on, open it again from the Applications folder.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+            OldCopyInTrashNote(model: model)
             HStack {
                 Button("Back") { model.firstRunStep = 1 }
                 Spacer()

@@ -164,11 +164,14 @@ strings were read from `LockScreen.appex` `Localizable.loctable`.
 - Waiting for approval while checking every second costs about 2 % of a core more than running,
   mostly in macOS's `backgroundtaskmanagementd` (2026-11-28).
 - `sfltool dumpbtm` asks for an administrator password at every call.
-- A Mac can get stuck refusing the daemon: `launchctl print` shows "needs LWCR update | has LWCR",
-  `last exit code = 78`, and the Login Items switch turns itself off after each approval. Seen on
-  the Intel Mac mini (macOS 15) after several ad-hoc builds (2026-12-08/09). A Developer ID build,
-  `--reinstall-service`, a clean uninstall and a restart did not clear it; only
-  `sfltool resetbtm` would (not run: it resets every app's items).
+- An older copy of the app in the Trash blocks the daemon of a new install (Intel Mac mini,
+  macOS 15, 2026-12-09): Background Task Management keeps the daemon item of that copy (still
+  "allowed", so the switch turns on by itself), launchd kills the new daemon (Launch Constraint
+  Violation, OS_REASON_CODESIGNING), its repair fails ("Unable to get updated LWCR", exit 78,
+  "needs LWCR update | has LWCR" in `launchctl print`) and the switch turns itself off. A
+  Developer ID build, `--reinstall-service`, a clean uninstall and a restart did not help.
+  Emptying the Trash did: BTM's garbage collection dropped the Trash copy's records, rebuilt the
+  item and the daemon started about 20 s later, with no click. `sfltool resetbtm` was not needed.
 
 ## Displays
 

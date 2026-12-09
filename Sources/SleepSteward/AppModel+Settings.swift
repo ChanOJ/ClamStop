@@ -240,10 +240,13 @@ extension AppModel {
         return current
     }
 
-    /// Only an installed copy changes the agents' hooks on its own.
+    /// Only an installed copy changes the agents' hooks on its own, and not before the first-run
+    /// choice: the service starts with the switch on, and the Mac mini got its hooks while the
+    /// welcome still asked (2026-12-09).
     private var mayChangeAgentHooksAlone: Bool {
         let bundle = Bundle.main.bundleURL
-        return bundle.pathExtension == "app"
+        return pendingFirstRun == nil && !welcomeIsOpen()
+            && bundle.pathExtension == "app"
             && AgentHookTarget.mayRepointHooks(toAppAt: bundle.path, home: NSHomeDirectory())
     }
 

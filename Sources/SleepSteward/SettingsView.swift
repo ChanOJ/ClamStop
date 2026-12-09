@@ -438,6 +438,7 @@ private struct ServiceSection: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
+            OldCopyInTrashNote(model: model)
             switch model.serviceState {
             case .requiresApproval:
                 Footnote("Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on.")

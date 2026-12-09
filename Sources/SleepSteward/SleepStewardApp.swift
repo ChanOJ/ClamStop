@@ -56,6 +56,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.welcomeWindow = nil  // a new assistant, from its first screen
             self?.showWelcome()
         }
+        model.welcomeIsOpen = { [weak self] in self?.welcomeWindow?.isVisible == true }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {

@@ -196,6 +196,12 @@ plugged in" chosen, and some audio playing (Music).
   command runs from inside the app). With a daemon that never started (no
   `/Library/Application Support/SleepSteward`), uninstall shows no alert and moves the app to the
   Trash.
+- **Old copy in the Trash** (registration changed): with an older SleepSteward.app in the Trash,
+  install a fresh copy; while the service does not start, the approval screen and Settings > App
+  show "An older copy of Sleep Steward is in the Trash…"; empty the Trash: the service starts
+  within a minute and the note goes. Preview: `--preview-approval --old-copy-in-trash`.
+- **Welcome and hooks** (welcome or hooks changed): on a fresh install, until Done on the last
+  welcome screen, `~/.claude/settings.json` gets no Sleep Steward hook.
 - **Sleep journal sources** (journal changed): with the journal window open after each action,
   check its line: plug and unplug the adapter; lock and unlock the screen; let the screens turn
   off; plug in an external screen; mount, eject and unplug an external disk, then pull one out
