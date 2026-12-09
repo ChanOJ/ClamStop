@@ -60,18 +60,12 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 - 2026-12-08: OpenCode and Amp have JavaScript plugins only (no shell hook): a small plugin that
   reports working and done, like a hook, would beat watching their CPU (an agent mostly waits on
   the network).
-- 2026-12-09: a user guide in Markdown (`docs/user-guide.md` or similar, linked from the shorter
-  README below), with the command line: `SleepSteward --get enabled|keep-awake-for-agents`
-  (read-only, no root, prints `true`/`false`; exit 1 when the service does not answer, 2 for an
-  unknown setting; the installed app's binary only), `--agent-hook`, `--suspend-agent-hooks`.
-- 2026-12-08: README, after the examples of [opencode](https://github.com/anomalyco/opencode/) and
-  [clamshut](https://github.com/IshaanChamoli/clamshut): a README in each language of the app; a
-  much shorter one, pointing to other Markdown files for the rest; how to build and install it right
-  after the intro; an animated GIF like clamshut's showing what Sleep Steward does; a centered top
-  (app icon at 2x or 3x first, then the title, the lead and the screenshot or GIF).
-  2026-12-09: for the install section, take after [hidden](https://github.com/consolelabs/hidden)
-  (owner likes how it presents the App Store version next to the other ways to install).
-
+- 2026-12-09: README shortened (centered top, install in the style of
+  [hidden](https://github.com/consolelabs/hidden), short feature list), settings, command line and
+  uninstall moved to `docs/user-guide.md`, building to `docs/building.md`. Left: a README in each
+  language of the app (links at the top, like [opencode](https://github.com/anomalyco/opencode/));
+  an animated GIF like [clamshut](https://github.com/IshaanChamoli/clamshut)'s showing what Sleep
+  Steward does; the Mac App Store edition under Install (first, with its badge) once Apple approves it.
 
 ## Later
 

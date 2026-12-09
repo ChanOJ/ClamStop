@@ -22,7 +22,7 @@ Any change in `SleepStewardShared` changes the daemon.
   install as for an identical daemon.
 - Different: same, with `open /Applications/SleepSteward.app --args --reinstall-service` (always quit
   first: `open --args` passes nothing to a running app), then the user turns the switch on once
-  (README "Updating an unsigned build"). The app registers a silent service again by itself
+  ([docs/building.md](building.md) "Updating an unsigned build"). The app registers a silent service again by itself
   (`ServiceWait`). Every such install needs the user's approval again, so batch daemon changes.
 
 A signed (Developer ID) app cannot be overwritten from the agent's shell: macOS App Management

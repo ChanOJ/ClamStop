@@ -25,6 +25,7 @@ Mac must not run both (two root daemons).
 | Product spec (spec IDs such as C1) | `docs/functional-spec.md` |
 | Prompts of scheduled agent tasks (monthly AI agent check) | `docs/routines/` |
 | Website | `site/src/README.md` |
+| What users read: settings, command line, uninstall; building from source | `docs/user-guide.md`, `docs/building.md` |
 
 Read the section of a feature in `docs/architecture.md` before changing it, and update it (and any
 verified fact in `docs/macos-behavior.md`) in the same pull request.
