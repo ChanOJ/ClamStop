@@ -287,13 +287,14 @@ struct GeneralTab: View {
                 .toggleStyle(.switch)
                 Picker("Menu bar icon", selection: $menuBarIconStyle) {
                     ForEach(MenuBarIconStyle.allCases) { style in
-                        // One text with a space: a Label lost the space once the menu was closed.
-                        // An image in a text sits on the baseline: centre it on the capitals.
-                        let image = style.image(active: true)
-                        let capHeight = NSFont.systemFont(ofSize: NSFont.systemFontSize).capHeight
-                        (Text(Image(nsImage: image)).baselineOffset((capHeight - image.size.height) / 2)
-                            + Text(verbatim: " ") + Text(style.title))
-                            .tag(style)
+                        // The closed menu sets the icon against its name: a transparent margin keeps
+                        // them apart (an image inside a Text did not show in the menu, 2026-12-09).
+                        Label {
+                            Text(style.title)
+                        } icon: {
+                            Image(nsImage: style.image(active: true).withTrailingMargin(4))
+                        }
+                        .tag(style)
                     }
                 }
                 .disabled(!showMenuBarIcon)
@@ -420,41 +421,13 @@ private struct BatterySection: View {
     }
 }
 
-/// Background service state and approval, uninstall, and the donation link (full edition).
+/// Uninstall and the donation link (full edition). The service's state and the help to allow it are
+/// in Diagnostics, whose tab carries a badge (owner, 2026-12-09).
 private struct ServiceSection: View {
     @ObservedObject var model: AppModel
 
     var body: some View {
         Section {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                // The service alone: "Do what macOS does" is a choice, not a problem.
-                Image(systemName: model.serviceRunning ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                    .foregroundStyle(model.serviceRunning ? .green : .orange)
-                    .accessibilityHidden(true)  // the text says the same
-                Text(model.serviceRunning ? String(localized: "Background service running") : model.statusLine)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            OldCopyInTrashNote(model: model)
-            switch model.serviceState {
-            case .requiresApproval:
-                Footnote("Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on.")
-                ApprovalIllustration()
-                HStack {
-                    Button("Open System Settings…") { model.openLoginItemsSettings() }
-                    Button("Reinstall Background Service") { model.reinstallService() }
-                }
-                Footnote("Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked.")
-            case .notRegistered:
-                Button("Install Background Service") { model.installService() }
-            case .notResponding:
-                HStack {
-                    Button("Reinstall Background Service") { model.reinstallService() }
-                    Button("Open System Settings…") { model.openLoginItemsSettings() }
-                }
-            default:
-                EmptyView()
-            }
             HStack {
                 Spacer()
                 Button("Uninstall Sleep Steward…", role: .destructive) { model.confirmUninstall = true }

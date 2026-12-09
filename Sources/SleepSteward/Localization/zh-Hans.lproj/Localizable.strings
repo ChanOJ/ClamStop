@@ -43,7 +43,6 @@
 "After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "超过所选时间后，Mac 可进入休眠：内存内容存储到磁盘，不再耗电，从而节省电池。唤醒时会多花几秒钟。";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "睡眠超过这段时间后，你的 Mac 会将内存存储到磁盘，并完全停止消耗电池电量（休眠）。";
 "Allow Sleep Steward in System Settings" = "在系统设置中允许 Sleep Steward";
-"Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on." = "请在“系统设置”>“通用”>“登录项与扩展”中允许 Sleep Steward：打开 Sleep Steward 开关。";
 "Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "已经打开了？更新后，请使用“重新安装后台服务”，如有提示，请再次打开 Sleep Steward。";
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "当某个 App 自行阻止 Mac 睡眠或占用处理器或 GPU 时，即视为正在工作。合盖时，“安全”标签页中的保护措施同样适用。";
 "Animate the icon while staying awake" = "保持唤醒时让图标显示动画";
@@ -163,7 +162,6 @@
 "If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "如果打开开关时 Sleep Steward 退出，请从“应用程序”文件夹重新打开。";
 "Sleep Steward changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward 为进入休眠更改了“hibernatemode”，但未能将其恢复。请在终端中恢复：%@";
 "Immediately" = "立即";
-"Install Background Service" = "安装后台服务";
 "Install Hooks" = "安装钩子";
 "Installing it again often helps." = "重新安装通常能解决问题。";
 "It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "合盖保持唤醒的时间已达到“安全”中设定的上限（%lld小时）。";
@@ -643,3 +641,4 @@
 "Welcome to Sleep Steward %@" = "欢迎使用 Sleep Steward %@";
 "Change…" = "更改…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "%@ 唤醒时会要求你验证身份。进入睡眠前，锁定屏幕会先显示一秒钟。";
+"macOS did not let Sleep Steward remove it. In the Trash, Control-click SleepSteward.app, then choose Delete Immediately." = "macOS 不允许 Sleep Steward 移除它。在废纸篓中按住 Control 键点按 SleepSteward.app，然后选取“立即删除”。";

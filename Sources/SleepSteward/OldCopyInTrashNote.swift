@@ -9,12 +9,21 @@ struct OldCopyInTrashNote: View {
     var body: some View {
         if model.oldCopyInTrash, !model.serviceRunning {
             VStack(alignment: .leading, spacing: 10) {
-                Label("An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Remove it from the Trash.",
-                      systemImage: "exclamationmark.triangle.fill")
-                    .symbolRenderingMode(.multicolor)
-                    .fixedSize(horizontal: false, vertical: true)
+                Label {
+                    if model.trashRemovalRefused {
+                        Text("macOS did not let Sleep Steward remove it. In the Trash, Control-click SleepSteward.app, then choose Delete Immediately.")
+                    } else {
+                        Text("An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Remove it from the Trash.")
+                    }
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                }
+                .symbolRenderingMode(.multicolor)
+                .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 12) {
-                    Button("Remove from Trash") { model.removeOldCopiesFromTrash() }
+                    if !model.trashRemovalRefused {
+                        Button("Remove from Trash") { model.removeOldCopiesFromTrash() }
+                    }
                     Button("Show in Trash") { model.showOldCopiesInTrash() }
                 }
             }

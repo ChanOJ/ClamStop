@@ -46,7 +46,6 @@
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "Pasado este tiempo en reposo, tu Mac guarda la memoria en el disco y deja de gastar batería por completo (hibernación).";
 "Allow Sleep Steward in System Settings" = "Permite Sleep Steward en Ajustes del Sistema";
 /* System Settings pane name in Spanish. */
-"Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on." = "Permite Sleep Steward en Ajustes del Sistema > General > Ítems de inicio y extensiones: activa el interruptor de Sleep Steward.";
 "Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "¿Ya estaba activado? Tras una actualización, usa “Reinstalar el servicio” y vuelve a activar Sleep Steward si se te pide.";
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador o la GPU. Con la tapa cerrada, se aplican las protecciones de la pestaña Seguridad.";
 "Animate the icon while staying awake" = "Animar el icono mientras se mantiene activo";
@@ -166,7 +165,6 @@
 "If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "Si Sleep Steward se cierra al activarlo, vuelve a abrirlo desde la carpeta Aplicaciones.";
 "Sleep Steward changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward cambió “hibernatemode” para hibernar y no pudo restaurarlo. Restáuralo en Terminal: %@";
 "Immediately" = "Inmediatamente";
-"Install Background Service" = "Instalar el servicio en segundo plano";
 "Install Hooks" = "Instalar hooks";
 "Installing it again often helps." = "Instalarlo de nuevo suele ayudar.";
 "It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "Se ha mantenido activo con la tapa cerrada durante el tiempo máximo fijado en Seguridad (%lld h).";
@@ -655,3 +653,4 @@
 "Welcome to Sleep Steward %@" = "Te damos la bienvenida a Sleep Steward %@";
 "Change…" = "Cambiar…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "Tu %@ te pedirá que te identifiques al activarse. La pantalla de bloqueo aparece primero un segundo antes del reposo.";
+"macOS did not let Sleep Steward remove it. In the Trash, Control-click SleepSteward.app, then choose Delete Immediately." = "macOS no ha permitido que Sleep Steward la elimine. En la Papelera, haz clic con la tecla Control pulsada en SleepSteward.app y elige “Eliminar inmediatamente”.";

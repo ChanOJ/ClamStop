@@ -44,7 +44,6 @@
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "この時間スリープすると、Macはメモリの内容をディスクに保存し、バッテリーをまったく使わなくなります（ハイバネーション）。";
 "Allow Sleep Steward in System Settings" = "システム設定でSleep Stewardを許可";
 /* System Settings pane name in Japanese (機能拡張, not 拡張機能). */
-"Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on." = "“システム設定”>“一般”>“ログイン項目と機能拡張”でSleep Stewardを許可してください。Sleep Stewardのスイッチをオンにします。";
 "Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "すでにオンですか？ アップデート後は“バックグラウンドサービスを再インストール”を使い、求められたらSleep Stewardをもう一度オンにしてください。";
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "アプリが自分でMacのスリープを防いでいるか、プロセッサまたはGPUを使っている間は、作業中とみなします。ふたを閉じている場合は、“安全”タブの保護機能が適用されます。";
 "Animate the icon while staying awake" = "スリープ防止中はアイコンをアニメーション表示";
@@ -164,7 +163,6 @@
 "If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "オンにしたときにSleep Stewardが終了した場合は、“アプリケーション”フォルダからもう一度開いてください。";
 "Sleep Steward changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Stewardはハイバネーションのために“hibernatemode”を変更し、元に戻せませんでした。ターミナルで元に戻してください: %@";
 "Immediately" = "すぐに";
-"Install Background Service" = "バックグラウンドサービスをインストール";
 "Install Hooks" = "フックをインストール";
 "Installing it again often helps." = "再インストールで解決することがよくあります。";
 "It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "ふたを閉じたまま、“安全”で設定した最長時間（%lld時間）スリープせずにいました。";
@@ -645,3 +643,4 @@
 "Welcome to Sleep Steward %@" = "Sleep Steward %@へようこそ";
 "Change…" = "変更…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "%@はスリープ解除時に本人確認を求めます。スリープの前に、ロック画面が1秒間表示されます。";
+"macOS did not let Sleep Steward remove it. In the Trash, Control-click SleepSteward.app, then choose Delete Immediately." = "macOSによりSleep Stewardは削除できませんでした。ゴミ箱でSleepSteward.appをControlキーを押しながらクリックし、「すぐに削除」を選択してください。";

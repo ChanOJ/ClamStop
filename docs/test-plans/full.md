@@ -192,6 +192,14 @@ Flags: `--preview-settings --tab diagnostics`
   expected", "No leftover wake-up", "Notifications allowed", "Sleep Steward opens at login", "Menu bar
   icon shown"; an orange row "AI agents without Sleep Steward's hook" naming Cursor, with "Install
   Hooks…".
+- **F-DIA-1c** MUST (`--preview-settings --tab diagnostics --preview-approval --old-copy-in-trash`,
+  by hand): under the red row "Waiting for approval in System Settings", "1. Remove the old copy"
+  (the note, "Remove from Trash", "Show in Trash"), then "2. Turn on Sleep Steward" (the System
+  Settings sentence, the picture, "Open System Settings…", "Reinstall Background Service" and the
+  "Already turned on?" footnote); no detail or button on the row itself. Without
+  `--old-copy-in-trash`: the same without step 1 and without numbers. With
+  `--trash-removal-refused`: the note says to Control-click and Delete Immediately, and only "Show
+  in Trash" is left.
 - **F-DIA-1b** MUST (`--preview-settings --tab diagnostics --former-app`, by hand): a red row
   "ClamStop is still installed" right after the Applications folder row, with "Open ClamStop" and
   the advice to click "Uninstall ClamStop…" in its App tab; the tab's badge turns red.
@@ -241,7 +249,8 @@ Flags: `--preview-settings --tab app`
   "Keyboard shortcuts" whose note lists Sleep Now and Hibernate Now.
 - **F-APP-2** MUST: "Updates": "Automatically check for updates" (Recommended), "Version x.y.z (n)",
   "Check for Updates…", footnote that Sleep Steward checks GitHub once a day.
-- **F-APP-3** MUST: "Background service running" (green) and "Uninstall Sleep Steward…".
+- **F-APP-3** MUST: "Uninstall Sleep Steward…" alone in its section: no service state (it is in
+  Diagnostics).
 - **F-APP-4** MUST: donation footnote and the "Buy me a coffee" link.
 
 ## About tab
