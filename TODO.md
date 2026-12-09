@@ -74,6 +74,15 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   2026-12-09: for the install section, take after [hidden](https://github.com/consolelabs/hidden)
   (owner likes how it presents the App Store version next to the other ways to install).
 
+- 2026-12-09: menu header, an SF Symbol before each line, monochrome like the menu bar (template
+  rendering, no color): `cup.and.saucer.fill` for a Stay Awake session, `sparkles` for AI agents
+  and AI apps, `hourglass` for apps added by hand, `hand.raised.fill` for "Kept awake by…",
+  `laptopcomputer` for the lid line, `display` for "Sleeps when its screen turns off",
+  `list.bullet.rectangle` for a rule, `exclamationmark.triangle.fill` for "Sleep is disabled",
+  `battery.75percent` for "Stops using the battery…", `powersleep` for "Hibernates after…" (desktop).
+  "Apple menu > Sleep is greyed out" starts with the Apple logo instead of "Apple menu", no other
+  symbol. No symbol on the title or the service status lines.
+
 ## Later
 
 - Deferred hibernations (lid, delay) unmount external disks too, network shares and disk images
