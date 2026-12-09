@@ -90,7 +90,10 @@ private struct JournalSection: View {
                     .labelsHidden()
                     .toggleStyle(.switch)
                     .alert("Notifications are turned off", isPresented: $model.sleepReportNeedsNotifications) {
-                        Button("Open Notification Settings…") { model.openNotificationSettings() }
+                        Button("Open Notification Settings…") {
+                            model.sleepReportWaitsForNotifications = true
+                            model.openNotificationSettings()
+                        }
                         Button("Cancel", role: .cancel) {}
                     } message: {
                         Text("The sleep report is a notification. Allow Sleep Steward's notifications in System Settings, then turn the report on.")

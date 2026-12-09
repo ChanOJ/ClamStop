@@ -206,7 +206,8 @@ Flags: `--preview-settings --tab diagnostics`
 - **F-DIA-2** MUST: "What keeps my Mac awake?" with "Show…"; "Sleep journal" (note mentions
   hibernation) with "Show…"; "Sleep report" with a switch and no warning sign. With
   `--notifications-denied`, turning it on leaves it off and shows the alert "Notifications are
-  turned off" (Open Notification Settings…, Cancel).
+  turned off" (Open Notification Settings…, Cancel). Once the notifications are allowed after
+  "Open Notification Settings…", the report turns on by itself (manual test).
 - **F-DIA-3** MUST: "Report a problem" (note mentions watched apps and commands), "GitHub needs an
   account, and its issues are public.", buttons "Report on GitHub…", "Report by Email…", "Copy
   Diagnostics".
