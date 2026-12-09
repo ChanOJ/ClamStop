@@ -25,7 +25,9 @@ Only the [latest release](https://github.com/ChanOJ/SleepSteward/releases/latest
   they make to the agents' settings files.
 - Software updates (Sparkle), code signing and notarization.
 - What the diagnostics and problem reports contain.
+<!-- Back once ClamStop Lite is on sale:
 - ClamStop Lite, the Mac App Store edition (sandboxed, no root service, no updater).
+-->
 - The build and release workflows of this repository.
 
 ## Out of scope

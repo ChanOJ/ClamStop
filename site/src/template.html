@@ -43,7 +43,7 @@
       <nav class="nav" aria-label="{{nav.label}}">
         <ul>
           <li><a href="#features">{{nav.features}}</a></li>
-          <li><a href="#editions">{{nav.editions}}</a></li>
+          <!-- lite --><li><a href="#editions">{{nav.editions}}</a></li><!-- /lite -->
           <li><a href="#install">{{nav.install}}</a></li>
           <li><a href="#faq">{{nav.faq}}</a></li>
           <li><a href="{{@repo}}">GitHub</a></li>
@@ -99,6 +99,7 @@
       </ul>
     </section>
 
+    <!-- lite -->
     <section id="editions" class="wrap" aria-labelledby="editions-title">
       <h2 id="editions-title">{{editions.title}}</h2>
       <p>{{editions.intro}}</p>
@@ -129,10 +130,11 @@
         </li>
       </ul>
     </section>
+    <!-- /lite -->
 
     <section id="install" class="wrap" aria-labelledby="install-title">
       <h2 id="install-title">{{install.title}}</h2>
-      <p>{{install.scope}}</p>
+      <!-- lite --><p>{{install.scope}}</p><!-- /lite -->
       <h3>{{requirements.title}}</h3>
       <ul>
         <li>{{requirements.macos}}</li>
