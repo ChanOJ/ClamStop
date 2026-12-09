@@ -460,6 +460,8 @@ the app's menu).
 
 - A donation is a gift: it unlocks no feature and gives no priority support, listing or other
   benefit in return.
+- Even though the app was built with the help of an AI model, its developer spent more than 85
+  hours on it: in 2026, AI is not magic yet!
 - Donations go to MACH 73, the company of Sleep Steward's developer, and help pay for the Apple
   developer and AI accounts, and thank them for the time spent on the app.
 - No tax receipt is issued: donations are not tax-deductible.
