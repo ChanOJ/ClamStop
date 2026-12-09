@@ -6,7 +6,7 @@ either are especially welcome.
 ## Reporting a vulnerability
 
 Please report privately, not in a public issue or discussion:
-[report a vulnerability](https://github.com/ChanOJ/ClamStop/security/advisories/new)
+[report a vulnerability](https://github.com/ChanOJ/SleepSteward/security/advisories/new)
 (repository **Security** tab, then **Report a vulnerability**).
 
 Include the Sleep Steward and macOS versions, what an attacker needs (for example a local account),
@@ -17,7 +17,7 @@ new release, and the advisory is published after it.
 
 ## Supported versions
 
-Only the [latest release](https://github.com/ChanOJ/ClamStop/releases/latest) receives fixes.
+Only the [latest release](https://github.com/ChanOJ/SleepSteward/releases/latest) receives fixes.
 
 ## In scope
 

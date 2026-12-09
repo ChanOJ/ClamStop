@@ -112,13 +112,13 @@ the GitHub environment `release` ([signing.md](signing.md), section 4).
 5. Add the GitHub secret from the file:
 
    ```bash
-   gh secret set SPARKLE_ED_PRIVATE_KEY --repo ChanOJ/ClamStop --env release < ~/Downloads/sleep-steward-sparkle-private-key.txt
+   gh secret set SPARKLE_ED_PRIVATE_KEY --repo ChanOJ/SleepSteward --env release < ~/Downloads/sleep-steward-sparkle-private-key.txt
    ```
 
 6. Check that the secret is listed:
 
    ```bash
-   gh secret list --repo ChanOJ/ClamStop --env release
+   gh secret list --repo ChanOJ/SleepSteward --env release
    ```
 
 7. Delete the exported file:

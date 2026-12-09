@@ -18,7 +18,7 @@ battery.
 
 Requires macOS 14 Sonoma or later (Apple silicon or Intel). Free, with every feature.
 
-Website: <https://chanoj.github.io/ClamStop/>.
+Website: <https://chanoj.github.io/SleepSteward/>.
 
 <!-- The screenshots of the website, refreshed by scripts/screenshots.sh. -->
 <picture>
@@ -42,7 +42,7 @@ brew install --cask chanoj/tap/sleep-steward
 Then continue from step 4. Or install by hand:
 
 1. Download `SleepSteward-<version>.dmg` from the
-   [latest release](https://github.com/ChanOJ/ClamStop/releases/latest).
+   [latest release](https://github.com/ChanOJ/SleepSteward/releases/latest).
 2. Optional: download the `.sha256` file next to it and check the download:
 
    ```bash
@@ -247,7 +247,7 @@ its own (external screen and power adapter).
 To report a problem:
 
 - **Report on GitHub…** copies the diagnostics and opens a new
-  [issue](https://github.com/ChanOJ/ClamStop/issues) to paste them into. It needs a GitHub
+  [issue](https://github.com/ChanOJ/SleepSteward/issues) to paste them into. It needs a GitHub
   account, and issues are public.
 - **Report by Email…** prepares an e-mail, with the diagnostics attached when Apple Mail is the
   default mail app, written in the message with another mail app (also copied, in case that app
@@ -446,9 +446,9 @@ one). "Not responding" can show for up to a minute before the service starts.
 ## Vote for features
 
 Help choose what comes next: upvote the features you would use in
-[Ideas](https://github.com/ChanOJ/ClamStop/discussions/categories/ideas?discussions_q=is%3Aopen+sort%3Atop)
+[Ideas](https://github.com/ChanOJ/SleepSteward/discussions/categories/ideas?discussions_q=is%3Aopen+sort%3Atop)
 with the arrow next to each one (a GitHub account is needed). Something missing? Start a new idea
-there. Problems and bugs go to [Issues](https://github.com/ChanOJ/ClamStop/issues); security
+there. Problems and bugs go to [Issues](https://github.com/ChanOJ/SleepSteward/issues); security
 issues to a private report ([SECURITY.md](SECURITY.md)). The app links to the same page:
 **About > Vote for features**.
 

@@ -27,9 +27,9 @@ ABOUT_VIEW = APP_SOURCES / "WelcomeView.swift"
 ABOUT_TAGLINES = re.compile(
     r'Text\(Edition\.current\.hasBackgroundService\s*\?\s*"([^"\\]+)"\s*:\s*"([^"\\]+)"\)')
 
-BASE_URL = "https://chanoj.github.io/ClamStop/"
+BASE_URL = "https://chanoj.github.io/SleepSteward/"
 BASE_PATH = "/ClamStop/"
-REPO_URL = "https://github.com/ChanOJ/ClamStop"
+REPO_URL = "https://github.com/ChanOJ/SleepSteward"
 DEFAULT_LANG = "en"
 # Stripe Payment Link, same as Links.donation in the app and the link in README.md.
 DONATION_URL = "https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200"

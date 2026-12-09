@@ -3,7 +3,7 @@
 Runs on day 1 of each month at 10:00, as a scheduled task of whatever agent harness is in use.
 The task only points here: change this file, not the task. It is read from `origin/main`.
 
-Monthly maintenance of Sleep Steward's AI agent support (macOS menu bar app, open source, repository at ~/Code/ClamStop, GitHub ChanOJ/ClamStop). Sleep Steward keeps the Mac awake while AI coding agents work, thanks to each agent's hooks. These clients change fast: check whether Sleep Steward still matches them.
+Monthly maintenance of Sleep Steward's AI agent support (macOS menu bar app, open source, repository at ~/Code/ClamStop, GitHub ChanOJ/SleepSteward). Sleep Steward keeps the Mac awake while AI coding agents work, thanks to each agent's hooks. These clients change fast: check whether Sleep Steward still matches them.
 
 Setup:
 - Read ~/Code/ClamStop/AGENTS.md and your global instructions, and follow them. Talk to the user in French, short; everything written in the repository is English with neutral, inclusive wording; UI strings stay English.

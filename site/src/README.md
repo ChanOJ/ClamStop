@@ -1,6 +1,6 @@
 # Website
 
-Published at <https://chanoj.github.io/ClamStop/> by `.github/workflows/pages.yml`, which runs
+Published at <https://chanoj.github.io/SleepSteward/> by `.github/workflows/pages.yml`, which runs
 the generator and deploys `site/` (without `src/`) from `main`.
 
 ## When it is published

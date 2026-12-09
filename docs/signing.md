@@ -69,38 +69,38 @@ answer "Operation not permitted": `gh` then still reports success, but the secre
 1. The certificate:
 
    ```bash
-   base64 -i ~/Downloads/DeveloperID.p12 | gh secret set MACOS_CERTIFICATE_P12_BASE64 --repo ChanOJ/ClamStop --env release
+   base64 -i ~/Downloads/DeveloperID.p12 | gh secret set MACOS_CERTIFICATE_P12_BASE64 --repo ChanOJ/SleepSteward --env release
    ```
 
 2. Its password (paste it at the prompt):
 
    ```bash
-   gh secret set MACOS_CERTIFICATE_PASSWORD --repo ChanOJ/ClamStop --env release
+   gh secret set MACOS_CERTIFICATE_PASSWORD --repo ChanOJ/SleepSteward --env release
    ```
 
 3. The API key. The pattern matches the single `AuthKey_*.p8` file in `Downloads`; if several
    exist, replace it with the exact file name:
 
    ```bash
-   base64 -i ~/Downloads/AuthKey_*.p8 | gh secret set NOTARY_API_KEY_P8_BASE64 --repo ChanOJ/ClamStop --env release
+   base64 -i ~/Downloads/AuthKey_*.p8 | gh secret set NOTARY_API_KEY_P8_BASE64 --repo ChanOJ/SleepSteward --env release
    ```
 
 4. The key ID (paste it at the prompt):
 
    ```bash
-   gh secret set NOTARY_API_KEY_ID --repo ChanOJ/ClamStop --env release
+   gh secret set NOTARY_API_KEY_ID --repo ChanOJ/SleepSteward --env release
    ```
 
 5. The issuer ID (paste it at the prompt; a UUID, `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`):
 
    ```bash
-   gh secret set NOTARY_API_ISSUER_ID --repo ChanOJ/ClamStop --env release
+   gh secret set NOTARY_API_ISSUER_ID --repo ChanOJ/SleepSteward --env release
    ```
 
 6. Check that the five names are listed (with `SPARKLE_ED_PRIVATE_KEY`, six):
 
    ```bash
-   gh secret list --repo ChanOJ/ClamStop --env release
+   gh secret list --repo ChanOJ/SleepSteward --env release
    ```
 
 7. Once the password manager holds both files, delete `DeveloperID.p12`, the `.p8` file and the
@@ -115,7 +115,7 @@ committed.
 1. Start it:
 
    ```bash
-   gh workflow run release.yml --repo ChanOJ/ClamStop --ref main
+   gh workflow run release.yml --repo ChanOJ/SleepSteward --ref main
    ```
 
 2. Approve it: open the run (**Actions > Release**), **Review deployments**, tick **release**,
@@ -124,14 +124,14 @@ committed.
 3. Find the run ID:
 
    ```bash
-   gh run list --repo ChanOJ/ClamStop --workflow release.yml --limit 1
+   gh run list --repo ChanOJ/SleepSteward --workflow release.yml --limit 1
    ```
 
 4. Once it is green (the account's first notarization took 33 minutes on 2026-11-28, the next
    one less than a minute), download the `Sleep Steward-dry-run` artifact into a new folder:
 
    ```bash
-   gh run download --repo ChanOJ/ClamStop --name Sleep Steward-dry-run --dir ~/Downloads/Sleep Steward-dry-run
+   gh run download --repo ChanOJ/SleepSteward --name Sleep Steward-dry-run --dir ~/Downloads/Sleep Steward-dry-run
    ```
 
 5. Check the DMG. The first command must succeed, the second answer
@@ -198,7 +198,7 @@ all), and the new daemon requires the Team ID.
 - Before the tag: check the site's texts against the app, `scripts/build-app.sh`,
   `scripts/screenshots.sh` (site screenshots and Open Graph images in every language, README
   illustration), `python3 site/src/build.py`, then merge.
-- Website (<https://chanoj.github.io/ClamStop/>, variable `PUBLISH_SITE`): deployed by each final
+- Website (<https://chanoj.github.io/SleepSteward/>, variable `PUBLISH_SITE`): deployed by each final
   release, or by hand (Pages > Run workflow on `main`); merging `site/` changes alone publishes
   nothing.
 
