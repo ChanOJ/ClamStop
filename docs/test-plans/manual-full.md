@@ -198,13 +198,12 @@ plugged in" chosen, and some audio playing (Music).
   Trash.
 - **Old copy in the Trash** (registration changed): with an older SleepSteward.app in the Trash,
   install a fresh copy; while the service does not start, the approval screen shows "1. Remove the old copy"
-  (the note, Remove from Trash, Show in Trash) then "2. Turn on Sleep Steward" (the System
-  Settings instructions, the picture, Open System Settings), and Settings >
-  Diagnostics the same steps under the approval row. If macOS refuses Remove from Trash (seen with
-  rc.1 on the MacBook), the note asks to Control-click and Delete Immediately; once done, the step
-  goes when the app becomes active again. With two copies in the Trash, Show in Trash selects both; Remove
-  from Trash deletes both and nothing else in the Trash; the service then starts within a minute
-  and the steps go. Preview: `--preview-approval --old-copy-in-trash`.
+  (the note asking for Control-click or right-click, Delete Immediately, and Show in Trash) then
+  "2. Turn on Sleep Steward" (the System Settings instructions, the picture, Open System
+  Settings), and Settings > Diagnostics the same steps under the approval row. With two copies in
+  the Trash, Show in Trash selects both. Once they are deleted in the Finder, step 1 goes when the
+  app becomes active again, and the service starts after approval (or by itself within a minute
+  where the copy blocked it). Preview: `--preview-approval --old-copy-in-trash`.
 - **Welcome and hooks** (welcome or hooks changed): on a fresh install, until Done on the last
   welcome screen, `~/.claude/settings.json` gets no Sleep Steward hook.
 - **Sleep journal sources** (journal changed): with the journal window open after each action,

@@ -194,17 +194,17 @@ Flags: `--preview-settings --tab diagnostics`
   Hooks…".
 - **F-DIA-1c** MUST (`--preview-settings --tab diagnostics --preview-approval --old-copy-in-trash`,
   by hand): under the red row "Waiting for approval in System Settings", "1. Remove the old copy"
-  (the note, "Remove from Trash", "Show in Trash"), then "2. Turn on Sleep Steward" (the System
+  (the note asking for Control-click or right-click and Delete Immediately, "Show in Trash"), then "2. Turn on Sleep Steward" (the System
   Settings sentence, the picture, "Open System Settings…", "Reinstall Background Service" and the
   "Already turned on?" footnote); no detail or button on the row itself. Without
-  `--old-copy-in-trash`: the same without step 1 and without numbers. With
-  `--trash-removal-refused`: the note says to Control-click and Delete Immediately, and only "Show
-  in Trash" is left.
+  `--old-copy-in-trash`: the same without step 1 and without numbers.
 - **F-DIA-1b** MUST (`--preview-settings --tab diagnostics --former-app`, by hand): a red row
   "ClamStop is still installed" right after the Applications folder row, with "Open ClamStop" and
   the advice to click "Uninstall ClamStop…" in its App tab; the tab's badge turns red.
 - **F-DIA-2** MUST: "What keeps my Mac awake?" with "Show…"; "Sleep journal" (note mentions
-  hibernation) with "Show…"; "Sleep report" with a switch.
+  hibernation) with "Show…"; "Sleep report" with a switch and no warning sign. With
+  `--notifications-denied`, turning it on leaves it off and shows the alert "Notifications are
+  turned off" (Open Notification Settings…, Cancel).
 - **F-DIA-3** MUST: "Report a problem" (note mentions watched apps and commands), "GitHub needs an
   account, and its issues are public.", buttons "Report on GitHub…", "Report by Email…", "Copy
   Diagnostics".

@@ -76,13 +76,25 @@ private struct JournalSection: View {
             OptionRow(title: "Sleep report",
                       note: Self.portable ? "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used."
                           : "After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated.") {
-                HStack(spacing: 6) {
-                    NotificationWarning(model: model, id: "sleepReport",
-                                        message: "Sleep Steward cannot show the sleep report until macOS allows its notifications.")
-                    Toggle("Sleep report", isOn: $sleepReport)
-                        .labelsHidden()
-                        .toggleStyle(.switch)
-                }
+                // Without notifications the report shows nothing: it stays off, and an alert says
+                // why (owner, 2026-12-09), instead of an orange sign next to it.
+                Toggle("Sleep report", isOn: Binding(
+                    get: { sleepReport },
+                    set: { on in
+                        if on, model.notificationAccess == .denied {
+                            model.sleepReportNeedsNotifications = true
+                        } else {
+                            sleepReport = on
+                        }
+                    }))
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .alert("Notifications are turned off", isPresented: $model.sleepReportNeedsNotifications) {
+                        Button("Open Notification Settings…") { model.openNotificationSettings() }
+                        Button("Cancel", role: .cancel) {}
+                    } message: {
+                        Text("The sleep report is a notification. Allow Sleep Steward’s notifications in System Settings, then turn the report on.")
+                    }
             }
         }
     }
