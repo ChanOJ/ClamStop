@@ -585,7 +585,7 @@
 "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Ce qu’a fait votre Mac : veille et réveil, et écrans. Conservé 30 jours, sur ce Mac uniquement.";
 "Sleep Steward could not restore the sleep settings" = "Sleep Steward n’a pas pu rétablir les réglages de veille";
 "Uninstall Anyway" = "Désinstaller quand même";
-"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving Sleep Steward to the Trash:\n\n%@" = "Le service en arrière-plan ne répond pas : le mode d’hibernation et la veille peuvent rester tels que Sleep Steward les a réglés. Si vous désinstallez quand même, exécutez dans Terminal la commande copiée dans le presse-papiers avant de placer Sleep Steward dans la Corbeille :\n\n%@";
+"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. Copy the command and run it in Terminal. If you uninstall anyway, Sleep Steward stays in place so that the command still works: move it to the Trash afterwards.\n\n%@" = "Le service en arrière-plan ne répond pas : le mode d’hibernation et la veille peuvent rester tels que Sleep Steward les a réglés. Copiez la commande et exécutez-la dans Terminal. Si vous désinstallez quand même, Sleep Steward reste en place pour que la commande fonctionne encore : placez-le ensuite dans la Corbeille.\n\n%@";
 
 /* Sleep and wake causes (1.1.0) */
 "Sleep Now requested in Sleep Steward" = "« Suspendre l’activité » demandé dans Sleep Steward";

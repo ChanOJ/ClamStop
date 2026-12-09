@@ -34,10 +34,11 @@ struct SettingsRootView: View {
             Text("Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.")
         }
         .alert("Sleep Steward could not restore the sleep settings", isPresented: $model.confirmUninstallWithoutRestore) {
+            Button("Copy Command") { model.copyRestoreDefaultsCommand() }
             Button("Uninstall Anyway", role: .destructive) { model.uninstall(anyway: true) }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving Sleep Steward to the Trash:\n\n\(model.restoreDefaultsCommand)")
+            Text("The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. Copy the command and run it in Terminal. If you uninstall anyway, Sleep Steward stays in place so that the command still works: move it to the Trash afterwards.\n\n\(model.restoreDefaultsCommand)")
         }
         .alert(Text(verbatim: Edition.current.appName), isPresented: Binding(
             get: { model.errorMessage != nil },

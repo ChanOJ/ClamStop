@@ -588,7 +588,7 @@
 "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Lo que hizo tu Mac: reposo y reactivación, y pantallas. Se guarda 30 días, solo en este Mac.";
 "Sleep Steward could not restore the sleep settings" = "Sleep Steward no ha podido restaurar los ajustes de reposo";
 "Uninstall Anyway" = "Desinstalar de todos modos";
-"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving Sleep Steward to the Trash:\n\n%@" = "El servicio en segundo plano no responde: el modo de hibernación y el reposo pueden quedarse como Sleep Steward los dejó. Si desinstalas de todos modos, ejecuta en Terminal el comando copiado en el portapapeles antes de trasladar Sleep Steward a la Papelera:\n\n%@";
+"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. Copy the command and run it in Terminal. If you uninstall anyway, Sleep Steward stays in place so that the command still works: move it to the Trash afterwards.\n\n%@" = "El servicio en segundo plano no responde: el modo de hibernación y el reposo pueden quedarse como Sleep Steward los dejó. Copia el comando y ejecútalo en Terminal. Si desinstalas de todos modos, Sleep Steward se queda donde está para que el comando siga funcionando: trasládalo después a la Papelera.\n\n%@";
 
 /* Sleep and wake causes (1.1.0) */
 "Sleep Now requested in Sleep Steward" = "«Reposo ahora» solicitado en Sleep Steward";

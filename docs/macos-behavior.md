@@ -164,6 +164,11 @@ strings were read from `LockScreen.appex` `Localizable.loctable`.
 - Waiting for approval while checking every second costs about 2 % of a core more than running,
   mostly in macOS's `backgroundtaskmanagementd` (2026-11-28).
 - `sfltool dumpbtm` asks for an administrator password at every call.
+- A Mac can get stuck refusing the daemon: `launchctl print` shows "needs LWCR update | has LWCR",
+  `last exit code = 78`, and the Login Items switch turns itself off after each approval. Seen on
+  the Intel Mac mini (macOS 15) after several ad-hoc builds (2026-12-08/09). A Developer ID build,
+  `--reinstall-service`, a clean uninstall and a restart did not clear it; only
+  `sfltool resetbtm` would (not run: it resets every app's items).
 
 ## Displays
 

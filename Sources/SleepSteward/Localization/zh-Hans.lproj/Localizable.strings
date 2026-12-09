@@ -576,7 +576,7 @@
 "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Mac 的活动：睡眠与唤醒、显示器。仅在这台 Mac 上保存 30 天。";
 "Sleep Steward could not restore the sleep settings" = "Sleep Steward 未能恢复睡眠设置";
 "Uninstall Anyway" = "仍然卸载";
-"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving Sleep Steward to the Trash:\n\n%@" = "后台服务没有响应：休眠模式和睡眠可能保持 Sleep Steward 设置的状态。如果仍然卸载，请在将 Sleep Steward 移到废纸篓之前，在终端中运行已拷贝到剪贴板的命令：\n\n%@";
+"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. Copy the command and run it in Terminal. If you uninstall anyway, Sleep Steward stays in place so that the command still works: move it to the Trash afterwards.\n\n%@" = "后台服务没有响应：休眠模式和睡眠可能保持 Sleep Steward 设置的状态。请拷贝命令并在终端中运行。如果仍然卸载，Sleep Steward 会保留在原位置，以便命令仍然可用：之后再将它移到废纸篓。\n\n%@";
 
 /* Sleep and wake causes (1.1.0) */
 "Sleep Now requested in Sleep Steward" = "已在 Sleep Steward 中请求“立即睡眠”";

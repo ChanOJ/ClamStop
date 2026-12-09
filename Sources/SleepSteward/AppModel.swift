@@ -577,8 +577,20 @@ final class AppModel: ObservableObject {
         "sudo \(Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/SleepStewardDaemon").path) --restore-defaults"
     }
 
-    /// - Parameter anyway: go on even though the sleep settings could not be restored; the
-    ///   command that restores them is then on the clipboard.
+    /// Only on the "Copy Command" button: never as a side effect of another button, the clipboard
+    /// may hold something of the user's (Mac mini test, 2026-12-09).
+    func copyRestoreDefaultsCommand() {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(restoreDefaultsCommand, forType: .string)
+        VoiceOver.say(String(localized: "Command copied"))
+    }
+
+    /// The daemon's folder (`FileStore.defaultDirectory`), made at its first start and removed by
+    /// the restore: without it the daemon never changed a setting, so there is nothing to restore.
+    private static let daemonStateFolder = "/Library/Application Support/SleepSteward"
+
+    /// - Parameter anyway: go on even though the sleep settings could not be restored; the app
+    ///   then stays in place, since the command that restores them is in it.
     func uninstall(anyway: Bool = false) {
         turningOnWithoutLid = true  // the restore turns Sleep Steward off: leave it off
         uninstalling = true
@@ -587,14 +599,14 @@ final class AppModel: ObservableObject {
             if serviceState == .running {
                 restored = (try? await client.restoreDefaults()) != nil
             }
+            // A daemon that never started changed nothing (Mac mini, 2026-12-09: launchd refused it).
+            if !restored, !FileManager.default.fileExists(atPath: Self.daemonStateFolder) { restored = true }
             // Never leave hibernatemode 25 or disablesleep 1 behind without saying so.
             if !restored, Edition.current.hasBackgroundService {
                 guard anyway else {
                     confirmUninstallWithoutRestore = true
                     return
                 }
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(restoreDefaultsCommand, forType: .string)
             }
             screenDimmer.restore()  // before its saved level is removed below
             client.invalidate()
@@ -609,7 +621,7 @@ final class AppModel: ObservableObject {
                 UserDefaults.standard.synchronize()
             }
             removeLibraryLeftovers()
-            // The restore command is in the app: once on the clipboard, the app stays in place.
+            // The restore command is in the app: when it is still to run, the app stays in place.
             await moveToTrash(revealOnly: !restored)
             NSApp.terminate(nil)
         }

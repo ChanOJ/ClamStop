@@ -578,7 +578,7 @@
 "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only." = "Macの動作：スリープと復帰、ディスプレイ。このMacにのみ30日間保存されます。";
 "Sleep Steward could not restore the sleep settings" = "Sleep Stewardはスリープ設定を元に戻せませんでした";
 "Uninstall Anyway" = "このままアンインストール";
-"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. If you uninstall anyway, run the command copied to the clipboard in Terminal before moving Sleep Steward to the Trash:\n\n%@" = "バックグラウンドサービスが応答していません。ハイバネーションモードとスリープはSleep Stewardが設定したままになる可能性があります。このままアンインストールする場合は、Sleep Stewardをゴミ箱に入れる前に、クリップボードにコピーされたコマンドをターミナルで実行してください:\n\n%@";
+"The background service is not responding: the hibernation mode and sleep may stay as Sleep Steward set them. Copy the command and run it in Terminal. If you uninstall anyway, Sleep Steward stays in place so that the command still works: move it to the Trash afterwards.\n\n%@" = "バックグラウンドサービスが応答していません。ハイバネーションモードとスリープはSleep Stewardが設定したままになる可能性があります。コマンドをコピーしてターミナルで実行してください。このままアンインストールする場合、コマンドが使えるようにSleep Stewardはその場所に残ります。実行後にゴミ箱に入れてください。\n\n%@";
 
 /* Sleep and wake causes (1.1.0) */
 "Sleep Now requested in Sleep Steward" = "Sleep Stewardで「今すぐスリープ」を要求した";
