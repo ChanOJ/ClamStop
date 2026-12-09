@@ -4,23 +4,18 @@
 
 <h1 align="center">Sleep Steward</h1>
 
-<!-- The lead and the summary of docs/brand.md (sections 3 and 5): change them there first. -->
+<!-- The lead and the short summary of docs/brand.md (sections 3 and 5b): change them there first. -->
 Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave
 long tasks running.
 
-Keep your Mac awake while there is work to do: from the menu bar, for a set time or until a time
-of day, or while AI agents, chosen apps or commands work. With the lid closed, it goes to sleep
-once they are done.
+Your Mac stays awake while AI agents, apps or commands work, or for as long as you choose, then
+can sleep once they are done. Closing the lid can put it to sleep, even with an external display,
+and a sleeping Mac can hibernate to spare the battery. Rules and safety guards (heat, power
+adapter, battery) handle the rest.
 
-With nothing to wait for, closing the lid can put the Mac to sleep, even with an external
-display plugged in. Rules can decide otherwise, according to the power adapter, the screen and
-the time.
+One app for what usually takes several. Free, with every feature, and it will stay free.
 
-After the delay you choose, a sleeping Mac can hibernate and stop drawing power, which spares
-the battery. With the lid closed, safety guards watch the heat, the power adapter and the
-battery.
-
-Requires macOS 14 Sonoma or later (Apple silicon or Intel). Free, with every feature.
+Requires macOS 14 Sonoma or later (Apple silicon or Intel).
 
 Website: <https://chanoj.github.io/SleepSteward/>.
 
@@ -35,7 +30,7 @@ Website: <https://chanoj.github.io/SleepSteward/>.
 
 <p align="center">
   <a href="#install">Install</a> · <a href="docs/user-guide.md">User guide</a> ·
-  <a href="#vote-for-features">Vote for features</a> · <a href="#support">Support</a> ·
+  <a href="#vote-for-features">Vote for features</a> · <a href="docs/user-guide.md#support">Support</a> ·
   <a href="#license">License</a>
 </p>
 
@@ -119,22 +114,6 @@ with the arrow next to each one (a GitHub account is needed). Something missing?
 there. Problems and bugs go to [Issues](https://github.com/ChanOJ/SleepSteward/issues); security
 issues to a private report ([SECURITY.md](SECURITY.md)). The app links to the same page:
 **About > Vote for features**.
-
-## Support
-
-Sleep Steward is free, with every feature, and stays free. If it is useful to you, you can
-[buy its developer a coffee](https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200) (also **Donate…** in
-the app's menu).
-
-- A donation is a gift: it unlocks no feature and gives no priority support, listing or other
-  benefit in return.
-- Even though the app was built with the help of an AI model, its developer spent more than 85
-  hours on it: in 2026, AI is not magic yet!
-- Donations go to MACH 73, the company of Sleep Steward's developer, and help pay for the Apple
-  developer and AI accounts, and thank them for the time spent on the app.
-- No tax receipt is issued: donations are not tax-deductible.
-- Payments are handled by Stripe, under its own terms. To ask for a refund, use the contact
-  details on your Stripe receipt.
 
 ## License
 

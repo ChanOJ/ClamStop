@@ -9,6 +9,7 @@ What each setting does, the command line, and how to uninstall. Installing:
   [App and notifications](#app-and-notifications)
 - [Command line](#command-line)
 - [Uninstall](#uninstall)
+- [Support](#support)
 
 ## Features
 
@@ -301,3 +302,19 @@ sudo /Applications/SleepSteward.app/Contents/MacOS/SleepStewardDaemon --restore-
    ```
 
 6. If Sleep Steward is still listed in **Login Items & Extensions**, turn it off there.
+
+## Support
+
+Sleep Steward is free, with every feature, and stays free. If it is useful to you, you can
+[buy its developer a coffee](https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200) (also **Donate…** in
+the app's menu).
+
+- A donation is a gift: it unlocks no feature and gives no priority support, listing or other
+  benefit in return.
+- Even though the app was built with the help of an AI model, its developer spent more than 85
+  hours on it: in 2026, AI is not magic yet!
+- Donations go to MACH 73, the company of Sleep Steward's developer, and help pay for the Apple
+  developer and AI accounts, and thank them for the time spent on the app.
+- No tax receipt is issued: donations are not tax-deductible.
+- Payments are handled by Stripe, under its own terms. To ask for a refund, use the contact
+  details on your Stripe receipt.

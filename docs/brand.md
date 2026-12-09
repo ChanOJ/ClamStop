@@ -99,6 +99,30 @@ Après le délai de votre choix, un Mac en veille peut passer en hibernation et 
 consommer, ce qui préserve la batterie. Capot fermé, des protections surveillent la chaleur, le
 secteur et la batterie.
 
+## 5b. Short summary (README)
+
+After the lead (3), with one paragraph on the offer (owner's request, 2026-12-09).
+
+### English
+
+Your Mac stays awake while AI agents, apps or commands work, or for as long as you choose, then
+can sleep once they are done. Closing the lid can put it to sleep, even with an external display,
+and a sleeping Mac can hibernate to spare the battery. Rules and safety guards (heat, power
+adapter, battery) handle the rest.
+
+One app for what usually takes several. Free, with every feature, and it will stay free.
+
+### French
+
+Votre Mac reste allumé pendant que des agents IA, des apps ou des commandes travaillent, ou aussi
+longtemps que vous le choisissez, puis peut se mettre en veille quand tout est terminé. Fermer le
+capot peut le mettre en veille, même avec un écran externe, et un Mac en veille peut passer en
+hibernation pour préserver la batterie. Des règles et des protections (chaleur, secteur,
+batterie) s'occupent du reste.
+
+Une seule app pour ce qui en demande d'habitude plusieurs. Gratuite, avec toutes ses fonctions, et
+elle le restera.
+
 ## 6. Description: summary, then features in this order
 
 | # | Feature (EN) | Feature (FR) | Lite |
@@ -223,7 +247,7 @@ For the in-app ⓘ help next to the lid setting and the website FAQ, never as th
 |---|---|
 | Website | tab title (1), slogan and headlines (2), lead (3), two lines (meta), summary in place of "Why Sleep Steward?" (5), feature order (6), social images (slogan) |
 | App | lead in About (already done), lid explanation in the ⓘ help (9) |
-| README | lead (3), summary (5); no longer identical to the ⓘ help |
+| README | lead (3), short summary (5b); no longer identical to the ⓘ help |
 | GitHub | two lines (description), keywords (topics) |
 | Homebrew tap | one line (cask `desc`), two lines (tap README) |
 | mach73.eu | lead, summary, features (card); two lines (meta description) |
