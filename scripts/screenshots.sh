@@ -6,6 +6,8 @@
 #   scripts/screenshots.sh                  refresh the committed images (run at release time):
 #                                           site/img/settings-<lang>-<appearance>.png,
 #                                           site/img/og-<lang>.png and, in English, the README's
+#                                           docs/images/settings-<appearance>.png (framed as a
+#                                           macOS window capture, scripts/window-frame.swift) and
 #                                           docs/images/allow-background-service-<appearance>.png
 #   scripts/screenshots.sh --all <folder>   every window, into <folder>/<lang>/ (review, store)
 #
@@ -120,6 +122,7 @@ shot() {
             ;;
         general) flags="--preview-settings --on-battery --tab general" ;;
         general-adapter) flags="--preview-settings --tab general" ;;
+        general-single) flags="--preview-settings --single-profile --tab general" ;;
         sessions | rules | safety | diagnostics | app | about) flags="--preview-settings --tab $name" ;;
         rule-editor) flags="--preview-settings --tab rules --edit-rule" ;;
         lid-help) flags="--preview-settings --tab general --show-help" ;;
@@ -152,11 +155,15 @@ for language in $LANGUAGES; do
             done
         else
             target="$ROOT/site/img/settings-$language-$appearance.png"
-            shot "$language" "$appearance" general "$target"
+            # One set of settings for power adapter and battery: with its battery section, the
+            # General tab scrolls and the shot is cut at the bottom.
+            shot "$language" "$appearance" general-single "$target"
             # The settings window is 640 points wide.
             [ "$(sips -g pixelWidth "$target" | awk '/pixelWidth/ { print $2 }')" = 1280 ] ||
                 die "$target is not 1280 pixels wide"
             if [ "$language" = en ]; then
+                swift "$ROOT/scripts/window-frame.swift" "$target" \
+                    "$ROOT/docs/images/settings-$appearance.png" "$appearance"
                 shot en "$appearance" illustration \
                     "$ROOT/docs/images/allow-background-service-$appearance.png"
             fi

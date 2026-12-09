@@ -31,7 +31,7 @@
   "why.sleep": "Quand il n'y a rien à attendre, fermer le capot peut mettre le Mac en veille, même avec un écran externe branché. Des règles peuvent en décider autrement, selon l'adaptateur secteur, l'écran et l'heure.",
   "why.battery": "Après le délai de votre choix, un Mac en veille peut passer en hibernation et ne plus rien consommer, ce qui préserve la batterie. Capot fermé, des protections surveillent la chaleur, le secteur et la batterie.",
 
-  "shot.settings.alt": "Fenêtre des réglages de Sleep Steward, onglet Général : sur batterie, le Mac se met en veille à la fermeture du capot, même avec un écran branché, puis passe en hibernation après 15 minutes ; en dessous, les réglages de la barre des menus.",
+  "shot.settings.alt": "Fenêtre des réglages de Sleep Steward, onglet Général : le Mac se met en veille à la fermeture du capot, même avec un écran branché, puis passe en hibernation après 1 heure ; en dessous, les réglages de la barre des menus.",
   "shot.settings.caption": "Des réglages adaptés à tous les besoins.",
 
   "features.title": "Exemples de fonctionnalités",

@@ -31,7 +31,7 @@
   "why.sleep": "Cuando no hay nada que esperar, cerrar la tapa puede poner el Mac en reposo, incluso con una pantalla externa conectada. Las reglas pueden decidir otra cosa según el adaptador de corriente, la pantalla y la hora.",
   "why.battery": "Pasado el tiempo que elijas, un Mac en reposo puede hibernar y dejar de consumir energía, lo que ahorra batería. Con la tapa cerrada, las protecciones vigilan el calor, el adaptador y la batería.",
 
-  "shot.settings.alt": "Ventana de ajustes de Sleep Steward, pestaña General: con batería, al cerrar la tapa el Mac entra en reposo incluso con una pantalla conectada y, tras 15 minutos, hiberna; debajo, los ajustes de la barra de menús.",
+  "shot.settings.alt": "Ventana de ajustes de Sleep Steward, pestaña General: al cerrar la tapa el Mac entra en reposo incluso con una pantalla conectada y, tras 1 hora, hiberna; debajo, los ajustes de la barra de menús.",
   "shot.settings.caption": "Ajustes para todas las necesidades.",
 
   "features.title": "Ejemplos de funciones",

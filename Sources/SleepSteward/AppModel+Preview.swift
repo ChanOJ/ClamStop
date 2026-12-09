@@ -3,12 +3,15 @@ import SleepStewardAppCore
 import SleepStewardShared
 
 extension AppModel {
-    /// Development aid (`--preview-settings [--tab name] [--on-battery]`, with `--snapshot`): the
-    /// settings with sample values and a working agent, without the background service.
+    /// Development aid (`--preview-settings [--tab name] [--on-battery | --single-profile]`, with
+    /// `--snapshot`): the settings with sample values and a working agent, without the background
+    /// service. `--single-profile`: the same settings on battery, no external display (the
+    /// website's and README's screenshot).
     static let previewSettings = CommandLine.arguments.contains("--preview-settings")
 
     func startSettingsPreview() {
-        let settings = SleepStewardSettings(hibernateDelayMinutes: 60, separateBatterySettings: true,
+        let singleProfile = CommandLine.arguments.contains("--single-profile")
+        let settings = SleepStewardSettings(hibernateDelayMinutes: 60, separateBatterySettings: !singleProfile,
                                         battery: PowerSourceProfile(enabled: true, hibernateDelayMinutes: 15),
                                         lowBatteryHibernation: true, lowBatteryPercent: 10, rules: [
                                             Rule(power: .adapter, display: .connected, action: .stayAwake),
@@ -30,7 +33,8 @@ extension AppModel {
             sleepDisabled: true, hibernateMode: 3, sleepDisabledBySleepSteward: true,
             agents: [AgentSessionInfo(agent: .claude, since: Date(), finishing: false, subagents: 0)],
             keepingAwake: false, onPowerAdapter: !onBattery, batteryPercent: 76, lastLidDecision: nil,
-            lidPlan: settings.lidPlan(for: PowerContext(onPowerAdapter: !onBattery, externalDisplay: !onBattery)),
+            lidPlan: settings.lidPlan(for: PowerContext(onPowerAdapter: !onBattery,
+                                                        externalDisplay: !onBattery && !singleProfile)),
             apps: zip(settings.watchedApps, [WatchedAppActivity.State.working, .notRunning, .idle]).map {
                 WatchedAppActivity(id: $0.id, name: $0.name, state: $1)
             })

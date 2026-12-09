@@ -31,7 +31,7 @@
   "why.sleep": "Wenn nichts abzuwarten ist, kann der Mac beim Zuklappen in den Ruhezustand gehen, auch mit angeschlossenem externem Bildschirm. Regeln können anders entscheiden, je nach Netzteil, Bildschirm und Uhrzeit.",
   "why.battery": "Nach der gewählten Zeit kann ein Mac im Ruhezustand in den Tiefschlaf wechseln und verbraucht dann keinen Strom mehr, was die Batterie schont. Bei geschlossenem Deckel achten Schutzfunktionen auf Hitze, Netzteil und Batterie.",
 
-  "shot.settings.alt": "Einstellungsfenster von Sleep Steward, Tab \"Allgemein\": Im Batteriebetrieb geht der Mac beim Zuklappen in den Ruhezustand, auch mit angeschlossenem Bildschirm, und nach 15 Minuten in den Tiefschlaf; darunter Einstellungen zur Menüleiste.",
+  "shot.settings.alt": "Einstellungsfenster von Sleep Steward, Tab \"Allgemein\": Beim Zuklappen geht der Mac in den Ruhezustand, auch mit angeschlossenem Bildschirm, und nach 1 Stunde in den Tiefschlaf; darunter Einstellungen zur Menüleiste.",
   "shot.settings.caption": "Einstellungen für jeden Bedarf.",
 
   "features.title": "Ausgewählte Funktionen",
