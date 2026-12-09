@@ -10,7 +10,7 @@ change, so that we can agree on it first.
 
 ## Pull requests
 
-1. Build and test as in the README, [Build from source](README.md#build-from-source).
+1. Build and test as in the README, [Build from source](docs/building.md).
 2. Read [docs/architecture.md](docs/architecture.md) for the part you change.
 3. Every UI string change carries its translations in all six languages (`scripts/localization.py`
    reports missing ones; terms in [docs/localization.md](docs/localization.md)).

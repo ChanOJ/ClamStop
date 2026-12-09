@@ -1,6 +1,6 @@
 # Architecture
 
-How Sleep Steward is built, for contributors. What users see is in the [README](../README.md); the
+How Sleep Steward is built, for contributors. What users see is in the [README](../README.md) and the [user guide](user-guide.md); the
 design goals in [functional-spec.md](functional-spec.md) (spec IDs such as C1 below); what macOS
 was seen doing in [macos-behavior.md](macos-behavior.md).
 
@@ -43,7 +43,7 @@ everything:
   cannot be read (two `pmset -g` failures), the Mac sleeps normally and the mode is left alone:
   Sleep Steward never guesses a mode to put back.
   When the service cannot restore the sleep settings at uninstall (not running, or the call fails), the app
-  stops and says so: its Copy Command button copies the `--restore-defaults` command (README), and
+  stops and says so: its Copy Command button copies the `--restore-defaults` command (user guide), and
   Uninstall Anyway leaves the clipboard alone (it may hold the user's own content). When the
   daemon's folder `/Library/Application Support/SleepSteward` does not exist, the daemon never
   started (or already restored), so there is nothing to restore and the uninstall goes on without
