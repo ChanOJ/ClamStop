@@ -36,7 +36,7 @@ extension AppDelegate {
                     image.draw(in: NSRect(origin: .zero, size: image.size))
                     NSGraphicsContext.restoreGraphicsState()
                     let url = URL(fileURLWithPath: directory).appendingPathComponent("\(style.rawValue)-\(name).png")
-                    try? rep.representation(using: .png, properties: [:])?.write(to: url)
+                    Self.writePNG(rep, to: url)
                 }
             }
             NSApp.terminate(nil)
@@ -53,7 +53,7 @@ extension AppDelegate {
             renderer.scale = 2
             if let image = renderer.cgImage {
                 let rep = NSBitmapImageRep(cgImage: image)
-                try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
+                Self.writePNG(rep, to: URL(fileURLWithPath: path))
             }
             NSApp.terminate(nil)
             return true
@@ -79,6 +79,18 @@ extension AppDelegate {
         }
         NSApp.terminate(nil)
         return true
+    }
+
+    /// A PNG of `rep`; a failure is printed on standard error, like the other exports.
+    private static func writePNG(_ rep: NSBitmapImageRep, to url: URL) {
+        do {
+            guard let data = rep.representation(using: .png, properties: [:]) else {
+                throw CocoaError(.fileWriteUnknown)
+            }
+            try data.write(to: url)
+        } catch {
+            FileHandle.standardError.write(Data("cannot write \(url.path): \(error)\n".utf8))
+        }
     }
 
     private static func argument(after name: String) -> String? {
@@ -174,7 +186,7 @@ extension AppDelegate {
                 view.cacheDisplay(in: view.bounds, to: rep)
                 let target = index == 0 ? url : url.deletingPathExtension()
                     .appendingPathExtension("\(index)").appendingPathExtension("png")
-                try? rep.representation(using: .png, properties: [:])?.write(to: target)
+                Self.writePNG(rep, to: target)
             }
             // Development aid (`--dump-accessibility`, with `--snapshot`): what VoiceOver is
             // given, printed as a tree.

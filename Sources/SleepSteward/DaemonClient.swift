@@ -1,6 +1,5 @@
 #if !APPSTORE
 // Full edition only (see `Store/` for the Mac App Store edition).
-import CoreGraphics
 import Foundation
 import SleepStewardShared
 
@@ -30,8 +29,16 @@ final class DaemonClient {
         return connection?.remoteObjectProxyWithErrorHandler(onError) as? SleepStewardDaemonXPC
     }
 
+    /// One XPC request whose reply is the daemon's status.
     private func call(timeout: TimeInterval = DaemonClient.timeout,
                       _ body: @escaping (SleepStewardDaemonXPC, @escaping (Data) -> Void) -> Void) async throws -> DaemonStatus {
+        try await call(timeout: timeout, decode: DaemonStatus.decode, body)
+    }
+
+    /// One XPC request: its reply is decoded with `decode`; an error, no answer within `timeout`
+    /// (nil: no limit) or an undecodable reply throws.
+    private func call<Reply>(timeout: TimeInterval?, decode: @escaping (Data) -> Reply?,
+                             _ body: @escaping (SleepStewardDaemonXPC, @escaping (Data) -> Void) -> Void) async throws -> Reply {
         try await withCheckedThrowingContinuation { continuation in
             let once = Once()
             let fail: (Error) -> Void = { error in
@@ -43,13 +50,15 @@ final class DaemonClient {
             }
             // A daemon launchd cannot start ("spawn scheduled", EX_CONFIG after an ad-hoc update)
             // never answers and no error comes back (seen on macOS 27.2): give up after a while.
-            DispatchQueue.main.asyncAfter(deadline: .now() + timeout) {
-                once.run { continuation.resume(throwing: DaemonClientError.timeout) }
+            if let timeout {
+                DispatchQueue.main.asyncAfter(deadline: .now() + timeout) {
+                    once.run { continuation.resume(throwing: DaemonClientError.timeout) }
+                }
             }
             body(proxy) { data in
                 once.run {
-                    if let status = DaemonStatus.decode(data) {
-                        continuation.resume(returning: status)
+                    if let reply = decode(data) {
+                        continuation.resume(returning: reply)
                     } else {
                         continuation.resume(throwing: DaemonClientError.badReply)
                     }
@@ -60,7 +69,7 @@ final class DaemonClient {
 
     /// The app's poll: also tells the daemon that the app runs (see `appStatus`).
     func status(timeout: TimeInterval = DaemonClient.timeout) async throws -> DaemonStatus {
-        let externalDisplay = Self.externalDisplayConnected
+        let externalDisplay = Mac.externalDisplayConnected
         return try await call(timeout: timeout) { $0.appStatus(externalDisplay: externalDisplay, reply: $1) }
     }
 
@@ -72,14 +81,6 @@ final class DaemonClient {
     /// The status without saying that the app runs (development aids).
     func peekStatus() async throws -> DaemonStatus {
         try await call(timeout: Self.startingTimeout) { $0.getStatus(reply: $1) }
-    }
-
-    /// A screen other than the built-in one is connected (including one that sleeps).
-    static var externalDisplayConnected: Bool {
-        var count: UInt32 = 0
-        var displays = [CGDirectDisplayID](repeating: 0, count: 16)
-        guard CGGetOnlineDisplayList(UInt32(displays.count), &displays, &count) == .success else { return false }
-        return displays.prefix(Int(count)).contains { CGDisplayIsBuiltin($0) == 0 }
     }
 
     func setEnabled(_ enabled: Bool) async throws -> DaemonStatus {
@@ -116,24 +117,8 @@ final class DaemonClient {
     }
 
     func sleepLog() async throws -> [SleepEvent] {
-        try await withCheckedThrowingContinuation { continuation in
-            let once = Once()
-            let proxy = proxy { error in
-                once.run { continuation.resume(throwing: DaemonClientError.unreachable(error.localizedDescription)) }
-            }
-            guard let proxy else {
-                once.run { continuation.resume(throwing: DaemonClientError.badReply) }
-                return
-            }
-            proxy.getSleepLog { data in
-                once.run {
-                    if let events = try? JSONDecoder().decode([SleepEvent].self, from: data) {
-                        continuation.resume(returning: events)
-                    } else {
-                        continuation.resume(throwing: DaemonClientError.badReply)
-                    }
-                }
-            }
+        try await call(timeout: nil, decode: { try? JSONDecoder().decode([SleepEvent].self, from: $0) }) {
+            $0.getSleepLog(reply: $1)
         }
     }
 

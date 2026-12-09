@@ -206,10 +206,6 @@ private struct AwakeRow: View {
     private static func age(_ since: Date) -> String {
         let seconds = Date().timeIntervalSince(since)
         guard seconds >= 60 else { return String(localized: "just now") }
-        let formatter = DateComponentsFormatter()
-        formatter.allowedUnits = [.day, .hour, .minute]
-        formatter.unitsStyle = .abbreviated
-        formatter.maximumUnitCount = 2
-        return String(localized: "for \(formatter.string(from: seconds) ?? "–")")
+        return String(localized: "for \(abbreviatedDuration(seconds) ?? "–")")
     }
 }

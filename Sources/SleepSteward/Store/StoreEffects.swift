@@ -55,7 +55,7 @@ final class StoreEffects: PowerEffects {
         let battery = Self.battery()
         return PowerContext(onPowerAdapter: battery.onPowerAdapter, batteryPercent: battery.percent,
                             thermalPressure: ThermalLevel.current.isTooHot,
-                            externalDisplay: DaemonClient.externalDisplayConnected)
+                            externalDisplay: Mac.externalDisplayConnected)
     }
 
     /// `PowerController` asks before taking sleep prevention, to leave alone a setting made by
