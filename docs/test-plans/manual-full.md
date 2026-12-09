@@ -197,9 +197,11 @@ plugged in" chosen, and some audio playing (Music).
   `/Library/Application Support/SleepSteward`), uninstall shows no alert and moves the app to the
   Trash.
 - **Old copy in the Trash** (registration changed): with an older SleepSteward.app in the Trash,
-  install a fresh copy; while the service does not start, the approval screen and Settings > App
-  show "An older copy of Sleep Steward is in the Trash…"; empty the Trash: the service starts
-  within a minute and the note goes. Preview: `--preview-approval --old-copy-in-trash`.
+  install a fresh copy; while the service does not start, the approval screen shows Step 1
+  (the note, Remove from Trash, Show in Trash) and Step 2 (Open System Settings), and Settings >
+  App the note and its buttons. With two copies in the Trash, Show in Trash selects both; Remove
+  from Trash deletes both and nothing else in the Trash; the service then starts within a minute
+  and the steps go. Preview: `--preview-approval --old-copy-in-trash`.
 - **Welcome and hooks** (welcome or hooks changed): on a fresh install, until Done on the last
   welcome screen, `~/.claude/settings.json` gets no Sleep Steward hook.
 - **Sleep journal sources** (journal changed): with the journal window open after each action,

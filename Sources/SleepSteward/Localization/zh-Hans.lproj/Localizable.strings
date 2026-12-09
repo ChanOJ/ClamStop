@@ -635,4 +635,8 @@
 
 /* Simpler AI agent setup (2.0.0) */
 "Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider、Ollama、LM Studio 等没有钩子的 AI App 会像下方的 App 一样被监视。";
-"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Empty the Trash: the service then starts within a minute." = "废纸篓中有一个旧的 Sleep Steward 副本，可能会阻止 macOS 启动后台服务。请清倒废纸篓：服务随后会在一分钟内启动。";
+"An older copy of Sleep Steward is in the Trash and stops macOS from starting the background service. Remove it from the Trash (no need to empty the whole Trash): the service then starts within a minute." = "废纸篓中有一个旧的 Sleep Steward 副本，它会阻止 macOS 启动后台服务。请将它从废纸篓中删除（无需清倒整个废纸篓）：服务随后会在一分钟内启动。";
+"Remove from Trash" = "从废纸篓中删除";
+"Show in Trash" = "在废纸篓中显示";
+"Step 1: Remove the old copy" = "第 1 步：移除旧副本";
+"Step 2: Allow Sleep Steward" = "第 2 步：允许 Sleep Steward";

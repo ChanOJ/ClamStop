@@ -68,7 +68,7 @@ enum DefaultsKey {
 final class AppModel: ObservableObject {
     @Published private(set) var serviceState: ServiceState = .checking {
         didSet {
-            if serviceState == .running { oldCopyInTrash = false }
+            if serviceState == .running { oldCopiesInTrash = [] }
             // Kept in the log (`notice`), to trace approvals and repairs after the fact.
             guard serviceState != oldValue else { return }
             // The first status arrives just before the state turns to running: the icon state
@@ -158,7 +158,8 @@ final class AppModel: ObservableObject {
     var pendingFirstRun: FirstRunResult?
     /// An older copy of the app is in the Trash: macOS may refuse the service until it is emptied
     /// (`forgetStaleCopies`). Cleared once the service runs.
-    @Published private(set) var oldCopyInTrash = false
+    @Published private(set) var oldCopiesInTrash: [URL] = []
+    var oldCopyInTrash: Bool { !oldCopiesInTrash.isEmpty }
 
     let client = DaemonClient()
     private var journalObserver: JournalObserver?
@@ -217,7 +218,9 @@ final class AppModel: ObservableObject {
         }
         if Self.previewApproval {
             serviceState = .requiresApproval
-            oldCopyInTrash = CommandLine.arguments.contains("--old-copy-in-trash")
+            if CommandLine.arguments.contains("--old-copy-in-trash") {
+                oldCopiesInTrash = [URL(fileURLWithPath: NSHomeDirectory() + "/.Trash/SleepSteward.app")]
+            }
             return
         }
         if CommandLine.arguments.contains("--reinstall-service") {
@@ -517,7 +520,7 @@ final class AppModel: ObservableObject {
         let exists = FileManager.default.fileExists(atPath:)  // works in the Trash, unlike listing it
         let found = StaleAppCopies.paths(inDump: dump, bundleID: id, current: current, exists: exists)
         let inTrash = found.filter { StaleAppCopies.isInTrash($0) && exists($0) }
-        oldCopyInTrash = !inTrash.isEmpty
+        oldCopiesInTrash = inTrash.map { URL(fileURLWithPath: $0) }
         let stale = found.filter { !inTrash.contains($0) }
         for path in stale {
             _ = await SystemProbe.run(lsregister, ["-u", path], timeout: 10)
@@ -525,6 +528,24 @@ final class AppModel: ObservableObject {
         if !stale.isEmpty { logger.notice("forgot \(stale.count) stale copies of the app") }
         if oldCopyInTrash { logger.notice("an older copy of the app is in the Trash") }
         #endif
+    }
+
+    /// Delete every copy of the app found in the Trash (there can be several: one per uninstall),
+    /// and nothing else: macOS then rebuilds the service's background item and starts it. Listing
+    /// the Trash is refused, deleting a known item in it is not (checked 2026-12-09). The Trash is
+    /// then looked at again; what is left is shown in the Finder.
+    func removeOldCopiesFromTrash() {
+        Task {
+            for copy in oldCopiesInTrash { try? FileManager.default.removeItem(at: copy) }
+            oldCopiesInTrash = oldCopiesInTrash.filter { FileManager.default.fileExists(atPath: $0.path) }
+            await forgetStaleCopies()
+            if oldCopyInTrash { showOldCopiesInTrash() }
+            refresh()
+        }
+    }
+
+    func showOldCopiesInTrash() {
+        NSWorkspace.shared.activateFileViewerSelecting(oldCopiesInTrash)
     }
 
     // MARK: Quit

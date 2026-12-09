@@ -151,6 +151,10 @@ struct WelcomeView: View {
 
     // MARK: Screen 2
 
+    private func stepTitle(_ title: LocalizedStringKey) -> some View {
+        Text(title).font(.headline).padding(.top, 4)
+    }
+
     private var approvalStep: some View {
         VStack(alignment: .leading, spacing: 16) {
             if Self.portable {
@@ -167,6 +171,11 @@ struct WelcomeView: View {
                     : Text("2. Under Background App Activity, turn on Sleep Steward:")
             }
             ApprovalIllustration()
+            if model.oldCopyInTrash, !model.serviceRunning {
+                stepTitle("Step 1: Remove the old copy")
+                OldCopyInTrashNote(model: model)
+                stepTitle("Step 2: Allow Sleep Steward")
+            }
             HStack(spacing: 12) {
                 Button("Open System Settings") { model.openLoginItemsSettings() }
                     .disabled(model.serviceRunning)
@@ -184,7 +193,6 @@ struct WelcomeView: View {
             Text("If Sleep Steward quits when you turn it on, open it again from the Applications folder.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-            OldCopyInTrashNote(model: model)
             HStack {
                 Button("Back") { model.firstRunStep = 1 }
                 Spacer()

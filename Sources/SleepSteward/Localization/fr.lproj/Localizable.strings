@@ -644,4 +644,8 @@
 
 /* Simpler AI agent setup (2.0.0) */
 "Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below." = "Aider, Ollama, LM Studio et les autres apps IA sans hook sont surveillées comme les apps ci-dessous.";
-"An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. Empty the Trash: the service then starts within a minute." = "Une ancienne copie de Sleep Steward se trouve dans la Corbeille et peut empêcher macOS de démarrer le service en arrière-plan. Videz la Corbeille : le service démarre alors en moins d’une minute.";
+"An older copy of Sleep Steward is in the Trash and stops macOS from starting the background service. Remove it from the Trash (no need to empty the whole Trash): the service then starts within a minute." = "Une ancienne copie de Sleep Steward se trouve dans la Corbeille et empêche macOS de démarrer le service en arrière-plan. Supprimez-la de la Corbeille (inutile de vider toute la Corbeille) : le service démarre alors en moins d’une minute.";
+"Remove from Trash" = "Supprimer de la Corbeille";
+"Show in Trash" = "Afficher dans la Corbeille";
+"Step 1: Remove the old copy" = "Étape 1 : supprimer l’ancienne copie";
+"Step 2: Allow Sleep Steward" = "Étape 2 : autoriser Sleep Steward";
