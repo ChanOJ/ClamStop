@@ -46,7 +46,6 @@
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "Pasado este tiempo en reposo, tu Mac guarda la memoria en el disco y deja de gastar batería por completo (hibernación).";
 "Allow Sleep Steward in System Settings" = "Permite Sleep Steward en Ajustes del Sistema";
 /* System Settings pane name in Spanish. */
-"Allow Sleep Steward in System Settings > General > Login Items & Extensions: turn the Sleep Steward switch on." = "Permite Sleep Steward en Ajustes del Sistema > General > Ítems de inicio y extensiones: activa el interruptor de Sleep Steward.";
 "Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked." = "¿Ya estaba activado? Tras una actualización, usa “Reinstalar el servicio” y vuelve a activar Sleep Steward si se te pide.";
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador o la GPU. Con la tapa cerrada, se aplican las protecciones de la pestaña Seguridad.";
 "Animate the icon while staying awake" = "Animar el icono mientras se mantiene activo";
@@ -86,7 +85,6 @@
 "Sleep Steward has not heard from Codex yet. This warning goes away at the first Codex task." = "Sleep Steward aún no ha recibido ningún aviso de Codex. Esta advertencia desaparece con la primera tarea de Codex.";
 "Sleep Steward adds a small hook to the agents’ settings so they can tell it when they work." = "Sleep Steward añade un pequeño hook a los ajustes de los agentes para que le avisen cuando trabajan.";
 "Sleep Steward cannot know when these work: %@." = "Sleep Steward no puede saber cuándo trabajan estos: %@.";
-"Sleep Steward checks GitHub once a day. Nothing about this Mac is sent." = "Sleep Steward consulta GitHub una vez al día. No se envía nada sobre este Mac.";
 "Sleep Steward does not open at login" = "Sleep Steward no se abre al iniciar sesión";
 "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "Hasta entonces, Sleep Steward no hace nada. Sal de Sleep Steward y vuelve a abrirlo.";
 "Sleep Steward does nothing when you close the lid." = "Sleep Steward no hace nada cuando cierras la tapa.";
@@ -166,7 +164,6 @@
 "If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "Si Sleep Steward se cierra al activarlo, vuelve a abrirlo desde la carpeta Aplicaciones.";
 "Sleep Steward changed “hibernatemode” to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward cambió “hibernatemode” para hibernar y no pudo restaurarlo. Restáuralo en Terminal: %@";
 "Immediately" = "Inmediatamente";
-"Install Background Service" = "Instalar el servicio en segundo plano";
 "Install Hooks" = "Instalar hooks";
 "Installing it again often helps." = "Instalarlo de nuevo suele ayudar.";
 "It stayed awake with the lid closed for the longest time set in Safety (%lld h)." = "Se ha mantenido activo con la tapa cerrada durante el tiempo máximo fijado en Seguridad (%lld h).";
@@ -361,7 +358,6 @@
 "Type the name of the program, as in Terminal. Your Mac stays awake while it works." = "Escribe el nombre del programa, como en Terminal. Tu Mac se mantiene activo mientras el programa trabaja.";
 "Uninstall" = "Desinstalar";
 "Uninstall Sleep Steward?" = "¿Desinstalar Sleep Steward?";
-"Uninstall Sleep Steward…" = "Desinstalar Sleep Steward…";
 "Until %@" = "Hasta las %@";
 "Until I Turn It Off" = "Hasta que lo desactive";
 "Until you open Sleep Steward again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in." = "Hasta que vuelvas a abrir Sleep Steward, tu Mac entra en reposo según macOS, también al cerrar la tapa con una pantalla conectada.";
@@ -655,3 +651,8 @@
 "Welcome to Sleep Steward %@" = "Te damos la bienvenida a Sleep Steward %@";
 "Change…" = "Cambiar…";
 "Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "Tu %@ te pedirá que te identifiques al activarse. La pantalla de bloqueo aparece primero un segundo antes del reposo.";
+"macOS did not let Sleep Steward remove it. In the Trash, Control-click or right-click SleepSteward.app, then choose Delete Immediately." = "macOS no ha permitido que Sleep Steward la elimine. En la Papelera, haz clic con la tecla Control pulsada o clic derecho en SleepSteward.app y elige “Eliminar inmediatamente”.";
+"Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward consulta GitHub una vez a la semana. No se envía nada sobre este Mac.";
+"Uninstall…" = "Desinstalar…";
+"Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Elimina Sleep Steward y todo lo que añadió a tu Mac, y restaura los ajustes de reposo por omisión. Si solo mueves la app a la Papelera, su servicio en segundo plano se queda.";
+"Removing" = "Eliminando";

@@ -162,6 +162,15 @@ final class AppModel: ObservableObject {
     /// (`forgetStaleCopies`). Cleared once the service runs.
     @Published private(set) var oldCopiesInTrash: [URL] = []
     var oldCopyInTrash: Bool { !oldCopiesInTrash.isEmpty }
+    /// macOS refused "Remove from Trash": the note asks the person to delete the copy in the Finder.
+    @Published var trashRemovalRefused = false
+    /// While "Remove from Trash" works (about 2 s with the `lsregister` dump): a spinner shows.
+    @Published private(set) var removingFromTrash = false
+
+    /// Back from the Finder: forget the copies the person deleted (no new `lsregister` dump).
+    func recheckOldCopiesInTrash() {
+        oldCopiesInTrash = oldCopiesInTrash.filter { FileManager.default.fileExists(atPath: $0.path) }
+    }
 
     let client = DaemonClient()
     private var journalObserver: JournalObserver?
@@ -217,17 +226,16 @@ final class AppModel: ObservableObject {
     static let previewApproval = CommandLine.arguments.contains("--preview-approval")
 
     func start() {
-        if Self.previewSettings {
-            startSettingsPreview()
-            return
-        }
+        if Self.previewSettings { startSettingsPreview() }
         if Self.previewApproval {
+            // With `--preview-settings` too: Diagnostics' approval steps.
             serviceState = .requiresApproval
             if CommandLine.arguments.contains("--old-copy-in-trash") {
                 oldCopiesInTrash = [URL(fileURLWithPath: NSHomeDirectory() + "/.Trash/SleepSteward.app")]
             }
-            return
+            trashRemovalRefused = CommandLine.arguments.contains("--trash-removal-refused")
         }
+        if Self.previewSettings || Self.previewApproval { return }
         if CommandLine.arguments.contains("--reinstall-service") {
             // Development aid after replacing an ad-hoc signed build: fresh registration.
             reinstallService()
@@ -541,14 +549,25 @@ final class AppModel: ObservableObject {
 
     /// Delete every copy of the app found in the Trash (there can be several: one per uninstall),
     /// and nothing else: macOS then rebuilds the service's background item and starts it. Listing
-    /// the Trash is refused, deleting a known item in it is not (checked 2026-12-09). The Trash is
-    /// then looked at again; what is left is shown in the Finder.
+    /// the Trash is refused; deleting a known item in it worked from a shell, but the signed app was
+    /// refused (MacBook, v2.0.0-rc.1, 2026-12-09): the note then tells the person how to delete it in
+    /// the Finder. The Trash is then looked at again; what is left is shown in the Finder.
     func removeOldCopiesFromTrash() {
+        removingFromTrash = true
         Task {
-            for copy in oldCopiesInTrash { try? FileManager.default.removeItem(at: copy) }
+            defer { removingFromTrash = false }
+            for copy in oldCopiesInTrash {
+                do {
+                    try FileManager.default.removeItem(at: copy)
+                } catch {
+                    logger.notice("could not remove an old copy from the Trash: \(error.localizedDescription, privacy: .public)")
+                    trashRemovalRefused = true
+                }
+            }
             oldCopiesInTrash = oldCopiesInTrash.filter { FileManager.default.fileExists(atPath: $0.path) }
-            await forgetStaleCopies()
+            // What is left shows at once: the next dump takes about 2 s.
             if oldCopyInTrash { showOldCopiesInTrash() }
+            await forgetStaleCopies()
             refresh()
         }
     }

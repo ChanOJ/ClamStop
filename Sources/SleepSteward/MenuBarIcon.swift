@@ -384,3 +384,15 @@ private extension NSView {
         return nil
     }
 }
+
+extension NSImage {
+    /// The same image with a transparent margin on its right, kept as a template.
+    func withTrailingMargin(_ margin: CGFloat) -> NSImage {
+        let result = NSImage(size: NSSize(width: size.width + margin, height: size.height), flipped: false) { _ in
+            self.draw(in: NSRect(origin: .zero, size: self.size))
+            return true
+        }
+        result.isTemplate = isTemplate
+        return result
+    }
+}

@@ -39,6 +39,10 @@ struct DiagnosticsTab: View {
             }
         }
         .readsHealthFacts(model)
+        // Back from the Finder: forget the old copies deleted there.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            model.recheckOldCopiesInTrash()
+        }
     }
 }
 
@@ -135,6 +139,19 @@ private struct HealthRow: View {
     let pending: Bool
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            row
+            if check.kind == .service, check.level != .ok, !pending {
+                ServiceHelp(model: model)
+                    .padding(.leading, 26)
+            }
+        }
+    }
+
+    /// The approval's steps replace its short detail and button.
+    private var showsSteps: Bool { check.kind == .service && model.serviceState == .requiresApproval }
+
+    private var row: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             // One element for VoiceOver: the level, then what was found.
             HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -144,7 +161,7 @@ private struct HealthRow: View {
                     .accessibilityLabel(pending ? Text("Checking") : spokenLevel)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
-                    if check.level != .ok, let detail {
+                    if check.level != .ok, !showsSteps, let detail {
                         Text(detail)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -155,7 +172,7 @@ private struct HealthRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .accessibilityElement(children: .combine)
-            if check.level != .ok {
+            if check.level != .ok, !showsSteps {
                 fix
                     .opacity(pending ? 0 : 1)
                     .disabled(pending)
@@ -312,6 +329,36 @@ extension HealthCheck.Level {
         case .info: Text("Note")
         case .warning: Text("Warning")
         case .problem: Text("Problem")
+        }
+    }
+}
+
+/// Under the service's row while it does not run: the old copy in the Trash, then the approval
+/// (owner's mockup, 2026-12-09; the welcome's approval step says the same).
+private struct ServiceHelp: View {
+    @ObservedObject var model: AppModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            let approval = model.serviceState == .requiresApproval
+            let numbered = approval && model.oldCopyInTrash
+            if numbered { Text("1. Remove the old copy").font(.headline) }
+            OldCopyInTrashNote(model: model)
+            if approval {
+                if numbered { Text("2. Turn on Sleep Steward").font(.headline).padding(.top, 6) }
+                Group {
+                    ApprovalIllustration.usesOldSectionName
+                        ? Text("Click Open System Settings, then under Allow in the Background, turn on Sleep Steward:")
+                        : Text("Click Open System Settings, then under Background App Activity, turn on Sleep Steward:")
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                ApprovalIllustration()
+                HStack {
+                    Button("Open System Settings…") { model.openLoginItemsSettings() }
+                    Button("Reinstall Background Service") { model.reinstallService() }
+                }
+                Footnote("Already turned on? After an update, use Reinstall Background Service, then turn Sleep Steward on again if asked.")
+            }
         }
     }
 }

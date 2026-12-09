@@ -134,7 +134,7 @@ struct UpdatesSettingsView: View {
             } header: {
                 Text("Updates")
             } footer: {
-                Footnote("Sleep Steward checks GitHub once a day. Nothing about this Mac is sent.")
+                Footnote("Sleep Steward checks GitHub once a week. Nothing about this Mac is sent.")
             }
         }
     }

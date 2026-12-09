@@ -52,7 +52,10 @@ everything:
   Reinstall Background Service, automatic repair), the app reads `lsregister -dump` and
   unregisters its other copies on ejected disk images or deleted (`StaleAppCopies`). A copy in
   the Trash is left alone but shown: while the service does not run, the approval screen and
-  Settings > App say to empty the Trash (`OldCopyInTrashNote`), since macOS refuses the new
+  Settings > Diagnostics (under the approval row, with the approval steps; the App tab keeps only
+  Uninstall) say to remove it from the Trash (`OldCopyInTrashNote`). macOS refused the signed app's
+  "Remove from Trash" on the MacBook (rc.1, 2026-12-09): the error is logged and the note then
+  asks for Delete Immediately in the Finder, since macOS refuses the new
   daemon until then (`docs/macos-behavior.md`). Full edition only.
 - **Hooks and the welcome**: the service starts with "Stay awake while AI agents work" on, so the
   app changes agent hooks by itself only once the welcome is closed and its choice applied
@@ -202,7 +205,7 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   changed. The next launch from an Applications folder puts them back, and Codex shows its warning
   again. For the Homebrew cask, which runs it on uninstall and on every upgrade (Homebrew cannot
   tell them apart): a plain uninstall leaves no hook behind, a reinstall brings them back.
-  The agents switch, Diagnostics' **Install Hooks** and **Uninstall Sleep Steward…** forget the list. Earlier
+  The agents switch, Diagnostics' **Install Hooks** and **Uninstall…** forget the list. Earlier
   versions take the option for a normal launch: never run it on them. Removal tried on
   2026-12-01 on an ad-hoc copy with a test bundle id and a temporary home folder
   (`CFFIXED_USER_HOME`); putting back only in unit tests.
