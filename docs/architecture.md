@@ -179,6 +179,11 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   seen: the V2 engine, Kiro IDE; Sleep Steward's own hook not tried.
 - `AgentHookFile` writes through symbolic links and deletes its backup when the hook is removed.
   Only a copy in an Applications folder repoints outdated hooks on its own.
+- `SleepSteward --get enabled|keep-awake-for-agents` (full edition, 2.0) prints `true` or `false`
+  from the service's status and exits 0, without root and without starting the app; 1 when the
+  service does not answer (5 s), 2 for an unknown setting. Read-only: it uses `getStatus`, which
+  `XPCServer.control` does not guard, and the caller must still pass `CallerPolicy` (the app's
+  own binary). For scripts, such as a benchmark checking the AI agents switch before a night run.
 - `SleepSteward --suspend-agent-hooks` (full edition, after 1.0.0) removes Sleep Steward's hooks from
   every file of `AgentHookTarget.all`, keeps the list of agents in the app's preferences
   (`AgentHookSuspension`) and exits without starting the app; non-zero when a file could not be
