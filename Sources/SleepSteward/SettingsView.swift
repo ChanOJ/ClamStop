@@ -435,7 +435,7 @@ private struct SuggestionSection: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Suggest an improvement")
                     .accessibilityAddTraits(.isHeader)
-                Footnote("Ideas are voted on in GitHub Discussions: vote for the ones you want, or propose your own. You can also send yours by email.")
+                Footnote("Vote for the ideas in GitHub Discussions, or propose your own there or by email.")
                 Footnote("GitHub needs an account, and its discussions are public.")
                 HStack {
                     Button("Suggest on GitHub…") { NSWorkspace.shared.open(Links.featureVote) }

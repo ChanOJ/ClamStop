@@ -649,7 +649,7 @@
 "An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "Eine ältere Kopie von Sleep Steward liegt im Papierkorb und kann verhindern, dass macOS den Hintergrunddienst startet. Klicke im Papierkorb bei gedrückter Ctrl-Taste oder mit der rechten Maustaste auf SleepSteward.app und wähle dann \"Sofort löschen\".";
 "The sleep report is a notification. Allow Sleep Steward's notifications in System Settings, then turn the report on." = "Der Ruhezustandsbericht ist eine Mitteilung. Erlaube die Mitteilungen von Sleep Steward in den Systemeinstellungen und aktiviere dann den Bericht.";
 "Suggest an improvement" = "Verbesserung vorschlagen";
-"Ideas are voted on in GitHub Discussions: vote for the ones you want, or propose your own. You can also send yours by email." = "Über Ideen wird in GitHub Discussions abgestimmt: Stimme für die, die du dir wünschst, oder schlage deine eigene vor. Du kannst sie auch per E-Mail senden.";
+"Vote for the ideas in GitHub Discussions, or propose your own there or by email." = "Stimme in GitHub Discussions für Ideen ab oder schlage deine eigene dort oder per E-Mail vor.";
 "GitHub needs an account, and its discussions are public." = "Für GitHub brauchst du einen Account, und die Diskussionen dort sind öffentlich.";
 "Suggest on GitHub…" = "Auf GitHub vorschlagen …";
 "Suggest by Email…" = "Per E-Mail vorschlagen …";
