@@ -172,6 +172,11 @@ strings were read from `LockScreen.appex` `Localizable.loctable`.
   Developer ID build, `--reinstall-service`, a clean uninstall and a restart did not help.
   Emptying the Trash did: BTM's garbage collection dropped the Trash copy's records, rebuilt the
   item and the daemon started about 20 s later, with no click. `sfltool resetbtm` was not needed.
+- The signed app cannot delete an older copy of itself from the Trash (MacBook, macOS 27.2,
+  v2.0.0-rc.2, 2026-12-09): `FileManager.removeItem` fails with "you don't have permission to
+  access it", although `stat` works and a shell can delete it. Delete Immediately in the Finder
+  worked; the step then left, and once the switch was on, the daemon ran. On that Mac the Trash
+  copy did not block the daemon: approving it was enough.
 
 ## Displays
 
