@@ -245,7 +245,8 @@ sudo pmset -a hibernatemode 25
    through the service, removes its hooks from every agent file, unregisters the service and the
    login item, clears its preferences, moves itself to the Trash (macOS may ask for Touch ID or
    the password) and quits.
-2. SleepSteward.app is in the Trash; if the Finder shows it instead, move it there.
+2. SleepSteward.app is in the Trash; if the Finder shows it instead (always on a standard
+   account), move it there: macOS asks for an administrator's name and password.
 3. The assistant checks:
 
 ```bash

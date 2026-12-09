@@ -195,6 +195,10 @@ strings were read from `LockScreen.appex` `Localizable.loctable`.
   Keyboard shortcuts on digits must use key codes (French layout).
 - Gmail answers "400" to a long `mailto:` link (2026-11-28).
 - Finder keeps dark icon labels on the DMG's light background in dark mode.
+- On a standard (non-administrator) account, `NSWorkspace.recycle` of the app in
+  `/Applications` fails without asking anything: Uninstall shows the app in the Finder, and the
+  Finder's Move to Trash then asks for an administrator's name and password (Mac mini, rc.3,
+  2026-12-09).
 - With the Command Line Tools only, the SwiftUI `@State` macro is unavailable, SwiftPM does not
   pass the Swift Testing macro plugin path, and String Catalogs cannot be compiled.
 - The Apps launcher (macOS 27) shows one app per bundle identifier: a development build in `dist/`
