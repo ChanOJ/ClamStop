@@ -69,6 +69,11 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 
 ## Later
 
+- Mac mini freeze (2026-12-09, `docs/macos-behavior.md` "Login window loop after a hibernation"):
+  watch for it again; if it comes back, run the control test (Apple menu > Sleep in
+  `hibernatemode 25`, keyboard wake) and, if macOS alone does it, say in the app or the user guide
+  that a desktop Mac with FileVault may hang at the login window after hibernating, woken by a key.
+
 - Deferred hibernations (lid, delay) unmount external disks too, network shares and disk images
   included; option "no hibernation while an external disk is mounted".
 - Encrypted volume remount on macOS 15: DiskArbitration, DiskManagement and Disk Utility's
