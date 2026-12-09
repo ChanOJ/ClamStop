@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import IOKit
 import SleepStewardAppCore
@@ -20,6 +21,19 @@ enum Mac {
         if preview { return "MacBook" }
         return MacModel.familyName(productName: productName, modelIdentifier: SystemProbe.hardwareModel)
     }()
+
+    /// The displays macOS knows, including ones that sleep (at most 16).
+    static var onlineDisplays: [CGDirectDisplayID] {
+        var count: UInt32 = 0
+        var displays = [CGDirectDisplayID](repeating: 0, count: 16)
+        guard CGGetOnlineDisplayList(UInt32(displays.count), &displays, &count) == .success else { return [] }
+        return Array(displays.prefix(Int(count)))
+    }
+
+    /// A screen other than the built-in one is connected (including one that sleeps).
+    static var externalDisplayConnected: Bool {
+        onlineDisplays.contains { CGDisplayIsBuiltin($0) == 0 }
+    }
 
     /// `product-name` of the device tree's `product` node ("MacBook Pro (16-inch, M5 Pro)"), on Apple
     /// silicon only; the platform device has none there, and Intel Macs give their model

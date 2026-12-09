@@ -6,12 +6,12 @@ import Testing
 private let t0 = Date(timeIntervalSince1970: 1_800_000_000)
 
 private func controller(_ settings: SleepStewardSettings = SleepStewardSettings(hibernateDelayMinutes: 10),
-                        context: PowerContext = PowerContext()) -> (PowerController, FakeEffects, [SleepEvent.Kind]) {
+                        context: PowerContext = PowerContext()) -> (PowerController, FakeEffects) {
     let effects = FakeEffects()
     effects.context = context
     let c = PowerController(settings: settings, effects: effects, store: MemoryStore())
     c.start()
-    return (c, effects, [])
+    return (c, effects)
 }
 
 private func closeLid(_ c: PowerController, _ e: FakeEffects) {
@@ -23,7 +23,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
 @Suite struct BatteryWarningTests {
     @Test func warnsOnceNearTheFloorThenDontSleepWaivesIt() {
-        let (c, e, _) = controller(context: PowerContext(onPowerAdapter: false, batteryPercent: 30,
+        let (c, e) = controller(context: PowerContext(onPowerAdapter: false, batteryPercent: 30,
                                                          externalDisplay: true))
         c.startSession(until: nil)
         closeLid(c, e)
@@ -43,7 +43,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func noWarningWithTheLidClosedAndNoScreen() {
-        let (c, e, _) = controller(context: PowerContext(onPowerAdapter: false, batteryPercent: 24))
+        let (c, e) = controller(context: PowerContext(onPowerAdapter: false, batteryPercent: 24))
         c.agentsChanged(working: true)
         closeLid(c, e)
         c.reevaluate(trigger: "battery")
@@ -58,7 +58,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
         var settings = SleepStewardSettings(hibernateDelayMinutes: 10)
         settings.rules = [Rule(display: .connected, action: .stayAwake)]
         settings.onlyWhileCharging = false
-        let (c, e, _) = controller(settings, context: PowerContext(onPowerAdapter: false, batteryPercent: 80,
+        let (c, e) = controller(settings, context: PowerContext(onPowerAdapter: false, batteryPercent: 80,
                                                                   externalDisplay: true))
         e.idleSleepDelay = 600
         closeLid(c, e)
@@ -101,7 +101,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 @Suite struct AgentKeepAwakeTests {
     @Test func lidOpenOnBatteryAgentsPreventIdleSleepOnly() {
         // The Safety guards are for a closed lid: with the lid open, agents keep the Mac awake.
-        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true),
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true),
                                    context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
         c.agentsChanged(working: true)
         #expect(e.idleSleepPrevented)
@@ -119,7 +119,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func idleSleepAssertionIsNamedAfterItsReason() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         #expect(e.idleSleepReason == .agents)
         c.startSession(until: nil)
@@ -134,14 +134,14 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     @Test func agentKeepAwakeOffHoldsNothing() {
         var settings = SleepStewardSettings(hibernateDelayMinutes: 10)
         settings.keepAwakeForAgents = false
-        let (c, e, _) = controller(settings)
+        let (c, e) = controller(settings)
         c.agentsChanged(working: true)
         #expect(!e.idleSleepPrevented)
         #expect(!e.sleepDisabled)
     }
 
     @Test func agentsWorkingPreventsSleepBeforeTheLidCloses() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         // Must be set before the lid closes: a Mac without display sleeps at once otherwise.
         #expect(e.sleepDisabled)
@@ -152,7 +152,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func agentsDoneSleepsThenHibernationPathAsUsual() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         closeLid(c, e)
         c.agentsChanged(working: false)
@@ -166,7 +166,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func agentsDoneWithImmediateHibernation() {
-        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 0))
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 0))
         c.agentsChanged(working: true)
         closeLid(c, e)
         c.agentsChanged(working: false)
@@ -176,7 +176,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func timeLimitSleepsEvenIfAgentsStillWork() {
-        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, maxAwakeHours: 2))
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, maxAwakeHours: 2))
         c.agentsChanged(working: true)
         closeLid(c, e)
         e.advance(2 * 3600)
@@ -193,7 +193,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func noLimitKeepsAwake() {
-        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, maxAwakeHours: 0))
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, maxAwakeHours: 0))
         c.agentsChanged(working: true)
         closeLid(c, e)
         e.advance(48 * 3600)
@@ -204,7 +204,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
     @Test func lowBatteryEndsKeepAwake() {
         var context = PowerContext(onPowerAdapter: false, batteryPercent: 50)
-        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: false), context: context)
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: false), context: context)
         c.agentsChanged(working: true)
         closeLid(c, e)
         #expect(c.keepingAwake)
@@ -217,7 +217,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func thermalPressureEndsKeepAwake() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         closeLid(c, e)
         e.context.thermalPressure = true
@@ -226,7 +226,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func lidOpenStopsKeepingAwake() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         closeLid(c, e)
         e.lidClosed = false
@@ -239,7 +239,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func featureOffMeansNormalSleep() {
-        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, keepAwakeForAgents: false))
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, keepAwakeForAgents: false))
         c.agentsChanged(working: true)
         #expect(!e.sleepDisabled)
         closeLid(c, e)
@@ -247,7 +247,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func unpluggingEndsKeepAwake() {
-        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true))
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true))
         c.agentsChanged(working: true)
         closeLid(c, e)
         #expect(c.keepingAwake)
@@ -260,7 +260,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func heatGuardCanBeTurnedOff() {
-        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, heatGuard: false))
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, heatGuard: false))
         c.agentsChanged(working: true)
         closeLid(c, e)
         e.context.thermalPressure = true
@@ -269,7 +269,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func sleepNowWhileKeepingAwake() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         closeLid(c, e)
         c.sleepNow()
@@ -283,7 +283,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     @Test func sleepNowWithTheLidOpenWhileAgentsWork() {
         // Seen 2026-12-04: an agent event right after Sleep Now set disablesleep again, and
         // `pmset sleepnow` failed.
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         #expect(e.sleepDisabled)  // held before the lid closes
         c.sleepNow()
@@ -299,7 +299,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     @Test func sleepNowHoldOffSurvivesTheWillSleepMessage() {
         // Seen 2026-12-05 on a Mac mini (rc.3): macOS sends "will sleep" as the display turns
         // off, then an agent event set disablesleep again before the sleep, which did not happen.
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         c.sleepNow()
         c.systemWillSleep()
@@ -312,7 +312,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func hibernateNowWhileAgentsWork() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         c.hibernateNow()
         c.reevaluate(trigger: "agent check")
@@ -321,7 +321,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func foreignDisableSleepIsLeftAlone() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         e.sleepDisabled = true  // set by the user or another tool
         c.agentsChanged(working: true)
         c.agentsChanged(working: false)
@@ -341,7 +341,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func stopAndUninstallRelease() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         c.stop()
         #expect(!e.sleepDisabled)
@@ -354,7 +354,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func turningSleepStewardOffReleases() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         #expect(e.sleepDisabled)
         c.apply(settings: SleepStewardSettings(enabled: false))
@@ -362,7 +362,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func recordsSleepLogEvents() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         var kinds: [SleepEvent.Kind] = []
         c.record = { kind, _ in kinds.append(kind) }
         c.agentsChanged(working: true)
@@ -381,7 +381,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     @Test func batteryProfileDelay() {
         let s = SleepStewardSettings(hibernateDelayMinutes: 120, separateBatterySettings: true,
                                  battery: PowerSourceProfile(enabled: true, hibernateDelayMinutes: 5))
-        let (c, e, _) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
+        let (c, e) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
         closeLid(c, e)
         c.systemWillSleep()
         #expect(e.scheduled == [e.clock.addingTimeInterval(300)])
@@ -390,7 +390,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     @Test func powerAdapterProfileDelay() {
         let s = SleepStewardSettings(hibernateDelayMinutes: 120, separateBatterySettings: true,
                                  battery: PowerSourceProfile(enabled: true, hibernateDelayMinutes: 5))
-        let (c, e, _) = controller(s, context: PowerContext(onPowerAdapter: true))
+        let (c, e) = controller(s, context: PowerContext(onPowerAdapter: true))
         closeLid(c, e)
         c.systemWillSleep()
         #expect(e.scheduled == [e.clock.addingTimeInterval(7200)])
@@ -398,7 +398,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
     @Test func offOnPowerAdapter() {
         let s = SleepStewardSettings(separateBatterySettings: true, onPowerAdapterEnabled: false)
-        let (c, e, _) = controller(s, context: PowerContext(onPowerAdapter: true))
+        let (c, e) = controller(s, context: PowerContext(onPowerAdapter: true))
         closeLid(c, e)
         #expect(e.sleepRequests == 0)
         c.systemWillSleep()  // macOS sleeps by itself (no display): no hibernation either
@@ -407,7 +407,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
     @Test func lowBatteryHibernatesAtOnce() {
         let s = SleepStewardSettings(hibernateDelayMinutes: 60, lowBatteryHibernation: true, lowBatteryPercent: 15)
-        let (c, e, _) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 12))
+        let (c, e) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 12))
         closeLid(c, e)
         #expect(e.hibernateMode == 25)
         #expect(c.state.phase == .hibernating)
@@ -415,14 +415,14 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
     @Test func lowBatteryIgnoresTestOverride() {
         let s = SleepStewardSettings(hibernateDelayMinutes: 60, lowBatteryHibernation: true, lowBatteryPercent: 15)
-        let (c, e, _) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 12))
+        let (c, e) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 12))
         c.delayOverride = 120
         closeLid(c, e)
         #expect(c.state.phase == .hibernating)
     }
 
     @Test func hibernateNowWithTheLidOpen() {
-        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never))
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never))
         c.hibernateNow()
         #expect(e.hibernateMode == 25)
         #expect(c.state.phase == .hibernating)
@@ -754,7 +754,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
 @Suite struct StayAwakeSessionTests {
     @Test func sessionPreventsIdleSleepAndHoldsTheLid() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.startSession(until: nil)
         #expect(e.idleSleepPrevented)
         #expect(e.sleepDisabled)  // before the lid closes
@@ -768,7 +768,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func sessionEndsAtItsTime() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.startSession(until: e.clock.addingTimeInterval(1800))
         e.advance(1799)
         #expect(c.session != nil)
@@ -778,7 +778,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func onBatteryTheLidClosedHoldNeedsTheAdapterWithTheGuard() {
-        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true),
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true),
                                    context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
         c.startSession(until: nil)
         #expect(e.idleSleepPrevented)  // lid open: idle sleep only
@@ -791,7 +791,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
     @Test func batteryFloorLeavesALidOpenSessionAlone() {
         // A closed-lid guard: with the lid open the session runs on (user's call, 2026-11-29).
-        let (c, e, _) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, batteryFloorPercent: 20),
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, batteryFloorPercent: 20),
                                    context: PowerContext(onPowerAdapter: false, batteryPercent: 50))
         c.startSession(until: nil)
         e.context.batteryPercent = 19
@@ -801,7 +801,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func sleepNowEndsTheSession() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.startSession(until: nil)
         c.sleepNow()
         #expect(c.session == nil)
@@ -810,7 +810,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func openingTheLidKeepsTheSession() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.startSession(until: nil)
         closeLid(c, e)
         e.lidClosed = false
@@ -834,7 +834,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func sessionTimeUpIsNoticed() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.startSession(until: e.clock.addingTimeInterval(600))
         e.advance(600)
         #expect(c.notices.map(\.kind) == [.sessionEnded])
@@ -842,7 +842,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func turningOffIsNotNoticed() {
-        let (c, _, _) = controller()
+        let (c, _) = controller()
         c.startSession(until: nil)
         c.stopSession()
         c.startSession(until: nil)
@@ -851,7 +851,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func heatStopWithTheLidClosedIsNoticed() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         closeLid(c, e)
         e.context.thermalPressure = true
@@ -861,7 +861,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func agentsDoneIsNotNoticed() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.agentsChanged(working: true)
         closeLid(c, e)
         c.agentsChanged(working: false)
@@ -869,7 +869,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func keepsOnlyTheLastNotices() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         for _ in 0..<(Notice.limit + 3) {
             c.startSession(until: e.clock.addingTimeInterval(60))
             e.advance(60)
@@ -882,7 +882,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
 
 @Suite struct AppNotRunningTests {
     @Test func lidCloseIsLeftToMacOS() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.setAppRunning(false)
         closeLid(c, e)
         #expect(e.sleepRequests == 0)
@@ -892,7 +892,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func quittingEndsTheSessionAndReleasesSleep() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.startSession(until: nil)
         c.agentsChanged(working: true)
         #expect(e.sleepDisabled)
@@ -904,7 +904,7 @@ private func closeLid(_ c: PowerController, _ e: FakeEffects) {
     }
 
     @Test func agentsResumeWhenTheAppComesBack() {
-        let (c, e, _) = controller()
+        let (c, e) = controller()
         c.setAppRunning(false)
         c.agentsChanged(working: true)
         #expect(!e.sleepDisabled)

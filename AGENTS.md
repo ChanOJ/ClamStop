@@ -73,7 +73,9 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 
 This Mac has only the Command Line Tools: run the tests with `scripts/test.sh`, not plain
 `swift test`. The SwiftUI `@State` macro is unavailable: keep view state in `AppModel`. No String
-Catalog either (see "Localization").
+Catalog either (see "Localization"). A plain `CLAMSTOP_EDITION=appstore swift build` rewrites
+`Package.resolved` without Sparkle: build the Store edition with `scripts/build-app.sh` (which
+puts it back), or restore the file before committing.
 
 ## Real Mac, uninstall and development runs
 

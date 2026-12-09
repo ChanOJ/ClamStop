@@ -323,11 +323,7 @@ private struct JournalRow: View {
     }
 
     private func duration(from start: Date, to end: Date) -> String {
-        let formatter = DateComponentsFormatter()
-        formatter.allowedUnits = [.day, .hour, .minute]
-        formatter.unitsStyle = .abbreviated
-        formatter.maximumUnitCount = 2
-        return formatter.string(from: max(60, end.timeIntervalSince(start))) ?? "–"
+        abbreviatedDuration(max(60, end.timeIntervalSince(start))) ?? "–"
     }
 }
 

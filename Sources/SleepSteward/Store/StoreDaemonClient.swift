@@ -1,5 +1,4 @@
 #if APPSTORE
-import CoreGraphics
 import Foundation
 import ServiceManagement
 import os
@@ -49,18 +48,10 @@ final class DaemonClient {
         record(.appQuit, nil)
     }
 
-    /// A screen other than the built-in one is connected (including one that sleeps).
-    nonisolated static var externalDisplayConnected: Bool {
-        var count: UInt32 = 0
-        var displays = [CGDirectDisplayID](repeating: 0, count: 16)
-        guard CGGetOnlineDisplayList(UInt32(displays.count), &displays, &count) == .success else { return false }
-        return displays.prefix(Int(count)).contains { CGDisplayIsBuiltin($0) == 0 }
-    }
-
     /// The app's poll. The first one starts watching the lid.
     func status(timeout: TimeInterval = DaemonClient.timeout) async throws -> DaemonStatus {
         let controller = start()
-        let connected = Self.externalDisplayConnected
+        let connected = Mac.externalDisplayConnected
         if connected != externalDisplay {
             externalDisplay = connected
             logger.notice("external display \(connected ? "connected" : "disconnected", privacy: .public)")
@@ -135,7 +126,7 @@ final class DaemonClient {
             logger.notice("\($0, privacy: .public)")
         }
         self.controller = controller
-        externalDisplay = Self.externalDisplayConnected
+        externalDisplay = Mac.externalDisplayConnected
         controller.record = { [weak self] kind, detail in
             MainActor.assumeIsolated { self?.record(kind, detail) }
         }

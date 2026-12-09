@@ -166,3 +166,12 @@ struct ToggleRow: View {
         }
     }
 }
+
+/// A duration in days, hours and minutes, abbreviated, at most two units ("2h 5m" in English).
+func abbreviatedDuration(_ seconds: TimeInterval) -> String? {
+    let formatter = DateComponentsFormatter()
+    formatter.allowedUnits = [.day, .hour, .minute]
+    formatter.unitsStyle = .abbreviated
+    formatter.maximumUnitCount = 2
+    return formatter.string(from: seconds)
+}

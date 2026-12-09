@@ -134,11 +134,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DispatchQueue.main.async { [model] in model.warnAboutFormerAppIfNeeded() }
     }
 
+    /// A preview or a snapshot (development aids): no screen dimming, no notifications.
+    private static var showsPreview: Bool {
+        AppModel.previewSettings || AppModel.previewApproval || CommandLine.arguments.contains("--snapshot")
+    }
+
     /// The built-in screen goes off while the Mac stays awake with the lid closed, and comes back
     /// when it opens.
     private func startScreenDimming() {
-        guard !AppModel.previewSettings, !AppModel.previewApproval,
-              !CommandLine.arguments.contains("--snapshot") else { return }
+        guard !Self.showsPreview else { return }
         model.screenDimmer.start(lidClosed: LidMonitor.isLidClosed)
         screenObserver = model.$status.sink { [weak self, model] status in
             guard let status else { return }
@@ -168,7 +172,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// "Lock the screen when the lid closes" (spec F2).
     private func lockIfAsked(lidClosed: Bool, keptAwake: Bool) {
         if lidLock.update(lidClosed: lidClosed, keptAwake: keptAwake,
-                          externalDisplay: DaemonClient.externalDisplayConnected,
+                          externalDisplay: Mac.externalDisplayConnected,
                           enabled: UserDefaults.standard.bool(forKey: DefaultsKey.lockOnLidClose)) {
             ScreenLocker.lock()
         }
@@ -223,9 +227,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Notifications (spec H5) from the daemon's notices and the service state.
     private func startNotifications() {
-        // Not from previews and snapshots (development aids).
-        guard !AppModel.previewSettings, !AppModel.previewApproval,
-              !CommandLine.arguments.contains("--snapshot") else { return }
+        guard !Self.showsPreview else { return }
         notifier.onOpen = { [weak self] in self?.showSettings() }
         notifier.onOpenJournal = { [weak self] in self?.showJournalFromNotification() }
         notifier.onClick = { [weak self] in self?.notificationClicked = Date() }

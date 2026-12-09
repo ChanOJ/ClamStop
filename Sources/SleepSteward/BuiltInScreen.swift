@@ -30,10 +30,7 @@ final class BuiltInScreen: ScreenBrightness {
     }
 
     private var display: CGDirectDisplayID? {
-        var count: UInt32 = 0
-        var displays = [CGDirectDisplayID](repeating: 0, count: 16)
-        guard CGGetOnlineDisplayList(UInt32(displays.count), &displays, &count) == .success else { return nil }
-        return displays.prefix(Int(count)).first { CGDisplayIsBuiltin($0) != 0 }
+        Mac.onlineDisplays.first { CGDisplayIsBuiltin($0) != 0 }
     }
 
     func level() -> Float? {

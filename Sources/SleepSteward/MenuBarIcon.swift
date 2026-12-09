@@ -94,7 +94,7 @@ enum MenuBarIconStyle: String, CaseIterable, Identifiable {
         guard let symbol = NSImage(systemSymbolName: reason.badgeSymbol, accessibilityDescription: nil)?
             .withSymbolConfiguration(config) else { return nil }
         let base = image(active: true)
-        let size = NSSize(width: base.size.width + (symbol.size.width * 0.55).rounded(), height: base.size.height)
+        let size = Self.badgedSize(base: base.size, badge: symbol.size)
         return (symbol, size, NSRect(x: size.width - symbol.size.width, y: 0,
                                      width: symbol.size.width, height: symbol.size.height))
     }
@@ -115,6 +115,12 @@ enum MenuBarIconStyle: String, CaseIterable, Identifiable {
         return image
     }
 
+    /// The icon's size widened by 55 % of the badge's width: the badge, put at the right end,
+    /// overlaps the icon by the rest.
+    private static func badgedSize(base: NSSize, badge: NSSize) -> NSSize {
+        NSSize(width: base.width + (badge.width * 0.55).rounded(), height: base.height)
+    }
+
     /// The icon with a small symbol in its lower right corner, with a thin gap around its strokes
     /// so both stay readable at menu bar size.
     static func withBadge(_ symbol: String, pointSize: CGFloat, opacity: CGFloat = 1,
@@ -122,7 +128,7 @@ enum MenuBarIconStyle: String, CaseIterable, Identifiable {
         let config = NSImage.SymbolConfiguration(pointSize: pointSize, weight: .semibold)
         guard let cup = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)?
             .withSymbolConfiguration(config) else { return base }
-        let size = NSSize(width: base.size.width + (cup.size.width * 0.55).rounded(), height: base.size.height)
+        let size = badgedSize(base: base.size, badge: cup.size)
         let image = NSImage(size: size, flipped: false) { _ in
             base.draw(in: NSRect(origin: .zero, size: base.size))
             let badge = NSRect(x: size.width - cup.size.width, y: 0, width: cup.size.width, height: cup.size.height)

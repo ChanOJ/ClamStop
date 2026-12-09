@@ -71,7 +71,7 @@ extension AppModel {
             && (status?.sleepDisabledBySleepSteward == true || status?.keepingAwake == true)
             // The Store edition only holds a closed lid with the adapter and a screen.
             && (Edition.current.hasBackgroundService
-                || (status?.onPowerAdapter == true && DaemonClient.externalDisplayConnected))
+                || (status?.onPowerAdapter == true && Mac.externalDisplayConnected))
     }
 
     /// Keeps `awakeSince` while the icon says the Mac is kept awake: the session's or the first
@@ -220,19 +220,7 @@ extension AppModel {
         }
         if action == .sleep {
             // "Sleep when the power adapter is unplugged" (Safety) limits all of these to the adapter.
-            let adapterOnly = s.onlyWhileCharging
-            switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
-            case (true, true): parts.append(adapterOnly
-                ? String(localized: "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter.")
-                : String(localized: "While AI agents or your chosen apps work, it stays awake."))
-            case (true, false): parts.append(adapterOnly
-                ? String(localized: "While AI agents work, it stays awake; with the lid closed, only on the power adapter.")
-                : String(localized: "While AI agents work, it stays awake."))
-            case (false, true): parts.append(adapterOnly
-                ? String(localized: "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter.")
-                : String(localized: "While your chosen apps work, it stays awake."))
-            case (false, false): break
-            }
+            if let sentence = workSentence(s, adapterOnly: s.onlyWhileCharging) { parts.append(sentence) }
         } else if action == .macOS {
             // The lid closed is left to macOS, but agents and apps still hold the lid open.
             switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
@@ -246,8 +234,29 @@ extension AppModel {
             // Without a root service, macOS sleeps a closed Mac on its own unless both are plugged in.
             parts.append(String(localized: "Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in."))
         }
-        // No space after a Chinese or Japanese full stop.
-        return parts.reduce(into: "") { text, sentence in
+        return Self.joinedSentences(parts)
+    }
+
+    /// "While AI agents or your chosen apps work, it stays awake." for what is on in `s`, nil when
+    /// neither is; `adapterOnly` adds that the lid closed holds only on the power adapter.
+    private func workSentence(_ s: SleepStewardSettings, adapterOnly: Bool) -> String? {
+        switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
+        case (true, true): adapterOnly
+            ? String(localized: "While AI agents or your chosen apps work, it stays awake; with the lid closed, only on the power adapter.")
+            : String(localized: "While AI agents or your chosen apps work, it stays awake.")
+        case (true, false): adapterOnly
+            ? String(localized: "While AI agents work, it stays awake; with the lid closed, only on the power adapter.")
+            : String(localized: "While AI agents work, it stays awake.")
+        case (false, true): adapterOnly
+            ? String(localized: "While your chosen apps work, it stays awake; with the lid closed, only on the power adapter.")
+            : String(localized: "While your chosen apps work, it stays awake.")
+        case (false, false): nil
+        }
+    }
+
+    /// Whole translated sentences, one space apart; none after a Chinese or Japanese full stop.
+    private static func joinedSentences(_ sentences: [String]) -> String {
+        sentences.reduce(into: "") { text, sentence in
             if !text.isEmpty, !text.hasSuffix("。") { text += " " }
             text += sentence
         }
@@ -264,16 +273,8 @@ extension AppModel {
         case let m:
             parts.append(String(localized: "After \(m) minutes asleep, it saves its memory to disk and turns itself off (hibernation)."))
         }
-        switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
-        case (true, true): parts.append(String(localized: "While AI agents or your chosen apps work, it stays awake."))
-        case (true, false): parts.append(String(localized: "While AI agents work, it stays awake."))
-        case (false, true): parts.append(String(localized: "While your chosen apps work, it stays awake."))
-        case (false, false): break
-        }
-        return parts.reduce(into: "") { text, sentence in
-            if !text.isEmpty, !text.hasSuffix("。") { text += " " }
-            text += sentence
-        }
+        if let sentence = workSentence(s, adapterOnly: false) { parts.append(sentence) }
+        return Self.joinedSentences(parts)
     }
 
     /// Grey line in the menu header while Sleep Steward holds `disablesleep 1`: macOS then greys
