@@ -39,6 +39,9 @@ let package = Package(
             swiftSettings: appSettings
         ),
         .executableTarget(name: "SleepStewardDaemon", dependencies: ["SleepStewardShared"]),
-        .testTarget(name: "SleepStewardTests", dependencies: ["SleepStewardShared", "SleepStewardAppCore"]),
+        // The daemon is an executable target: the tests import it with `@testable` (its top-level
+        // code does not run there), so that its own files (`FileStore`, `XPCServer`) are tested too.
+        .testTarget(name: "SleepStewardTests",
+                    dependencies: ["SleepStewardShared", "SleepStewardAppCore", "SleepStewardDaemon"]),
     ]
 )

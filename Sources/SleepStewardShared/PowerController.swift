@@ -87,7 +87,8 @@ public final class PowerController {
 
     public private(set) var settings: SleepStewardSettings
     public private(set) var state: PersistedState
-    /// Test hook: delay in seconds instead of the hibernation delay (except "immediately").
+    /// The daemon's `--delay-seconds` flag, for development runs and manual tests: delay in seconds
+    /// instead of the hibernation delay (except "immediately").
     public var delayOverride: TimeInterval?
     /// Sleep log: called on each lid, sleep, wake and agent event.
     public var record: (SleepEvent.Kind, String?) -> Void = { _, _ in }
@@ -493,7 +494,7 @@ public final class PowerController {
         case .keepAwake:
             startKeepingAwake()
         case .sleep(let after, _):
-            // The override (tests) never delays an immediate hibernation.
+            // The override (`--delay-seconds`) never delays an immediate hibernation.
             let delay: TimeInterval? = after == 0 ? 0 : (delayOverride ?? after)
             plannedDelay = .some(delay)
             releaseSleepPrevention()  // pmset sleepnow does nothing while disablesleep is set
