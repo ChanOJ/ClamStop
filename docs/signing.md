@@ -169,8 +169,8 @@ or deleted, nor a published release be changed: after a mistake, release the nex
    (**Review deployments**). For a final release (`v1.0.0` and later, no suffix), a full CodeQL
    Swift analysis runs first (about 20 minutes): read the findings in the summary of its
    **CodeQL (full) / Analyze (swift)** job before approving. The release notes
-   state whether the build is notarized. The DMG is uploaded twice, as `Sleep Steward-<version>.dmg`
-   and as `ClamStop.dmg` (the website's direct download), each with its `.sha256`. A tag with a suffix (`v1.0.0-rc.1`) publishes a
+   state whether the build is notarized. The DMG is uploaded twice, as `SleepSteward-<version>.dmg`
+   and as `SleepSteward.dmg` (the website's direct download), each with its `.sha256`. A tag with a suffix (`v1.0.0-rc.1`) publishes a
    pre-release, useful for a first trial of the secrets.
 4. Download the DMG from the release in a browser, install it, and check that it opens without a
    Gatekeeper warning. This command must answer `source=Notarized Developer ID`:

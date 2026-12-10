@@ -1,5 +1,5 @@
-# dmgbuild settings for the ClamStop DMG, read by scripts/make-dmg.sh:
-#   dmgbuild -s scripts/dmg-settings.py -D app=<path to ClamStop.app> -D background=<png> ...
+# dmgbuild settings for the Sleep Steward DMG, read by scripts/make-dmg.sh:
+#   dmgbuild -s scripts/dmg-settings.py -D app=<path to SleepSteward.app> -D background=<png> ...
 # Keep the window size, icon size and positions in step with scripts/make-dmg-background.swift.
 # dmgbuild writes the window layout (.DS_Store) itself: no Finder, no AppleScript.
 

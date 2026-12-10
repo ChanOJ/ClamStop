@@ -13,7 +13,7 @@ enum SystemProbe {
         SystemSleepState(sleepDisabled: StoreEffects.rootDomainProperty("SleepDisabled") as? Bool ?? false)
     }
 
-    /// ClamStop's lines of the unified log since it started: the sandbox only reads its own
+    /// The app's lines of the unified log since it started: the sandbox only reads its own
     /// process.
     static func recentLog() async -> Result<String, DiagnosticsReport.LogUnavailable> {
         do {

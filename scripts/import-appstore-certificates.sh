@@ -25,11 +25,11 @@ fi
 # This changes the keychain search list: never run it on a personal Mac.
 [ -n "${GITHUB_ENV:-}" ] && [ -n "${RUNNER_TEMP:-}" ] || die "meant for GitHub Actions only"
 
-keychain="$RUNNER_TEMP/clamstop-appstore.keychain-db"
+keychain="$RUNNER_TEMP/sleepsteward-appstore.keychain-db"
 keychain_password=$(openssl rand -hex 24)
-p12="$RUNNER_TEMP/clamstop-appstore.p12"
-profile_file="$RUNNER_TEMP/clamstop.provisionprofile"
-trap 'rm -f "$RUNNER_TEMP/clamstop-appstore.p12"' EXIT
+p12="$RUNNER_TEMP/sleepsteward-appstore.p12"
+profile_file="$RUNNER_TEMP/sleepsteward.provisionprofile"
+trap 'rm -f "$RUNNER_TEMP/sleepsteward-appstore.p12"' EXIT
 (umask 077 && printf '%s' "$certificates" | base64 --decode >"$p12")
 (umask 077 && printf '%s' "$profile" | base64 --decode >"$profile_file")
 
@@ -50,7 +50,7 @@ import_item "$p12" -P "$password" -f pkcs12 -T /usr/bin/codesign -T /usr/bin/pro
 # Both certificates come from one signing request, so they share one private key: the import
 # may keep the key and one certificate only. Import each certificate again (LibreSSL reads the
 # legacy .p12 encryption of Keychain Access); each one pairs with the key.
-certificates_dir="$RUNNER_TEMP/clamstop-appstore-certificates"
+certificates_dir="$RUNNER_TEMP/sleepsteward-appstore-certificates"
 mkdir -p "$certificates_dir"
 APPSTORE_CERTIFICATES_PASSWORD=$password /usr/bin/openssl pkcs12 -in "$p12" -nokeys \
     -passin env:APPSTORE_CERTIFICATES_PASSWORD |

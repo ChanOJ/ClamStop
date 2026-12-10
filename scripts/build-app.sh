@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the universal (arm64 + x86_64) ClamStop.app into dist/ and signs it.
+# Builds the universal (arm64 + x86_64) SleepSteward.app into dist/ and signs it.
 # Works with the Command Line Tools alone; where a universal build asks for Xcode, NATIVE_ARCH=1
 # builds this Mac's architecture only (unsigned trials).
 #

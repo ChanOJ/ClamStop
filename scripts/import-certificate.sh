@@ -21,9 +21,9 @@ fi
 # This changes the keychain search list: never run it on a personal Mac.
 [ -n "${GITHUB_ENV:-}" ] && [ -n "${RUNNER_TEMP:-}" ] || die "meant for GitHub Actions only"
 
-keychain="$RUNNER_TEMP/clamstop-signing.keychain-db"
+keychain="$RUNNER_TEMP/sleepsteward-signing.keychain-db"
 keychain_password=$(openssl rand -hex 24)
-p12="$RUNNER_TEMP/clamstop-certificate.p12"
+p12="$RUNNER_TEMP/sleepsteward-certificate.p12"
 trap 'rm -f "$p12"' EXIT
 (umask 077 && printf '%s' "$certificate" | base64 --decode >"$p12")
 

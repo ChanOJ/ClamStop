@@ -88,4 +88,4 @@ jobs:
           if [ -n "${APPSTORE_KEYCHAIN:-}" ] && [ -f "$APPSTORE_KEYCHAIN" ]; then
             security delete-keychain "$APPSTORE_KEYCHAIN"
           fi
-          rm -f "${RUNNER_TEMP:?}/clamstop.provisionprofile"
+          rm -f "${RUNNER_TEMP:?}/sleepsteward.provisionprofile"
