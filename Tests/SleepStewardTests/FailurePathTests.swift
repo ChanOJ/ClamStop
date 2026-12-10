@@ -5,29 +5,7 @@ import Testing
 // What the daemon does when macOS refuses a change: nothing may be left that the next start or
 // an uninstall cannot put back.
 
-/// FakeEffects, except that every wake request is refused.
-private final class NoWakeEffects: PowerEffects {
-    let base = FakeEffects()
-    func now() -> Date { base.now() }
-    func isLidClosed() -> Bool { base.isLidClosed() }
-    func requestSleep(after delay: TimeInterval) { base.requestSleep(after: delay) }
-    func scheduleWake(at date: Date) -> Bool { false }
-    func cancelWake(at date: Date) { base.cancelWake(at: date) }
-    func cancelAllOwnWakes() { base.cancelAllOwnWakes() }
-    func currentHibernateMode() -> Int? { base.currentHibernateMode() }
-    func setHibernateMode(_ mode: Int) -> Bool { base.setHibernateMode(mode) }
-    func run(at date: Date, _ block: @escaping () -> Void) { base.run(at: date, block) }
-    func powerContext() -> PowerContext { base.powerContext() }
-    func isSleepDisabled() -> Bool { base.isSleepDisabled() }
-    func setSleepDisabled(_ disabled: Bool) -> Bool { base.setSleepDisabled(disabled) }
-    func setIdleSleepPrevented(_ reason: IdleSleepReason?) { base.setIdleSleepPrevented(reason) }
-    func setDisplaySleepPrevented(_ prevented: Bool) { base.setDisplaySleepPrevented(prevented) }
-    func userIdleTime() -> TimeInterval? { base.userIdleTime() }
-    func systemIdleSleepDelay() -> TimeInterval? { base.systemIdleSleepDelay() }
-    func othersPreventIdleSleep() -> Bool { base.othersPreventIdleSleep() }
-}
-
-private func started(_ effects: PowerEffects, store: MemoryStore = MemoryStore(),
+private func started(_ effects: FakeEffects, store: MemoryStore = MemoryStore(),
                      delayMinutes: Int = 10) -> PowerController {
     let controller = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: delayMinutes),
                                      effects: effects, store: store)
@@ -37,14 +15,15 @@ private func started(_ effects: PowerEffects, store: MemoryStore = MemoryStore()
 
 @Suite struct FailurePathTests {
     @Test func aWakeThatCannotBeScheduledLeavesNoPlan() {
-        let effects = NoWakeEffects()
-        let c = started(effects)
-        effects.base.lidClosed = true
+        let e = FakeEffects()
+        e.scheduleWakeFails = true
+        let c = started(e)
+        e.lidClosed = true
         c.lidChanged(closed: true)
         c.systemWillSleep()
-        #expect(effects.base.sleepRequests == 1)
+        #expect(e.sleepRequests == 1)
         #expect(c.state == PersistedState())
-        #expect(effects.base.hibernateMode == 3)
+        #expect(e.hibernateMode == 3)
     }
 
     @Test func aMissedWakeIsScheduledAgainOnTheNextSleep() {

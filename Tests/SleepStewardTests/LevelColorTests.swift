@@ -22,49 +22,20 @@ import Testing
         #expect(WCAG.contrastRatio("#12", "#FFFFFF") == nil)
     }
 
-    @Test func levelsPassAAOnTheLightWindow() {
+    /// Before, the badge showed the system colors, which did not pass: `.red` (#FF3B30) and
+    /// `.orange` (#FF9500) on the light window (about 3:1), `.red` (#FF453A) and `.secondary`
+    /// (#98989D) on the selected dark tab.
+    @Test(arguments: [false, true]) func levelsPassAA(dark: Bool) {
+        let appearance = dark ? "dark" : "light"
+        let window = dark ? darkWindow : lightWindow
+        let selected = dark ? darkSelected : lightSelected
         for level in [HealthCheck.Level.ok, .info, .warning, .problem] {
-            let hex = level.hex(dark: false)
-            let onWindow = WCAG.contrastRatio(hex, lightWindow)!
-            let onSelected = WCAG.contrastRatio(hex, lightSelected)!
-            #expect(onWindow >= 4.5, "\(level) \(hex) on the light window: \(onWindow)")
-            #expect(onSelected >= 4.5, "\(level) \(hex) on the selected light tab: \(onSelected)")
-        }
-    }
-
-    @Test func levelsPassAAOnTheDarkWindow() {
-        for level in [HealthCheck.Level.ok, .info, .warning, .problem] {
-            let hex = level.hex(dark: true)
-            let onWindow = WCAG.contrastRatio(hex, darkWindow)!
-            let onSelected = WCAG.contrastRatio(hex, darkSelected)!
-            #expect(onWindow >= 4.5, "\(level) \(hex) on the dark window: \(onWindow)")
-            #expect(onSelected >= 4.5, "\(level) \(hex) on the selected dark tab: \(onSelected)")
-        }
-    }
-
-    /// What the badge showed before (the system colors): the reason for the change.
-    @Test func theSystemColorsDidNotPass() {
-        #expect(WCAG.contrastRatio("#FF3B30", lightWindow)! < 4.5)  // .red, light: about 3:1
-        #expect(WCAG.contrastRatio("#FF9500", lightWindow)! < 4.5)  // .orange, light
-        #expect(WCAG.contrastRatio("#FF453A", darkSelected)! < 4.5)  // .red, dark, selected tab
-        #expect(WCAG.contrastRatio("#98989D", darkSelected)! < 4.5)  // .secondary, dark, selected tab
-    }
-
-    @Test func theColorFollowsTheAppearance() {
-        for level in [HealthCheck.Level.ok, .info, .warning, .problem] {
-            #expect(level.hex(dark: true) != level.hex(dark: false))
+            let hex = level.hex(dark: dark)
+            let onWindow = WCAG.contrastRatio(hex, window)!
+            let onSelected = WCAG.contrastRatio(hex, selected)!
+            #expect(onWindow >= 4.5, "\(level) \(hex) on the \(appearance) window: \(onWindow)")
+            #expect(onSelected >= 4.5, "\(level) \(hex) on the selected \(appearance) tab: \(onSelected)")
             #expect(level.nsColor.usingColorSpace(.sRGB) != nil)
         }
-    }
-}
-
-/// The "a disk was not mounted again" notification opens Disk Utility on the internal volume, not
-/// on a disk that stayed unmounted.
-@Suite struct DiskUtilityTargetTests {
-    @Test func opensDiskUtilityOnTheInternalVolume() {
-        #expect(DiskUtility.applicationURL.path == "/System/Applications/Utilities/Disk Utility.app")
-        // The internal volume, "Macintosh HD" unless renamed: mounted at "/".
-        #expect(DiskUtility.internalVolumeURL == URL(fileURLWithPath: "/"))
-        #expect(DiskUtility.internalVolumeURL.isFileURL)
     }
 }

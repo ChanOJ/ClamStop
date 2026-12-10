@@ -161,9 +161,8 @@ Pinning the announcement is manual; not confirmed done.
 - Tests left from the code review of 2026-12-09 (full report in ChanOJ/ModelsBenchmarks,
   `code-review/2026-12-09-sleep-steward.md`). Done 2026-12-10: daemon tests (`FileStore` with
   damaged files, refused `XPCServer` calls), the hook's exit 0 for every agent, the
-  `delayOverride` comment. Not done: an accepted `XPCServer` call (needs a seam for the real
-  effects); about 58 tests that could become parameterized ones (the list is not in the report,
-  and it adds no coverage).
+  `delayOverride` comment, the merges and deletions of the review's test assessment. An accepted
+  `XPCServer` call stays untested (owner's decision of 2026-12-10, `docs/testing.md`).
 - PrivacyInfo.xcprivacy: left as is (file timestamps are read only by the daemon, absent from
   Lite); revisit only if Apple flags it (ITMS-91053).
 - Not confirmed by a test: the short webmail message in Gmail; sleep on a very hot Mac; a sleep

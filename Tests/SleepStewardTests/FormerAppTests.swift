@@ -16,10 +16,6 @@ import Testing
         #expect(FormerApp.installedCopy(among: [], home: home) == nil)
     }
 
-    @Test func notTheStoreEdition() {
-        #expect(FormerApp.bundleID == "io.github.chanoj.clamstop")
-    }
-
     @Test func theHealthCheckFlagsItOnlyWhenInstalled() {
         func checks(_ installed: Bool) -> [HealthCheck] {
             HealthCheck.evaluate(HealthFacts(

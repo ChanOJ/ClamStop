@@ -130,25 +130,34 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
                           model: "Mac17,1", facts: state, events: events, log: log)
     }
 
-    @Test func sections() {
-        let event = SleepEvent(date: Date(timeIntervalSince1970: 0), kind: .sleep, batteryPercent: 50)
-        let text = report(events: [event], log: .success("first line\nsecond line")).text(home: "/Users/someone")
-        for part in ["Sleep Steward: 1.2.3 (45)", "## Health check", "OK service", "hibernatemode: 3",
-                     "\"hibernateDelayMinutes\" : 60", "sleep battery=50", "second line"] {
-            #expect(text.contains(part), "missing \(part)")
-        }
-    }
-
-    @Test func reportLine() {
-        var wake = SleepEvent(date: Date(timeIntervalSince1970: 0), kind: .wake, batteryPercent: 50)
+    /// The head, each section, and each kind of journal and "kept awake" line.
+    @Test func sectionsAndLines() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var wake = SleepEvent(date: now, kind: .wake, batteryPercent: 50)
         wake.fromDisk = true
         wake.darkWakes = 3
-        let disk = SleepEvent(date: Date(timeIntervalSince1970: 60), kind: .diskRemoved, names: ["Backup"])
-        let text = DiagnosticsReport(date: Date(timeIntervalSince1970: 0), appVersion: "1.2.3 (45)", macOSVersion: "27.2",
-                                     model: "Mac17,1", facts: facts(), events: [wake, disk], log: .success(""))
-            .text(home: "/Users/someone")
-        #expect(text.contains("wake battery=50 from=disk darkWakes=3"))
-        #expect(text.contains("diskRemoved severity=2 names=\"Backup\""))
+        let events = [SleepEvent(date: now, kind: .sleep, batteryPercent: 50), wake,
+                      SleepEvent(date: now + 60, kind: .diskRemoved, names: ["Backup"]),
+                      SleepEvent(date: now + 120, kind: .sleep, thermal: "heavy")]
+        var report = DiagnosticsReport(date: now, appVersion: "1.2.3 (45)", macOSVersion: "27.2", model: "Mac17,1",
+                                       facts: facts(missingHooks: ["Codex", "Cursor"]), events: events,
+                                       log: .success("first line\nsecond line"), thermalLevel: .trapping)
+        let tenMinutesAgo = now.addingTimeInterval(-600)
+        report.awake = AwakeList(sleepSteward: [.session(since: tenMinutesAgo, until: nil),
+                                                .agents(names: ["Claude Code"], since: tenMinutesAgo),
+                                                .apps(names: ["HandBrake"]),
+                                                .rule],
+                                 sleepDisabledElsewhere: true)
+        let text = report.text(home: "/Users/someone")
+        for part in ["Sleep Steward: 1.2.3 (45)", "## Health check", "OK service", "hibernatemode: 3",
+                     "\"hibernateDelayMinutes\" : 60", "sleep battery=50", "second line",
+                     "wake battery=50 from=disk darkWakes=3", "diskRemoved severity=2 names=\"Backup\"",
+                     "Thermal level: trapping", "sleep thermal=heavy",
+                     "Agents without hook: Codex, Cursor",
+                     "Sleep Steward session for 10 min", "Sleep Steward agents Claude Code for 10 min",
+                     "Sleep Steward watched apps HandBrake", "Sleep Steward rule", "disablesleep on"] {
+            #expect(text.contains(part), "missing \(part)")
+        }
     }
 
     /// A desktop: the Mac's name and kind in the head, no power adapter on journal lines.
@@ -171,6 +180,7 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         #expect(text.contains("no answer from the service"))
         #expect(text.contains("## Sleep journal (last 50 events)\nnot available"))
         #expect(text.contains("not available: not an administrator"))
+        #expect(!text.contains("Agents without hook"))
     }
 
     @Test func noUserName() {

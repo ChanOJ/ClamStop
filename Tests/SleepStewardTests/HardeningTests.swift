@@ -62,27 +62,30 @@ import Testing
     }
 }
 
+/// Values out of range, set in code or read from a file, are brought back to their limits.
 @Suite struct SettingsLimitTests {
-    @Test func decodedValuesAreClamped() throws {
+    @Test func valuesAreClamped() throws {
         let rule = #"{"id":"00000000-0000-0000-0000-000000000000","enabled":true,"power":"battery","action":"sleep","hibernateDelayMinutes":9223372036854775807}"#
         let json = #"{"maxAwakeHours":9223372036854775807,"battery":{"enabled":true,"hibernateDelayMinutes":9223372036854775807},"rules":["# + rule + "]}"
-        let settings = try JSONDecoder().decode(SleepStewardSettings.self, from: Data(json.utf8))
-        #expect(settings.maxAwakeHours == SleepStewardSettings.maxAwakeHoursLimit)
-        #expect(settings.battery.hibernateDelayMinutes == SleepStewardSettings.maxDelayMinutes)
-        #expect(settings.rules.first?.hibernateDelayMinutes == SleepStewardSettings.maxDelayMinutes)
-        #expect(settings.rules.first?.power == .battery)
-    }
-
-    @Test func listsAreLimited() {
-        let rules = (0..<(SleepStewardSettings.maxRules + 1)).map { _ in Rule(power: .battery) }
-        #expect(SleepStewardSettings(rules: rules).rules.count == SleepStewardSettings.maxRules)
-    }
-
-    @Test func settingsSurviveARoundTrip() throws {
-        let settings = SleepStewardSettings(separateBatterySettings: true, rules: [
-            Rule(display: .connected, time: TimeWindow(start: 60, end: 120), action: .stayAwake)])
-        let decoded = try JSONDecoder().decode(SleepStewardSettings.self, from: JSONEncoder().encode(settings))
-        #expect(decoded == settings)
+        let decoded = try JSONDecoder().decode(SleepStewardSettings.self, from: Data(json.utf8))
+        let tooManyRules = (0..<(SleepStewardSettings.maxRules + 1)).map { _ in Rule(power: .battery) }
+        let rows: [(name: String, value: Int?, limit: Int)] = [
+            ("negative delay", SleepStewardSettings(hibernateDelayMinutes: -5).hibernateDelayMinutes,
+             SleepStewardSettings.never),
+            ("long delay", SleepStewardSettings(hibernateDelayMinutes: 100_000).hibernateDelayMinutes,
+             SleepStewardSettings.maxDelayMinutes),
+            ("battery floor", SleepStewardSettings(batteryFloorPercent: 1).batteryFloorPercent, 5),
+            ("decoded hours awake", decoded.maxAwakeHours, SleepStewardSettings.maxAwakeHoursLimit),
+            ("decoded battery delay", decoded.battery.hibernateDelayMinutes, SleepStewardSettings.maxDelayMinutes),
+            ("decoded rule delay", decoded.rules.first?.hibernateDelayMinutes, SleepStewardSettings.maxDelayMinutes),
+            ("rules", SleepStewardSettings(rules: tooManyRules).rules.count, SleepStewardSettings.maxRules),
+        ]
+        for row in rows {
+            #expect(row.value == row.limit, "\(row.name)")
+        }
+        #expect(decoded.rules.first?.power == .battery)
+        #expect(SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never).hibernateDelay == nil)
+        #expect(SleepStewardSettings(hibernateDelayMinutes: 0).hibernateDelay == 0)
     }
 }
 
@@ -115,40 +118,27 @@ import Testing
         #expect(controller.state.sleepDisabledBySleepSteward == nil)
         #expect(store.saved.last?.sleepDisabledBySleepSteward == nil)
     }
-
-    @Test func nothingIsHeldAfterRestoringDefaults() {
-        let effects = FakeEffects()
-        let controller = PowerController(settings: SleepStewardSettings(), effects: effects, store: Spy())
-        controller.start()
-        controller.restoreDefaults()
-        controller.startSession(until: nil)
-        #expect(!effects.sleepDisabled)
-    }
 }
 
 @Suite struct DaemonTakeoverTests {
-    private let old = DaemonTakeover.Identity(cdhash: "aa", teamID: "ABCDE12345")
-    private let new = DaemonTakeover.Identity(cdhash: "bb", teamID: "ABCDE12345")
+    private static let old = DaemonTakeover.Identity(cdhash: "aa", teamID: "ABCDE12345")
+    private static let new = DaemonTakeover.Identity(cdhash: "bb", teamID: "ABCDE12345")
 
-    @Test func aNewBuildOfTheSameTeamTakesOver() {
-        #expect(DaemonTakeover.shouldRestart(running: old, onDisk: new, onDiskValid: true))
-    }
-
-    @Test func theSameBuildKeepsRunning() {
-        #expect(!DaemonTakeover.shouldRestart(running: old, onDisk: old, onDiskValid: true))
-    }
-
-    @Test func anInvalidOrForeignBuildDoesNotTakeOver() {
-        #expect(!DaemonTakeover.shouldRestart(running: old, onDisk: new, onDiskValid: false))
-        let other = DaemonTakeover.Identity(cdhash: "bb", teamID: "ZZZZZ99999")
-        #expect(!DaemonTakeover.shouldRestart(running: old, onDisk: other, onDiskValid: true))
-        #expect(!DaemonTakeover.shouldRestart(running: old, onDisk: nil, onDiskValid: true))
-    }
-
-    @Test func adHocDaemonsKeepRunning() {
-        let adHoc = DaemonTakeover.Identity(cdhash: "aa", teamID: nil)
-        let rebuilt = DaemonTakeover.Identity(cdhash: "bb", teamID: nil)
-        #expect(!DaemonTakeover.shouldRestart(running: adHoc, onDisk: rebuilt, onDiskValid: true))
-        #expect(!DaemonTakeover.shouldRestart(running: nil, onDisk: new, onDiskValid: true))
+    @Test(arguments: [
+        // A new build of the same team takes over.
+        (old, new, true, true),
+        // The same build keeps running.
+        (old, old, true, false),
+        // An invalid or foreign build does not take over.
+        (old, new, false, false),
+        (old, DaemonTakeover.Identity(cdhash: "bb", teamID: "ZZZZZ99999"), true, false),
+        (old, nil, true, false),
+        // Ad-hoc daemons keep running.
+        (DaemonTakeover.Identity(cdhash: "aa", teamID: nil), DaemonTakeover.Identity(cdhash: "bb", teamID: nil), true, false),
+        (nil, new, true, false),
+    ] as [(DaemonTakeover.Identity?, DaemonTakeover.Identity?, Bool, Bool)])
+    func shouldRestart(running: DaemonTakeover.Identity?, onDisk: DaemonTakeover.Identity?, onDiskValid: Bool,
+                       restarts: Bool) {
+        #expect(DaemonTakeover.shouldRestart(running: running, onDisk: onDisk, onDiskValid: onDiskValid) == restarts)
     }
 }

@@ -39,13 +39,20 @@ Testing macros, and the script passes their path. Tests use fakes for macOS (`Fa
 `TestSupport.swift`, with the helpers the test files share): no sleep, no root, nothing changed
 on the Mac.
 
-Coverage, measured on 2026-12-01 (284 tests): lines of `SleepStewardShared` 97 %, `SleepStewardAppCore`
-97 %. The SwiftUI app and the daemon's top-level code (`main.swift` after `DaemonService`) are not
+Coverage, measured on 2026-12-10 (357 tests, some parameterized): lines of `SleepStewardShared`
+96 %, `SleepStewardAppCore` 91 %, `SleepStewardDaemon` 23 %. The SwiftUI app and the daemon's top-level code (`main.swift` after `DaemonService`) are not
 covered: the UI plans and the manual tests cover them. Since 2026-12-10 the tests import the daemon
 target with `@testable` (`FileStore` with damaged files, the calls `XPCServer` refuses), and
 `AgentHookExitTests` runs the built `SleepSteward --agent-hook` for every agent (exit 0, only the
 expected output). Those tests make refused calls only: an accepted one would act on the Mac
-through the daemon's real effects. Measure it again with:
+through the daemon's real effects (`pmset sleepnow`, scheduled wakes, `hibernatemode`).
+
+Decided 2026-12-10 (owner): no test of an accepted `XPCServer` call. It would need a seam in the
+daemon (a `DaemonService` built on fake effects) for little gain: who may call is tested apart
+(`CallerPolicy` in `HardeningTests`), and an accepted call only runs its command, which the
+`PowerController` tests cover with `FakeEffects`. Revisit if `XPCServer` gains logic of its own.
+
+Measure the coverage again with:
 
 ```bash
 scripts/test.sh --enable-code-coverage

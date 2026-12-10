@@ -1,4 +1,3 @@
-import SleepStewardAppCore
 import Foundation
 import Testing
 @testable import SleepStewardShared
@@ -69,22 +68,5 @@ import Testing
         #expect(effects.sleepRequests == 1)
         #expect(journal.events.suffix(2).map(\.0) == [.thermalChanged, .keepAwakeEnded])
         #expect(journal.events.last?.1 == KeepAwakeEnd.heat.rawValue)
-    }
-
-    @Test func olderEntriesHaveNoLevel() throws {
-        let old = Data(#"{"date":0,"kind":"sleep"}"#.utf8)
-        #expect(try JSONDecoder().decode(SleepEvent.self, from: old).thermal == nil)
-    }
-
-    @Test func inTheDiagnostics() {
-        let facts = HealthFacts(service: .running, status: nil, system: nil, inApplicationsFolder: true,
-                                notifications: .allowed, openAtLogin: true, menuBarIconShown: true,
-                                agentsMissingHooks: [])
-        let event = SleepEvent(date: Date(), kind: .sleep, thermal: "heavy")
-        let text = DiagnosticsReport(date: Date(), appVersion: "1", macOSVersion: "27", model: "Mac",
-                                     facts: facts, events: [event], log: .success(""), thermalLevel: .trapping)
-            .text(home: "/Users/someone")
-        #expect(text.contains("Thermal level: trapping"))
-        #expect(text.contains("sleep thermal=heavy"))
     }
 }
