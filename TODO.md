@@ -70,6 +70,10 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-10: website search work (plan in the private notes, `plan-seo.md`). English first; the
+  de, es, fr, ja and zh-Hans texts written for it (tab title, FAQ questions battery, agents,
+  caffeinate, Macs) get one translation review at the end (owner's choice). Next: the
+  `sleepsteward.mach73.eu` domain, guided step by step.
 - Mac mini freeze (2026-12-09, `docs/macos-behavior.md` "Login window loop after a hibernation"):
   watch for it again; if it comes back, run the control test (Apple menu > Sleep in
   `hibernatemode 25`, keyboard wake) and, if macOS alone does it, say in the app or the user guide
