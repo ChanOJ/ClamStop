@@ -5,7 +5,8 @@ name: Release
 # SPARKLE_ED_PRIVATE_KEY secret (docs/updates.md), the release also carries
 # sleepsteward-appcast.xml, the feed installed apps check for updates.
 #
-# After a final version (no "-rc" or other suffix), the website is published from main.
+# After a final version (no "-rc" or other suffix), the website (ChanOJ/SleepSteward-site) is
+# published from its main.
 #
 # "Run workflow" (workflow_dispatch) is a dry run, version 0.0.0: same build, signature,
 # notarization and appcast, kept as a workflow artifact. Nothing is published, and the run
@@ -192,26 +193,27 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: scripts/publish-release.sh
 
-  # Publishes the website from main (pages.yml): final versions only, not release candidates.
-  # A workflow dispatched with the workflow token does start, unlike one on the release event.
+  # Publishes the website (ChanOJ/SleepSteward-site, workflow deploy.yml) from its main: final
+  # versions only, not release candidates. SITE_TOKEN (environment "website", main only) is a
+  # fine-grained token for that repository only, with "Actions" read and write.
   website:
     name: Update the website
     needs: publish
     if: ${{ !cancelled() && needs.publish.result == 'success' && !contains(github.ref_name, '-') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions:
-      actions: write # start the Pages workflow
+    environment: website
+    permissions: {}
     steps:
-      - name: Run the Pages workflow on main
+      - name: Run the website's Deploy workflow
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.SITE_TOKEN }}
+          GH_REPO: ChanOJ/SleepSteward-site
         run: |
           # Retried for network hiccups; a second deployment of the same commit does no harm.
           for attempt in 1 2 3; do
-            gh workflow run pages.yml --ref main && exit 0
+            gh workflow run deploy.yml --ref main && exit 0
             sleep $((attempt * 15))
           done
-          echo "::error::The website was not updated: Actions > Pages > Run workflow on main."
+          echo "::error::The website was not updated: ChanOJ/SleepSteward-site, Actions > Deploy > Run workflow on main."
           exit 1

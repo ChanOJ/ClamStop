@@ -140,7 +140,7 @@ elle le restera.
 | 8 | At your fingertips | À portée de main | yes, without Hibernate Now |
 | 9 | Private and open | Privé et open source | private only |
 
-The long text of each feature is the website's (`site/src/strings/`, keys `features.*`). In the
+The long text of each feature is the website's (ChanOJ/SleepSteward-site, `src/strings/`, keys `features.*`). In the
 AI agents one, drop "only Claude Code has been tested so far" (decided 2026-12-01): public texts
 list the supported agents without a testing caveat.
 
@@ -182,7 +182,7 @@ claim that the commands are dangerous or broken beyond their limits as seen.
 
 Local search terms for the translations: French "capot fermé", "écran externe"; German
 "zugeklappt", "externer Monitor"; Japanese "クラムシェル"; Chinese "合盖", "外接显示器".
-The full texts are the website's (`site/src/strings/`, keys `guide.*`).
+The full texts are the website's (ChanOJ/SleepSteward-site, `src/strings/`, keys `guide.*`).
 
 ## 8. ClamStop Lite (Mac App Store)
 

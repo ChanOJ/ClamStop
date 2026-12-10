@@ -1,7 +1,7 @@
 # Localization glossary
 
 Terms chosen for the app (`Sources/SleepSteward/Localization/<lang>.lproj`) and the website
-(`site/src/strings/<lang>.json`). Use them for every new string; change a term only everywhere at
+(`src/strings/<lang>.json` of ChanOJ/SleepSteward-site). Use them for every new string; change a term only everywhere at
 once. Reasons for single entries live as `/* … */` comments above them in the `.strings` files
 (JSON has none: the reasons for the site are summed up here).
 

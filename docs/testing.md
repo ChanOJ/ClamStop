@@ -8,8 +8,7 @@ checks has changed, so that merges do not wait for nothing.
 | Unit tests | sleep policy, rules, hibernation plan, agents, journal, hooks, reports, settings decoding | `Tests/`, `scripts/test.sh` |
 | CI build | both editions build, tests, translations, bundles, DMG | `.github/workflows/ci.yml` |
 | Code scanning | CodeQL: workflows, Python, Swift | `.github/workflows/codeql.yml` |
-| Website build | the generator runs, no missing or unused string; after a deployment, IndexNow is notified of the changed pages (warns only) | `.github/workflows/pages.yml` |
-| mach73.eu card images | after a change to the card's images on `main`, a pull request on mach73.eu | `.github/workflows/mach73-images.yml` |
+| Website | in its own repository, ChanOJ/SleepSteward-site (its README: build check, deployment, smoke tests) | `release.yml` job "Update the website" starts its deployment |
 | UI test plans | every window, both editions, six languages, from screenshots | [test-plans/](test-plans/README.md) |
 | Manual tests | lid, sleep, hibernation, service, notifications, installs, updates; desktop Macs (no lid) for 2.0.0 | [manual-full.md](test-plans/manual-full.md), [manual-lite.md](test-plans/manual-lite.md), [manual-desktop-mac-mini.md](test-plans/manual-desktop-mac-mini.md) |
 
@@ -63,7 +62,7 @@ an artifact.
 The job "What changed" runs it only when a change touches a file of its inclusion list (in
 `ci.yml`): `Package.swift`, `Package.resolved`, `Sources/`, `Tests/`, `Resources/`,
 `THIRD_PARTY_NOTICES.md`, `ci.yml` itself and the scripts the build's steps run, with the files they
-call. Anything else (docs, notes, website, `TODO.md`, other scripts and workflows) skips it; a
+call. Anything else (docs, notes, `TODO.md`, other scripts and workflows) skips it; a
 skipped required check counts as passing. A new file the build reads joins that list in the same
 pull request (`AGENTS.md` "Pull requests").
 
@@ -102,7 +101,8 @@ CodeQL is not a required check.
   are immutable.
 - Secret scanning with push protection, Dependabot alerts and security updates, private
   vulnerability reporting ([SECURITY.md](../SECURITY.md)), CodeQL advanced setup.
-- `github-pages` environment: `main` only.
+- `website` environment (`main` only): secret `SITE_TOKEN`, which starts the website's deployment
+  (fine-grained token for ChanOJ/SleepSteward-site only, **Actions** read and write).
 - Auto-merge allowed (since 2026-12-01): a pull request set to merge itself waits for the
   required check.
 

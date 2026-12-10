@@ -23,7 +23,8 @@ template lists these; [AGENTS.md](AGENTS.md) has the details):
 - the section of `docs/architecture.md` for the feature, and any fact found in
   `docs/macos-behavior.md`;
 - the UI test plans in `docs/test-plans/` when what a window shows changes;
-- the regenerated website pages (`python3 site/src/build.py`) when the About tagline changes.
+- a note in the pull request when the About tagline changes: the website (ChanOJ/SleepSteward-site)
+  takes it at the next release.
 
 The check **Build, test, package** must pass; [docs/testing.md](docs/testing.md) says what runs
 when. By contributing, you agree that your work is published under the [MIT license](LICENSE).

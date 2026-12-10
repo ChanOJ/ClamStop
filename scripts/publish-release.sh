@@ -19,7 +19,7 @@ shasum -a 256 "$dmg" >"$dmg.sha256"
 cat "$dmg.sha256"
 
 # The same DMG under a name without the version: the website's download buttons point at
-# releases/latest/download/$APP_NAME.dmg (site/src/build.py).
+# releases/latest/download/$APP_NAME.dmg (src/build.py of ChanOJ/SleepSteward-site).
 stable="$APP_NAME.dmg"
 cp "$dmg" "$stable"
 shasum -a 256 "$stable" >"$stable.sha256"

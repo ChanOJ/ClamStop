@@ -29,7 +29,7 @@ followed on 2026-12-10). Design notes per feature live in
     repaired, `install.sh` run, `~/.vibe/local_projects.toml` updated, scheduled tasks' folder,
     prompts and titles updated); `~/Code/ClamStop-private` became `SleepSteward-private`. Stripe Payment Link renamed
     by the owner on 2026-12-08 (checked: "A voluntary tip for Sleep Steward, the free app.").
-  - After Lite's approval: its name, `CLAMSTOP_EDITION`, `Resources/AppStore/ClamStop.entitlements`; show it again on the website (`LITE_ON_SALE` in `site/src/build.py`) and in `SECURITY.md` (commented out).
+  - After Lite's approval: its name, `CLAMSTOP_EDITION`, `Resources/AppStore/ClamStop.entitlements`; show it again on the website (`LITE_ON_SALE` in ChanOJ/SleepSteward-site's `src/build.py`) and in `SECURITY.md` (commented out).
   - On the author's MacBook, ClamStop 1.1.0 and an ad-hoc Sleep Steward both run their daemon:
     uninstall one before the next lid tests.
 - 2026-12-08: desktop Mac variant (design in [docs/architecture.md](docs/architecture.md)
@@ -69,14 +69,19 @@ followed on 2026-12-10). Design notes per feature live in
   language of the app (links at the top, like [opencode](https://github.com/anomalyco/opencode/));
   an animated image like [clamshut](https://github.com/IshaanChamoli/clamshut)'s showing what Sleep
   Steward does (done 2026-12-10: the menu bar and open menu, then the settings, an animated PNG
-  made by `scripts/menu-animation.sh` in six languages, for the README, the website and mach73.eu); the Mac App Store edition under Install (first, with its badge) once Apple approves it.
+  made by `scripts/menu-animation.sh` of ChanOJ/SleepSteward-site in six languages, for the README, the website and mach73.eu); the Mac App Store edition under Install (first, with its badge) once Apple approves it.
 
 ## Later
 
+- 2026-12-10: website moved to its own repository, ChanOJ/SleepSteward-site, hosted on bunny.net
+  (same URLs, HTTP headers). Left: create the repository and its secrets, the zones (infra apply),
+  the CNAME of `sleepsteward.mach73.eu` to `sleepsteward.b-cdn.net`, then `attach_hostname`;
+  the `website` environment and `SITE_TOKEN` here (`docs/testing.md`); then unpublish this
+  repository's GitHub Pages (that repository's README, "Moving the DNS").
 - 2026-12-10: website search work (plan in the private notes, `plan-seo.md`). English first; the
   de, es, fr, ja and zh-Hans texts written for it (tab title, FAQ questions battery, agents,
   caffeinate, Macs) get one translation review at the end (owner's choice). 2026-12-10: custom
-  domain `sleepsteward.mach73.eu` (`site/src/README.md`); left: the `ClamStop/` redirects of
+  domain `sleepsteward.mach73.eu`; since then in its own repository, ChanOJ/SleepSteward-site; left: the `ClamStop/` redirects of
   ChanOJ.github.io and the mach73.eu card point to it.
 - Mac mini freeze (2026-12-09, `docs/macos-behavior.md` "Login window loop after a hibernation"):
   watch for it again; if it comes back, run the control test (Apple menu > Sleep in
@@ -101,8 +106,8 @@ followed on 2026-12-10). Design notes per feature live in
 - Optional security: a minimum app build in the XPC requirement (decided not for v1).
 
 - 2026-12-10: the website is behind `main` (deployed by the 2.0.0 release): the `brew trust`
-  command (#216) and the uncut settings screenshots (#215) show after the next deploy (Pages
-  workflow, or the next final release).
+  command (#216) and the uncut settings screenshots (#215) show after the next deploy (Deploy
+  workflow of ChanOJ/SleepSteward-site, or the next final release).
 - 2026-12-10, MacBook: four sleep and "DarkWake from Hibernate" cycles in 40 s at 04:40 (cause
   "lid IOPortFeatureLDCM.measurement"), then a normal sleep; not looked into. The night before,
   `cloudd` (iCloud) kept the Mac awake from 02:35 to 04:40, not Sleep Steward.
