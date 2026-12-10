@@ -4,8 +4,13 @@ Open work after 2.0.0 (released 2026-12-09; Homebrew cask `sleep-steward` and th
 followed on 2026-12-10). Design notes per feature live in
 [docs/architecture.md](docs/architecture.md); ideas open to votes are on GitHub Discussions.
 
-## Next version (maybe 2.0.0)
+## Next version (2.0.1)
 
+- 2026-12-10: scope chosen by the owner: 2.0.1 (fixes since 2.0.0, no new feature), first
+  candidate `v2.0.1-rc.1`: the changes merged since 2.0.0, the daemon and hook tests, a README in
+  each language of the app (separate branch), notes in `docs/release-notes/2.0.1.md`. Before the
+  final tag: the checks of "Tests not run yet" marked "Next candidate", the Mac mini plan and the
+  power button wake below. Out of scope: "Later", ClamStop Lite.
 - 2026-12-07: ClamStop Lite 1.0.0 (build 81) still "Waiting for Review" since 2026-11-30; case
   with Apple App Review support: 103036158995 (contact form
   <https://developer.apple.com/contact/topic/SC1103/subtopic/select>). Follow up if no answer.
@@ -23,7 +28,7 @@ followed on 2026-12-10). Design notes per feature live in
     the docs, the Homebrew tap, mach73.eu and `ci-unstick.sh`.
   - Done 2026-12-10: Search Console (domain property `mach73.eu`: sitemap submitted, indexing
     requested for `/` and `/fr/`) and Bing (same) for `https://sleepsteward.mach73.eu/`. Review
-    both on 2026-12-15 (sitemap read, pages indexed).
+    both on 2026-12-17 (sitemap read, pages indexed; scheduled reminder of that day).
   - Left: `appstore-metadata.swift` once Lite is approved.
     Done 2026-12-10: local folder `~/Code/ClamStop` moved to `~/Code/SleepSteward` (worktrees
     repaired, `install.sh` run, `~/.vibe/local_projects.toml` updated, scheduled tasks' folder,
@@ -153,11 +158,11 @@ Pinning the announcement is manual; not confirmed done.
 ## Other
 
 - Tests left from the code review of 2026-12-09 (full report in ChanOJ/ModelsBenchmarks,
-  `code-review/2026-12-09-sleep-steward.md`), added 2026-12-10: the daemon target is untested
-  (`Persistence` with a corrupt file, `XPCServer.control`); the hook's "always exits 0" rule is
-  tested for Kiro only; about 58 tests could become parameterized ones. `delayOverride` in
-  `PowerController.swift` says "Test hook" but is the daemon's `--delay-seconds` flag (Shared:
-  comment only).
+  `code-review/2026-12-09-sleep-steward.md`). Done 2026-12-10: daemon tests (`FileStore` with
+  damaged files, refused `XPCServer` calls), the hook's exit 0 for every agent, the
+  `delayOverride` comment. Not done: an accepted `XPCServer` call (needs a seam for the real
+  effects); about 58 tests that could become parameterized ones (the list is not in the report,
+  and it adds no coverage).
 - PrivacyInfo.xcprivacy: left as is (file timestamps are read only by the daemon, absent from
   Lite); revisit only if Apple flags it (ITMS-91053).
 - Not confirmed by a test: the short webmail message in Gmail; sleep on a very hot Mac; a sleep
