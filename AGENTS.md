@@ -56,7 +56,8 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 - `README.md` opens with the lead and the summary of `docs/brand.md`; the ⓘ help popover
   (`LidHelpView` in `Sources/SleepSteward/SettingsView.swift`) opens with its lid explanation.
 - `README.<lang>.md` (de, es, fr, ja, zh-Hans) translate `README.md`: a change to it goes into
-  each of them in the same pull request (setting names as the app shows them in that language;
+  each of them in the same pull request (lead and summary from `docs/brand.md` in that language,
+  setting names as the app shows them;
   website links, menu image and FAQ link point to the language's page). Linked docs stay English.
 - The About tagline (`WelcomeView.swift`, full and Lite variants, every language) is also the lead
   of the website's home page and Lite help page. The website's build reads it from this

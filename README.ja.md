@@ -4,7 +4,7 @@
 
 <h1 align="center">Sleep Steward</h1>
 
-<!-- Translation of README.md: keep it in step with it. Lead: the app's About tagline; summary: docs/brand.md (section 5b). -->
+<!-- Translation of README.md: keep it in step with it. Lead and summary: docs/brand.md (sections 3 and 5b). -->
 <p align="center">
   <a href="README.md">English</a> |
   <a href="README.de.md">Deutsch</a> |
