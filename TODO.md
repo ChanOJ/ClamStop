@@ -137,6 +137,9 @@ followed on 2026-12-10). Design notes per feature live in
   machines"). Left for 2026-12-11, without that `caffeinate`: a real sleep, then the power button
   wake reads "Power button" (#185), then the rc.2 checks above. The rc.1 order bug was seen there too
   ("Session locked" 21:38:29, "Sleep Now requested" 21:38:30).
+  Passed the same evening (ModelsBenchmarks night run, 2026-12-10 21:49 to 2026-12-11 00:21, no
+  `caffeinate`): the watched Ollama app kept the Mac awake on the power adapter, the daemon's
+  "Watched apps at work" assertion held without a break, no sleep in `pmset -g log`.
 - Next candidate, Mac mini (`hibernatemode 25`), added 2026-12-10: after a night asleep, the journal
   reads "Hibernated" and the sleep report ends with "hibernated" (PR #218).
 - Next candidate, added 2026-12-10 (code review fixes): on a MacBook, music playing, close the lid
