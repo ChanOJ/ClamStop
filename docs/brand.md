@@ -58,6 +58,14 @@ Carries the words people search for ("keep awake", "lid closed"), awake first (c
   leave long tasks running.
 - FR: Réglez finement la mise en veille de votre MacBook quand vous fermez le capot, branchez un
   écran externe ou laissez tourner de longues tâches.
+- DE: Lege genau fest, wie dein MacBook in den Ruhezustand wechselt, wenn du den Deckel schließt,
+  einen externen Bildschirm anschließt oder lange Aufgaben laufen lässt.
+- ES: Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una
+  pantalla externa o dejar tareas largas en marcha.
+- JA: ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。
+- ZH: 精细调整 MacBook 在合盖、连接外接显示器或让耗时任务持续运行时的睡眠方式。
+
+Every language is also the app's About tagline (`WelcomeView.swift`): change both together.
 
 ## 4. Short descriptions
 
@@ -104,7 +112,8 @@ secteur et la batterie.
 
 ## 5b. Short summary (README)
 
-After the lead (3), with one paragraph on the offer (owner's request, 2026-12-09).
+After the lead (3), with one paragraph on the offer (owner's request, 2026-12-09). German, Spanish,
+Japanese and Chinese added on 2026-12-10 for the translated READMEs (no native-speaker reading yet).
 
 ### English
 
@@ -125,6 +134,38 @@ batterie) s'occupent du reste.
 
 Une seule app pour ce qui en demande d'habitude plusieurs. Gratuite, avec toutes ses fonctions, et
 elle le restera.
+
+### German
+
+Dein Mac bleibt wach, solange KI-Agenten, Apps oder Befehle arbeiten, oder so lange du willst, und
+kann danach in den Ruhezustand wechseln. Beim Zuklappen kann er in den Ruhezustand gehen, auch mit
+externem Bildschirm, und ein Mac im Ruhezustand kann in den Tiefschlaf wechseln, um die Batterie
+zu schonen. Regeln und Schutzfunktionen (Wärme, Netzteil, Batterie) erledigen den Rest.
+
+Eine App für das, wofür es sonst mehrere braucht. Kostenlos, mit allen Funktionen, und das bleibt
+so.
+
+### Spanish
+
+Tu Mac sigue activo mientras trabajan agentes de IA, apps o comandos, o durante el tiempo que
+elijas, y luego puede entrar en reposo cuando terminan. Cerrar la tapa puede ponerlo en reposo,
+incluso con una pantalla externa, y un Mac en reposo puede hibernar para ahorrar batería. Las
+reglas y las protecciones (temperatura, adaptador de corriente, batería) se encargan del resto.
+
+Una sola app para lo que normalmente requiere varias. Gratis, con todas sus funciones, y seguirá
+siendo gratis.
+
+### Japanese
+
+AIエージェント、アプリ、コマンドが作業している間、または好きなだけMacのスリープを防ぎ、作業が終わったらスリープさせることができます。外部ディスプレイを接続していても、ふたを閉じたらスリープさせることができ、スリープ中のMacはハイバネーションしてバッテリーを節約できます。あとはルールと保護機能（温度、電源アダプタ、バッテリー）が引き受けます。
+
+ふだんは複数のアプリが必要なことを、ひとつのアプリで。すべての機能を無料で使えて、これからも無料です。
+
+### Simplified Chinese
+
+在 AI 代理、App 或命令工作时，或在你选择的时长内，你的 Mac 会保持唤醒，完成后可以进入睡眠。合上盖子可以让它进入睡眠，即使连接了外接显示器也一样；睡眠中的 Mac 还可以休眠，以节省电池。其余的交给规则和保护措施（温度、电源适配器、电池）处理。
+
+一个 App 就能做到通常要好几个 App 才能做的事。免费，包含全部功能，并将一直免费。
 
 ## 6. Description: summary, then features in this order
 
@@ -285,7 +326,7 @@ For the in-app ⓘ help next to the lid setting and the website FAQ, never as th
 |---|---|
 | Website | tab title (1), slogan and headlines (2), lead (3), two lines (meta), summary in place of "Why Sleep Steward?" (5), feature order (6), social images (slogan), guides (7b) |
 | App | lead in About (already done), lid explanation in the ⓘ help (9) |
-| README | lead (3), short summary (5b), a short FAQ taken from the website's; no longer identical to the ⓘ help |
+| README | lead (3), short summary (5b), a short FAQ taken from the website's; no longer identical to the ⓘ help. `README.<lang>.md`: the same blocks in that language, the website's FAQ translations |
 | GitHub | two lines (description), keywords and search terms (topics, 20 at most) |
 | Homebrew tap | one line (cask `desc`), two lines (tap README) |
 | mach73.eu | tab title (card heading; page title with "free Mac app"), lead, summary, features (card); two lines (meta description, structured data) |

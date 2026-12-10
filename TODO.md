@@ -70,9 +70,10 @@ followed on 2026-12-10). Design notes per feature live in
   the network).
 - 2026-12-09: README shortened (centered top, install in the style of
   [hidden](https://github.com/consolelabs/hidden), short feature list), settings, command line and
-  uninstall moved to `docs/user-guide.md`, building to `docs/building.md`. Left: a README in each
-  language of the app (links at the top, like [opencode](https://github.com/anomalyco/opencode/));
-  an animated image like [clamshut](https://github.com/IshaanChamoli/clamshut)'s showing what Sleep
+  uninstall moved to `docs/user-guide.md`, building to `docs/building.md`. Done 2026-12-10: a
+  README in each language of the app (`README.<lang>.md`, links at the top, like
+  [opencode](https://github.com/anomalyco/opencode/)); a native-speaker reading of de, es, ja and
+  zh-Hans is still open, as for the app. Left: an animated image like [clamshut](https://github.com/IshaanChamoli/clamshut)'s showing what Sleep
   Steward does (done 2026-12-10: the menu bar and open menu, then the settings, an animated PNG
   made by `scripts/menu-animation.sh` of ChanOJ/SleepSteward-site in six languages, for the README, the website and mach73.eu); the Mac App Store edition under Install (first, with its badge) once Apple approves it.
 
