@@ -41,6 +41,21 @@ import Testing
         #expect(e.scheduled.isEmpty)
     }
 
+    /// The journal and the sleep report say "hibernated" (Mac mini, 2026-12-10).
+    @Test func aSleepInHibernateMode25IsJournaledAsAHibernation() {
+        let (c, e, _) = desktop()
+        var kinds: [SleepEvent.Kind] = []
+        c.record = { kind, _ in kinds.append(kind) }
+        e.publishedMode = HibernateMode.hibernate
+        c.systemWillSleep()
+        #expect(kinds == [.hibernate, .sleep])
+        e.publishedMode = 0
+        c.systemDidWake()
+        kinds = []
+        c.systemWillSleep()
+        #expect(kinds == [.sleep])
+    }
+
     @Test func theScheduledWakeHibernatesThenRestoresTheMode() {
         let (c, e, s) = desktop()
         c.systemWillSleep()

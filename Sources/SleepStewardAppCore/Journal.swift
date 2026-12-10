@@ -131,6 +131,8 @@ extension SleepLog {
                 current?.hibernated = true
             case .wake:
                 current?.wakes += 1
+                // Resumed from disk: macOS hibernated on its own (standby), or the log knew first.
+                if event.fromDisk == true, event.detail != wakeLidClosed { current?.hibernated = true }
                 if event.detail != wakeLidClosed { close(at: event) }
             case .lidOpened:
                 close(at: event)

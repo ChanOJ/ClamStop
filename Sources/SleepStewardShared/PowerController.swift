@@ -650,6 +650,12 @@ public final class PowerController {
         idleCheckGeneration += 1
         idleCheckScheduled = false
         sleepGeneration += 1
+        // In `hibernatemode 25` (the person's choice), macOS writes memory to disk and cuts the
+        // power at every sleep: journaled as a hibernation, like the ones Sleep Steward asks for
+        // (journal, sleep report). Its own are journaled when they start.
+        if state.phase != .hibernating, effects.publishedHibernateMode() == HibernateMode.hibernate {
+            record(.hibernate, nil)
+        }
         record(.sleep, nil)
         let planned = plannedDelay
         plannedDelay = nil
