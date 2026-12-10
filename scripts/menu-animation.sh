@@ -1,15 +1,15 @@
 #!/bin/bash
-# Makes the animated PNG that shows the open menu, then the settings window:
+# Makes the animated PNG that shows the menu bar and open menu, then the settings window:
 # site/img/menu-settings-<lang>-<appearance>.png (website, mach73.eu card) and, in English,
 # docs/images/menu-settings-<appearance>.png (README).
 #
-#   scripts/menu-animation.sh [lang ...]    default: every language with site/src/menu/menu-<lang>.png
+#   scripts/menu-animation.sh [lang ...]    default: every language in site/src/menu/
 #
-# Input: site/src/menu/menu-<lang>.png, a capture by hand of the open menu and the menu bar (the
-# app cannot capture its own open menu without Screen Recording): Retina, dark desktop, the app in
-# that language; open the menu, Command-Shift-4, and drag from the left of the Sleep Steward icon
-# to below the menu, across the whole menu bar. scripts/menu-cutout.py keeps the menu bar and the
-# menu, and makes the desktop transparent.
+# Input: site/src/menu/menu-<lang>-<appearance>.png, captures by hand of the open menu and the
+# menu bar (the app cannot capture its own open menu without Screen Recording): Retina, the app in
+# that language, macOS in that appearance; open the menu, Command-Shift-4, and drag from left of
+# the Sleep Steward icon, above the top of the screen, to past its right edge and below the menu.
+# scripts/menu-cutout.py keeps the menu bar and the menu, and makes the rest transparent.
 # The settings frame is site/img/settings-<lang>-<appearance>.png (scripts/screenshots.sh): run
 # that first. Needs ffmpeg (Homebrew).
 
@@ -23,17 +23,17 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
 if [ $# -eq 0 ]; then
-    set -- $(ls site/src/menu/menu-*.png | sed 's|.*/menu-||; s|\.png$||')
+    set -- $(ls site/src/menu/menu-*-light.png | sed 's|.*/menu-||; s|-light\.png$||')
 fi
 
 png() { ffmpeg -v error -y "$@" -compression_level 100 -pred mixed; }
 
 for lang in "$@"; do
-    capture=site/src/menu/menu-$lang.png
-    [ -f "$capture" ] || { echo "$capture is missing" >&2; exit 1; }
-    menu=$WORK/cutout.png
-    python3 -I scripts/menu-cutout.py "$capture" "$menu" >/dev/null
     for appearance in light dark; do
+        capture=site/src/menu/menu-$lang-$appearance.png
+        [ -f "$capture" ] || { echo "$capture is missing" >&2; exit 1; }
+        menu=$WORK/cutout.png
+        python3 -I scripts/menu-cutout.py "$capture" "$menu"
         settings=site/img/settings-$lang-$appearance.png
         [ -f "$settings" ] || { echo "$settings is missing: run scripts/screenshots.sh" >&2; exit 1; }
         png -i "$settings" -vf "scale=$WIDTH:-1:flags=lanczos,format=rgba" "$WORK/settings.png"

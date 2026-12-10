@@ -75,7 +75,7 @@ python3 -m http.server 3387 --bind 0.0.0.0 --directory site
 ## Menu animation
 
 The home page shows the open menu, then the settings window (`img/menu-settings-<lang>-*.png`,
-an animated PNG), in each language that has a capture of the open menu in `src/menu/`; the
+an animated PNG), in each language that has captures of the open menu in `src/menu/` (light and dark); the
 others show the settings alone. With reduced motion, the settings alone. Refresh with
 `scripts/menu-animation.sh` after `scripts/screenshots.sh` (header of the script: how to capture
 the menu).
