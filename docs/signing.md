@@ -151,7 +151,8 @@ The tag must point to a commit of `main`, and the repository does not let a `v*`
 or deleted, nor a published release be changed: after a mistake, release the next version.
 
 1. Before a version's first tag, write `docs/release-notes/<version>.md` (what changes for
-   users, one short line per topic, no CI or docs work) and merge it. Then, from an up-to-date
+   users, one short line per topic, no CI or docs work; also shown in Sparkle's update window) and
+   merge it. Then, from an up-to-date
    `main`, create the tag:
 
    ```bash

@@ -56,6 +56,16 @@ derived=$(printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | swift "$ROOT/scripts/sparkle-k
 attributes=$(printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$sign_update" --ed-key-file - "$dmg")
 [[ $attributes == *edSignature=*length=* ]] || die "sign_update failed: $attributes"
 
+# What changed, shown in Sparkle's update window: docs/release-notes/<version>.md (same file for a
+# version's candidates), then a link to the release; the link alone without that file.
+release_link="https://github.com/$repo/releases/tag/v$VERSION"
+notes_file="$ROOT/docs/release-notes/${VERSION%%-*}.md"
+if [ -f "$notes_file" ]; then
+    notes_html="$(python3 "$ROOT/scripts/release-notes-html.py" "$notes_file")<p><a href=\"$release_link\">Release on GitHub</a></p>"
+else
+    notes_html="<p>What's new: <a href=\"$release_link\">release notes on GitHub</a>.</p>"
+fi
+
 pub_date=$(LC_ALL=C date -u '+%a, %d %b %Y %H:%M:%S +0000')
 cat >"$DIST/$APPCAST_NAME" <<EOF
 <?xml version="1.0" encoding="utf-8"?>
@@ -69,8 +79,8 @@ cat >"$DIST/$APPCAST_NAME" <<EOF
       <sparkle:version>$build</sparkle:version>
       <sparkle:shortVersionString>$short_version</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>$MIN_MACOS</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/$repo/releases/tag/v$VERSION</sparkle:fullReleaseNotesLink>
-      <description><![CDATA[<p>What's new: <a href="https://github.com/$repo/releases/tag/v$VERSION">release notes on GitHub</a>.</p>]]></description>
+      <sparkle:fullReleaseNotesLink>$release_link</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[$notes_html]]></description>
       <enclosure url="$url" type="application/octet-stream" $attributes />
     </item>
   </channel>
