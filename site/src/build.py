@@ -163,13 +163,36 @@ def obfuscated_email(email, at, dot):
     )
 
 
-def structured_data(strings, lang, variables, screenshot_path):
-    """The app described for search engines (schema.org), on the home pages. No rating: there
-    is none to report."""
-    data = {
-        "@context": "https://schema.org",
+FAQ_SECTION = re.compile(r'<section id="faq".*?</section>', re.S)
+FAQ_ITEM = re.compile(r"<details>\s*<summary>(.*?)</summary>(.*?)</details>", re.S)
+INLINE_TAG = re.compile(r"</?(?:a|strong|em|code|span)\b[^>]*>")
+TAG = re.compile(r"<[^>]+>")
+
+
+def plain_text(markup):
+    """Inline tags vanish (no space added inside Japanese or Chinese text); block tags such as
+    paragraphs and list items become a space."""
+    return " ".join(html.unescape(TAG.sub(" ", INLINE_TAG.sub("", markup))).split())
+
+
+def faq_entries(template, strings, variables):
+    """Questions and answers of the home page, as plain text, for the FAQPage data."""
+    section = FAQ_SECTION.search(template)
+    if not section:
+        fail("template.html: no FAQ section")
+    rendered = render(section.group(0), strings, variables, set())
+    return [(plain_text(q), plain_text(a)) for q, a in FAQ_ITEM.findall(rendered)]
+
+
+def structured_data(strings, lang, variables, screenshot_path, faq):
+    """The app and its questions described for search engines and AI assistants (schema.org),
+    on the home pages. No rating: there is none to report."""
+    app = {
         "@type": "SoftwareApplication",
+        "@id": f"{BASE_URL}#app",
         "name": "Sleep Steward",
+        # The name until 2026-12-09: links and posts about ClamStop are about this app.
+        "alternateName": "ClamStop",
         "description": strings["meta.description"],
         "url": variables["@url"],
         "inLanguage": lang,
@@ -183,7 +206,17 @@ def structured_data(strings, lang, variables, screenshot_path):
         "publisher": {"@type": "Organization", "name": "MACH 73", "url": PUBLISHER_URL},
     }
     if screenshot_path:
-        data["screenshot"] = f"{BASE_URL}{screenshot_path}"
+        app["screenshot"] = f"{BASE_URL}{screenshot_path}"
+    questions = {
+        "@type": "FAQPage",
+        "inLanguage": lang,
+        "about": {"@id": app["@id"]},
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in faq
+        ],
+    }
+    data = {"@context": "https://schema.org", "@graph": [app, questions]}
     # Inside a <script> element: no "<" may close it.
     return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
@@ -326,7 +359,8 @@ def main():
             "settings", lang, prefix, strings["shot.settings.alt"], strings["shot.settings.caption"]
         )
         variables["@structured_data"] = structured_data(
-            strings, lang, variables, localized_image("settings", lang, "-light")
+            strings, lang, variables, localized_image("settings", lang, "-light"),
+            faq_entries(template, strings, variables),
         )
 
         used = {"lang.name", "lang.switcher", "og.tagline",
