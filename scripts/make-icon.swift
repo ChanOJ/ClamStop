@@ -5,7 +5,7 @@ import AppKit
 
 let fileManager = FileManager.default
 let iconset = fileManager.temporaryDirectory
-    .appendingPathComponent("ClamStop-\(UUID().uuidString).iconset")
+    .appendingPathComponent("SleepSteward-\(UUID().uuidString).iconset")
 try fileManager.createDirectory(at: iconset, withIntermediateDirectories: true)
 defer { try? fileManager.removeItem(at: iconset) }
 
