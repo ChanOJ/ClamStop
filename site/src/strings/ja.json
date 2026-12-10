@@ -136,9 +136,7 @@
   "footer.repo": "ソースコード",
   "footer.issues": "問題を報告",
   "footer.license": "MITライセンス",
-  "footer.privacy": "Cookieもトラッカーもありません。",
   "footer.apple": "Sleep Stewardは独立したプロジェクトで、Apple Inc.とは関係ありません。Mac、MacBook、macOS、App StoreはApple Inc.の商標です。",
-  "footer.publisher_html": "発行元：<a href=\"{{@publisher}}\">MACH 73</a>",
 
   "notfound.title": "ページが見つかりません",
   "notfound.text": "このアドレスには何もありません。",

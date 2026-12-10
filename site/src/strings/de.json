@@ -136,9 +136,7 @@
   "footer.repo": "Quellcode",
   "footer.issues": "Problem melden",
   "footer.license": "MIT-Lizenz",
-  "footer.privacy": "Keine Cookies, keine Tracker.",
   "footer.apple": "Sleep Steward ist ein unabhängiges Projekt und steht in keiner Verbindung zu Apple Inc. Mac, MacBook, macOS und App Store sind Marken von Apple Inc.",
-  "footer.publisher_html": "Herausgegeben von <a href=\"{{@publisher}}\">MACH 73</a>.",
 
   "notfound.title": "Seite nicht gefunden",
   "notfound.text": "Unter dieser Adresse gibt es nichts.",

@@ -136,9 +136,7 @@
   "footer.repo": "源代码",
   "footer.issues": "报告问题",
   "footer.license": "MIT 许可证",
-  "footer.privacy": "无 Cookie，无跟踪器。",
   "footer.apple": "Sleep Steward 是独立项目，与 Apple Inc. 无关。Mac、MacBook、macOS 和 App Store 是 Apple Inc. 的商标。",
-  "footer.publisher_html": "发行方：<a href=\"{{@publisher}}\">MACH 73</a>",
 
   "notfound.title": "找不到页面",
   "notfound.text": "此地址没有任何内容。",
