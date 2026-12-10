@@ -32,6 +32,7 @@ jobs:
       contents: read
     outputs:
       indexnow_key: ${{ steps.key.outputs.key }}
+      changed_urls: ${{ steps.changed.outputs.urls }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,6 +46,26 @@ jobs:
       - name: IndexNow key
         id: key
         run: echo "key=$(grep -oE '^INDEXNOW_KEY = "[0-9a-f]{32}"' site/src/build.py | cut -d'"' -f2)" >>"$GITHUB_OUTPUT"
+
+      # IndexNow asks for the pages that changed only: compare each page of the sitemap with the
+      # one online before deploying. A page that cannot be fetched (new, or a network error) counts
+      # as changed. The query string bypasses the CDN's cache.
+      - name: Pages changed since the online version
+        id: changed
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PUBLISH_SITE == 'true'
+        run: |
+          site=https://sleepsteward.mach73.eu
+          changed=$RUNNER_TEMP/changed.txt
+          : >"$changed"
+          grep -o '<loc>[^<]*</loc>' site/sitemap.xml | sed 's/<[^>]*>//g' | while read -r url; do
+            file="site/${url#"$site"/}index.html"
+            if ! curl -fsS --retry 3 --max-time 20 -o "$RUNNER_TEMP/online.html" "$url?v=$GITHUB_RUN_ID" \
+              || ! cmp -s "$file" "$RUNNER_TEMP/online.html"; then
+              echo "$url" >>"$changed"
+            fi
+          done
+          echo "$(wc -l <"$changed") changed pages:"; cat "$changed"
+          { echo 'urls<<END_OF_URLS'; cat "$changed"; echo END_OF_URLS; } >>"$GITHUB_OUTPUT"
 
       - name: Gather the published files
         run: |
@@ -81,17 +102,20 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
-      - name: Send the sitemap's addresses
+      - name: Send the addresses of the changed pages
+        env:
+          URLS: ${{ needs.build.outputs.changed_urls }}
         run: |
           site=https://sleepsteward.mach73.eu
           key=${{ needs.build.outputs.indexnow_key }}
+          urls=$(grep . <<<"$URLS" || true)
+          [ -n "$urls" ] || { echo "IndexNow: no page changed, nothing sent"; exit 0; }
           # The CDN may serve the previous version for a moment: wait until the key file answers.
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             [ "$(curl -fsS "$site/$key.txt" 2>/dev/null)" = "$key" ] && break
             [ "$attempt" = 10 ] && { echo "::warning::IndexNow key file not served: nothing sent"; exit 0; }
             sleep 30
           done
-          urls=$(curl -fsS --retry 3 "$site/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g')
           body=$(jq -n --arg key "$key" --arg host "${site#https://}" --arg list "$urls" \
             '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: ($list | split("\n"))}')
           status=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 -H 'Content-Type: application/json; charset=utf-8' \
