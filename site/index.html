@@ -157,18 +157,22 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
       <details>
         <summary>Why doesn&#x27;t my MacBook sleep when I close the lid with an external monitor?</summary>
         <p>When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off. Sleep Steward can put the Mac to sleep as soon as the lid closes.</p>
+        <p class="guide-link">Guide: <a href="sleep-with-external-monitor/">MacBook sleep with the lid closed and an external monitor</a></p>
       </details>
       <details>
         <summary>How do I keep my Mac awake with the lid closed?</summary>
         <p>Choose &quot;Stay Awake&quot; in the Sleep Steward menu for as long as you need, add a rule for your desk setup (the first-run assistant offers &quot;Stay awake when a screen is plugged in&quot;), or set &quot;When I close the lid&quot; to &quot;Do what macOS does&quot; in the settings. Safety guards end it if the Mac gets very hot or the battery runs low.</p>
+        <p class="guide-link">Guide: <a href="lid-closed/">Keep a MacBook awake with the lid closed</a></p>
       </details>
       <details>
         <summary>Why does my MacBook battery drain while sleeping?</summary>
         <p>A sleeping Mac keeps its memory powered and wakes now and then for the network and maintenance, so the battery runs down over a few days. In hibernation, the memory is saved to disk and the Mac stops drawing power. On a Mac with Apple silicon, the standby delays of pmset have no effect, so Sleep Steward hibernates the Mac itself: after the delay you choose, from 5 minutes to 4 hours of sleep, or at once when the battery is low.</p>
+        <p class="guide-link">Guide: <a href="hibernation/">MacBook battery drain while sleeping, and hibernation</a></p>
       </details>
       <details>
         <summary>How do I keep my Mac awake while Claude Code, Codex or Cursor works?</summary>
         <p>Turn on &quot;Stay awake while AI agents work&quot; in the settings. Sleep Steward adds hooks to the agents and keeps the Mac awake while one of them works, even with the lid closed, then lets it sleep once they are done. Hooks exist for Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe and Kiro CLI. Chosen apps and commands can keep it awake the same way.</p>
+        <p class="guide-link">Guide: <a href="ai-agents/">Keep a Mac awake while an AI agent works</a></p>
       </details>
       <details>
         <summary>Can I use caffeinate or pmset instead?</summary>
@@ -218,6 +222,10 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
 
   <footer class="site-footer">
     <div class="wrap">
+      <nav class="footer-guides" aria-labelledby="footer-guides-title">
+        <h2 id="footer-guides-title">Guides</h2>
+        <ul><li><a href="sleep-with-external-monitor/">MacBook sleep with the lid closed and an external monitor</a></li><li><a href="hibernation/">MacBook battery drain while sleeping, and hibernation</a></li><li><a href="lid-closed/">Keep a MacBook awake with the lid closed</a></li><li><a href="ai-agents/">Keep a Mac awake while an AI agent works</a></li></ul>
+      </nav>
       <div>
         <p>Sleep Steward is an independent project, not affiliated with Apple Inc. Mac, MacBook, macOS and App Store are trademarks of Apple Inc.</p>
       </div>

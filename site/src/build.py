@@ -5,10 +5,11 @@ Standard library only. Run from anywhere:
 
     python3 site/src/build.py
 
-Reads site/src/{template,help,privacy,404}.html and site/src/strings/<lang>.json, writes
+Reads site/src/{template,help,privacy,guide,404}.html and site/src/strings/<lang>.json, writes
 site/index.html, site/<lang>/index.html, the help and privacy pages of each language (help/,
-privacy/), site/404.html, site/sitemap.xml and site/robots.txt, and extracts the icons of
-site/img/ from Resources/AppIcon.icns. See site/src/README.md.
+privacy/), the guides of each language (one folder per entry of GUIDES), site/404.html,
+site/sitemap.xml and site/robots.txt, and extracts the icons of site/img/ from
+Resources/AppIcon.icns. See site/src/README.md.
 """
 
 import html
@@ -45,8 +46,26 @@ LITE_PART = re.compile(r"<!-- lite -->.*?<!-- /lite -->\n?", re.S)
 # such in a page: see obfuscated_email.
 CONTACT_EMAIL = "sleepsteward@mach73.eu"
 PUBLISHER_URL = "https://www.mach73.eu/"
-# Pages every language has: the home page ("") and one folder per template of this name.
+# Pages every language has: the home page ("") and one folder per template of this name. These
+# are ClamStop Lite's help and privacy pages (App Store rules: no download, no home page link).
 SUBPAGES = ("help", "privacy")
+# Guides of Sleep Steward (docs/brand.md, section 7b): one question each, every language, one
+# shared template (guide.html, whose {{guide.page.x}} reads the string guide.<folder>.x). Folder
+# -> the commands of its "without an app" part (the same in every language), and its screenshot
+# (img/<name>-<lang>-<appearance>.png, from scripts/screenshots.sh).
+GUIDES = {
+    "sleep-with-external-monitor": ("pmset sleepnow", "settings"),
+    "hibernation": ("sudo pmset -a hibernatemode 25\nsudo pmset -a hibernatemode 3", "settings"),
+    "lid-closed": ("sudo pmset -a disablesleep 1\nsudo pmset -a disablesleep 0", "safety"),
+    "ai-agents": ("caffeinate -i claude", "stay-awake"),
+}
+# The day the guides went online, for their schema.org data.
+GUIDES_PUBLISHED = "2026-12-10"
+# Strings of each guide that build.py reads itself (the others are in guide.html).
+GUIDE_DATA_STRINGS = ("h1", "meta.description", "link", "shot.alt", "shot.caption",
+                      *(f"q{n}.{qa}" for n in (1, 2, 3) for qa in "qa"))
+# A paragraph of a home page FAQ answer that links to a guide: not part of the answer's data.
+GUIDE_LINK = re.compile(r'<p class="guide-link">.*?</p>', re.S)
 
 # Pixel size of the PNG to extract -> icns entry that holds it.
 ICONS = {64: b"ic12", 256: b"ic08"}
@@ -194,8 +213,25 @@ def faq_entries(template, strings, variables):
     section = FAQ_SECTION.search(template)
     if not section:
         fail("template.html: no FAQ section")
-    rendered = render(section.group(0), strings, variables, set())
+    rendered = GUIDE_LINK.sub("", render(section.group(0), strings, variables, set()))
     return [(plain_text(q), plain_text(a)) for q, a in FAQ_ITEM.findall(rendered)]
+
+
+def faq_page(lang, faq, about):
+    return {
+        "@type": "FAQPage",
+        "inLanguage": lang,
+        "about": {"@id": about},
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in faq
+        ],
+    }
+
+
+def json_ld(data):
+    # Inside a <script> element: no "<" may close it.
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
 
 def structured_data(strings, lang, variables, screenshot_path, faq):
@@ -221,18 +257,40 @@ def structured_data(strings, lang, variables, screenshot_path, faq):
     }
     if screenshot_path:
         app["screenshot"] = f"{BASE_URL}{screenshot_path}"
-    questions = {
-        "@type": "FAQPage",
+    data = {"@context": "https://schema.org", "@graph": [app, faq_page(lang, faq, app["@id"])]}
+    return json_ld(data)
+
+
+def guide_data(strings, lang, name, url, image):
+    """A guide for search engines and AI assistants: an article about the app (described on the
+    home page, `#app`), and its three questions."""
+    key = f"guide.{name}."
+    article = {
+        "@type": "Article",
+        "@id": f"{url}#article",
+        "headline": strings[key + "h1"],
+        "description": strings[key + "meta.description"],
         "inLanguage": lang,
-        "about": {"@id": app["@id"]},
-        "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-            for q, a in faq
-        ],
+        "url": url,
+        "mainEntityOfPage": url,
+        "image": image,
+        "datePublished": GUIDES_PUBLISHED,
+        "about": {"@id": f"{BASE_URL}#app"},
+        "author": {"@type": "Organization", "name": "MACH 73", "url": PUBLISHER_URL},
+        "publisher": {"@type": "Organization", "name": "MACH 73", "url": PUBLISHER_URL},
     }
-    data = {"@context": "https://schema.org", "@graph": [app, questions]}
-    # Inside a <script> element: no "<" may close it.
-    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    faq = [(strings[f"{key}q{n}.q"], strings[f"{key}q{n}.a"]) for n in (1, 2, 3)]
+    return json_ld({"@context": "https://schema.org",
+                    "@graph": [article, faq_page(lang, faq, f"{BASE_URL}#app")]})
+
+
+def guide_links(strings, prefix, current=None):
+    """The list of guides, but `current`; `prefix`: the path to the language's home page."""
+    items = [
+        f'<li><a href="{prefix}{name}/">{html.escape(strings[f"guide.{name}.link"])}</a></li>'
+        for name in GUIDES if name != current
+    ]
+    return f'<ul>{"".join(items)}</ul>'
 
 
 def language_switcher(languages, current, prefix, page=""):
@@ -300,7 +358,7 @@ def check_local_files(page, folder):
 
 def sitemap(languages):
     urls = []
-    for page in ("", *(f"{name}/" for name in SUBPAGES)):
+    for page in ("", *(f"{name}/" for name in (*SUBPAGES, *GUIDES))):
         for code in languages:
             alternates = "".join(
                 f'\n    <xhtml:link rel="alternate" hreflang="{other}" '
@@ -341,9 +399,14 @@ def main():
     template = (SRC / "template.html").read_text(encoding="utf-8")
     not_found = (SRC / "404.html").read_text(encoding="utf-8")
     subpages = {name: (SRC / f"{name}.html").read_text(encoding="utf-8") for name in SUBPAGES}
+    guide_template = (SRC / "guide.html").read_text(encoding="utf-8")
 
     written = []
     for lang, strings in languages.items():
+        for name in GUIDES:
+            for part in GUIDE_DATA_STRINGS:
+                if f"guide.{name}.{part}" not in strings:
+                    fail(f"{lang}: missing string guide.{name}.{part}")
         prefix = "" if lang == DEFAULT_LANG else "../"
         og_image = localized_image("og", lang)
         if not og_image:
@@ -368,6 +431,7 @@ def main():
             "@og_height": str(og_height),
             "@hreflang": language_links(languages),
             "@switcher": language_switcher(languages, lang, prefix),
+            "@guides": guide_links(strings, ""),
         }
         # The menu, then the settings, as an animated PNG (img/menu-settings-<lang>-*.png, made by
         # scripts/menu-animation.sh from a capture of the open menu in that language); the
@@ -401,6 +465,22 @@ def main():
                 "@hreflang": language_links(languages, f"{name}/"),
                 "@switcher": language_switcher(languages, lang, f"{prefix}../", f"{name}/"),
             }
+            sub_rendered[name] = render(source, strings, page_variables, used)
+        for name, (command, shot) in GUIDES.items():
+            url = f"{BASE_URL}{page_path(lang)}{name}/"
+            page_variables = variables | {
+                "@prefix": f"{prefix}../",
+                "@url": url,
+                "@hreflang": language_links(languages, f"{name}/"),
+                "@switcher": language_switcher(languages, lang, f"{prefix}../", f"{name}/"),
+                "@command": html.escape(command),
+                "@other_guides": guide_links(strings, "../", name),
+                "@structured_data": guide_data(strings, lang, name, url, variables["@og_image"]),
+                "@shot": screenshot(shot, lang, f"{prefix}../", strings[f"guide.{name}.shot.alt"],
+                                    strings[f"guide.{name}.shot.caption"]),
+            }
+            used.update(f"guide.{name}.{part}" for part in GUIDE_DATA_STRINGS)
+            source = guide_template.replace("{{guide.page.", f"{{{{guide.{name}.")
             sub_rendered[name] = render(source, strings, page_variables, used)
 
         unused = set(strings) - used

@@ -177,18 +177,22 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
       <details>
         <summary>{{faq.lid.q}}</summary>
         <p>{{faq.lid.a}}</p>
+        <p class="guide-link">{{faq.guide}} <a href="sleep-with-external-monitor/">{{guide.sleep-with-external-monitor.link}}</a></p>
       </details>
       <details>
         <summary>{{faq.clamshell.q}}</summary>
         <p>{{faq.clamshell.a}}</p>
+        <p class="guide-link">{{faq.guide}} <a href="lid-closed/">{{guide.lid-closed.link}}</a></p>
       </details>
       <details>
         <summary>{{faq.battery.q}}</summary>
         <p>{{faq.battery.a}}</p>
+        <p class="guide-link">{{faq.guide}} <a href="hibernation/">{{guide.hibernation.link}}</a></p>
       </details>
       <details>
         <summary>{{faq.agents.q}}</summary>
         <p>{{faq.agents.a}}</p>
+        <p class="guide-link">{{faq.guide}} <a href="ai-agents/">{{guide.ai-agents.link}}</a></p>
       </details>
       <details>
         <summary>{{faq.caffeinate.q}}</summary>
@@ -238,6 +242,10 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
 
   <footer class="site-footer">
     <div class="wrap">
+      <nav class="footer-guides" aria-labelledby="footer-guides-title">
+        <h2 id="footer-guides-title">{{footer.guides}}</h2>
+        {{@guides}}
+      </nav>
       <div>
         <p>{{footer.apple}}</p>
       </div>

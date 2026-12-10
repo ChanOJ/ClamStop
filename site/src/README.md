@@ -53,12 +53,28 @@ ClamStop Lite (`LITE_ON_SALE = False`: the template parts between `<!-- lite -->
 `help/` and `privacy/` are the pages behind **Help** and **Privacy Policy** in ClamStop Lite (the
 Mac App Store edition), and its App Store support and privacy URLs: no download or donation link
 there, no link to the home page or the publisher's site, and no mention of another edition. Help for
-Sleep Steward itself is in the questions of the home page. Update the date of `privacy.updated` with the
+Sleep Steward itself is in the questions of the home page.
+
+## Guides
+
+Four pages of Sleep Steward answer one search question each (`docs/brand.md`, section 7b):
+`sleep-with-external-monitor/`, `hibernation/`, `lid-closed/` and `ai-agents/`, in every language
+and with the same English folder names (`fr/hibernation/`). They are listed in `GUIDES` in
+`build.py`, apart from `SUBPAGES` (ClamStop Lite's pages), with the commands of their "without an
+app" part, and share one template, `guide.html`: there `{{guide.page.x}}` reads the string
+`guide.<folder>.x`. Each guide has an `Article` about the app (`#app` of the home page) and a
+`FAQPage` of its three questions as `schema.org` data, and links to the other guides and the
+home page. The home page links to them from its footer ("Guides") and from the matching FAQ
+answers (`<p class="guide-link">`, left out of the home page's FAQ data).
+
+Facts in a guide come from `docs/macos-behavior.md` only; setting names are the app's, in each
+language. To add a guide: an entry in `GUIDES`, its strings in every language (copy the keys of
+one guide), its row in `docs/brand.md`, and links from the home page where they fit. Update the date of `privacy.updated` with the
 policy.
 
 ## Edit
 
-Change `template.html`, `help.html`, `privacy.html`, `404.html`, `strings/*.json` or
+Change `template.html`, `help.html`, `privacy.html`, `guide.html`, `404.html`, `strings/*.json` or
 `../style.css`, then build and commit the generated files too:
 
 ```bash
@@ -106,7 +122,7 @@ the taglines taken from the app.
 ## Search engines
 
 Each page has its canonical address, `hreflang` links and Open Graph tags; the home pages also
-describe the app as `schema.org` structured data. The site lives below `chanoj.github.io`, so two
+describe the app as `schema.org` structured data, and the guides as articles about it. The site lives below `chanoj.github.io`, so two
 things belong to that host's own repository (`ChanOJ/ChanOJ.github.io`): `robots.txt`, which
 names `sitemap.xml` (the copy here is ignored by search engines), and the icon shown in search
 results.
@@ -114,7 +130,7 @@ results.
 ## Languages
 
 One `strings/<code>.json` per language of the app (`en`, `de`, `es`, `fr`, `ja`, `zh-Hans`): a home,
-a help and a privacy page in `site/<code>/` (English at the root), with the language switcher,
+a help and a privacy page and the guides in `site/<code>/` (English at the root), with the language switcher,
 `hreflang` links and sitemap entries. Keys ending in `_html` hold markup. The build makes every link that leaves the site open in a new tab: write none of those attributes by hand. The build fails on a missing or unused key.
 The 404 page stays in English. UI names quoted in the texts are those of the app's translations
 (`Sources/SleepSteward/Localization`).
@@ -132,11 +148,12 @@ language) and `meta.og_locale`, add it to `scripts/screenshots.sh`, run it, then
 | File | Content |
 | --- | --- |
 | `settings-<code>-light.png`, `settings-<code>-dark.png` | Settings window, 2x pixels |
+| `stay-awake-<code>-*.png`, `safety-<code>-*.png` | Stay Awake and Safety tabs, for the guides (`GUIDES` in `build.py`), 2x pixels |
 | `og-<code>.png` | Open Graph image (`og.tagline`) |
 | `icon-64.png`, `icon-256.png` | Extracted from `Resources/AppIcon.icns` by the build: do not edit |
 | `icon-96.png`, `../favicon.ico` | Favicons: `swift site/src/favicons.swift` after a change of icon |
 
-A missing localized image falls back to the English one. Refresh the settings screenshots and Open
+A missing localized image falls back to the English one. Refresh the settings screenshots (the guides' tabs included) and Open
 Graph images in every language with a local build (demonstration settings, no Screen Recording
 permission, nothing shown on screen), then build the pages again:
 

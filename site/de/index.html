@@ -157,18 +157,22 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
       <details>
         <summary>Warum geht mein MacBook mit externem Monitor beim Zuklappen nicht in den Ruhezustand?</summary>
         <p>Ist ein MacBook mit dem Netzteil und einem externen Bildschirm verbunden, hält macOS es nach dem Zuklappen wach (Clamshell-Modus). In den Systemeinstellungen gibt es keine Option, um das abzuschalten. Mit Sleep Steward kann der Mac beim Zuklappen in den Ruhezustand gehen.</p>
+        <p class="guide-link">Anleitung: <a href="sleep-with-external-monitor/">MacBook zugeklappt mit externem Monitor in den Ruhezustand versetzen</a></p>
       </details>
       <details>
         <summary>Wie halte ich meinen Mac bei geschlossenem Deckel wach?</summary>
         <p>Wähle im Sleep Steward-Menü &quot;Wach bleiben&quot; und die gewünschte Dauer, lege eine Regel für deinen Schreibtisch an (der Einrichtungsassistent bietet &quot;Wach bleiben, wenn ein Bildschirm angeschlossen ist&quot; an) oder stelle in den Einstellungen &quot;Beim Schließen des Deckels&quot; auf &quot;Wie macOS&quot;. Schutzfunktionen beenden das Wachbleiben, wenn der Mac sehr heiß wird oder der Batteriestand niedrig ist.</p>
+        <p class="guide-link">Anleitung: <a href="lid-closed/">MacBook zugeklappt wach halten</a></p>
       </details>
       <details>
         <summary>Warum entlädt sich die Batterie meines MacBook im Ruhezustand?</summary>
         <p>Ein Mac im Ruhezustand hält seinen Arbeitsspeicher mit Strom versorgt und wacht ab und zu für das Netzwerk und die Wartung auf: So ist die Batterie nach einigen Tagen leer. Im Tiefschlaf wird der Arbeitsspeicher auf den Datenträger gesichert, und der Mac verbraucht keinen Strom mehr. Auf einem Mac mit Apple Chip wirken die Standby-Verzögerungen von pmset nicht: Sleep Steward versetzt den Mac selbst in den Tiefschlaf, nach 5 Minuten bis 4 Stunden Ruhezustand oder sofort bei niedrigem Batteriestand.</p>
+        <p class="guide-link">Anleitung: <a href="hibernation/">Batterieverbrauch des MacBook im Ruhezustand und Tiefschlaf</a></p>
       </details>
       <details>
         <summary>Wie halte ich meinen Mac wach, solange Claude Code, Codex oder Cursor arbeitet?</summary>
         <p>Aktiviere in den Einstellungen &quot;Wach bleiben, solange KI-Agenten arbeiten&quot;. Sleep Steward fügt den Agenten Hooks hinzu und hält den Mac wach, solange einer von ihnen arbeitet, auch bei geschlossenem Deckel, und lässt ihn danach in den Ruhezustand wechseln. Hooks gibt es für Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe und Kiro CLI. Ausgewählte Apps und Befehle können ihn ebenso wach halten.</p>
+        <p class="guide-link">Anleitung: <a href="ai-agents/">Mac wach halten, solange ein KI-Agent arbeitet</a></p>
       </details>
       <details>
         <summary>Kann ich stattdessen caffeinate oder pmset verwenden?</summary>
@@ -218,6 +222,10 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
 
   <footer class="site-footer">
     <div class="wrap">
+      <nav class="footer-guides" aria-labelledby="footer-guides-title">
+        <h2 id="footer-guides-title">Anleitungen</h2>
+        <ul><li><a href="sleep-with-external-monitor/">MacBook zugeklappt mit externem Monitor in den Ruhezustand versetzen</a></li><li><a href="hibernation/">Batterieverbrauch des MacBook im Ruhezustand und Tiefschlaf</a></li><li><a href="lid-closed/">MacBook zugeklappt wach halten</a></li><li><a href="ai-agents/">Mac wach halten, solange ein KI-Agent arbeitet</a></li></ul>
+      </nav>
       <div>
         <p>Sleep Steward ist ein unabhängiges Projekt und steht in keiner Verbindung zu Apple Inc. Mac, MacBook, macOS und App Store sind Marken von Apple Inc.</p>
       </div>

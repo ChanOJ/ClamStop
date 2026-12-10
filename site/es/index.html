@@ -157,18 +157,22 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
       <details>
         <summary>¿Por qué mi MacBook no entra en reposo al cerrar la tapa con un monitor externo?</summary>
         <p>Cuando un MacBook está conectado a la corriente y a una pantalla externa, macOS lo mantiene activo al cerrar la tapa (modo clamshell). Ajustes del Sistema no ofrece ninguna opción para desactivarlo. Sleep Steward puede poner el Mac en reposo al cerrar la tapa.</p>
+        <p class="guide-link">Guía: <a href="sleep-with-external-monitor/">Reposo del MacBook con la tapa cerrada y un monitor externo</a></p>
       </details>
       <details>
         <summary>¿Cómo mantengo mi Mac activo con la tapa cerrada?</summary>
         <p>En el menú de Sleep Steward, elige &quot;Mantener activo&quot; durante el tiempo que necesites, añade una regla para tu escritorio (el asistente inicial ofrece &quot;Mantener activo si hay una pantalla conectada&quot;) o, en los ajustes, pon &quot;Al cerrar la tapa&quot; en &quot;Como macOS&quot;. Las protecciones lo detienen si el Mac se calienta mucho o si queda poca batería.</p>
+        <p class="guide-link">Guía: <a href="lid-closed/">Mantener activo un MacBook con la tapa cerrada</a></p>
       </details>
       <details>
         <summary>¿Por qué se agota la batería de mi MacBook en reposo?</summary>
         <p>Un Mac en reposo mantiene la memoria alimentada y se reactiva de vez en cuando para la red y el mantenimiento, así que la batería se agota en unos días. Al hibernar, la memoria se guarda en el disco y el Mac deja de consumir energía. En un Mac con chip de Apple, los retardos de espera de pmset no tienen efecto: Sleep Steward hace hibernar el Mac por sí mismo, tras un reposo de entre 5 minutos y 4 horas, o al momento cuando queda poca batería.</p>
+        <p class="guide-link">Guía: <a href="hibernation/">Batería del MacBook que se agota en reposo, e hibernación</a></p>
       </details>
       <details>
         <summary>¿Cómo mantengo mi Mac activo mientras trabaja Claude Code, Codex o Cursor?</summary>
         <p>Activa &quot;Mantener activo mientras trabajan los agentes de IA&quot; en los ajustes. Sleep Steward añade hooks a los agentes y mantiene el Mac activo mientras alguno trabaja, incluso con la tapa cerrada, y luego lo deja entrar en reposo cuando terminan. Hay hooks para Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe y Kiro CLI. Las apps y los comandos elegidos también pueden mantenerlo activo.</p>
+        <p class="guide-link">Guía: <a href="ai-agents/">Mantener activo un Mac mientras trabaja un agente de IA</a></p>
       </details>
       <details>
         <summary>¿Puedo usar caffeinate o pmset en su lugar?</summary>
@@ -218,6 +222,10 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
 
   <footer class="site-footer">
     <div class="wrap">
+      <nav class="footer-guides" aria-labelledby="footer-guides-title">
+        <h2 id="footer-guides-title">Guías</h2>
+        <ul><li><a href="sleep-with-external-monitor/">Reposo del MacBook con la tapa cerrada y un monitor externo</a></li><li><a href="hibernation/">Batería del MacBook que se agota en reposo, e hibernación</a></li><li><a href="lid-closed/">Mantener activo un MacBook con la tapa cerrada</a></li><li><a href="ai-agents/">Mantener activo un Mac mientras trabaja un agente de IA</a></li></ul>
+      </nav>
       <div>
         <p>Sleep Steward es un proyecto independiente, sin relación con Apple Inc. Mac, MacBook, macOS y App Store son marcas comerciales de Apple Inc.</p>
       </div>
