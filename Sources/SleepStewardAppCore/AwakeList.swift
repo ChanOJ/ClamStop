@@ -140,7 +140,8 @@ public struct AwakeList: Equatable, Sendable {
                 identity: (Int32) -> ProcessIdentity) {
         var apps: [String: Holder] = [:]
         var system: [String: Holder] = [:]
-        var blocking: Set<String> = []
+        var blockingApps: Set<String> = []
+        var blockingSystem: Set<String> = []
         for assertion in assertions {
             let mac = Self.macTypes.contains(assertion.type)
             let screen = Self.screenTypes.contains(assertion.type)
@@ -150,16 +151,7 @@ public struct AwakeList: Equatable, Sendable {
             let bundle = process.appBundlePath
             // An app in the Dock counts as an app even when macOS ships it (a Safari web app).
             let isSystem = process.isSystem && process.appName == nil
-            let name: String
-            if isSystem {
-                name = Self.systemNames[process.name] ?? process.name
-            } else if let appName = process.appName {
-                name = appName
-            } else if let bundle {
-                name = ((bundle as NSString).lastPathComponent as NSString).deletingPathExtension
-            } else {
-                name = process.name
-            }
+            let name = Self.displayName(process, isSystem: isSystem)
             // Web apps share one bundle: tell them apart by name.
             let key = isSystem ? name : process.appName.map { (bundle ?? "") + "/" + $0 } ?? bundle ?? name
             var holder = (isSystem ? system : apps)[key]
@@ -173,16 +165,27 @@ public struct AwakeList: Equatable, Sendable {
             }
             if isSystem { system[key] = holder } else { apps[key] = holder }
             if mac, !isSystem || Self.countedServices.contains(process.name) {
-                blocking.insert((isSystem ? "s:" : "a:") + key)
+                if isSystem { blockingSystem.insert(key) } else { blockingApps.insert(key) }
             }
         }
-        let blockers = apps.filter { blocking.contains("a:" + $0.key) }.map(\.value)
-            + system.filter { blocking.contains("s:" + $0.key) }.map(\.value)
+        let blockers = apps.filter { blockingApps.contains($0.key) }.map(\.value)
+            + system.filter { blockingSystem.contains($0.key) }.map(\.value)
         self.init(sleepSteward: status.map(Self.reasons) ?? [], apps: Self.sorted(apps.values),
                   system: Self.sorted(system.values), blockers: Self.sorted(blockers),
                   sleepDisabledElsewhere: (status?.sleepDisabled ?? sleepDisabled) == true
                       && status?.sleepDisabledBySleepSteward != true,
                   sleepDisabledBySleepSteward: status?.sleepDisabledBySleepSteward == true)
+    }
+
+    /// The name shown for a process: a readable service name, the app's Dock name, its bundle's
+    /// name, else the process name.
+    private static func displayName(_ process: ProcessIdentity, isSystem: Bool) -> String {
+        if isSystem { return systemNames[process.name] ?? process.name }
+        if let appName = process.appName { return appName }
+        if let bundle = process.appBundlePath {
+            return ((bundle as NSString).lastPathComponent as NSString).deletingPathExtension
+        }
+        return process.name
     }
 
     /// Oldest first.

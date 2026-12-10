@@ -153,7 +153,7 @@ plugged in" chosen, and some audio playing (Music).
   plan, `kiro-cli --v3` in an empty test folder). The assistant reads the log lines
   `agent kiro session …`.
   1. Settings > Stay Awake: turn "Stay awake while AI agents work" on:
-     `~/.kiro/hooks/sleep-steward.json` exists.
+     `~/.kiro/hooks/sleepsteward.json` exists.
   2. Ask `Run the shell command "sleep 30", then answer only: done`: "turn started", "turn ended,
      grace period", then "done" about 90 s later; `disablesleep 1` while it runs, no "process gone".
   3. Delegate the same command to a subagent: one session only.

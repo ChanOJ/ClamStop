@@ -59,14 +59,8 @@ import Testing
         #expect(throws: AgentHookBlock.Unsafe.self) { try AgentHookBlock.merging(into: text, block: block) }
     }
 
-    private func folder() throws -> URL {
-        let url = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        try fm.createDirectory(at: url, withIntermediateDirectories: true)
-        return url
-    }
-
     @Test func onDiskWithABackupRemovedWithTheHook() throws {
-        let home = try folder()
+        let home = try temporaryFolder()
         defer { try? fm.removeItem(at: home) }
         let file = home.appendingPathComponent("hooks.toml")
         let backup = AgentHookFile.backup(of: file)
@@ -80,7 +74,7 @@ import Testing
     }
 
     @Test func aFileOfItsOwnIsDeletedAndAnUnsafeOneLeftAlone() throws {
-        let home = try folder()
+        let home = try temporaryFolder()
         defer { try? fm.removeItem(at: home) }
         let file = home.appendingPathComponent("hooks.toml")
         #expect(AgentHookFile.state(vibe, at: file, executable: executable) == .notInstalled)

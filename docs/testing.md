@@ -36,7 +36,8 @@ scripts/test.sh
 
 Use it rather than `swift test`: with only the Command Line Tools, SwiftPM does not find the Swift
 Testing macros, and the script passes their path. Tests use fakes for macOS (`FakeEffects` in
-`PowerControllerTests.swift`): no sleep, no root, nothing changed on the Mac.
+`TestSupport.swift`, with the helpers the test files share): no sleep, no root, nothing changed
+on the Mac.
 
 Coverage, measured on 2026-12-01 (284 tests): lines of `SleepStewardShared` 97 %, `SleepStewardAppCore`
 97 %. The SwiftUI app and the daemon's `main` are not built by the tests: the UI plans and the

@@ -146,4 +146,26 @@ extension AppModel {
             ]
         }
     }
+
+    /// Sample values for `--preview-settings --awake`.
+    static func previewAwakeList() -> AwakeList {
+        let now = Date()
+        func holder(_ name: String, _ app: String?, _ ago: TimeInterval, screen: Bool = false,
+                    _ detail: String) -> AwakeList.Holder {
+            AwakeList.Holder(name: name, appBundlePath: app, keepsMac: !screen, keepsScreen: screen,
+                             since: now - ago, details: [detail])
+        }
+        return AwakeList(
+            // No AI agents in the Mac App Store edition.
+            sleepSteward: Edition.current.hasBackgroundService
+                ? [.session(since: now - 720, until: nil), .agents(names: ["Claude Code"], since: now - 240)]
+                : [.session(since: now - 720, until: nil)],
+            apps: [holder("Music", "/System/Applications/Music.app", 9360, "Playing audio"),
+                   holder("Safari", "/Applications/Safari.app", 600, screen: true, "Video playing"),
+                   holder("caffeinate", nil, 20, "caffeinate command-line tool")],
+            system: [holder("Time Machine backup", nil, 1800, "Backup Job"),
+                     holder("Handoff and sharing", nil, 300, "Handoff")],
+            // The sample status holds `disablesleep` itself: the greyed Apple menu is explained.
+            sleepDisabledBySleepSteward: Edition.current.hasBackgroundService)
+    }
 }

@@ -2,87 +2,15 @@ import Foundation
 import Testing
 @testable import SleepStewardShared
 
-final class FakeEffects: PowerEffects {
-    var clock = Date(timeIntervalSince1970: 1_800_000_000)
-    var lidClosed = false
-    var hibernateMode: Int? = 3
-    var scheduled: [Date] = []
-    /// Delay of each sleep request, in order.
-    var sleepDelays: [TimeInterval] = []
-    var sleepRequests: Int { sleepDelays.count }
-    var hibernateModeReadFails = false
-    var cancelAllCount = 0
-    var setModeFails = false
-    var timers: [(Date, () -> Void)] = []
-    var idleTime: TimeInterval?
-    var idleSleepDelay: TimeInterval?
-    var othersPreventIdle = false
-    var hasLid = true
-    var publishedMode: Int?
-    func publishedHibernateMode() -> Int? { publishedMode }
-
-    func userIdleTime() -> TimeInterval? { idleTime }
-    func systemIdleSleepDelay() -> TimeInterval? { idleSleepDelay }
-    func othersPreventIdleSleep() -> Bool { othersPreventIdle }
-
-    func now() -> Date { clock }
-    func isLidClosed() -> Bool { lidClosed }
-    func requestSleep(after delay: TimeInterval) { sleepDelays.append(delay) }
-    func scheduleWake(at date: Date) -> Bool { scheduled.append(date); return true }
-    func cancelWake(at date: Date) { scheduled.removeAll { $0 == date } }
-    func cancelAllOwnWakes() { cancelAllCount += 1; scheduled.removeAll() }
-    func currentHibernateMode() -> Int? { hibernateModeReadFails ? nil : hibernateMode }
-    func setHibernateMode(_ mode: Int) -> Bool {
-        guard !setModeFails else { return false }
-        hibernateMode = mode
-        return true
-    }
-    func run(at date: Date, _ block: @escaping () -> Void) { timers.append((date, block)) }
-    var context = PowerContext()
-    var sleepDisabled = false
-    func powerContext() -> PowerContext { context }
-    func isSleepDisabled() -> Bool { sleepDisabled }
-    var setSleepDisabledFails = false
-    var onSetSleepDisabled: () -> Void = {}
-    func setSleepDisabled(_ disabled: Bool) -> Bool {
-        onSetSleepDisabled()
-        guard !setSleepDisabledFails else { return false }
-        sleepDisabled = disabled
-        return true
-    }
-    var idleSleepReason: IdleSleepReason?
-    var idleSleepPrevented: Bool { idleSleepReason != nil }
-    func setIdleSleepPrevented(_ reason: IdleSleepReason?) { idleSleepReason = reason }
-    var displaySleepPrevented = false
-    func setDisplaySleepPrevented(_ prevented: Bool) { displaySleepPrevented = prevented }
-
-    func advance(_ seconds: TimeInterval) {
-        clock = clock.addingTimeInterval(seconds)
-        let due = timers.filter { $0.0 <= clock }
-        timers.removeAll { $0.0 <= clock }
-        due.forEach { $0.1() }
-    }
-}
-
-final class MemoryStore: StateStore {
-    var state = PersistedState()
-    func load() -> PersistedState { state }
-    func save(_ state: PersistedState) { self.state = state }
-}
-
 private func makeController(delayMinutes: Int = 10, enabled: Bool = true,
                             store: MemoryStore = MemoryStore()) -> (PowerController, FakeEffects, MemoryStore) {
-    let effects = FakeEffects()
-    let controller = PowerController(settings: SleepStewardSettings(enabled: enabled, hibernateDelayMinutes: delayMinutes),
-                                     effects: effects, store: store)
-    controller.start()
-    return (controller, effects, store)
+    let (c, e) = controller(SleepStewardSettings(enabled: enabled, hibernateDelayMinutes: delayMinutes), store: store)
+    return (c, e, store)
 }
 
 /// Lid closes, the controller asks for sleep and the system goes to sleep.
 private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
-    e.lidClosed = true
-    c.lidChanged(closed: true)
+    closeLid(c, e)
     c.systemWillSleep()
 }
 
@@ -446,10 +374,11 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
 
     /// The daemon has no bundle of its own: its version is the app's, not a constant.
     @Test func versionComesFromTheAppBundle() throws {
-        let app = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString)/SleepSteward.app")
+        let folder = try temporaryFolder()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let app = folder.appendingPathComponent("SleepSteward.app")
         let macOS = app.appendingPathComponent("Contents/MacOS")
         try FileManager.default.createDirectory(at: macOS, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: app.deletingLastPathComponent()) }
         let info: NSDictionary = ["CFBundleShortVersionString": "0.2.0"]
         try info.write(to: app.appendingPathComponent("Contents/Info.plist"))
         #expect(SleepStewardVersion.version(ofExecutable: macOS.appendingPathComponent("SleepStewardDaemon")) == "0.2.0")

@@ -4,12 +4,9 @@ import Testing
 
 /// The daemon's watchdog over the app (spec E4).
 @Suite struct WatchdogTests {
+    /// `controller(...)` under another name: the tests call their own variable `controller`.
     private func setUp(context: PowerContext = PowerContext()) -> (PowerController, FakeEffects) {
-        let effects = FakeEffects()
-        effects.context = context
-        let controller = PowerController(settings: SleepStewardSettings(), effects: effects, store: MemoryStore())
-        controller.start()
-        return (controller, effects)
+        controller(SleepStewardSettings(), context: context)
     }
 
     /// Let `seconds` pass, firing the timers as they come due; the app reports when `reporting`.
@@ -21,11 +18,6 @@ import Testing
             effects.timers.removeAll { $0.0 <= effects.clock }
             due.forEach { $0.1() }
         }
-    }
-
-    private func closeLid(_ controller: PowerController, _ effects: FakeEffects) {
-        effects.lidClosed = true
-        controller.lidChanged(closed: true)
     }
 
     @Test func aSilentAppLosesItsSessionAfter30Seconds() {

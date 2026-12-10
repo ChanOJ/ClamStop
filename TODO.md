@@ -100,6 +100,11 @@ followed on 2026-12-10). Design notes per feature live in
 
 - Next candidate, Mac mini (`hibernatemode 25`), added 2026-12-10: after a night asleep, the journal
   reads "Hibernated" and the sleep report ends with "hibernated" (PR #218).
+- Next candidate, added 2026-12-10 (code review fixes): on a MacBook, music playing, close the lid
+  with the Mac set to sleep: the music pauses, and resumes after opening the lid (AudioPauser now
+  uses `LidMonitor`). "Lock the screen when your Mac sleeps": in Safety on a MacBook and in General
+  on the Mac mini, turning it on in one shows it on after reopening Settings, and the Mac locks
+  before sleeping (one shared `LockBeforeSleepRow`).
 - In a future candidate on an Intel desktop Mac: encrypted disk unmount and remount, Hibernate
   Now Cancel, power button wake.
 - `brew uninstall` from the tap (module "Hooks around a Homebrew removal" of

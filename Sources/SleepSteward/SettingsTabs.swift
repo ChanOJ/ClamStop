@@ -111,7 +111,6 @@ struct StayAwakeTab: View {
 struct SafetyTab: View {
     @ObservedObject var model: AppModel
     @AppStorage(DefaultsKey.lockOnLidClose) private var lockOnLidClose = false
-    @AppStorage(DefaultsKey.lockBeforeSleep) private var lockBeforeSleep = false
 
     var body: some View {
         Form {
@@ -149,9 +148,7 @@ struct SafetyTab: View {
             if Edition.current.hasBackgroundService { BatteryLevelSection(model: model) }
             if Edition.current == .full {
                 Section {
-                    ToggleRow(title: "Lock the screen when your Mac sleeps",
-                              note: "Your \(Mac.name) asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps.",
-                              isOn: warnsAboutKeychain($lockBeforeSleep))
+                    LockBeforeSleepRow()
                     ToggleRow(title: "Lock the screen when the lid closes",
                               note: "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
                               isOn: warnsAboutKeychain($lockOnLidClose))
@@ -373,6 +370,18 @@ struct AgentIcon: View {
         guard let name = appNames[agent] else { return nil }
         let roots = ["/Applications", NSHomeDirectory() + "/Applications"]
         return roots.map { "\($0)/\(name).app" }.first { FileManager.default.fileExists(atPath: $0) }
+    }
+}
+
+/// "Lock the screen when your Mac sleeps", shown in General on a desktop Mac and in Safety on a
+/// laptop: one view, so both tabs keep the same text and the same stored value.
+struct LockBeforeSleepRow: View {
+    @AppStorage(DefaultsKey.lockBeforeSleep) private var lockBeforeSleep = false
+
+    var body: some View {
+        ToggleRow(title: "Lock the screen when your Mac sleeps",
+                  note: "Your \(Mac.name) asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps.",
+                  isOn: warnsAboutKeychain($lockBeforeSleep))
     }
 }
 

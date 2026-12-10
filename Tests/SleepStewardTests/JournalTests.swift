@@ -3,7 +3,6 @@
 import Foundation
 import Testing
 
-private let t0 = Date(timeIntervalSince1970: 1_800_000_000)
 
 private var utc: Calendar {
     var calendar = Calendar(identifier: .gregorian)
@@ -141,5 +140,45 @@ private func event(_ seconds: TimeInterval, _ kind: SleepEvent.Kind, battery: In
         controller.systemDidWake()
         controller.lidChanged(closed: false)
         #expect(log.entries.map(\.kind) == [.lidClosed, .sleep, .lidOpened, .wake])
+    }
+}
+
+// MARK: Sleep log
+
+@Suite struct SleepLogTests {
+    @Test func sessionsWithBatteryAndHibernation() {
+        let events = [
+            SleepEvent(date: t0, kind: .lidClosed, batteryPercent: 80),
+            SleepEvent(date: t0 + 1, kind: .sleep, batteryPercent: 80),
+            SleepEvent(date: t0 + 3600, kind: .hibernate, batteryPercent: 79),
+            SleepEvent(date: t0 + 7200, kind: .wake, batteryPercent: 78, detail: SleepLog.wakeLidOpen),
+            SleepEvent(date: t0 + 7201, kind: .lidOpened, batteryPercent: 78),
+            SleepEvent(date: t0 + 9000, kind: .sleep, batteryPercent: 70),
+            SleepEvent(date: t0 + 9500, kind: .wake, batteryPercent: 70, detail: "lid closed"),
+            SleepEvent(date: t0 + 9600, kind: .sleep, batteryPercent: 70),
+        ]
+        let sessions = SleepLog.sessions(from: events)
+        #expect(sessions.count == 2)
+        #expect(sessions[0].end == nil)  // newest first, still asleep
+        #expect(sessions[0].wakes == 1)
+        #expect(sessions[1].hibernated)
+        #expect(sessions[1].batteryUsed == 2)
+        #expect(sessions[1].end == t0 + 7200)
+        #expect(sessions[1].wakes == 0)
+    }
+
+    @Test func retention() {
+        let old = SleepEvent(date: t0, kind: .sleep)
+        let events = SleepLog.appending(SleepEvent(date: t0 + SleepLog.retention + 1, kind: .wake), to: [old])
+        #expect(events.map(\.kind) == [.wake])
+    }
+
+    @Test func capacity() {
+        var events: [SleepEvent] = []
+        for i in 0..<(SleepLog.capacity + 10) {
+            events = SleepLog.appending(SleepEvent(date: t0 + Double(i), kind: .sleep), to: events)
+        }
+        #expect(events.count == SleepLog.capacity)
+        #expect(events.first?.date == t0 + 10)
     }
 }

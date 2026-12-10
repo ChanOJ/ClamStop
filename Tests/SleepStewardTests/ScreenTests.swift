@@ -96,13 +96,6 @@ private func dimmer() -> (ScreenDimmer, FakeScreen, MemoryLevel) {
 }
 
 @Suite struct KeepScreensOnTests {
-    private func controller(_ settings: SleepStewardSettings) -> (PowerController, FakeEffects) {
-        let effects = FakeEffects()
-        let c = PowerController(settings: settings, effects: effects, store: MemoryStore())
-        c.start()
-        return (c, effects)
-    }
-
     @Test func onlyWhileASessionRuns() {
         let (c, e) = controller(SleepStewardSettings(keepScreensOn: true))
         c.agentsChanged(working: true)

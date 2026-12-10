@@ -189,14 +189,14 @@ private struct SettingsTabBar: View {
     }
 }
 
-/// General: the live sentence, the simple settings, the background service, the donation link.
+/// General: the live sentence, the sleep and hibernation settings, the battery and the menu bar
+/// icon (the background service and the donation link are in the App tab).
 struct GeneralTab: View {
     @ObservedObject var model: AppModel
     @AppStorage(DefaultsKey.showMenuBarIcon) private var showMenuBarIcon = true
     @AppStorage(DefaultsKey.menuBarIconStyle) private var menuBarIconStyle = MenuBarIconStyle.standard
     @AppStorage(DefaultsKey.showTimeLeft) private var showTimeLeft = false
     @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
-    @AppStorage(DefaultsKey.lockBeforeSleep) private var lockBeforeSleep = false
 
     private var settings: SleepStewardSettings { model.settings }
 
@@ -276,9 +276,7 @@ struct GeneralTab: View {
                     .disabled(!model.serviceRunning || (Mac.hasLid && !settings.enabled))
                 }
                 if Edition.current == .full, !Mac.hasLid {
-                    ToggleRow(title: "Lock the screen when your Mac sleeps",
-                              note: "Your \(Mac.name) asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps.",
-                              isOn: warnsAboutKeychain($lockBeforeSleep))
+                    LockBeforeSleepRow()
                 }
             }
 

@@ -108,7 +108,7 @@ app in the Finder instead.
   other accounts read the status, and get an empty sleep journal (`getSleepLog`). New XPC methods
   go behind `XPCServer.control`.
 - The daemon keeps its settings, state and journal as JSON files (`FileStore`) in
-  `/Library/Application Support/Sleep Steward`: folder 0700, files 0600, root only (after 1.0.0;
+  `/Library/Application Support/SleepSteward`: folder 0700, files 0600, root only (after 1.0.0;
   earlier versions left them readable by every account, fixed at the next daemon start).
 - The unified log can be read by other accounts: a settings change is logged with every value but
   the watched apps, replaced by their count (`SleepStewardSettings.logDescription`, since 1.1.0). The

@@ -50,7 +50,7 @@ Sleep Steward keeps the Mac awake, even with the lid closed, while an AI coding 
 **Stay awake while AI agents work** in the Stay Awake tab or the first-run assistant: Sleep Steward adds
 a hook to the settings of each supported agent it finds, and of any agent installed later. Your
 other hooks are kept, and a backup of each existing file is written next to it
-(`.sleep-steward-backup`). Turning the switch off, or uninstalling Sleep Steward, removes the hook and
+(`.sleepsteward-backup`). Turning the switch off, or uninstalling Sleep Steward, removes the hook and
 that backup. The same switch watches AI apps that have no hook (Aider, Ollama, LM Studio,
 OpenCode, Amp and others) when they are installed.
 
@@ -61,9 +61,9 @@ OpenCode, Amp and others) when they are installed.
 | Gemini CLI | `~/.gemini/settings.json` |
 | Antigravity (command line and app) | `~/.gemini/config/hooks.json` |
 | Cursor | `~/.cursor/hooks.json` |
-| GitHub Copilot CLI | `~/.copilot/hooks/sleep-steward.json` (a file of Sleep Steward's own) |
+| GitHub Copilot CLI | `~/.copilot/hooks/sleepsteward.json` (a file of Sleep Steward's own) |
 | Mistral Vibe (3.1.3 or later) | `~/.vibe/hooks.toml` (a block between two Sleep Steward comments) |
-| Kiro CLI (3.0 or later, V3 engine) | `~/.kiro/hooks/sleep-steward.json` (a file of Sleep Steward's own) |
+| Kiro CLI (3.0 or later, V3 engine) | `~/.kiro/hooks/sleepsteward.json` (a file of Sleep Steward's own) |
 
 Aider has no hook for the start of a task: add it under *Stay awake while these apps work*. OpenCode
 is not supported yet.
@@ -138,7 +138,7 @@ long as the rule applies, even with the lid open: the Mac does not sleep when id
 Guards that end staying awake with the lid closed:
 
 - heat;
-- power adapter unplugged (on by default);
+- power adapter unplugged (off by default; on in ClamStop Lite);
 - longest time (no limit by default);
 - battery below a level (20 % by default, can be disabled; it also ends Stay Awake from the menu
   with the lid open).
@@ -286,12 +286,12 @@ sudo /Applications/SleepSteward.app/Contents/MacOS/SleepStewardDaemon --restore-
 
    Then remove the Sleep Steward entries (commands containing `Sleep Steward` and `--agent-hook`) from the
    files listed in [AI agents](#ai-agents) (in Vibe's file, the whole block between the two Sleep Steward
-   comments), and delete the `.sleep-steward-backup` files next to them.
+   comments), and delete the `.sleepsteward-backup` files next to them.
 
 4. Delete the files of the background service:
 
    ```bash
-   sudo rm -rf "/Library/Application Support/Sleep Steward"
+   sudo rm -rf "/Library/Application Support/SleepSteward"
    ```
 
 5. Check that no wake scheduled by Sleep Steward remains in the list (a leftover one only wakes the
