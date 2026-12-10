@@ -157,18 +157,22 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
       <details>
         <summary>外部モニタ接続中、ふたを閉じてもMacBookがスリープしないのはなぜですか？</summary>
         <p>MacBookを電源と外部ディスプレイに接続していると、ふたを閉じてもmacOSはMacをスリープさせません（クラムシェルモード）。システム設定には、これをオフにする項目はありません。Sleep Stewardを使うと、ふたを閉じたらMacをスリープさせることができます。</p>
+        <p class="guide-link">ガイド： <a href="sleep-with-external-monitor/">外部ディスプレイ接続中に、ふたを閉じてMacBookをスリープさせる</a></p>
       </details>
       <details>
         <summary>ふたを閉じたままMacをスリープさせないには？</summary>
         <p>Sleep Stewardメニューの&quot;スリープ防止&quot;で必要な時間を選ぶか、デスク環境向けのルールを追加するか（初回設定では&quot;ディスプレイ接続時はスリープしない&quot;も選べます）、設定で&quot;ふたを閉じたら&quot;を&quot;macOSの動作に従う&quot;にします。Macが非常に熱くなるか、バッテリー残量が少なくなると、保護機能がスリープ防止を終了します。</p>
+        <p class="guide-link">ガイド： <a href="lid-closed/">ふたを閉じたままMacBookをスリープさせない</a></p>
       </details>
       <details>
         <summary>スリープ中にMacBookのバッテリーが減るのはなぜですか？</summary>
         <p>スリープ中のMacはメモリへの給電を続け、ネットワークやメンテナンスのためにときどき復帰するので、数日でバッテリーがなくなります。ハイバネーションではメモリの内容がディスクに保存され、Macは電力を消費しなくなります。AppleシリコンのMacでは、pmsetの待機遅延の設定は効きません。Sleep Stewardは、スリープの5分〜4時間後、またはバッテリー残量が少なくなったときにすぐ、Macを自分でハイバネーションさせます。</p>
+        <p class="guide-link">ガイド： <a href="hibernation/">スリープ中のMacBookのバッテリー消費とハイバネーション</a></p>
       </details>
       <details>
         <summary>Claude Code、Codex、Cursorの作業中にMacをスリープさせないには？</summary>
         <p>設定で&quot;AIエージェントの作業中はスリープしない&quot;をオンにします。Sleep Stewardがエージェントにフックを追加し、いずれかが作業している間はふたを閉じていてもMacをスリープさせず、作業が終わったらスリープできるようにします。Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI、Mistral Vibe、Kiro CLI向けのフックがあります。選んだアプリやコマンドでも同じようにスリープを防げます。</p>
+        <p class="guide-link">ガイド： <a href="ai-agents/">AIエージェントの作業中にMacをスリープさせない</a></p>
       </details>
       <details>
         <summary>caffeinateやpmsetを代わりに使えますか？</summary>
@@ -218,6 +222,10 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
 
   <footer class="site-footer">
     <div class="wrap">
+      <nav class="footer-guides" aria-labelledby="footer-guides-title">
+        <h2 id="footer-guides-title">ガイド</h2>
+        <ul><li><a href="sleep-with-external-monitor/">外部ディスプレイ接続中に、ふたを閉じてMacBookをスリープさせる</a></li><li><a href="hibernation/">スリープ中のMacBookのバッテリー消費とハイバネーション</a></li><li><a href="lid-closed/">ふたを閉じたままMacBookをスリープさせない</a></li><li><a href="ai-agents/">AIエージェントの作業中にMacをスリープさせない</a></li></ul>
+      </nav>
       <div>
         <p>Sleep Stewardは独立したプロジェクトで、Apple Inc.とは関係ありません。Mac、MacBook、macOS、App StoreはApple Inc.の商標です。</p>
       </div>

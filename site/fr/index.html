@@ -157,18 +157,22 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
       <details>
         <summary>Pourquoi mon MacBook ne se met-il pas en veille capot fermé avec un écran externe ?</summary>
         <p>Quand un MacBook est branché sur secteur et relié à un écran externe, macOS le maintient allumé après la fermeture du capot (mode clamshell). Réglages Système ne propose aucune option pour désactiver ce comportement. Sleep Steward peut mettre le Mac en veille dès que vous fermez le capot.</p>
+        <p class="guide-link">Guide : <a href="sleep-with-external-monitor/">Mettre un MacBook en veille capot fermé avec un écran externe</a></p>
       </details>
       <details>
         <summary>Comment garder mon Mac allumé capot fermé ?</summary>
         <p>Dans le menu de Sleep Steward, choisissez &quot;Maintenir en éveil&quot; et la durée voulue, ajoutez une règle pour quand vous êtes à votre bureau (l&#x27;assistant du premier lancement propose &quot;Rester en éveil si un écran est branché&quot;) ou, dans les réglages, réglez &quot;À la fermeture du capot&quot; sur &quot;Comme macOS&quot;. Des protections y mettent fin si le Mac chauffe beaucoup ou si la batterie est faible.</p>
+        <p class="guide-link">Guide : <a href="lid-closed/">Garder un MacBook allumé capot fermé</a></p>
       </details>
       <details>
         <summary>Pourquoi la batterie de mon MacBook se vide-t-elle en veille ?</summary>
         <p>Un Mac en veille garde sa mémoire alimentée et se réveille de temps en temps pour le réseau et la maintenance : la batterie se vide en quelques jours. En hibernation, la mémoire est enregistrée sur le disque et le Mac ne consomme plus rien. Sur un Mac avec puce Apple, les délais de mise en veille prolongée de pmset sont sans effet : Sleep Steward fait lui-même passer le Mac en hibernation, après 5 minutes à 4 heures de veille, ou tout de suite quand la batterie est faible.</p>
+        <p class="guide-link">Guide : <a href="hibernation/">Batterie du MacBook qui se vide en veille, et hibernation</a></p>
       </details>
       <details>
         <summary>Comment garder mon Mac allumé pendant que Claude Code, Codex ou Cursor travaille ?</summary>
         <p>Activez &quot;Rester en éveil pendant que les agents IA travaillent&quot; dans les réglages. Sleep Steward ajoute des hooks aux agents et garde le Mac allumé tant que l&#x27;un d&#x27;eux travaille, même capot fermé, puis le laisse se mettre en veille quand tout est terminé. Des hooks existent pour Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe et Kiro CLI. Des apps et des commandes choisies peuvent aussi le garder allumé.</p>
+        <p class="guide-link">Guide : <a href="ai-agents/">Garder un Mac allumé pendant qu&#x27;un agent IA travaille</a></p>
       </details>
       <details>
         <summary>Puis-je utiliser caffeinate ou pmset à la place ?</summary>
@@ -218,6 +222,10 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
 
   <footer class="site-footer">
     <div class="wrap">
+      <nav class="footer-guides" aria-labelledby="footer-guides-title">
+        <h2 id="footer-guides-title">Guides</h2>
+        <ul><li><a href="sleep-with-external-monitor/">Mettre un MacBook en veille capot fermé avec un écran externe</a></li><li><a href="hibernation/">Batterie du MacBook qui se vide en veille, et hibernation</a></li><li><a href="lid-closed/">Garder un MacBook allumé capot fermé</a></li><li><a href="ai-agents/">Garder un Mac allumé pendant qu&#x27;un agent IA travaille</a></li></ul>
+      </nav>
       <div>
         <p>Sleep Steward est un projet indépendant, sans lien avec Apple Inc. Mac, MacBook, macOS et App Store sont des marques d&#x27;Apple Inc.</p>
       </div>

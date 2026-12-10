@@ -157,18 +157,22 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
       <details>
         <summary>为什么连接外接显示器时，合盖后我的 MacBook 不睡眠？</summary>
         <p>MacBook 连接电源和外接显示器时，合盖后 macOS 仍让它保持唤醒（合盖模式）。系统设置中没有关闭此行为的选项。Sleep Steward 可以让 Mac 在合盖时进入睡眠。</p>
+        <p class="guide-link">指南： <a href="sleep-with-external-monitor/">连接外接显示器时让 MacBook 合盖睡眠</a></p>
       </details>
       <details>
         <summary>如何让 Mac 合盖时保持唤醒？</summary>
         <p>在 Sleep Steward 菜单中选择&quot;保持唤醒&quot;并设定所需时长；也可以针对办公桌上的使用场景添加规则（首次启动助理提供&quot;连接显示器时保持唤醒&quot;选项），或在设置中将&quot;合盖时&quot;设为&quot;按 macOS 默认行为&quot;。如果 Mac 温度很高或电量不足，保护措施会停止保持唤醒。</p>
+        <p class="guide-link">指南： <a href="lid-closed/">让 MacBook 合盖时保持唤醒</a></p>
       </details>
       <details>
         <summary>为什么 MacBook 睡眠时电池会耗电？</summary>
         <p>睡眠中的 Mac 仍为内存供电，并会不时为网络和维护而唤醒，因此几天后电池就会耗尽。休眠时，内存内容存储到磁盘，Mac 不再耗电。在搭载 Apple 芯片的 Mac 上，pmset 的待机延迟设置不起作用：Sleep Steward 会自行让 Mac 休眠，时间为睡眠 5 分钟到 4 小时后，或在电量低时立即休眠。</p>
+        <p class="guide-link">指南： <a href="hibernation/">MacBook 睡眠时耗电与休眠</a></p>
       </details>
       <details>
         <summary>如何在 Claude Code、Codex 或 Cursor 工作时让 Mac 保持唤醒？</summary>
         <p>在设置中打开&quot;AI 代理工作时保持唤醒&quot;。Sleep Steward 会为代理添加钩子，在任一代理工作时让 Mac 保持唤醒，即使合盖也一样，完成后再让它进入睡眠。提供适用于 Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI、Mistral Vibe 和 Kiro CLI 的钩子。所选 App 和命令也能以同样方式让它保持唤醒。</p>
+        <p class="guide-link">指南： <a href="ai-agents/">AI 代理工作时让 Mac 保持唤醒</a></p>
       </details>
       <details>
         <summary>可以改用 caffeinate 或 pmset 吗？</summary>
@@ -218,6 +222,10 @@ brew install --cask chanoj/tap/sleep-steward</code></pre>
 
   <footer class="site-footer">
     <div class="wrap">
+      <nav class="footer-guides" aria-labelledby="footer-guides-title">
+        <h2 id="footer-guides-title">指南</h2>
+        <ul><li><a href="sleep-with-external-monitor/">连接外接显示器时让 MacBook 合盖睡眠</a></li><li><a href="hibernation/">MacBook 睡眠时耗电与休眠</a></li><li><a href="lid-closed/">让 MacBook 合盖时保持唤醒</a></li><li><a href="ai-agents/">AI 代理工作时让 Mac 保持唤醒</a></li></ul>
+      </nav>
       <div>
         <p>Sleep Steward 是独立项目，与 Apple Inc. 无关。Mac、MacBook、macOS 和 App Store 是 Apple Inc. 的商标。</p>
       </div>

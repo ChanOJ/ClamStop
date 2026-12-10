@@ -52,7 +52,7 @@
       function (link) { return link.hreflang; });
     var code = preferred(saved, navigator.languages || [navigator.language], codes);
     if (code && code !== 'en') {
-      // The same page below the folder of the language: "", "help/" or "privacy/".
+      // The same page below the folder of the language: "", "help/", "hibernation/"...
       var path = window.location.pathname.slice(root.pathname.length);
       window.location.replace(root.pathname + code + '/' + path +
         window.location.search + window.location.hash);

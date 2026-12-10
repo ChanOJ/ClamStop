@@ -290,6 +290,12 @@ section > details > summary { padding-block: 0.85rem; }
 .site-footer p { margin: 0; }
 .site-footer .coffee { margin-top: 1rem; }
 .site-footer .coffee a { color: var(--text); }
+.footer-guides { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.1rem; flex-basis: 100%; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.footer-guides h2 { margin: 0; color: var(--text); font-size: inherit; }
+
+/* Guides */
+.guide .lead { color: var(--text); }
+.guide-link { margin-top: 0; }
 
 /* Narrow screens: tighter spacing and smaller text, to scroll less. The menu takes its own line,
    so the language menu sits at the end of the brand line. */

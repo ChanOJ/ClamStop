@@ -161,6 +161,29 @@ answers where they read naturally; never stack them.
 - Say "external monitor" alongside "external display" or "screen": it is the most searched word.
 - Pair the name with "Mac" in links and listings: "Sleep Steward" alone finds sleep-tracking apps.
 
+## 7b. Guides (website pages, one search question each)
+
+Four pages answer one question each (added 2026-12-10), in every language of the site, with
+English addresses (`/fr/hibernation/`). Each page: the question as people type it (h1), the
+direct answer in its first sentence, why macOS does it (facts from `macos-behavior.md` only), how
+to do it without an app (the real `pmset` or `caffeinate` command and its limits), how Sleep
+Steward does it (the exact setting), three short questions. The home page links to them from its
+footer ("Guides") and from the matching FAQ answer.
+
+Voice: the "without an app" part is honest and complete, as it earns the reader's trust; no
+claim that the commands are dangerous or broken beyond their limits as seen.
+
+| Address | Tab title | h1 | Direct answer |
+|---|---|---|---|
+| `sleep-with-external-monitor/` | Make your MacBook sleep when the lid closes, with an external monitor | Why doesn't my MacBook sleep when I close the lid with an external monitor? | On the power adapter with an external monitor, macOS keeps a MacBook awake after the lid closes (clamshell mode), and System Settings has no option to turn this off. |
+| `hibernation/` | Stop your MacBook battery draining while it sleeps | Why does my MacBook battery drain while sleeping? | A sleeping Mac keeps its memory powered and wakes now and then; hibernation saves the memory to disk and stops drawing power. |
+| `lid-closed/` | Keep your Mac awake with the lid closed | How do I keep my MacBook awake with the lid closed? | With the power adapter and an external monitor, macOS already does; on battery or without a screen, it needs `pmset disablesleep` or an app. |
+| `ai-agents/` | Keep your Mac awake while Claude Code, Codex or Cursor works | How do I keep my Mac awake while an AI agent works? | Run the agent under `caffeinate -i`, or let a hook keep the Mac awake only while the agent works. |
+
+Local search terms for the translations: French "capot fermé", "écran externe"; German
+"zugeklappt", "externer Monitor"; Japanese "クラムシェル"; Chinese "合盖", "外接显示器".
+The full texts are the website's (`site/src/strings/`, keys `guide.*`).
+
 ## 8. ClamStop Lite (Mac App Store)
 
 Derived from the above by removing what Lite does not have: AI agents, watched apps and commands,
@@ -260,7 +283,7 @@ For the in-app ⓘ help next to the lid setting and the website FAQ, never as th
 
 | Surface | Blocks |
 |---|---|
-| Website | tab title (1), slogan and headlines (2), lead (3), two lines (meta), summary in place of "Why Sleep Steward?" (5), feature order (6), social images (slogan) |
+| Website | tab title (1), slogan and headlines (2), lead (3), two lines (meta), summary in place of "Why Sleep Steward?" (5), feature order (6), social images (slogan), guides (7b) |
 | App | lead in About (already done), lid explanation in the ⓘ help (9) |
 | README | lead (3), short summary (5b), a short FAQ taken from the website's; no longer identical to the ⓘ help |
 | GitHub | two lines (description), keywords and search terms (topics, 20 at most) |
