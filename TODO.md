@@ -140,6 +140,12 @@ Pinning the announcement is manual; not confirmed done.
 
 ## Other
 
+- Tests left from the code review of 2026-12-09 (full report in ChanOJ/ModelsBenchmarks,
+  `code-review/2026-12-09-sleep-steward.md`), added 2026-12-10: the daemon target is untested
+  (`Persistence` with a corrupt file, `XPCServer.control`); the hook's "always exits 0" rule is
+  tested for Kiro only; about 58 tests could become parameterized ones. `delayOverride` in
+  `PowerController.swift` says "Test hook" but is the daemon's `--delay-seconds` flag (Shared:
+  comment only).
 - PrivacyInfo.xcprivacy: left as is (file timestamps are read only by the daemon, absent from
   Lite); revisit only if Apple flags it (ITMS-91053).
 - Not confirmed by a test: the short webmail message in Gmail; sleep on a very hot Mac; a sleep
