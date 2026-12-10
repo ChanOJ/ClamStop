@@ -54,7 +54,13 @@ if [ "${CLAMSTOP_EDITION:-}" = appstore ]; then
     # Without Sparkle, SwiftPM rewrites Package.resolved: put it back.
     resolved=$(mktemp)
     cp Package.resolved "$resolved"
-    trap 'cp "$resolved" "$ROOT/Package.resolved"' EXIT
+fi
+# One EXIT trap for every cleanup (a second `trap ... EXIT` would replace the first).
+cleanups=()
+on_exit() { for c in ${cleanups[@]+"${cleanups[@]}"}; do eval "$c"; done; }
+trap on_exit EXIT
+if [ -n "$appstore" ]; then
+    cleanups+=('cp "$resolved" "$ROOT/Package.resolved"')
 fi
 log "Building $bundle_name $VERSION ($BUILD_NUMBER), ${ARCHS[*]}${appstore:+, Mac App Store edition}"
 swift build "${build_flags[@]}"
@@ -157,7 +163,7 @@ xattr -cr "$APP"
 # out of the register when the script ends, whatever registered it meanwhile (signing, a run).
 lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 unregister() { [ -x "$lsregister" ] && "$lsregister" -u "$APP" 2>/dev/null || true; }
-trap unregister EXIT
+cleanups+=(unregister)
 
 if [ -n "$appstore" ]; then
     # No updater; scripts/build-appstore.sh signs.
