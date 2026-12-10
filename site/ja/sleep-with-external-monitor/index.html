@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>外部ディスプレイ接続中も、ふたを閉じたらMacBookをスリープ</title>
-  <meta name="description" content="電源アダプタと外部ディスプレイに接続したMacBookは、ふたを閉じてもスリープしません。その理由、pmsetでできること、ふたを閉じたらスリープさせる方法。">
+  <title>クラムシェルモードでも、ふたを閉じたらMacBookをスリープ（外部ディスプレイ接続時）</title>
+  <meta name="description" content="電源アダプタと外部ディスプレイに接続したMacBookは、ふたを閉じてもスリープしません（クラムシェルモード）。その理由、pmsetでできること、ふたを閉じたらスリープさせる方法を説明します。">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1222">
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="Sleep Steward">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://sleepsteward.mach73.eu/ja/sleep-with-external-monitor/">
-  <meta property="og:title" content="外部ディスプレイ接続中も、ふたを閉じたらMacBookをスリープ">
-  <meta property="og:description" content="電源アダプタと外部ディスプレイに接続したMacBookは、ふたを閉じてもスリープしません。その理由、pmsetでできること、ふたを閉じたらスリープさせる方法。">
+  <meta property="og:title" content="クラムシェルモードでも、ふたを閉じたらMacBookをスリープ（外部ディスプレイ接続時）">
+  <meta property="og:description" content="電源アダプタと外部ディスプレイに接続したMacBookは、ふたを閉じてもスリープしません（クラムシェルモード）。その理由、pmsetでできること、ふたを閉じたらスリープさせる方法を説明します。">
   <meta property="og:image" content="https://sleepsteward.mach73.eu/img/og-ja.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
   <link rel="apple-touch-icon" href="../../img/icon-256.png">
   <link rel="stylesheet" href="../../style.css">
   <script src="../../site.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/ja/sleep-with-external-monitor/#article", "headline": "外部ディスプレイ接続中、ふたを閉じてもMacBookがスリープしないのはなぜですか？", "description": "電源アダプタと外部ディスプレイに接続したMacBookは、ふたを閉じてもスリープしません。その理由、pmsetでできること、ふたを閉じたらスリープさせる方法。", "inLanguage": "ja", "url": "https://sleepsteward.mach73.eu/ja/sleep-with-external-monitor/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/ja/sleep-with-external-monitor/", "image": "https://sleepsteward.mach73.eu/img/og-ja.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "ja", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "アプリは終了してしまいますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。アプリが強制終了されることはありません。Macはスリープするだけで、復帰するとアプリは元の状態のままです。"}}, {"@type": "Question", "name": "デスクでは、ふたを閉じたまま作業を続けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ディスプレイ接続時にMacをスリープさせないルール（たとえば、勤務時間中に電源アダプタに接続しているとき）を追加するか、\"ふたを閉じたら\"を\"macOSの動作に従う\"にします。"}}, {"@type": "Question", "name": "ドックや複数のディスプレイでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Sleep Stewardは、何が接続されているか（1台または複数のディスプレイ、ドック、キーボード、マウス、電源アダプタ）に関係なく、ふたの開閉そのものに反応します。"}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/ja/sleep-with-external-monitor/#article", "headline": "外部ディスプレイ接続中、ふたを閉じてもMacBookがスリープしないのはなぜですか？", "description": "電源アダプタと外部ディスプレイに接続したMacBookは、ふたを閉じてもスリープしません（クラムシェルモード）。その理由、pmsetでできること、ふたを閉じたらスリープさせる方法を説明します。", "inLanguage": "ja", "url": "https://sleepsteward.mach73.eu/ja/sleep-with-external-monitor/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/ja/sleep-with-external-monitor/", "image": "https://sleepsteward.mach73.eu/img/og-ja.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "ja", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "アプリは終了してしまいますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。アプリが強制終了されることはありません。Macはスリープするだけで、復帰するとアプリは元の状態のままです。"}}, {"@type": "Question", "name": "デスクでは、ふたを閉じたまま作業を続けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ディスプレイ接続時にMacをスリープさせないルール（たとえば、勤務時間中に電源アダプタに接続しているとき）を追加するか、\"ふたを閉じたら\"を\"macOSの動作に従う\"にします。"}}, {"@type": "Question", "name": "ドックや複数のディスプレイでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Sleep Stewardは、何が接続されているか（1台または複数のディスプレイ、ドック、キーボード、マウス、電源アダプタ）に関係なく、ふたの開閉そのものに反応します。"}}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
@@ -60,10 +60,10 @@
   <main id="main" class="wrap">
     <article class="prose guide">
       <h1>外部ディスプレイ接続中、ふたを閉じてもMacBookがスリープしないのはなぜですか？</h1>
-      <p class="lead">電源アダプタと外部ディスプレイに接続していると、macOSはふたを閉じてもMacBookをスリープさせません（クラムシェルモード）。システム設定には、これをオフにする項目はありません。コマンドを使えばそのつどスリープさせることができ、アプリを使えばふたを閉じるたびにスリープさせることができます。</p>
+      <p class="lead">電源アダプタと外部ディスプレイに接続していると、macOSはふたを閉じてもMacBookをスリープさせません（クラムシェルモード、Appleの呼び方ではクローズドディスプレイモード）。システム設定には、これをオフにする項目はありません。コマンドを使えばそのつどスリープさせることができ、アプリを使えばふたを閉じるたびにスリープさせることができます。</p>
 
       <h2>スリープしない理由</h2>
-      <p>macOSは、デスクトップMacのように、ふたを閉じたまま外部ディスプレイで作業を続けることを想定しています。何も接続していないMacBookはふたを閉じるとスリープしますが、電源アダプタと外部ディスプレイに接続したMacBookは、アプリ、ダウンロード、ネットワークとともに動作を続けます。</p>
+      <p>macOSは、デスクトップMacのように、ふたを閉じたまま外部ディスプレイで作業を続けることを想定しています。何も接続していないMacBookはふたを閉じるとスリープしますが、電源アダプタと外部ディスプレイに接続したMacBookは、アプリやダウンロード、ネットワーク接続もそのままに動作を続けます。</p>
       <p>デスクで使うにはこれで問題ありませんが、作業をやめるためにふたを閉じるときには向いていません。クラムシェルモードでふたを閉じたときにMacをスリープさせる設定は、システム設定にも<code>pmset</code>にもありません。</p>
 
       <h2>アプリを使わない方法</h2>
@@ -78,7 +78,7 @@
     <source media="(prefers-color-scheme: dark)" srcset="../../img/settings-ja-dark.png" width="640" height="719">
     <img src="../../img/settings-ja-light.png" width="640" height="719" alt="Sleep Stewardの設定の&quot;一般&quot;タブ。&quot;ふたを閉じたら&quot;が&quot;ディスプレイを接続していてもスリープ&quot;に設定されています。">
   </picture>
-  <figcaption>「一般」タブ：何を接続していても、ふたを閉じるとMacがスリープします。</figcaption>
+  <figcaption>&quot;一般&quot;タブ：何を接続していても、ふたを閉じるとMacがスリープします。</figcaption>
 </figure>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/SleepSteward/releases/latest/download/SleepSteward.dmg" target="_blank" rel="noopener noreferrer">Sleep Stewardをダウンロード</a>

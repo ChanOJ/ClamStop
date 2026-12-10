@@ -35,7 +35,7 @@
   <link rel="apple-touch-icon" href="../../img/icon-256.png">
   <link rel="stylesheet" href="../../style.css">
   <script src="../../site.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/ja/ai-agents/#article", "headline": "AIエージェントの作業中にMacをスリープさせないには？", "description": "ふたを閉じていても、AIコーディングエージェントの作業中はMacをスリープさせない方法：caffeinateとその制限、作業が終わればスリープできるフック。", "inLanguage": "ja", "url": "https://sleepsteward.mach73.eu/ja/ai-agents/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/ja/ai-agents/", "image": "https://sleepsteward.mach73.eu/img/og-ja.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "ja", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "どのAIエージェントに対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI、Mistral Vibe、Kiro CLIにはフックがあります。ほかのアプリやコマンドは\"スリープ防止\"タブで追加でき、それらの作業中もMacはスリープしません。"}}, {"@type": "Question", "name": "エージェントの作業中にふたを閉じてもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ふたを閉じていても、Macはタスクが終わるまでスリープせず、終わったらスリープします。Macが非常に熱くなるかバッテリー残量が少なくなると、保護機能がそれより前にスリープ防止を終了します。"}}, {"@type": "Question", "name": "Sleep Stewardはエージェントの作業内容を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。フックがSleep Stewardに知らせるのは、エージェントが作業を開始・終了したことだけです。Sleep Stewardはそれについて何もどこにも送信しません。"}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/ja/ai-agents/#article", "headline": "AIエージェントの作業中にMacをスリープさせないには？", "description": "ふたを閉じていても、AIコーディングエージェントの作業中はMacをスリープさせない方法：caffeinateとその制限、作業が終わればスリープできるフック。", "inLanguage": "ja", "url": "https://sleepsteward.mach73.eu/ja/ai-agents/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/ja/ai-agents/", "image": "https://sleepsteward.mach73.eu/img/og-ja.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "ja", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "どのAIエージェントに対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code、Codex、Gemini CLI、Antigravity、Cursor、GitHub Copilot CLI、Mistral Vibe、Kiro CLIにはフックがあります。ほかのアプリやコマンドは\"スリープ防止\"タブで追加でき、それらの作業中もMacはスリープしません。"}}, {"@type": "Question", "name": "エージェントの作業中にふたを閉じてもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ふたを閉じていても、Macはタスクが終わるまでスリープせず、終わったらスリープします。Macが非常に熱くなるかバッテリー残量が少なくなると、保護機能がそれより前にスリープ防止を終了します。"}}, {"@type": "Question", "name": "Sleep Stewardはエージェントの作業内容を見ますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。フックがSleep Stewardに知らせるのは、エージェントが作業を開始・終了したことだけです。Sleep Stewardがその情報をどこかに送信することもありません。"}}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
@@ -63,11 +63,11 @@
       <p class="lead">エージェントを<code>caffeinate -i</code>から実行するか、エージェントの作業中だけフックでMacのスリープを防ぎます。</p>
 
       <h2>Macがスリープしてしまう理由</h2>
-      <p>macOSは、スリープを防ぐよう求めるものがない限り、キー操作やクリックがないまま一定時間たつとMacをスリープさせ、MacBookはふたを閉じた時点でスリープさせます。ターミナルで実行中のコマンドはスリープを防ぐよう求めないため、長いタスクがMacのスリープで途中で止まることがあります。</p>
+      <p>macOSは、スリープを防ぐよう求めるものがない限り、キー操作やクリックがないまま一定時間たつとMacをスリープさせ、MacBookはふたを閉じた時点でスリープさせます。ターミナルで実行中のコマンドはスリープを防ぐよう求めないため、Macがスリープすると長いタスクが途中で止まってしまうことがあります。</p>
       <p>Macを常にスリープさせないのも解決策にはなりません。エージェントの作業が終わってもスリープせず、バッテリーが無駄に減ってしまいます。</p>
 
       <h2>アプリを使わない方法</h2>
-      <p>macOSには、コマンドの実行中Macをスリープさせない<code>caffeinate</code>が付属しています。エージェントをこれ経由で起動します（この例ではClaude Code）：</p>
+      <p>macOSには、コマンドの実行中Macをスリープさせない<code>caffeinate</code>が付属しています。これを使ってエージェントを起動します（この例ではClaude Code）：</p>
       <pre class="command"><code>caffeinate -i claude</code></pre>
       <p>セッション中はずっと、エージェントが返答を待っているあいだもMacはスリープしません。また、<code>caffeinate</code>では、クラムシェルモード（電源アダプタと外部ディスプレイに接続）でない限り、ふたを閉じたときのMacBookのスリープを防げません。</p>
 
@@ -76,9 +76,9 @@
       <figure class="shot shot-stay-awake">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../img/stay-awake-ja-dark.png" width="640" height="555">
-    <img src="../../img/stay-awake-ja-light.png" width="640" height="555" alt="Sleep Stewardの設定、「スリープ防止」タブ：&quot;AIエージェントの作業中はスリープしない&quot;がオンで、HandBrakeやffmpegなど選んだアプリが作業中はMacがスリープしません。">
+    <img src="../../img/stay-awake-ja-light.png" width="640" height="555" alt="Sleep Stewardの設定の&quot;スリープ防止&quot;タブ。&quot;AIエージェントの作業中はスリープしない&quot;がオンで、HandBrakeやffmpegなど選んだアプリの作業中もMacがスリープしないよう設定されています。">
   </picture>
-  <figcaption>「スリープ防止」タブ：AIエージェントと、選んだアプリやコマンド。</figcaption>
+  <figcaption>&quot;スリープ防止&quot;タブ：AIエージェントと、選んだアプリやコマンド。</figcaption>
 </figure>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/SleepSteward/releases/latest/download/SleepSteward.dmg" target="_blank" rel="noopener noreferrer">Sleep Stewardをダウンロード</a>
@@ -99,13 +99,13 @@
       </details>
       <details>
         <summary>Sleep Stewardはエージェントの作業内容を見ますか？</summary>
-        <p>いいえ。フックがSleep Stewardに知らせるのは、エージェントが作業を開始・終了したことだけです。Sleep Stewardはそれについて何もどこにも送信しません。</p>
+        <p>いいえ。フックがSleep Stewardに知らせるのは、エージェントが作業を開始・終了したことだけです。Sleep Stewardがその情報をどこかに送信することもありません。</p>
       </details>
     </section>
 
     <nav class="prose guides" aria-labelledby="guides-title">
       <h2 id="guides-title">ほかのガイド</h2>
-      <ul><li><a href="../sleep-with-external-monitor/">外部ディスプレイ接続中に、ふたを閉じてMacBookをスリープさせる</a></li><li><a href="../hibernation/">スリープ中のMacBookのバッテリー消費とハイバネーション</a></li><li><a href="../lid-closed/">ふたを閉じたままMacBookをスリープさせない</a></li></ul>
+      <ul><li><a href="../sleep-with-external-monitor/">クラムシェルモード（外部ディスプレイ接続中）でも、ふたを閉じてMacBookをスリープさせる</a></li><li><a href="../hibernation/">スリープ中のMacBookのバッテリー消費とハイバネーション</a></li><li><a href="../lid-closed/">ふたを閉じたままMacBookをスリープさせない</a></li></ul>
     </nav>
   </main>
 

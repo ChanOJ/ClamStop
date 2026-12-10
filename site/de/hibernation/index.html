@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>So entlädt sich die Batterie deines MacBook im Ruhezustand nicht mehr</title>
-  <meta name="description" content="Warum ein MacBook im Ruhezustand Batterie verliert, warum standbydelay mit Apple Chip nicht wirkt, pmset für den Tiefschlaf und Tiefschlaf nach gewählter Zeit.">
+  <title>So entlädt sich der Akku deines MacBook im Ruhezustand nicht mehr</title>
+  <meta name="description" content="Warum sich der Akku eines MacBook im Ruhezustand entlädt, warum standbydelay auf Macs mit Apple Chip nicht wirkt, der pmset-Befehl für den Tiefschlaf und Tiefschlaf nach einer Zeit deiner Wahl.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1222">
@@ -23,8 +23,8 @@
   <meta property="og:site_name" content="Sleep Steward">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://sleepsteward.mach73.eu/de/hibernation/">
-  <meta property="og:title" content="So entlädt sich die Batterie deines MacBook im Ruhezustand nicht mehr">
-  <meta property="og:description" content="Warum ein MacBook im Ruhezustand Batterie verliert, warum standbydelay mit Apple Chip nicht wirkt, pmset für den Tiefschlaf und Tiefschlaf nach gewählter Zeit.">
+  <meta property="og:title" content="So entlädt sich der Akku deines MacBook im Ruhezustand nicht mehr">
+  <meta property="og:description" content="Warum sich der Akku eines MacBook im Ruhezustand entlädt, warum standbydelay auf Macs mit Apple Chip nicht wirkt, der pmset-Befehl für den Tiefschlaf und Tiefschlaf nach einer Zeit deiner Wahl.">
   <meta property="og:image" content="https://sleepsteward.mach73.eu/img/og-de.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
   <link rel="apple-touch-icon" href="../../img/icon-256.png">
   <link rel="stylesheet" href="../../style.css">
   <script src="../../site.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/de/hibernation/#article", "headline": "Warum entlädt sich die Batterie meines MacBook im Ruhezustand?", "description": "Warum ein MacBook im Ruhezustand Batterie verliert, warum standbydelay mit Apple Chip nicht wirkt, pmset für den Tiefschlaf und Tiefschlaf nach gewählter Zeit.", "inLanguage": "de", "url": "https://sleepsteward.mach73.eu/de/hibernation/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/de/hibernation/", "image": "https://sleepsteward.mach73.eu/img/og-de.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "de", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "Wie lange dauert das Aufwachen aus dem Tiefschlaf?", "acceptedAnswer": {"@type": "Answer", "text": "Einige Sekunden länger als aus dem Ruhezustand, weil der Arbeitsspeicher vom Datenträger gelesen wird. Öffne wie gewohnt den Deckel oder drücke eine Taste."}}, {"@type": "Question", "name": "Funktioniert standbydelay auf einem Mac mit Apple Chip?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. pmset nimmt standbydelaylow und standbydelayhigh auf einem Mac mit Apple Chip an, aber sie erscheinen nie in pmset -g, und der Mac wechselt nach der Verzögerung nicht in den Tiefschlaf. Sleep Steward plant den Tiefschlaf selbst."}}, {"@type": "Question", "name": "Was passiert mit externen Datenträgern?", "acceptedAnswer": {"@type": "Answer", "text": "Der Tiefschlaf schaltet den Strom der Anschlüsse ab, daher ist ein noch aktivierter Datenträger nach dem Aufwachen getrennt, und macOS meldet, dass er nicht ordnungsgemäß ausgeworfen wurde. Wirf Datenträger aus, bevor du den Mac weglegst; \"Jetzt in den Tiefschlaf\" im Sleep Steward-Menü wirft sie vorher aus."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/de/hibernation/#article", "headline": "Warum entlädt sich die Batterie meines MacBook im Ruhezustand?", "description": "Warum sich der Akku eines MacBook im Ruhezustand entlädt, warum standbydelay auf Macs mit Apple Chip nicht wirkt, der pmset-Befehl für den Tiefschlaf und Tiefschlaf nach einer Zeit deiner Wahl.", "inLanguage": "de", "url": "https://sleepsteward.mach73.eu/de/hibernation/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/de/hibernation/", "image": "https://sleepsteward.mach73.eu/img/og-de.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "de", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "Wie lange dauert das Aufwachen aus dem Tiefschlaf?", "acceptedAnswer": {"@type": "Answer", "text": "Einige Sekunden länger als aus dem Ruhezustand, weil der Arbeitsspeicher vom Datenträger gelesen wird. Öffne wie gewohnt den Deckel oder drücke eine Taste."}}, {"@type": "Question", "name": "Funktioniert standbydelay auf einem Mac mit Apple Chip?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. pmset nimmt standbydelaylow und standbydelayhigh auf einem Mac mit Apple Chip an, aber sie erscheinen nie in pmset -g, und der Mac wechselt nach der Verzögerung nicht in den Tiefschlaf. Sleep Steward plant den Tiefschlaf selbst."}}, {"@type": "Question", "name": "Was passiert mit externen Datenträgern?", "acceptedAnswer": {"@type": "Answer", "text": "Der Tiefschlaf schaltet den Strom der Anschlüsse ab, daher ist ein noch aktivierter Datenträger nach dem Aufwachen getrennt, und macOS meldet, dass er nicht ordnungsgemäß ausgeworfen wurde. Wirf Datenträger aus, bevor du den Mac weglegst; \"Jetzt in den Tiefschlaf\" im Sleep-Steward-Menü wirft sie vorher aus."}}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -62,7 +62,7 @@
       <h1>Warum entlädt sich die Batterie meines MacBook im Ruhezustand?</h1>
       <p class="lead">Ein Mac im Ruhezustand hält seinen Arbeitsspeicher mit Strom versorgt und wacht ab und zu auf; im Tiefschlaf wird der Arbeitsspeicher auf den Datenträger gesichert, und der Mac verbraucht keinen Strom mehr. Ein Tiefschlaf nach einigen Stunden Ruhezustand hält die Batterie tagelang geladen.</p>
 
-      <h2>Ruhezustand ist nicht aus</h2>
+      <h2>Ruhezustand heißt nicht ausgeschaltet</h2>
       <p>Im Ruhezustand bleibt der Arbeitsspeicher mit Strom versorgt, damit der Mac sofort weitermacht, und macOS weckt ihn ab und zu kurz für das Netzwerk und die Wartung, ohne den Bildschirm einzuschalten. Ein Test-Mac hat in einer Nacht bis zu 39 solcher kurzen Aufwachvorgänge protokolliert. Über ein paar Tage entlädt sich so die Batterie.</p>
       <p><code>pmset</code> hat Standby-Verzögerungen, die den Mac nach einer Weile im Ruhezustand in den Tiefschlaf versetzen sollen. Auf einem Mac mit Apple Chip werden <code>standbydelaylow</code> und <code>standbydelayhigh</code> ohne Fehler angenommen, wirken aber nicht: Sie erscheinen nie in <code>pmset -g</code>, und ein Test-Mac mit 120 Sekunden war fast 10 Minuten im Ruhezustand, ohne in den Tiefschlaf zu wechseln.</p>
 
@@ -73,13 +73,13 @@ sudo pmset -a hibernatemode 3</code></pre>
       <p>Dann schreibt jeder Ruhezustand den Arbeitsspeicher auf den Datenträger, auch ein fünfminütiger: Das Aufwachen dauert immer einige Sekunden länger. Der Tiefschlaf schaltet den Strom der Anschlüsse ab, daher ist ein noch aktivierter Datenträger nach dem Aufwachen getrennt. Die Einstellung bleibt, bis du sie zurückstellst.</p>
 
       <h2>Mit Sleep Steward</h2>
-      <p>In den Sleep Steward-Einstellungen, Tab <strong>Allgemein</strong>, legt <strong>Tiefschlaf</strong> fest, wie lange der Mac im Ruhezustand bleibt, bevor er in den Tiefschlaf wechselt: 5 Minuten bis 4 Stunden, sofort oder nie. Nach kurzen Pausen wacht er schnell auf, und ein tagelang weggelegter Mac behält seine Ladung. Mit <strong>Andere Einstellungen im Batteriebetrieb</strong> bekommt der Batteriebetrieb eine eigene Verzögerung. Im Tab <strong>Sicherheit</strong> versetzt <strong>Tiefschlaf bei niedrigem Batteriestand</strong> den Mac sofort in den Tiefschlaf, wenn der Deckel unter dem gewählten Stand geschlossen wird. Der Tiefschlaf setzt voraus, dass <strong>Beim Schließen des Deckels</strong> auf <strong>Ruhezustand, auch mit angeschlossenem Bildschirm</strong> steht.</p>
+      <p>In den Sleep-Steward-Einstellungen, Tab <strong>Allgemein</strong>, legt <strong>Tiefschlaf</strong> fest, wie lange der Mac im Ruhezustand bleibt, bevor er in den Tiefschlaf wechselt: 5 Minuten bis 4 Stunden, sofort oder nie. Nach kurzen Pausen wacht er schnell auf, und ein tagelang weggelegter Mac behält seine Ladung. Mit <strong>Andere Einstellungen im Batteriebetrieb</strong> bekommt der Batteriebetrieb eine eigene Verzögerung. Im Tab <strong>Sicherheit</strong> versetzt <strong>Tiefschlaf bei niedrigem Batteriestand</strong> den Mac sofort in den Tiefschlaf, wenn du den Deckel unterhalb des gewählten Batteriestands schließt. Der Tiefschlaf setzt voraus, dass <strong>Beim Schließen des Deckels</strong> auf <strong>Ruhezustand, auch mit angeschlossenem Bildschirm</strong> steht.</p>
       <figure class="shot shot-settings">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../img/settings-de-dark.png" width="640" height="752">
-    <img src="../../img/settings-de-light.png" width="640" height="752" alt="Sleep Steward-Einstellungen, Tab &quot;Allgemein&quot;: &quot;Tiefschlaf&quot; steht auf 1 Stunde, unter &quot;Beim Schließen des Deckels&quot;.">
+    <img src="../../img/settings-de-light.png" width="640" height="752" alt="Sleep-Steward-Einstellungen, Tab &quot;Allgemein&quot;: &quot;Tiefschlaf&quot; steht auf 1 Stunde, unter &quot;Beim Schließen des Deckels&quot;.">
   </picture>
-  <figcaption>Tab Allgemein: Tiefschlaf nach 1 Stunde Ruhezustand.</figcaption>
+  <figcaption>Tab &quot;Allgemein&quot;: Tiefschlaf nach 1 Stunde Ruhezustand.</figcaption>
 </figure>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/SleepSteward/releases/latest/download/SleepSteward.dmg" target="_blank" rel="noopener noreferrer">Sleep Steward herunterladen</a>
@@ -100,7 +100,7 @@ sudo pmset -a hibernatemode 3</code></pre>
       </details>
       <details>
         <summary>Was passiert mit externen Datenträgern?</summary>
-        <p>Der Tiefschlaf schaltet den Strom der Anschlüsse ab, daher ist ein noch aktivierter Datenträger nach dem Aufwachen getrennt, und macOS meldet, dass er nicht ordnungsgemäß ausgeworfen wurde. Wirf Datenträger aus, bevor du den Mac weglegst; &quot;Jetzt in den Tiefschlaf&quot; im Sleep Steward-Menü wirft sie vorher aus.</p>
+        <p>Der Tiefschlaf schaltet den Strom der Anschlüsse ab, daher ist ein noch aktivierter Datenträger nach dem Aufwachen getrennt, und macOS meldet, dass er nicht ordnungsgemäß ausgeworfen wurde. Wirf Datenträger aus, bevor du den Mac weglegst; &quot;Jetzt in den Tiefschlaf&quot; im Sleep-Steward-Menü wirft sie vorher aus.</p>
       </details>
     </section>
 

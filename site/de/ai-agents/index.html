@@ -63,7 +63,7 @@
       <p class="lead">Starte den Agenten mit <code>caffeinate -i</code>, oder lass einen Hook den Mac nur so lange wach halten, wie der Agent arbeitet.</p>
 
       <h2>Warum der Mac in den Ruhezustand geht</h2>
-      <p>macOS versetzt einen Mac nach einer Weile ohne Tastendruck oder Klick in den Ruhezustand, und ein MacBook, sobald es zugeklappt wird, außer etwas verlangt, dass er wach bleibt. Ein Befehl in einem Terminal verlangt das nicht: Eine lange Aufgabe kann mittendrin stehen bleiben, wenn der Mac in den Ruhezustand geht.</p>
+      <p>macOS versetzt einen Mac nach einer Weile ohne Tastendruck oder Klick in den Ruhezustand, ein MacBook auch, sobald es zugeklappt wird, es sei denn, etwas verlangt, dass der Mac wach bleibt. Ein Befehl in einem Terminal verlangt das nicht: Eine lange Aufgabe kann mittendrin stehen bleiben, wenn der Mac in den Ruhezustand geht.</p>
       <p>Den Mac ständig wach zu halten, ist auch keine Lösung: Er geht nicht mehr in den Ruhezustand, wenn der Agent fertig ist, und die Batterie leert sich umsonst.</p>
 
       <h2>Ohne App</h2>
@@ -72,13 +72,13 @@
       <p>Der Mac bleibt die ganze Sitzung über wach, auch während der Agent auf deine Antwort wartet. Und <code>caffeinate</code> verhindert nicht, dass ein MacBook beim Zuklappen in den Ruhezustand geht, außer im Clamshell-Modus (Netzteil und externer Monitor).</p>
 
       <h2>Mit Sleep Steward</h2>
-      <p>Aktiviere in den Sleep Steward-Einstellungen, Tab <strong>Wach bleiben</strong>, die Option <strong>Wach bleiben, solange KI-Agenten arbeiten</strong>. Sleep Steward fügt den Einstellungen jedes Agenten einen kleinen Hook hinzu, damit der Agent meldet, wann er mit der Arbeit beginnt und aufhört. Der Mac bleibt wach, solange einer von ihnen arbeitet, auch bei geschlossenem Deckel, und kann etwa 90 Sekunden, nachdem alle fertig sind, in den Ruhezustand gehen. Hooks gibt es für Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe und Kiro CLI; ausgewählte Apps und Befehle können den Mac auf dieselbe Weise wach halten.</p>
+      <p>Aktiviere in den Sleep-Steward-Einstellungen, Tab <strong>Wach bleiben</strong>, die Option <strong>Wach bleiben, solange KI-Agenten arbeiten</strong>. Sleep Steward fügt den Einstellungen jedes Agenten einen kleinen Hook hinzu, damit der Agent meldet, wann er mit der Arbeit beginnt und aufhört. Der Mac bleibt wach, solange einer von ihnen arbeitet, auch bei geschlossenem Deckel, und kann etwa 90 Sekunden, nachdem alle fertig sind, in den Ruhezustand gehen. Hooks gibt es für Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe und Kiro CLI; ausgewählte Apps und Befehle können den Mac auf dieselbe Weise wach halten.</p>
       <figure class="shot shot-stay-awake">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../img/stay-awake-de-dark.png" width="640" height="581">
-    <img src="../../img/stay-awake-de-light.png" width="640" height="581" alt="Sleep Steward-Einstellungen, Tab Wach bleiben: &quot;Wach bleiben, solange KI-Agenten arbeiten&quot; ist an, und ausgewählte Apps wie HandBrake und ffmpeg halten den Mac wach, solange sie arbeiten.">
+    <img src="../../img/stay-awake-de-light.png" width="640" height="581" alt="Sleep-Steward-Einstellungen, Tab &quot;Wach bleiben&quot;: &quot;Wach bleiben, solange KI-Agenten arbeiten&quot; ist an, und ausgewählte Apps wie HandBrake und ffmpeg halten den Mac wach, solange sie arbeiten.">
   </picture>
-  <figcaption>Tab Wach bleiben: KI-Agenten, dann ausgewählte Apps und Befehle.</figcaption>
+  <figcaption>Tab &quot;Wach bleiben&quot;: KI-Agenten, dann ausgewählte Apps und Befehle.</figcaption>
 </figure>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/SleepSteward/releases/latest/download/SleepSteward.dmg" target="_blank" rel="noopener noreferrer">Sleep Steward herunterladen</a>
@@ -105,7 +105,7 @@
 
     <nav class="prose guides" aria-labelledby="guides-title">
       <h2 id="guides-title">Weitere Anleitungen</h2>
-      <ul><li><a href="../sleep-with-external-monitor/">MacBook zugeklappt mit externem Monitor in den Ruhezustand versetzen</a></li><li><a href="../hibernation/">Batterieverbrauch des MacBook im Ruhezustand und Tiefschlaf</a></li><li><a href="../lid-closed/">MacBook zugeklappt wach halten</a></li></ul>
+      <ul><li><a href="../sleep-with-external-monitor/">MacBook zugeklappt mit externem Monitor in den Ruhezustand versetzen</a></li><li><a href="../hibernation/">MacBook-Akku entlädt sich im Ruhezustand: Tiefschlaf als Lösung</a></li><li><a href="../lid-closed/">MacBook zugeklappt wach halten</a></li></ul>
     </nav>
   </main>
 

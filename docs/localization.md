@@ -6,7 +6,9 @@ once. Reasons for single entries live as `/* … */` comments above them in the 
 (JSON has none: the reasons for the site are summed up here).
 
 From the translation reviews of 2026-11-30 (app: 57 fixes; site: 147 fixes). Rules that apply to
-every language are below and in `AGENTS.md` ("Localization").
+every language are below and in `AGENTS.md` ("Localization"). Website review of 2026-12-10 (SEO
+terms, 104 fixes): search terms go in titles, meta descriptions, h1 and guide links; body text and
+interface names keep the app's terms.
 
 ## Format and tooling
 
@@ -59,7 +61,9 @@ every language are below and in `AGENTS.md` ("Localization").
 | Sleep | Ruhezustand | ruhen, ruhte (literary) |
 | Hibernate | Tiefschlaf | Ruhezustand (collides with Sleep) |
 | Sleep journal | Ruheprotokoll | Schlafprotokoll |
-| Battery | Batterie, Batteriebetrieb | Akku |
+| Battery | Batterie, Batteriebetrieb | Akku (except the website's hibernation guide title, link and meta description: the search term) |
+| External monitor (website titles, h1) | externer Monitor; zugeklappt for lid closed | |
+| Compounds with the app name | Sleep-Steward-Einstellungen, Sleep-Steward-Menü | Sleep Steward-Menü |
 | Disk | Datenträger | Festplatte |
 | Mount / unmount a disk | Aktivieren / Deaktivieren (Festplattendienstprogramm) | Mounten |
 | Session locked (journal) | Sitzung gesperrt / entsperrt | Bildschirm gesperrt |
@@ -81,6 +85,9 @@ every language are below and in `AGENTS.md` ("Localization").
 |---|---|---|
 | Sleep | Reposo, entrar en reposo | No reposar (reads as an order) |
 | Stay Awake | Mantener activo | Mantener despierto |
+| Awake in marketing text (website meta) | encendido, beside activo | |
+| External monitor (website titles, h1) | monitor externo; pantalla externa in body text and UI names | |
+| Battery drains in sleep (website titles) | se descarga en reposo | se agota (body text only) |
 | Wake | Reactivar, reactivación | encendido (the Mac is not off) |
 | Sleep journal | Registro de reposo | diario |
 | Mount / unmount a disk | Montar / desmontar | Expulsar (removes the disk) |
@@ -105,6 +112,8 @@ every language are below and in `AGENTS.md` ("Localization").
 | Stay Awake | スリープ防止 | 起きたまま |
 | Wake | 復帰 | スリープ解除 |
 | Lid | ふた | 蓋 |
+| Clamshell mode (website) | クラムシェルモード; Apple's name クローズドディスプレイモード once, in the external monitor guide | |
+| External display | 外部ディスプレイ | 外部モニタ |
 | App | アプリ | App |
 | Login Items & Extensions | ログイン項目と機能拡張 | 拡張機能 |
 | Working now / Idle / Finishing | 作業中 / 待機中 / まもなく完了 | 処理中 |
@@ -128,7 +137,9 @@ every language are below and in `AGENTS.md` ("Localization").
 | Mount / unmount a disk | 装载 / 卸载 | 挂载 |
 | Session locked (journal) | 会话已锁定 / 已解锁 | 屏幕已锁定 |
 | Journal causes | 苹果菜单, 闲置, 电源按钮, 键盘、鼠标或触控板, 维护 | |
-| Lid closed | 合盖 | 合上机盖 |
+| Lid closed | 合盖 (titles, headings); 合上盖子 only in running sentences | 合上机盖 |
+| Built-in display | 内建显示器 | 内建屏幕 |
+| Battery drains in sleep (website h1, FAQ) | 掉电; 耗电 in meta title and description | 电池会耗电 |
 | Clamshell mode | 合盖模式 | |
 | Days (weekdays) | 星期 | 日期 (calendar dates) |
 | Working now / Idle / Finishing | 工作中 / 空闲 / 即将结束 | 活动中 |

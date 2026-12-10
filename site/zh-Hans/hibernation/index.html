@@ -35,7 +35,7 @@
   <link rel="apple-touch-icon" href="../../img/icon-256.png">
   <link rel="stylesheet" href="../../style.css">
   <script src="../../site.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/zh-Hans/hibernation/#article", "headline": "为什么 MacBook 睡眠时电池会耗电？", "description": "MacBook 睡眠时为什么耗电、standbydelay 为何在 Apple 芯片上无效、用于休眠的 pmset 命令，以及按所选延迟休眠。", "inLanguage": "zh-Hans", "url": "https://sleepsteward.mach73.eu/zh-Hans/hibernation/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/zh-Hans/hibernation/", "image": "https://sleepsteward.mach73.eu/img/og-zh-Hans.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "从休眠中唤醒需要多久？", "acceptedAnswer": {"@type": "Answer", "text": "比从睡眠中唤醒多几秒钟，因为需要从磁盘读回内存。像平常一样开盖或按任意键即可。"}}, {"@type": "Question", "name": "standbydelay 在 Apple 芯片上有效吗？", "acceptedAnswer": {"@type": "Answer", "text": "无效。在搭载 Apple 芯片的 Mac 上，pmset 接受 standbydelaylow 和 standbydelayhigh，但它们从不出现在 pmset -g 中，Mac 也不会在延迟后休眠。Sleep Steward 会自行安排休眠。"}}, {"@type": "Question", "name": "外接磁盘会怎样？", "acceptedAnswer": {"@type": "Answer", "text": "休眠会切断端口供电，因此仍处于装载状态的磁盘在 Mac 唤醒时会消失，macOS 会提示磁盘未正确推出。收起 Mac 之前请先推出磁盘；Sleep Steward 菜单中的\"立即休眠\"会先推出它们。"}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/zh-Hans/hibernation/#article", "headline": "为什么 MacBook 睡眠时还会掉电？", "description": "MacBook 睡眠时为什么耗电、standbydelay 为何在 Apple 芯片上无效、用于休眠的 pmset 命令，以及按所选延迟休眠。", "inLanguage": "zh-Hans", "url": "https://sleepsteward.mach73.eu/zh-Hans/hibernation/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/zh-Hans/hibernation/", "image": "https://sleepsteward.mach73.eu/img/og-zh-Hans.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "从休眠中唤醒需要多久？", "acceptedAnswer": {"@type": "Answer", "text": "比从睡眠中唤醒多几秒钟，因为需要从磁盘读回内存。像平常一样开盖或按任意键即可。"}}, {"@type": "Question", "name": "standbydelay 在 Apple 芯片上有效吗？", "acceptedAnswer": {"@type": "Answer", "text": "无效。在搭载 Apple 芯片的 Mac 上，pmset 接受 standbydelaylow 和 standbydelayhigh，但它们从不出现在 pmset -g 中，Mac 也不会在延迟后休眠。Sleep Steward 会自行安排休眠。"}}, {"@type": "Question", "name": "外接磁盘会怎样？", "acceptedAnswer": {"@type": "Answer", "text": "休眠会切断端口供电，因此仍处于装载状态的磁盘在 Mac 唤醒时会消失，macOS 会提示磁盘未正确推出。收起 Mac 之前请先推出磁盘；Sleep Steward 菜单中的\"立即休眠\"会先推出它们。"}}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -59,7 +59,7 @@
 
   <main id="main" class="wrap">
     <article class="prose guide">
-      <h1>为什么 MacBook 睡眠时电池会耗电？</h1>
+      <h1>为什么 MacBook 睡眠时还会掉电？</h1>
       <p class="lead">睡眠中的 Mac 仍为内存供电，并会不时唤醒；休眠则把内存内容存储到磁盘，不再耗电。睡眠几小时后进入休眠，电量可以保持好几天。</p>
 
       <h2>睡眠不等于关机</h2>
@@ -73,7 +73,7 @@ sudo pmset -a hibernatemode 3</code></pre>
       <p>这样每次睡眠都会把内存写入磁盘，即使只睡眠五分钟：唤醒总要多花几秒钟。休眠会切断端口供电，因此未推出的磁盘在唤醒时会消失。此设置会一直保留，直到你改回来。</p>
 
       <h2>使用 Sleep Steward</h2>
-      <p>在 Sleep Steward 设置的<strong>通用</strong>标签页中，<strong>休眠</strong>用于设定 Mac 睡眠多久后进入休眠：5 分钟到 4 小时、立即，或从不。短暂离开时仍能快速唤醒，收起来放几天的 Mac 也能保持电量。打开<strong>使用电池时采用不同设置</strong>后，使用电池时可设定单独的延迟。在<strong>安全</strong>标签页中，<strong>电量低时休眠</strong>会在电量低于你选择的水平时，于合盖时立即让 Mac 休眠。休眠需要将<strong>合盖时</strong>设为<strong>睡眠，即使连接了显示器</strong>。</p>
+      <p>在 Sleep Steward 设置的<strong>通用</strong>标签页中，<strong>休眠</strong>用于设定 Mac 睡眠多久后进入休眠：5 分钟到 4 小时、立即，或从不。短暂离开时仍能快速唤醒，收起来放几天的 Mac 也能保持电量。打开<strong>使用电池时采用不同设置</strong>后，使用电池时可设定单独的延迟。在<strong>安全</strong>标签页中，<strong>电量低时休眠</strong>会在合盖时，如果电量低于你选择的水平，立即让 Mac 休眠。休眠需要将<strong>合盖时</strong>设为<strong>睡眠，即使连接了显示器</strong>。</p>
       <figure class="shot shot-settings">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../img/settings-zh-Hans-dark.png" width="640" height="686">
