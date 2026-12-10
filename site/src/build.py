@@ -43,7 +43,7 @@ LITE_ON_SALE = False
 LITE_PART = re.compile(r"<!-- lite -->.*?<!-- /lite -->\n?", re.S)
 # Contact of the help and privacy pages, same as Links.reportEmail in the app. Never written as
 # such in a page: see obfuscated_email.
-CONTACT_EMAIL = "clamstop.bmm1z@passmail.net"
+CONTACT_EMAIL = "sleepsteward@mach73.eu"
 PUBLISHER_URL = "https://www.mach73.eu/"
 # Pages every language has: the home page ("") and one folder per template of this name.
 SUBPAGES = ("help", "privacy")

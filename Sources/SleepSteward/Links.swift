@@ -20,7 +20,7 @@ enum Links {
     static let featureVote = URL(string: "https://github.com/ChanOJ/SleepSteward/discussions/categories/ideas?discussions_q=is%3Aopen+sort%3Atop")!
     #endif
     /// "Report by Email…": an alias for Sleep Steward alone, so that it can be turned off if spammed.
-    static let reportEmail = "clamstop.bmm1z@passmail.net"
+    static let reportEmail = "sleepsteward@mach73.eu"
     /// Neutral help page (Store edition, spec section 6).
     static let help = URL(string: "https://chanoj.github.io/SleepSteward/help/")!
     /// Privacy policy, which App Review wants inside the app too (guideline 5.1.1). Store edition.
