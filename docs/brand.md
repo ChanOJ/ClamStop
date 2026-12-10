@@ -262,9 +262,9 @@ For the in-app ⓘ help next to the lid setting and the website FAQ, never as th
 |---|---|
 | Website | tab title (1), slogan and headlines (2), lead (3), two lines (meta), summary in place of "Why Sleep Steward?" (5), feature order (6), social images (slogan) |
 | App | lead in About (already done), lid explanation in the ⓘ help (9) |
-| README | lead (3), short summary (5b); no longer identical to the ⓘ help |
-| GitHub | two lines (description), keywords (topics) |
+| README | lead (3), short summary (5b), a short FAQ taken from the website's; no longer identical to the ⓘ help |
+| GitHub | two lines (description), keywords and search terms (topics, 20 at most) |
 | Homebrew tap | one line (cask `desc`), two lines (tap README) |
-| mach73.eu | lead, summary, features (card); two lines (meta description) |
+| mach73.eu | tab title (card heading; page title with "free Mac app"), lead, summary, features (card); two lines (meta description, structured data) |
 | Mac App Store | section 8 |
 | Directories, awesome lists | one line, two lines, keywords |
