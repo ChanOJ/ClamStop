@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>ふたを閉じたままMacをスリープさせない</title>
+  <title>ふたを閉じたままMacをスリープさせない方法</title>
   <meta name="description" content="ふたを閉じたままMacBookをスリープさせない方法：クラムシェルモード、pmset disablesleepとその制限、熱とバッテリーの保護機能付きのスリープ防止。">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="Sleep Steward">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://sleepsteward.mach73.eu/ja/lid-closed/">
-  <meta property="og:title" content="ふたを閉じたままMacをスリープさせない">
+  <meta property="og:title" content="ふたを閉じたままMacをスリープさせない方法">
   <meta property="og:description" content="ふたを閉じたままMacBookをスリープさせない方法：クラムシェルモード、pmset disablesleepとその制限、熱とバッテリーの保護機能付きのスリープ防止。">
   <meta property="og:image" content="https://sleepsteward.mach73.eu/img/og-ja.png">
   <meta property="og:image:width" content="1200">
@@ -70,16 +70,16 @@
       <p>管理者権限があれば、<code>pmset</code>でふたも含めてスリープを完全にオフにできます。ふたを閉じる前に1行目を実行し、終わったら2行目を実行します：</p>
       <pre class="command"><code>sudo pmset -a disablesleep 1
 sudo pmset -a disablesleep 0</code></pre>
-      <p>2行目を実行するまで、Macは一切スリープしません。バッテリーでバッグに入れていてもスリープしないため、熱くなったりバッテリーがなくなったりすることがあります。また、ふたを閉じていても内蔵ディスプレイが点灯したままになることがあります。</p>
+      <p>2行目を実行するまで、Macは一切スリープしません。バッテリー駆動のままバッグに入れてもスリープしないため、熱くなったりバッテリーがなくなったりすることがあります。また、ふたを閉じていても内蔵ディスプレイが点灯したままになることがあります。</p>
 
       <h2>Sleep Stewardを使う方法</h2>
       <p>Sleep Stewardのメニューで<strong>スリープ防止</strong>を選びます（5分〜8時間、指定の時刻まで、またはオフにするまで）。ふたを閉じていても、バッテリー使用時でも、内蔵ディスプレイをオフにしたままMacはスリープしません。設定の<strong>ルール</strong>を使えば、電源アダプタ、外部ディスプレイ、時刻、曜日に応じて自動でスリープを防げます。Macが非常に熱くなるか、バッテリー残量が20%を下回ると、保護機能がスリープ防止を終了します。<strong>安全</strong>タブでは、電源アダプタを必須にしたり、最長時間を設定したりすることもできます。</p>
       <figure class="shot shot-safety">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../img/safety-ja-dark.png" width="640" height="614">
-    <img src="../../img/safety-ja-light.png" width="640" height="614" alt="Sleep Stewardの設定、「安全」タブの&quot;これらの設定は、ふたを閉じているときに適用されます&quot;：&quot;Macが熱くなったらスリープ&quot;がオン、&quot;バッテリー残量が次を下回ったらスリープ&quot;が20%、&quot;バッテリー残量が少ないときはハイバネーション&quot;が10%。">
+    <img src="../../img/safety-ja-light.png" width="640" height="614" alt="Sleep Stewardの設定の&quot;安全&quot;タブ。&quot;これらの設定は、ふたを閉じているときに適用されます&quot;の下で、&quot;Macが熱くなったらスリープ&quot;がオン、&quot;バッテリー残量が次を下回ったらスリープ&quot;が20%、&quot;バッテリー残量が少ないときはハイバネーション&quot;が10%に設定されています。">
   </picture>
-  <figcaption>「安全」タブ：ふたを閉じているときに働く保護機能。</figcaption>
+  <figcaption>&quot;安全&quot;タブ：ふたを閉じているときに働く保護機能。</figcaption>
 </figure>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/SleepSteward/releases/latest/download/SleepSteward.dmg" target="_blank" rel="noopener noreferrer">Sleep Stewardをダウンロード</a>
@@ -106,7 +106,7 @@ sudo pmset -a disablesleep 0</code></pre>
 
     <nav class="prose guides" aria-labelledby="guides-title">
       <h2 id="guides-title">ほかのガイド</h2>
-      <ul><li><a href="../sleep-with-external-monitor/">外部ディスプレイ接続中に、ふたを閉じてMacBookをスリープさせる</a></li><li><a href="../hibernation/">スリープ中のMacBookのバッテリー消費とハイバネーション</a></li><li><a href="../ai-agents/">AIエージェントの作業中にMacをスリープさせない</a></li></ul>
+      <ul><li><a href="../sleep-with-external-monitor/">クラムシェルモード（外部ディスプレイ接続中）でも、ふたを閉じてMacBookをスリープさせる</a></li><li><a href="../hibernation/">スリープ中のMacBookのバッテリー消費とハイバネーション</a></li><li><a href="../ai-agents/">AIエージェントの作業中にMacをスリープさせない</a></li></ul>
     </nav>
   </main>
 

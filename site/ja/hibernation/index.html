@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>スリープ中のMacBookのバッテリー消費を防ぐ</title>
+  <title>スリープ中にMacBookのバッテリーが減るのを防ぐ</title>
   <meta name="description" content="スリープ中にMacBookのバッテリーが減る理由、Appleシリコンでstandbydelayが効かない理由、ハイバネーション（休止状態）のpmsetコマンド、選んだ時間後のハイバネーション。">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fc">
@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="Sleep Steward">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://sleepsteward.mach73.eu/ja/hibernation/">
-  <meta property="og:title" content="スリープ中のMacBookのバッテリー消費を防ぐ">
+  <meta property="og:title" content="スリープ中にMacBookのバッテリーが減るのを防ぐ">
   <meta property="og:description" content="スリープ中にMacBookのバッテリーが減る理由、Appleシリコンでstandbydelayが効かない理由、ハイバネーション（休止状態）のpmsetコマンド、選んだ時間後のハイバネーション。">
   <meta property="og:image" content="https://sleepsteward.mach73.eu/img/og-ja.png">
   <meta property="og:image:width" content="1200">
@@ -79,7 +79,7 @@ sudo pmset -a hibernatemode 3</code></pre>
     <source media="(prefers-color-scheme: dark)" srcset="../../img/settings-ja-dark.png" width="640" height="719">
     <img src="../../img/settings-ja-light.png" width="640" height="719" alt="Sleep Stewardの設定の&quot;一般&quot;タブ。&quot;ふたを閉じたら&quot;の下で、&quot;ハイバネーション&quot;が1時間に設定されています。">
   </picture>
-  <figcaption>「一般」タブ：1時間スリープしたらハイバネーション。</figcaption>
+  <figcaption>&quot;一般&quot;タブ：1時間スリープしたらハイバネーション。</figcaption>
 </figure>
       <p class="actions">
         <a class="button primary" href="https://github.com/ChanOJ/SleepSteward/releases/latest/download/SleepSteward.dmg" target="_blank" rel="noopener noreferrer">Sleep Stewardをダウンロード</a>
@@ -106,7 +106,7 @@ sudo pmset -a hibernatemode 3</code></pre>
 
     <nav class="prose guides" aria-labelledby="guides-title">
       <h2 id="guides-title">ほかのガイド</h2>
-      <ul><li><a href="../sleep-with-external-monitor/">外部ディスプレイ接続中に、ふたを閉じてMacBookをスリープさせる</a></li><li><a href="../lid-closed/">ふたを閉じたままMacBookをスリープさせない</a></li><li><a href="../ai-agents/">AIエージェントの作業中にMacをスリープさせない</a></li></ul>
+      <ul><li><a href="../sleep-with-external-monitor/">クラムシェルモード（外部ディスプレイ接続中）でも、ふたを閉じてMacBookをスリープさせる</a></li><li><a href="../lid-closed/">ふたを閉じたままMacBookをスリープさせない</a></li><li><a href="../ai-agents/">AIエージェントの作業中にMacをスリープさせない</a></li></ul>
     </nav>
   </main>
 

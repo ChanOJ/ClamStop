@@ -244,7 +244,7 @@
   "help.awake.title": "Staying awake",
   "help.awake.text": "\"Stay Awake\" in the menu keeps the Mac from sleeping on its own for the time you choose; rules do it according to the power adapter, an external screen or the time. With the lid closed, this works only with the power adapter and an external screen plugged in. The Safety tab sets limits, such as heat and a longest time.",
   "help.sleep.title": "The Mac does not sleep, or sleeps too soon",
-  "help.sleep.text_html": "In the <strong>Diagnostics</strong> tab, <strong>What keeps my Mac awake?</strong> lists what stops the Mac from sleeping on its own, and the sleep journal shows when it slept and woke. ClamStop Lite works only while it runs: turn on <strong>Open at login</strong> in the <strong>Diagnostics</strong> tab of the settings.",
+  "help.sleep.text_html": "In the <strong>Diagnostics</strong> tab, <strong>What keeps my Mac awake?</strong> lists what stops the Mac from sleeping on its own, and the sleep journal shows when it slept and woke. ClamStop Lite works only while it runs: turn on <strong>Open at login</strong> in the <strong>App</strong> tab of the settings.",
   "help.hidden.title": "The menu bar icon is hidden",
   "help.hidden.text": "Open ClamStop Lite again from the Applications folder: its settings window appears.",
   "help.report.title": "Health check and problem reports",
