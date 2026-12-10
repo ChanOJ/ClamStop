@@ -30,13 +30,21 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+    outputs:
+      indexnow_key: ${{ steps.key.outputs.key }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0 # the release tags give the app's version in the structured data
           persist-credentials: false
 
       - name: Generate the pages
         run: python3 site/src/build.py
+
+      # The IndexNow key of build.py (INDEXNOW_KEY), for the job that notifies the engines.
+      - name: IndexNow key
+        id: key
+        run: echo "key=$(grep -oE '^INDEXNOW_KEY = "[0-9a-f]{32}"' site/src/build.py | cut -d'"' -f2)" >>"$GITHUB_OUTPUT"
 
       - name: Gather the published files
         run: |
@@ -63,3 +71,30 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Tells Bing and the other IndexNow engines which pages to read again (they feed ChatGPT and
+  # Copilot search). A failure here only warns: the site is already online.
+  indexnow:
+    name: Notify IndexNow
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - name: Send the sitemap's addresses
+        run: |
+          site=https://sleepsteward.mach73.eu
+          key=${{ needs.build.outputs.indexnow_key }}
+          # The CDN may serve the previous version for a moment: wait until the key file answers.
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            [ "$(curl -fsS "$site/$key.txt" 2>/dev/null)" = "$key" ] && break
+            [ "$attempt" = 10 ] && { echo "::warning::IndexNow key file not served: nothing sent"; exit 0; }
+            sleep 30
+          done
+          urls=$(curl -fsS --retry 3 "$site/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g')
+          body=$(jq -n --arg key "$key" --arg host "${site#https://}" --arg list "$urls" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: ($list | split("\n"))}')
+          status=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 -H 'Content-Type: application/json; charset=utf-8' \
+            --data "$body" https://api.indexnow.org/indexnow)
+          echo "IndexNow: HTTP $status for $(wc -l <<<"$urls") addresses"
+          case "$status" in 200|202) ;; *) echo "::warning::IndexNow answered HTTP $status" ;; esac

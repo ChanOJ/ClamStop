@@ -1,0 +1,81 @@
+# Sleep Steward
+
+> Free, open source Mac menu bar app: your MacBook stays awake while work runs, can sleep when you close the lid, and hibernate to spare the battery.
+
+Sleep Steward: keep your MacBook awake, or asleep when the lid closes. Free and open source (MIT), for macOS 14 or later, by MACH 73. Formerly named ClamStop. Current version: 2.0.0.
+
+## Pages
+
+- [Home page](https://sleepsteward.mach73.eu/): what the app does, install, questions and answers
+- [Why doesn't my MacBook sleep when I close the lid with an external monitor?](https://sleepsteward.mach73.eu/sleep-with-external-monitor/): On the power adapter with an external monitor, a MacBook stays awake with the lid closed. Why, what pmset can do, and how to make it sleep when the lid closes.
+- [Why does my MacBook battery drain while sleeping?](https://sleepsteward.mach73.eu/hibernation/): Why a sleeping MacBook loses battery, why standbydelay has no effect on Apple silicon, the pmset command for hibernation, and hibernation after a delay you choose.
+- [How do I keep my MacBook awake with the lid closed?](https://sleepsteward.mach73.eu/lid-closed/): How to keep a MacBook awake with the lid closed: clamshell mode, pmset disablesleep and its limits, or Stay Awake with safety guards for heat and battery.
+- [How do I keep my Mac awake while an AI agent works?](https://sleepsteward.mach73.eu/ai-agents/): Keep a Mac awake while an AI coding agent works, even with the lid closed: caffeinate and its limits, or hooks that let the Mac sleep once the agent is done.
+- [Source code and releases](https://github.com/ChanOJ/SleepSteward)
+- [Homebrew tap](https://github.com/ChanOJ/homebrew-tap): brew install --cask chanoj/tap/sleep-steward
+
+## Features
+
+- Sleep, even with a screen plugged in: Closing the lid can put the Mac to sleep, whatever is connected, even while audio plays or an app asks it to stay awake. No app is force-quit.
+- Delayed hibernation: After 5 minutes to 4 hours of sleep, immediately, or never, with another choice on battery if you like. Sleep Steward can also hibernate at once when the battery is low.
+- Stay Awake when you need it: From the menu bar, for 5 minutes to 8 hours, until a time of day or until you turn it off, even with the lid closed. A reminder offers 30 more minutes before the end.
+- AI agents and apps that work: The Mac can stay awake while AI agents, chosen apps or commands work, then sleep when they are done. Hooks exist for Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe and Kiro CLI.
+- Rules: Sleep, stay awake or do what macOS does when the lid closes, depending on the power adapter, an external screen, the time and the day of the week.
+- Safety guards: With the lid closed, a very hot Mac or a low battery (below 20 % by default) ends staying awake. You can also require the power adapter, set a longest time, or lock the screen when the lid closes or the Mac sleeps.
+- Know what happened: A sleep journal shows when the Mac slept, woke and why, and the battery used; a report can follow a long sleep. See what keeps the Mac awake and what could stop Sleep Steward from working.
+- At your fingertips: Sleep Now and Hibernate Now (which asks first) from the menu, or from any app with ⌃⌘S and ⇧⌃⌘S. Choose the menu bar icon or hide it. In English, German, Spanish, French, Japanese and Simplified Chinese.
+- Private and open: No account, no tracking, no data collected: Sleep Steward only goes online to check GitHub for updates. The whole source code is public, under the MIT license.
+
+## Questions and answers
+
+### Why doesn't my MacBook sleep when I close the lid with an external monitor?
+
+When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off. Sleep Steward can put the Mac to sleep as soon as the lid closes.
+
+### How do I keep my Mac awake with the lid closed?
+
+Choose "Stay Awake" in the Sleep Steward menu for as long as you need, add a rule for your desk setup (the first-run assistant offers "Stay awake when a screen is plugged in"), or set "When I close the lid" to "Do what macOS does" in the settings. Safety guards end it if the Mac gets very hot or the battery runs low.
+
+### Why does my MacBook battery drain while sleeping?
+
+A sleeping Mac keeps its memory powered and wakes now and then for the network and maintenance, so the battery runs down over a few days. In hibernation, the memory is saved to disk and the Mac stops drawing power. On a Mac with Apple silicon, the standby delays of pmset have no effect, so Sleep Steward hibernates the Mac itself: after the delay you choose, from 5 minutes to 4 hours of sleep, or at once when the battery is low.
+
+### How do I keep my Mac awake while Claude Code, Codex or Cursor works?
+
+Turn on "Stay awake while AI agents work" in the settings. Sleep Steward adds hooks to the agents and keeps the Mac awake while one of them works, even with the lid closed, then lets it sleep once they are done. Hooks exist for Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe and Kiro CLI. Chosen apps and commands can keep it awake the same way.
+
+### Can I use caffeinate or pmset instead?
+
+Yes, both come with macOS: caffeinate keeps the Mac awake while a command runs, and pmset changes the sleep settings of the whole system. Sleep Steward does the same from the menu bar, stops by itself when the work is done, handles the lid and hibernation, and puts back the settings it changed when you uninstall it.
+
+### Does it work on MacBook Air, MacBook Pro and desktop Macs?
+
+Yes, on any Mac with Apple silicon or an Intel processor and macOS 14 Sonoma or later. A Mac mini, iMac, Mac Studio or Mac Pro has no lid: staying awake works the same, and a sleeping Mac hibernates after the delay you choose.
+
+### How do I wake the Mac?
+
+Open the lid or press a key. After hibernation, waking up takes a few seconds longer because the memory is read back from disk.
+
+### Why does my Mac not sleep, or sleep too soon?
+
+What keeps my Mac awake?, in the Diagnostics tab, lists what stops the Mac from sleeping on its own. The sleep journal, in the same tab, shows when it slept, woke and why. Sleep Steward works only while the app runs.
+
+### Why does Sleep Steward need a background service?
+
+Putting the Mac into hibernation, or keeping it awake with the lid closed, requires administrator rights. A small background service does that part, and macOS asks you to approve it. It restores the default sleep settings when Sleep Steward is uninstalled. If the switch is on and Sleep Steward still waits, click Reinstall Background Service in the Diagnostics tab of the settings, then turn the switch on once if macOS asks.
+
+### Does Sleep Steward collect any data?
+
+No. The app has no account and no analytics. By itself it only connects to GitHub, once a week, to check for updates (you can turn this off), and sends nothing about your Mac. A problem report leaves your Mac only if you send it yourself. This website sets no cookies and loads nothing from third parties. Its only script keeps the language you choose in your browser (local storage), and displays the contact address. It is hosted on GitHub Pages, and GitHub logs the IP addresses of visitors for security purposes.
+
+### How do I report a problem?
+
+The Diagnostics tab checks what could stop Sleep Steward from working and says what to do. To report a problem, use Report on GitHub… or Report by Email… there: you read the report before sending it.
+
+### Is it open source?
+
+Yes. The code is on GitHub under the MIT license. You can read it, build it yourself and contribute.
+
+### How do I uninstall it?
+
+Open the App tab of the Sleep Steward settings (menu bar icon > Settings…, or open the app again from the Applications folder). Click Uninstall…, then Uninstall. The default sleep settings are restored and the background service is removed. Sleep Steward moves itself to the Trash. If the Finder shows it instead, move it from the Applications folder to the Trash. App already deleted, or something went wrong? The uninstall guide covers it.

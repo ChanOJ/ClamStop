@@ -122,10 +122,17 @@ the taglines taken from the app.
 ## Search engines
 
 Each page has its canonical address, `hreflang` links and Open Graph tags; the home pages also
-describe the app as `schema.org` structured data, and the guides as articles about it. The site lives below `chanoj.github.io`, so two
-things belong to that host's own repository (`ChanOJ/ChanOJ.github.io`): `robots.txt`, which
-names `sitemap.xml` (the copy here is ignored by search engines), and the icon shown in search
-results.
+describe the app as `schema.org` structured data (version from the latest final release tag,
+features, `sameAs` GitHub and the Homebrew tap, author linked to mach73.eu), and the guides as
+articles about it. The build also writes, at the root of `sleepsteward.mach73.eu`:
+
+- `sitemap.xml` and `robots.txt`;
+- `llms.txt`, the site for AI assistants (llmstxt.org): summary, pages, features and the
+  questions of the home page, in English, from the same strings;
+- `<INDEXNOW_KEY>.txt`: after each deployment, the Pages job "Notify IndexNow" sends the
+  sitemap's addresses to IndexNow (Bing and others), which checks that this file is served. The
+  key is public by design; to change it, change `INDEXNOW_KEY` in `build.py` (the old file is
+  removed by the build). A failure there only warns: the site is already online.
 
 ## Languages
 
