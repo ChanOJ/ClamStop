@@ -30,8 +30,11 @@ closes, 3. spare the battery and stay safe.
 
 ## 1. Browser tab title (website)
 
-- EN: `Sleep Steward: your MacBook awake or asleep, on your terms`
-- FR: `Sleep Steward : votre MacBook allumé ou en veille, à vous de choisir`
+Carries the words people search for ("keep awake", "lid closed"), awake first (changed on
+2026-12-10 for search engines; was "your MacBook awake or asleep, on your terms").
+
+- EN: `Sleep Steward: keep your MacBook awake, or asleep when the lid closes`
+- FR: `Sleep Steward : gardez votre MacBook allumé, ou en veille capot fermé`
 
 ## 2. Headlines
 
@@ -145,6 +148,18 @@ list the supported agents without a testing caveat.
 
 stay awake, keep awake, prevent sleep, sleep, lid, clamshell mode, external display,
 hibernation, battery, AI agents, menu bar, power management
+
+**Search terms** (Google suggestions, 2026-12-10). Use these words in headings, questions and
+answers where they read naturally; never stack them.
+
+- Keep awake: "keep Mac awake", "prevent Mac from sleeping", "keep Mac awake when lid closed",
+  "caffeinate".
+- Lid: "MacBook lid closed external monitor", "MacBook not sleeping lid closed", "MacBook sleep
+  when lid closed", "clamshell mode".
+- Battery: "MacBook battery drain while sleeping", "MacBook hibernate".
+- AI agents: "keep Mac awake for Claude Code".
+- Say "external monitor" alongside "external display" or "screen": it is the most searched word.
+- Pair the name with "Mac" in links and listings: "Sleep Steward" alone finds sleep-tracking apps.
 
 ## 8. ClamStop Lite (Mac App Store)
 
