@@ -214,6 +214,7 @@ all), and the new daemon requires the Team ID.
 | `security import` fails on the password | `MACOS_CERTIFICATE_PASSWORD` does not match the `.p12`. |
 | "0 valid identities found" with the certificate installed | Intermediate certificate missing (section 1, step 7). |
 | "must be a valid UUID" for `--issuer` | `NOTARY_API_ISSUER_ID` holds something else: set it again (section 4). |
+| The release run never asks for approval; "Build and sign" stays "Queued" | No macOS runner came (seen 2026-12-10, 35 min); the approval is asked only once a runner is assigned. `ci-unstick.sh` leaves release runs alone (a rerun asks for approval again): after about 10 minutes, cancel the run and use **Re-run all jobs**, then approve. |
 | Notarization still "In Progress" after an hour | Apple is slow: the job gives up. Wait, then use **Re-run failed jobs**. |
 | notarytool answers 401 | Wrong key ID or issuer ID, or an individual key instead of a team key. |
 | Status `Invalid` | The workflow log prints Apple's report with the file and the reason. |
