@@ -21,11 +21,10 @@ followed on 2026-12-10). Design notes per feature live in
     downloads); the former site's pages redirect from `ClamStop/` in ChanOJ.github.io (the Lite
     listing links to `ClamStop/help/` and `ClamStop/privacy/`); links updated in the app, the site,
     the docs, the Homebrew tap, mach73.eu and `ci-unstick.sh`.
-  - Left: the Google Search Console sitemap (`/SleepSteward/sitemap.xml`); `appstore-metadata.swift` once Lite is approved;
-    the working folder of the scheduled tasks, to set to `~/Code/SleepSteward` in each task's page
-    (their prompts already read it). Done 2026-12-10: local folder `~/Code/ClamStop` moved to
-    `~/Code/SleepSteward` (worktrees repaired, `install.sh` run, `~/.vibe/local_projects.toml`
-    updated); `~/Code/ClamStop-private` became `SleepSteward-private`. Stripe Payment Link renamed
+  - Left: the Google Search Console sitemap (`/SleepSteward/sitemap.xml`); `appstore-metadata.swift` once Lite is approved.
+    Done 2026-12-10: local folder `~/Code/ClamStop` moved to `~/Code/SleepSteward` (worktrees
+    repaired, `install.sh` run, `~/.vibe/local_projects.toml` updated, scheduled tasks' folder,
+    prompts and titles updated); `~/Code/ClamStop-private` became `SleepSteward-private`. Stripe Payment Link renamed
     by the owner on 2026-12-08 (checked: "A voluntary tip for Sleep Steward, the free app.").
   - After Lite's approval: its name, `CLAMSTOP_EDITION`, `Resources/AppStore/ClamStop.entitlements`; show it again on the website (`LITE_ON_SALE` in `site/src/build.py`) and in `SECURITY.md` (commented out).
   - On the author's MacBook, ClamStop 1.1.0 and an ad-hoc Sleep Steward both run their daemon:
