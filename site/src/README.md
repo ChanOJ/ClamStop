@@ -148,11 +148,12 @@ language) and `meta.og_locale`, add it to `scripts/screenshots.sh`, run it, then
 | File | Content |
 | --- | --- |
 | `settings-<code>-light.png`, `settings-<code>-dark.png` | Settings window, 2x pixels |
+| `stay-awake-<code>-*.png`, `safety-<code>-*.png` | Stay Awake and Safety tabs, for the guides (`GUIDES` in `build.py`), 2x pixels |
 | `og-<code>.png` | Open Graph image (`og.tagline`) |
 | `icon-64.png`, `icon-256.png` | Extracted from `Resources/AppIcon.icns` by the build: do not edit |
 | `icon-96.png`, `../favicon.ico` | Favicons: `swift site/src/favicons.swift` after a change of icon |
 
-A missing localized image falls back to the English one. Refresh the settings screenshots and Open
+A missing localized image falls back to the English one. Refresh the settings screenshots (the guides' tabs included) and Open
 Graph images in every language with a local build (demonstration settings, no Screen Recording
 permission, nothing shown on screen), then build the pages again:
 

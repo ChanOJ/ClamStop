@@ -5,6 +5,8 @@
 #
 #   scripts/screenshots.sh                  refresh the committed images (run at release time):
 #                                           site/img/settings-<lang>-<appearance>.png,
+#                                           site/img/{stay-awake,safety}-<lang>-<appearance>.png
+#                                           (the website's guides),
 #                                           site/img/og-<lang>.png and, in English, the README's
 #                                           docs/images/settings-<appearance>.png (framed as a
 #                                           macOS window capture, scripts/window-frame.swift) and
@@ -162,6 +164,9 @@ for language in $LANGUAGES; do
             # The settings window is 640 points wide.
             [ "$(sips -g pixelWidth "$target" | awk '/pixelWidth/ { print $2 }')" = 1280 ] ||
                 die "$target is not 1280 pixels wide"
+            # The tabs shown by the website's guides (site/src/build.py, GUIDES).
+            shot "$language" "$appearance" sessions "$ROOT/site/img/stay-awake-$language-$appearance.png"
+            shot "$language" "$appearance" safety "$ROOT/site/img/safety-$language-$appearance.png"
             if [ "$language" = en ]; then
                 swift "$ROOT/scripts/window-frame.swift" "$target" \
                     "$ROOT/docs/images/settings-$appearance.png" "$appearance"

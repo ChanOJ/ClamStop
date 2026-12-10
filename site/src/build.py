@@ -51,17 +51,18 @@ PUBLISHER_URL = "https://www.mach73.eu/"
 SUBPAGES = ("help", "privacy")
 # Guides of Sleep Steward (docs/brand.md, section 7b): one question each, every language, one
 # shared template (guide.html, whose {{guide.page.x}} reads the string guide.<folder>.x). Folder
-# -> the commands of its "without an app" part, the same in every language.
+# -> the commands of its "without an app" part (the same in every language), and its screenshot
+# (img/<name>-<lang>-<appearance>.png, from scripts/screenshots.sh).
 GUIDES = {
-    "sleep-with-external-monitor": "pmset sleepnow",
-    "hibernation": "sudo pmset -a hibernatemode 25\nsudo pmset -a hibernatemode 3",
-    "lid-closed": "sudo pmset -a disablesleep 1\nsudo pmset -a disablesleep 0",
-    "ai-agents": "caffeinate -i claude",
+    "sleep-with-external-monitor": ("pmset sleepnow", "settings"),
+    "hibernation": ("sudo pmset -a hibernatemode 25\nsudo pmset -a hibernatemode 3", "settings"),
+    "lid-closed": ("sudo pmset -a disablesleep 1\nsudo pmset -a disablesleep 0", "safety"),
+    "ai-agents": ("caffeinate -i claude", "stay-awake"),
 }
 # The day the guides went online, for their schema.org data.
 GUIDES_PUBLISHED = "2026-12-10"
 # Strings of each guide that build.py reads itself (the others are in guide.html).
-GUIDE_DATA_STRINGS = ("h1", "meta.description", "link", "shot.alt",
+GUIDE_DATA_STRINGS = ("h1", "meta.description", "link", "shot.alt", "shot.caption",
                       *(f"q{n}.{qa}" for n in (1, 2, 3) for qa in "qa"))
 # A paragraph of a home page FAQ answer that links to a guide: not part of the answer's data.
 GUIDE_LINK = re.compile(r'<p class="guide-link">.*?</p>', re.S)
@@ -465,7 +466,7 @@ def main():
                 "@switcher": language_switcher(languages, lang, f"{prefix}../", f"{name}/"),
             }
             sub_rendered[name] = render(source, strings, page_variables, used)
-        for name, command in GUIDES.items():
+        for name, (command, shot) in GUIDES.items():
             url = f"{BASE_URL}{page_path(lang)}{name}/"
             page_variables = variables | {
                 "@prefix": f"{prefix}../",
@@ -475,9 +476,8 @@ def main():
                 "@command": html.escape(command),
                 "@other_guides": guide_links(strings, "../", name),
                 "@structured_data": guide_data(strings, lang, name, url, variables["@og_image"]),
-                "@shot_settings": screenshot("settings", lang, f"{prefix}../",
-                                             strings[f"guide.{name}.shot.alt"],
-                                             strings["shot.settings.caption"]),
+                "@shot": screenshot(shot, lang, f"{prefix}../", strings[f"guide.{name}.shot.alt"],
+                                    strings[f"guide.{name}.shot.caption"]),
             }
             used.update(f"guide.{name}.{part}" for part in GUIDE_DATA_STRINGS)
             source = guide_template.replace("{{guide.page.", f"{{{{guide.{name}.")
