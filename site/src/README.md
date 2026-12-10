@@ -129,8 +129,10 @@ articles about it. The build also writes, at the root of `sleepsteward.mach73.eu
 - `sitemap.xml` and `robots.txt`;
 - `llms.txt`, the site for AI assistants (llmstxt.org): summary, pages, features and the
   questions of the home page, in English, from the same strings;
-- `<INDEXNOW_KEY>.txt`: after each deployment, the Pages job "Notify IndexNow" sends the
-  sitemap's addresses to IndexNow (Bing and others), which checks that this file is served. The
+- `<INDEXNOW_KEY>.txt`: after each deployment, the Pages job "Notify IndexNow" sends to IndexNow
+  (Bing, Yandex, Seznam, Naver, Yep) the addresses of the pages that changed: before deploying,
+  the build compares each page of the sitemap with the one online; nothing is sent if none
+  changed (IndexNow asks for changed pages only). IndexNow checks that this file is served. The
   key is public by design; to change it, change `INDEXNOW_KEY` in `build.py` (the old file is
   removed by the build). A failure there only warns: the site is already online.
 
