@@ -17,14 +17,14 @@ One app for what usually takes several. Free, with every feature, and it will st
 
 Requires macOS 14 Sonoma or later (Apple silicon or Intel).
 
-Website: <https://sleepsteward.mach73.eu/>.
+Website: <https://sleepsteward.mach73.eu/>
 
 <p align="center">
-<!-- Framed like a macOS window capture, refreshed by scripts/screenshots.sh. -->
+<!-- The menu, then the settings: scripts/menu-animation.sh. -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.png">
-  <img src="docs/images/settings-light.png" width="564"
-       alt="Sleep Steward settings, General tab: the Mac sleeps when the lid closes, even with a screen plugged in, then hibernates after 1 hour">
+  <source media="(prefers-color-scheme: dark)" srcset="site/img/menu-settings-en-dark.png">
+  <img src="site/img/menu-settings-en-light.png" width="440"
+       alt="The Sleep Steward menu under the menu bar, then its settings window. The menu shows what keeps the Mac awake, such as Claude Code, then Stay Awake, Sleep Now and Hibernate Now. The settings, General tab: closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 1 hour.">
 </picture>
 </p>
 

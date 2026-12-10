@@ -9,6 +9,7 @@
 #                                           docs/images/settings-<appearance>.png (framed as a
 #                                           macOS window capture, scripts/window-frame.swift) and
 #                                           docs/images/allow-background-service-<appearance>.png
+#                                           then run scripts/menu-animation.sh (menu, then settings)
 #   scripts/screenshots.sh --all <folder>   every window, into <folder>/<lang>/ (review, store)
 #
 # Options: --lang "fr ja", --appearance "light", --shots "general about" (with --all),

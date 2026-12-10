@@ -72,6 +72,26 @@ address):
 python3 -m http.server 3387 --bind 0.0.0.0 --directory site
 ```
 
+## Menu animation
+
+The home page shows the open menu, then the settings window (`img/menu-settings-<lang>-*.png`,
+an animated PNG), in each language that has captures of the open menu in `src/menu/` (light and dark); the
+others show the settings alone. With reduced motion, the settings alone. Refresh with
+`scripts/menu-animation.sh` after `scripts/screenshots.sh` (header of the script: how to capture
+the menu).
+
+## mach73.eu card
+
+The Sleep Steward card of mach73.eu shows copies of `img/icon-256.png`, `img/settings-{en,fr}-*`
+and `img/menu-settings-{en,fr}-*`. Its build (`src/build.py` in ChanOJ/mach73.eu) copies those
+that changed from a SleepSteward checkout next to it. When they change on `main`,
+`.github/workflows/mach73-images.yml` runs that build and opens a pull request on mach73.eu;
+merging it deploys mach73.eu.
+
+It needs the secret `MACH73_TOKEN` in the environment `mach73` (**Settings > Environments**,
+deployment branches: `main` only): a fine-grained token with access to ChanOJ/mach73.eu only,
+permissions **Contents** and **Pull requests** read and write.
+
 ## Texts
 
 Titles, descriptions, headlines and the order of the features come from `docs/brand.md`: change it

@@ -33,6 +33,7 @@
 
   "shot.settings.alt": "Fenêtre des réglages de Sleep Steward, onglet Général : le Mac se met en veille à la fermeture du capot, même avec un écran branché, puis passe en hibernation après 1 heure ; en dessous, les réglages de la barre des menus.",
   "shot.settings.caption": "Des réglages adaptés à tous les besoins.",
+  "shot.menu.alt": "Le menu de Sleep Steward sous la barre des menus, puis sa fenêtre des réglages. Le menu indique ce qui garde le Mac allumé, par exemple Claude Code, puis Maintenir en éveil, Suspendre l'activité et Mettre en hibernation. Les réglages, onglet Général : le Mac se met en veille à la fermeture du capot, même avec un écran branché, puis passe en hibernation après 1 heure.",
 
   "features.title": "Exemples de fonctionnalités",
   "features.clamshell.title": "En veille, même avec un écran branché",

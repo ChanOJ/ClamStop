@@ -33,6 +33,7 @@
 
   "shot.settings.alt": "Sleep Steward 设置窗口的\"通用\"标签页：即使连接了显示器，合盖也会让 Mac 睡眠，1 小时后休眠；下方是菜单栏设置。",
   "shot.settings.caption": "满足各种需求的设置。",
+  "shot.menu.alt": "菜单栏下方的 Sleep Steward 菜单，然后是其设置窗口。菜单显示让 Mac 保持唤醒的项目（例如 Claude Code），以及\"保持唤醒\"、\"立即睡眠\"和\"立即休眠\"。设置的\"通用\"标签页：即使连接了显示器，合盖也会让 Mac 睡眠，1 小时后休眠。",
 
   "features.title": "功能示例",
   "features.clamshell.title": "连接显示器也能睡眠",

@@ -33,6 +33,7 @@
 
   "shot.settings.alt": "Einstellungsfenster von Sleep Steward, Tab \"Allgemein\": Beim Zuklappen geht der Mac in den Ruhezustand, auch mit angeschlossenem Bildschirm, und nach 1 Stunde in den Tiefschlaf; darunter Einstellungen zur Menüleiste.",
   "shot.settings.caption": "Einstellungen für jeden Bedarf.",
+  "shot.menu.alt": "Das Menü von Sleep Steward unter der Menüleiste, dann sein Einstellungsfenster. Das Menü zeigt, was den Mac wach hält, etwa Claude Code, dann Wach bleiben, Jetzt in den Ruhezustand und Jetzt in den Tiefschlaf. Die Einstellungen, Tab \"Allgemein\": Beim Zuklappen geht der Mac in den Ruhezustand, auch mit angeschlossenem Bildschirm, und nach 1 Stunde in den Tiefschlaf.",
 
   "features.title": "Ausgewählte Funktionen",
   "features.clamshell.title": "Ruhezustand, auch mit Bildschirm",

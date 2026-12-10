@@ -1,0 +1,70 @@
+name: mach73.eu images
+
+# The Sleep Steward card of mach73.eu (ChanOJ/mach73.eu, "Other projects") shows copies of the
+# website's icon, settings and menu animation in English and French. When they change on main,
+# this workflow runs that site's build next to this checkout (its src/build.py copies the images
+# that changed) and opens a pull request there; the owner merges it, which deploys mach73.eu.
+# Needs the secret MACH73_TOKEN of the environment mach73 (main only): a fine-grained token for
+# ChanOJ/mach73.eu only, with "Contents" and "Pull requests" read and write (site/src/README.md).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/img/icon-256.png
+      - site/img/settings-en-*.png
+      - site/img/settings-fr-*.png
+      - site/img/menu-settings-en-*.png
+      - site/img/menu-settings-fr-*.png
+      - .github/workflows/mach73-images.yml
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: mach73-images
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update the mach73.eu card
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: mach73
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: SleepSteward
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ChanOJ/mach73.eu
+          path: mach73.eu
+          token: ${{ secrets.MACH73_TOKEN }}
+
+      - name: Copy the images and build mach73.eu
+        run: python3 mach73.eu/src/build.py
+
+      - name: Open a pull request on mach73.eu
+        working-directory: mach73.eu
+        env:
+          GH_TOKEN: ${{ secrets.MACH73_TOKEN }}
+          SOURCE: ${{ github.sha }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "The card's images are up to date."
+            exit 0
+          fi
+          branch="sleep-steward-images-${SOURCE:0:7}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A
+          git commit -m "Sleep Steward card: images from ChanOJ/SleepSteward@${SOURCE:0:7}"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Sleep Steward card: updated images" \
+            --body "Images copied from ChanOJ/SleepSteward@${SOURCE} (site/img) by its workflow mach73-images.yml. Merging deploys mach73.eu."
