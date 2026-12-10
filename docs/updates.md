@@ -11,6 +11,10 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
 - Each `v*` tag runs `release.yml`. After notarization, `scripts/make-appcast.sh` signs the DMG
   with the EdDSA private key (secret `SPARKLE_ED_PRIVATE_KEY`), writes `sleepsteward-appcast.xml` and signs
   that file too; it is uploaded with the DMG to the GitHub Release. Do not edit it afterwards.
+- The update window shows `docs/release-notes/<version>.md`, turned into HTML by
+  `scripts/release-notes-html.py` (headings, lists, bold, code, links; system font, light and dark
+  appearance), then a link to the GitHub Release. Without that file, only the link (as in 2.0.0
+  and earlier, whose feeds stay as published).
 - The app reads
   `https://github.com/ChanOJ/SleepSteward/releases/latest/download/sleepsteward-appcast.xml`
   (`SUFeedURL` in `Resources/Info.plist`): GitHub redirects it to the newest release that is not
