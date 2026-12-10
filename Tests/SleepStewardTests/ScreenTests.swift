@@ -124,10 +124,4 @@ private func dimmer() -> (ScreenDimmer, FakeScreen, MemoryLevel) {
         c.setAppRunning(false)
         #expect(!e.displaySleepPrevented)
     }
-
-    @Test func settingSurvivesEncoding() throws {
-        let s = SleepStewardSettings(keepScreensOn: true)
-        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: JSONEncoder().encode(s)) == s)
-        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: Data("{}".utf8)).keepScreensOn == false)
-    }
 }

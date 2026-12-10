@@ -10,54 +10,73 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
     AgentHookMessage.fromHookInput(Data(json.utf8), agent: agent, event: event)
 }
 
+/// One hook input as an agent sends it, and what Sleep Steward reads from it.
+struct HookInput: Sendable, CustomTestStringConvertible {
+    let agent: AgentKind
+    let json: String
+    /// The event passed on the command line, for the agents that do not put it in the input.
+    var commandLineEvent: String?
+    /// The event read; nil: the input is ignored.
+    let event: String?
+    var sessionID: String?
+    var transcriptPath: String?
+
+    var testDescription: String { "\(agent) \(commandLineEvent ?? json)" }
+}
+
 @Suite struct AgentInputTests {
-    @Test func geminiEvents() {
-        let start = parse(#"{"hook_event_name":"BeforeAgent","session_id":"g","transcript_path":"/t.json"}"#, .gemini)
-        #expect(start?.event == "UserPromptSubmit")
-        #expect(start?.transcriptPath == "/t.json")
-        #expect(parse(#"{"hook_event_name":"AfterAgent","session_id":"g"}"#, .gemini)?.event == "Stop")
+    private static func vibe(_ name: String, extra: String = "") -> String {
+        #"{"hook_event_name":"\#(name)","session_id":"v","parent_session_id":null\#(extra)}"#
     }
+    private static func kiro(_ name: String) -> String { #"{"hook_event_name":"\#(name)","session_id":"sess_k"}"# }
+    private static let copilot = #"{"sessionId":"p","transcriptPath":"/p.jsonl"}"#
 
-    @Test func cursorUsesTheConversationIdentifierOnEveryEvent() {
-        let start = parse(#"{"hook_event_name":"beforeSubmitPrompt","conversation_id":"c","transcript_path":null}"#, .cursor)
-        let end = parse(#"{"hook_event_name":"sessionEnd","conversation_id":"c","session_id":"other"}"#, .cursor)
-        #expect(start?.event == "UserPromptSubmit")
-        #expect(start?.sessionID == "c")
-        #expect(end?.event == "SessionEnd")
-        #expect(end?.sessionID == "c")
-        #expect(parse(#"{"hook_event_name":"stop","conversation_id":"c"}"#, .cursor)?.event == "Stop")
-    }
-
-    @Test func copilotEventComesFromTheCommandLine() {
-        let json = #"{"sessionId":"p","transcriptPath":"/p.jsonl"}"#
-        #expect(parse(json, .copilot, event: "userPromptSubmitted")?.event == "UserPromptSubmit")
-        #expect(parse(json, .copilot, event: "agentStop")?.event == "Stop")
-        #expect(parse(json, .copilot, event: "agentStop")?.transcriptPath == "/p.jsonl")
-        #expect(parse(json, .copilot) == nil)
-    }
-
-    @Test func codexInterruptEndsTheTurn() {
-        #expect(parse(#"{"hook_event_name":"Interrupt","session_id":"x"}"#, .codex)?.event == "Stop")
-        #expect(AgentHookTarget.all.first { $0.agent == .codex }?.events.contains("Interrupt") == true)
-    }
-
-    @Test func antigravityStopsOnlyWhenIdle() {
-        #expect(parse(#"{"conversationId":"a"}"#, .antigravity, event: "PreInvocation")?.event == "UserPromptSubmit")
-        #expect(parse(#"{"conversationId":"a","fullyIdle":false}"#, .antigravity, event: "Stop") == nil)
-        #expect(parse(#"{"conversationId":"a","fullyIdle":true}"#, .antigravity, event: "Stop")?.event == "Stop")
-    }
-
-    @Test func vibeTurns() {
-        func event(_ name: String, extra: String = "") -> String? {
-            parse(#"{"hook_event_name":"\#(name)","session_id":"v","parent_session_id":null\#(extra)}"#, .vibe)?.event
+    @Test(arguments: [
+        HookInput(agent: .gemini, json: #"{"hook_event_name":"BeforeAgent","session_id":"g","transcript_path":"/t.json"}"#,
+                  event: "UserPromptSubmit", transcriptPath: "/t.json"),
+        HookInput(agent: .gemini, json: #"{"hook_event_name":"AfterAgent","session_id":"g"}"#, event: "Stop"),
+        // Cursor: the conversation identifier on every event, even when a session one is there.
+        HookInput(agent: .cursor, json: #"{"hook_event_name":"beforeSubmitPrompt","conversation_id":"c","transcript_path":null}"#,
+                  event: "UserPromptSubmit", sessionID: "c"),
+        HookInput(agent: .cursor, json: #"{"hook_event_name":"sessionEnd","conversation_id":"c","session_id":"other"}"#,
+                  event: "SessionEnd", sessionID: "c"),
+        HookInput(agent: .cursor, json: #"{"hook_event_name":"stop","conversation_id":"c"}"#, event: "Stop"),
+        // Copilot: the event comes from the command line.
+        HookInput(agent: .copilot, json: copilot, commandLineEvent: "userPromptSubmitted", event: "UserPromptSubmit"),
+        HookInput(agent: .copilot, json: copilot, commandLineEvent: "agentStop", event: "Stop", transcriptPath: "/p.jsonl"),
+        HookInput(agent: .copilot, json: copilot, event: nil),
+        // Codex: an interrupt ends the turn.
+        HookInput(agent: .codex, json: #"{"hook_event_name":"Interrupt","session_id":"x"}"#, event: "Stop"),
+        // Antigravity stops only when fully idle.
+        HookInput(agent: .antigravity, json: #"{"conversationId":"a"}"#, commandLineEvent: "PreInvocation",
+                  event: "UserPromptSubmit"),
+        HookInput(agent: .antigravity, json: #"{"conversationId":"a","fullyIdle":false}"#, commandLineEvent: "Stop", event: nil),
+        HookInput(agent: .antigravity, json: #"{"conversationId":"a","fullyIdle":true}"#, commandLineEvent: "Stop", event: "Stop"),
+        HookInput(agent: .vibe, json: vibe("pre_agent"), event: "UserPromptSubmit"),
+        HookInput(agent: .vibe, json: vibe("pre_llm"), event: "UserPromptSubmit"),
+        HookInput(agent: .vibe, json: vibe("post_agent"), event: "Stop"),
+        HookInput(agent: .vibe, json: vibe("session_end", extra: #","reason":"exit""#), event: "SessionEnd"),
+        // Vibe: a failed turn ends it; other notifications are not turns.
+        HookInput(agent: .vibe, json: vibe("notification", extra: #","notification_type":"turn_failed""#), event: "Stop"),
+        HookInput(agent: .vibe, json: vibe("notification", extra: #","notification_type":"approval_requested""#), event: nil),
+        HookInput(agent: .vibe, json: vibe("notification"), event: nil),
+        HookInput(agent: .kiro, json: kiro("UserPromptSubmit"), event: "UserPromptSubmit"),
+        // Kiro: a tool's end is the sign of work during long turns.
+        HookInput(agent: .kiro, json: kiro("PostToolUse"), event: "UserPromptSubmit"),
+        HookInput(agent: .kiro, json: kiro("Stop"), event: "Stop"),
+        HookInput(agent: .kiro, json: kiro("SessionEnd"), event: "SessionEnd"),
+        // Elsewhere, a tool's end is not a turn's start.
+        HookInput(agent: .claude, json: kiro("PostToolUse"), event: "PostToolUse"),
+    ])
+    func eventsOfEachAgent(_ input: HookInput) {
+        let message = parse(input.json, input.agent, event: input.commandLineEvent)
+        guard let event = input.event else {
+            #expect(message == nil)
+            return
         }
-        #expect(event("pre_agent") == "UserPromptSubmit")
-        #expect(event("pre_llm") == "UserPromptSubmit")
-        #expect(event("post_agent") == "Stop")
-        #expect(event("session_end", extra: #","reason":"exit""#) == "SessionEnd")
-        #expect(event("notification", extra: #","notification_type":"turn_failed""#) == "Stop")
-        #expect(event("notification", extra: #","notification_type":"approval_requested""#) == nil)
-        #expect(event("notification") == nil)
+        #expect(message?.event == event)
+        if let sessionID = input.sessionID { #expect(message?.sessionID == sessionID) }
+        if let transcriptPath = input.transcriptPath { #expect(message?.transcriptPath == transcriptPath) }
     }
 
     @Test func vibeSubagentsAreSessionsOfTheirOwn() {
@@ -67,28 +86,21 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         #expect(child?.transcriptPath == nil)
     }
 
-    @Test func kiroTurns() {
-        func event(_ name: String, _ agent: AgentKind = .kiro) -> String? {
-            parse(#"{"hook_event_name":"\#(name)","session_id":"sess_k"}"#, agent)?.event
-        }
-        #expect(event("UserPromptSubmit") == "UserPromptSubmit")
-        #expect(event("PostToolUse") == "UserPromptSubmit")
-        #expect(event("Stop") == "Stop")
-        #expect(event("SessionEnd") == "SessionEnd")
-        // Elsewhere, a tool's end is not a turn's start.
-        #expect(event("PostToolUse", .claude) == "PostToolUse")
-    }
-
-    @Test func repliesLetEachAgentCarryOn() {
-        #expect(AgentHookMessage.hookReply(agent: .claude, event: nil) == nil)
-        #expect(AgentHookMessage.hookReply(agent: .codex, event: nil) == nil)
-        #expect(AgentHookMessage.hookReply(agent: .vibe, event: nil) == nil)
-        #expect(AgentHookMessage.hookReply(agent: .kiro, event: nil) == nil)
-        #expect(AgentHookMessage.hookReply(agent: .gemini, event: nil) == "{}")
-        #expect(AgentHookMessage.hookReply(agent: .copilot, event: "agentStop") == "{}")
-        #expect(AgentHookMessage.hookReply(agent: .cursor, event: nil) == #"{"continue":true}"#)
-        #expect(AgentHookMessage.hookReply(agent: .antigravity, event: "PreInvocation") == "{}")
-        #expect(AgentHookMessage.hookReply(agent: .antigravity, event: "Stop") == #"{"decision":"stop"}"#)
+    /// What each agent expects on standard output to carry on (nothing for those whose context
+    /// gets the output).
+    @Test(arguments: [
+        (AgentKind.claude, nil, nil),
+        (.codex, nil, nil),
+        (.vibe, nil, nil),
+        (.kiro, nil, nil),
+        (.gemini, nil, "{}"),
+        (.copilot, "agentStop", "{}"),
+        (.cursor, nil, #"{"continue":true}"#),
+        (.antigravity, "PreInvocation", "{}"),
+        (.antigravity, "Stop", #"{"decision":"stop"}"#),
+    ] as [(AgentKind, String?, String?)])
+    func repliesLetEachAgentCarryOn(agent: AgentKind, event: String?, reply: String?) {
+        #expect(AgentHookMessage.hookReply(agent: agent, event: event) == reply)
     }
 }
 
@@ -114,6 +126,8 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
     @Test func everyAgentHasOneTarget() {
         #expect(AgentHookTarget.all.map(\.agent).sorted { $0.rawValue < $1.rawValue }
             == AgentKind.allCases.sorted { $0.rawValue < $1.rawValue })
+        // Codex sends "Interrupt" when a turn is cut short (`AgentInputTests`).
+        #expect(target(.codex).events.contains("Interrupt"))
     }
 
     /// The agents with JSON settings (Vibe's TOML file: `AgentHookBlockTests`).
@@ -128,6 +142,9 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         let removed = AgentHookSettings.removing(from: twice, layout: target.layout)
         #expect(state(target, removed) == .notInstalled)
         #expect(AgentHookSettings.isEmpty(removed))
+        if target.layout == .grouped {
+            #expect(removed.isEmpty)  // not even an empty "hooks" left
+        }
     }
 
     @Test(arguments: jsonAgents) func anotherCopyIsOutdated(agent: AgentKind) {
@@ -137,16 +154,46 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         #expect(state(target, merged(target, into: old)) == .installed)
     }
 
-    @Test func cursorKeepsOtherHooks() throws {
-        let user: [String: Any] = ["version": 1, "hooks": ["stop": [["command": "./notify.sh"]]]]
-        let removed = AgentHookSettings.removing(from: merged(target(.cursor), into: user), layout: .flat)
-        #expect(NSDictionary(dictionary: removed).isEqual(to: user))
+    /// A hook file the person already has, in each layout that can hold other hooks: Claude Code's
+    /// grouped one, Cursor's flat one, Antigravity's named one and Kiro's list.
+    private func userHooks(_ agent: AgentKind) -> [String: Any] {
+        switch agent {
+        case .cursor: ["version": 1, "hooks": ["stop": [["command": "./notify.sh"]]]]
+        case .antigravity: ["lint": ["Stop": [["type": "command", "command": "lint.sh"]]]]
+        case .kiro: ["version": "v1",
+                     "hooks": [["name": "mine", "trigger": "Stop", "action": ["type": "command", "command": "x"]]]]
+        default: [
+            "model": "opus",
+            "hooks": [
+                "Stop": [["matcher": "", "hooks": [["type": "command", "command": "say done"]]]],
+                "PreToolUse": [["matcher": "Bash", "hooks": [["type": "command", "command": "check.sh"]]]],
+            ],
+        ]
+        }
     }
 
-    @Test func antigravityKeepsOtherHooks() {
-        let user: [String: Any] = ["lint": ["Stop": [["type": "command", "command": "lint.sh"]]]]
-        let removed = AgentHookSettings.removing(from: merged(target(.antigravity), into: user), layout: .named)
+    @Test(arguments: [AgentKind.claude, .cursor, .antigravity, .kiro]) func theUsersHooksAreKept(agent: AgentKind) {
+        let target = target(agent)
+        let user = userHooks(agent)
+        let once = merged(target, into: user)
+        let twice = merged(target, into: once)
+        #expect(NSDictionary(dictionary: once).isEqual(to: twice))
+        #expect(state(target, twice) == .installed)
+        if target.layout == .grouped {
+            // Ours goes after the person's own hook of the same event.
+            let stop = ((twice["hooks"] as? [String: Any])?["Stop"] as? [[String: Any]] ?? [])
+                .flatMap { $0["hooks"] as? [[String: Any]] ?? [] }
+                .compactMap { $0["command"] as? String }
+            #expect(stop == ["say done", target.command(executable: executable, event: "Stop")])
+        }
+        let removed = AgentHookSettings.removing(from: twice, layout: target.layout)
         #expect(NSDictionary(dictionary: removed).isEqual(to: user))
+        #expect(state(target, removed) == .notInstalled)
+
+        // Another copy of the app was hooked: its hooks are replaced, the person's stay.
+        let old = merged(target, into: user, path: "/Users/x/Downloads/SleepSteward.app/Contents/MacOS/SleepSteward")
+        #expect(state(target, old) == .outdated)
+        #expect(NSDictionary(dictionary: merged(target, into: old)).isEqual(to: twice))
     }
 
     @Test func commandCarriesTheEventOnlyWhenNeeded() {
@@ -162,10 +209,6 @@ private func parse(_ json: String, _ agent: AgentKind, event: String? = nil) -> 
         let hooks = try #require(file["hooks"] as? [[String: Any]])
         #expect(hooks.map { $0["trigger"] as? String } == target(.kiro).events)
         #expect(!target(.kiro).events.contains("PreToolUse"))
-        let other: [String: Any] = ["name": "mine", "trigger": "Stop", "action": ["type": "command", "command": "x"]]
-        let removed = AgentHookSettings.removing(
-            from: merged(target(.kiro), into: ["version": "v1", "hooks": [other]]), layout: .list)
-        #expect(NSDictionary(dictionary: removed).isEqual(to: ["version": "v1", "hooks": [other]]))
     }
 
     /// Kiro blocks a prompt whose hook fails: the command must succeed without the app.

@@ -45,3 +45,33 @@ import SleepStewardShared
         #expect(settings.hibernateDelayMinutes == SleepStewardSettings.never)
     }
 }
+
+/// What a `PowerEffects` gets when it implements only what is required, as the Mac App Store
+/// edition's `StoreEffects` does: a Mac with a lid, no idle readings, no published hibernation mode.
+@Suite struct PowerEffectsDefaultsTests {
+    private final class RequiredOnly: PowerEffects {
+        func now() -> Date { Date() }
+        func isLidClosed() -> Bool { false }
+        func requestSleep(after delay: TimeInterval) {}
+        func scheduleWake(at date: Date) -> Bool { false }
+        func cancelWake(at date: Date) {}
+        func cancelAllOwnWakes() {}
+        func currentHibernateMode() -> Int? { nil }
+        func setHibernateMode(_ mode: Int) -> Bool { false }
+        func run(at date: Date, _ block: @escaping () -> Void) {}
+        func powerContext() -> PowerContext { PowerContext() }
+        func isSleepDisabled() -> Bool { false }
+        func setSleepDisabled(_ disabled: Bool) -> Bool { false }
+        func setIdleSleepPrevented(_ reason: IdleSleepReason?) {}
+        func setDisplaySleepPrevented(_ prevented: Bool) {}
+    }
+
+    @Test func defaults() {
+        let effects = RequiredOnly()
+        #expect(effects.hasLid)
+        #expect(effects.publishedHibernateMode() == nil)
+        #expect(effects.userIdleTime() == nil)
+        #expect(effects.systemIdleSleepDelay() == nil)
+        #expect(!effects.othersPreventIdleSleep())
+    }
+}

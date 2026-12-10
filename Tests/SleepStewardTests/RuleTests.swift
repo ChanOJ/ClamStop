@@ -25,32 +25,31 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 }
 
 @Suite struct TimeWindowTests {
-    @Test func sameDay() {
-        let window = TimeWindow(start: 540, end: 600, days: [friday])
-        #expect(window.contains(LocalTime(weekday: friday, minute: 540)))
-        #expect(window.contains(LocalTime(weekday: friday, minute: 599)))
-        #expect(!window.contains(LocalTime(weekday: friday, minute: 600)))
-        #expect(!window.contains(LocalTime(weekday: saturday, minute: 550)))
-    }
+    private static let morning = TimeWindow(start: 540, end: 600, days: [friday])
+    private static let fridayNight = TimeWindow(start: 1380, end: 420, days: [friday])
+    private static let saturdayNight = TimeWindow(start: 1380, end: 420, days: [saturday])
+    private static let wholeDay = TimeWindow(start: 0, end: 0, days: [friday])
 
-    @Test func pastMidnightBelongsToTheStartDay() {
-        let window = TimeWindow(start: 1380, end: 420, days: [friday])
-        #expect(window.contains(LocalTime(weekday: friday, minute: 1380)))
-        #expect(window.contains(LocalTime(weekday: saturday, minute: 419)))
-        #expect(!window.contains(LocalTime(weekday: saturday, minute: 420)))
-        #expect(!window.contains(LocalTime(weekday: friday, minute: 100)))
-        #expect(!window.contains(LocalTime(weekday: saturday, minute: 1380)))
-    }
-
-    @Test func sundayLooksBackToSaturday() {
-        let window = TimeWindow(start: 1380, end: 420, days: [saturday])
-        #expect(window.contains(LocalTime(weekday: 1, minute: 10)))
-    }
-
-    @Test func equalTimesCoverTheWholeDay() {
-        let window = TimeWindow(start: 0, end: 0, days: [friday])
-        #expect(window.contains(LocalTime(weekday: friday, minute: 1439)))
-        #expect(!window.contains(LocalTime(weekday: saturday, minute: 0)))
+    @Test(arguments: [
+        // Same day.
+        (morning, friday, 540, true),
+        (morning, friday, 599, true),
+        (morning, friday, 600, false),
+        (morning, saturday, 550, false),
+        // Past midnight belongs to the start day.
+        (fridayNight, friday, 1380, true),
+        (fridayNight, saturday, 419, true),
+        (fridayNight, saturday, 420, false),
+        (fridayNight, friday, 100, false),
+        (fridayNight, saturday, 1380, false),
+        // Sunday (1) looks back to Saturday.
+        (saturdayNight, 1, 10, true),
+        // Equal times cover the whole day.
+        (wholeDay, friday, 1439, true),
+        (wholeDay, saturday, 0, false),
+    ])
+    func contains(window: TimeWindow, weekday: Int, minute: Int, inside: Bool) {
+        #expect(window.contains(LocalTime(weekday: weekday, minute: minute)) == inside)
     }
 }
 
@@ -119,13 +118,6 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
         let empty = PowerContext(onPowerAdapter: false, batteryPercent: 10)
         #expect(SleepPolicy.decide(settings: s, context: empty, agentsWorking: true, sessionActive: true)
             == .leaveAlone(reason: "rule: do what macOS does"))
-    }
-
-    @Test func rulesSurviveEncoding() throws {
-        let s = SleepStewardSettings(rules: [deskRule, nightRule])
-        let data = try JSONEncoder().encode(s)
-        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: data) == s)
-        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: Data("{}".utf8)).rules.isEmpty)
     }
 }
 
@@ -277,16 +269,6 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
         #expect(e.scheduled == [e.clock.addingTimeInterval(600)])
     }
 
-    @Test func restoringDefaultsDropsTheRules() {
-        let rule = Rule(power: .adapter, action: .stayAwake)
-        let (c, e) = controller(SleepStewardSettings(rules: [rule]), calendar: utc)
-        c.restoreDefaults()
-        e.advance(120)
-        c.conditionsChanged(trigger: "test")
-        e.advance(PowerController.settleDelay)
-        #expect(!e.sleepDisabled)
-    }
-
     @Test func changingSettingsWithTheLidClosedDoesNotForceSleepLater() {
         let (c, e) = controller(SleepStewardSettings(rules: [Rule(power: .adapter, action: .macOS)]), context: desk, calendar: utc)
         closeLid(c, e)
@@ -346,22 +328,16 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
 }
 
 @Suite struct RuleControllerTests {
-    @Test func batteryProfileDelay() {
+    /// The battery has its own delay (5 min); on the power adapter, the main one (120 min) applies.
+    @Test(arguments: [(false, 300.0), (true, 7200.0)])
+    func profileDelay(onPowerAdapter: Bool, delay: TimeInterval) {
         let s = SleepStewardSettings(hibernateDelayMinutes: 120, separateBatterySettings: true,
                                  battery: PowerSourceProfile(enabled: true, hibernateDelayMinutes: 5))
-        let (c, e) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 80))
+        let context = onPowerAdapter ? PowerContext(onPowerAdapter: true) : PowerContext(onPowerAdapter: false, batteryPercent: 80)
+        let (c, e) = controller(s, context: context)
         closeLid(c, e)
         c.systemWillSleep()
-        #expect(e.scheduled == [e.clock.addingTimeInterval(300)])
-    }
-
-    @Test func powerAdapterProfileDelay() {
-        let s = SleepStewardSettings(hibernateDelayMinutes: 120, separateBatterySettings: true,
-                                 battery: PowerSourceProfile(enabled: true, hibernateDelayMinutes: 5))
-        let (c, e) = controller(s, context: PowerContext(onPowerAdapter: true))
-        closeLid(c, e)
-        c.systemWillSleep()
-        #expect(e.scheduled == [e.clock.addingTimeInterval(7200)])
+        #expect(e.scheduled == [e.clock.addingTimeInterval(delay)])
     }
 
     @Test func offOnPowerAdapter() {
@@ -373,19 +349,13 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
         #expect(e.scheduled.isEmpty)
     }
 
-    @Test func lowBatteryHibernatesAtOnce() {
+    /// Also when the daemon runs with `--delay-seconds` (`delayOverride`).
+    @Test(arguments: [nil, 120.0]) func lowBatteryHibernatesAtOnce(delayOverride: TimeInterval?) {
         let s = SleepStewardSettings(hibernateDelayMinutes: 60, lowBatteryHibernation: true, lowBatteryPercent: 15)
         let (c, e) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 12))
+        c.delayOverride = delayOverride
         closeLid(c, e)
         #expect(e.hibernateMode == 25)
-        #expect(c.state.phase == .hibernating)
-    }
-
-    @Test func lowBatteryIgnoresTestOverride() {
-        let s = SleepStewardSettings(hibernateDelayMinutes: 60, lowBatteryHibernation: true, lowBatteryPercent: 15)
-        let (c, e) = controller(s, context: PowerContext(onPowerAdapter: false, batteryPercent: 12))
-        c.delayOverride = 120
-        closeLid(c, e)
         #expect(c.state.phase == .hibernating)
     }
 

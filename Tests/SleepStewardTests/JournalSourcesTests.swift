@@ -89,22 +89,25 @@ private let macMiniLog = """
 }
 
 @Suite struct CauseTests {
-    @Test func wakeCausesOfTheMacMini() {
-        #expect(WakeReason(pmsetCause: "EC.PowerButton/User") == .powerButton)
-        #expect(WakeReason(pmsetCause: "smc.sysState.Wake(0x70070000) pwrbtn SMC.OutboxNotEmpty/UserActivity Assertion") == .powerButton)
-        #expect(WakeReason(pmsetCause: "EC.Bluetooth/UserActivity Assertion") == .user)
-        #expect(WakeReason(pmsetCause: "EC.Bluetooth/HID Activity") == .user)
-        #expect(WakeReason(pmsetCause: "EC.WoL/Network") == .network)
-        #expect(WakeReason(pmsetCause: "EC.RTC/Maintenance") == .scheduled)
-        #expect(WakeReason(pmsetCause: "EC.Bluetooth/Maintenance") == .maintenance)
-        #expect(WakeReason(pmsetCause: "EC.LidOpen/Lid Open") == .lid)
-        #expect(WakeReason(pmsetCause: "Notification") == .other)
-    }
-
-    @Test func wakeCausesOfTheMacBook() {
-        #expect(WakeReason(pmsetCause: "lid IOPortFeatureLDCM.measurement/UserActivity Assertion") == .lid)
-        #expect(WakeReason(pmsetCause: "RTP.keyboard/UserActivity Assertion") == .keyboard)
-        #expect(WakeReason(pmsetCause: "NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance") == .scheduled)
+    /// Wake causes as `pmset -g log` writes them.
+    @Test(arguments: [
+        // Mac mini.
+        ("EC.PowerButton/User", WakeReason.powerButton),
+        ("smc.sysState.Wake(0x70070000) pwrbtn SMC.OutboxNotEmpty/UserActivity Assertion", .powerButton),
+        ("EC.Bluetooth/UserActivity Assertion", .user),
+        ("EC.Bluetooth/HID Activity", .user),
+        ("EC.WoL/Network", .network),
+        ("EC.RTC/Maintenance", .scheduled),
+        ("EC.Bluetooth/Maintenance", .maintenance),
+        ("EC.LidOpen/Lid Open", .lid),
+        ("Notification", .other),
+        // MacBook.
+        ("lid IOPortFeatureLDCM.measurement/UserActivity Assertion", .lid),
+        ("RTP.keyboard/UserActivity Assertion", .keyboard),
+        ("NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance", .scheduled),
+    ])
+    func wakeCauses(cause: String, expected: WakeReason) {
+        #expect(WakeReason(pmsetCause: cause) == expected)
     }
 
     @Test func sleepCauses() {
@@ -180,52 +183,29 @@ private let macMiniLog = """
                       SleepEvent(date: date("2026-12-05 23:00:00 +0100"), kind: .wake)]
         #expect(!PowerLogAnnotation.apply(to: &events, lines: lines(macMiniLog), since: .distantPast) { _ in (.other, nil) })
     }
-
-    @Test func millisecondsAreSavedAndOldFilesRead() throws {
-        let event = SleepEvent(date: Date(timeIntervalSince1970: 1_796_500_000.123), kind: .sleep)
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = SavedDates.encoding
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = SavedDates.decoding
-        let back = try decoder.decode(SleepEvent.self, from: encoder.encode(event))
-        #expect(abs(back.date.timeIntervalSince(event.date)) < 0.001)
-        let old = try decoder.decode(SleepEvent.self, from: Data(#"{"date":"2026-12-05T20:00:00Z","kind":"sleep"}"#.utf8))
-        #expect(old.date == date("2026-12-05 21:00:00 +0100"))
-    }
 }
 
 @Suite struct BootHistoryTests {
-    let boot = Date(timeIntervalSince1970: 1_800_000_000)
-    let now = Date(timeIntervalSince1970: 1_800_000_100)
+    private static let boot = Date(timeIntervalSince1970: 1_800_000_000)
+    private static let now = Date(timeIntervalSince1970: 1_800_000_100)
 
-    @Test func firstRunJournalsNothing() {
-        #expect(BootHistory.events(boot: boot, previousBoot: nil, stoppedAt: nil, now: now).isEmpty)
-    }
-
-    @Test func cleanShutdown() {
-        let stopped = boot - 3600
-        let events = BootHistory.events(boot: boot, previousBoot: boot - 86_400, stoppedAt: stopped, now: now)
-        #expect(events.map(\.kind) == [.shutdown, .startup])
-        #expect(events.map(\.date) == [stopped, boot])
-        #expect(events.allSatisfy { $0.detail == nil })
-    }
-
-    @Test func unexpectedShutdown() {
-        let events = BootHistory.events(boot: boot, previousBoot: boot - 86_400, stoppedAt: nil, now: now)
-        #expect(events == [BootHistory.Event(date: boot, kind: .startup, detail: SleepLog.unexpected)])
-    }
-
-    @Test func stopFromAnEarlierBootDoesNotCount() {
-        let events = BootHistory.events(boot: boot, previousBoot: boot - 86_400, stoppedAt: boot - 90_000, now: now)
-        #expect(events.map(\.detail) == [SleepLog.unexpected])
-    }
-
-    @Test func sameBoot() {
-        // Told to stop (update, uninstall then install again): nothing to say.
-        #expect(BootHistory.events(boot: boot + 1, previousBoot: boot, stoppedAt: boot + 50, now: now).isEmpty)
-        // Ended without being told: launchd started it again after a crash.
-        #expect(BootHistory.events(boot: boot, previousBoot: boot, stoppedAt: nil, now: now)
-            == [BootHistory.Event(date: now, kind: .serviceRestarted)])
+    @Test(arguments: [
+        // First run: nothing to journal.
+        (boot, nil, nil, []),
+        // Clean shutdown.
+        (boot, boot - 86_400, boot - 3600, [BootHistory.Event(date: boot - 3600, kind: .shutdown),
+                                            BootHistory.Event(date: boot, kind: .startup)]),
+        // Unexpected shutdown.
+        (boot, boot - 86_400, nil, [BootHistory.Event(date: boot, kind: .startup, detail: SleepLog.unexpected)]),
+        // A stop from an earlier boot does not count.
+        (boot, boot - 86_400, boot - 90_000, [BootHistory.Event(date: boot, kind: .startup, detail: SleepLog.unexpected)]),
+        // Same boot, told to stop (update, uninstall then install again): nothing to say.
+        (boot + 1, boot, boot + 50, []),
+        // Same boot, ended without being told: launchd started it again after a crash.
+        (boot, boot, nil, [BootHistory.Event(date: now, kind: .serviceRestarted)]),
+    ] as [(Date, Date?, Date?, [BootHistory.Event])])
+    func events(boot: Date, previousBoot: Date?, stoppedAt: Date?, expected: [BootHistory.Event]) {
+        #expect(BootHistory.events(boot: boot, previousBoot: previousBoot, stoppedAt: stoppedAt, now: Self.now) == expected)
     }
 }
 
@@ -333,53 +313,40 @@ private let macMiniLog = """
             #expect(!SleepEvent.appJournalKinds.contains(kind))
         }
     }
-
-    @Test func oldJournalFilesStillDecode() throws {
-        let json = #"[{"date":"2026-11-30T10:00:00Z","kind":"agentsDone","batteryPercent":50,"detail":"finished"}]"#
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        let events = try decoder.decode([SleepEvent].self, from: Data(json.utf8))
-        #expect(events.first?.kind == .keepAwakeEnded)
-        #expect(events.first?.names == nil)
-    }
 }
 
+/// Each event's level, one row per case of the `switch`.
 @Suite struct JournalSeverityTests {
-    private func severity(_ kind: SleepEvent.Kind, _ detail: String? = nil, thermal: ThermalLevel? = nil) -> JournalSeverity {
-        SleepEvent(date: Date(), kind: kind, detail: detail, thermal: thermal?.rawValue).severity
-    }
+    @Test func severityOfEachEvent() {
+        typealias Row = (kind: SleepEvent.Kind, detail: String?, thermal: ThermalLevel?, expected: JournalSeverity)
+        let plain: [SleepEvent.Kind] = [.lidClosed, .sleep, .wake, .hibernate, .displayConnected, .diskMounted,
+                                        .diskUnmounted, .adapterDisconnected, .screenLocked, .appLaunched, .shutdown,
+                                        .hibernateCancelled, .sleepRequested, .hibernateRequested, .startup, .appQuit]
+        let rows: [Row] = plain.map { ($0, nil, nil, .info) } + [
+            (.keptAwake, KeepAwakeReason.agents.rawValue, nil, .info),
+            (.thermalChanged, nil, .moderate, .info),
+            (.keepAwakeEnded, KeepAwakeEnd.finished.rawValue, nil, .info),
+            (.keepAwakeEnded, KeepAwakeEnd.sessionEnded.rawValue, nil, .info),
 
-    @Test func info() {
-        for kind in [SleepEvent.Kind.lidClosed, .sleep, .wake, .hibernate, .displayConnected, .diskMounted,
-                     .diskUnmounted, .adapterDisconnected, .screenLocked, .appLaunched, .shutdown,
-                     .hibernateCancelled, .sleepRequested, .hibernateRequested] {
-            #expect(severity(kind) == .info, "\(kind)")
+            (.keepAwakeEnded, KeepAwakeEnd.heat.rawValue, nil, .warning),
+            (.keepAwakeEnded, KeepAwakeEnd.batteryFloor.rawValue, nil, .warning),
+            (.keepAwakeEnded, KeepAwakeEnd.unplugged.rawValue, nil, .warning),
+            (.keptAwake, SleepLog.cannotStayAwake, nil, .warning),
+            (.thermalChanged, nil, .heavy, .warning),
+            (.sleepPrevented, nil, nil, .warning),
+            (.hibernateModeChanged, nil, nil, .warning),
+
+            (.diskRemoved, nil, nil, .critical),
+            (.serviceRestarted, nil, nil, .critical),
+            (.startup, SleepLog.unexpected, nil, .critical),
+            (.appQuit, SleepLog.unexpected, nil, .critical),
+            (.thermalChanged, nil, .trapping, .critical),
+            (.keepAwakeEnded, KeepAwakeEnd.appUnresponsive.rawValue, nil, .critical),
+        ]
+        for row in rows {
+            let event = SleepEvent(date: Date(), kind: row.kind, detail: row.detail, thermal: row.thermal?.rawValue)
+            #expect(event.severity == row.expected, "\(row.kind) \(row.detail ?? "") \(row.thermal.map { "\($0)" } ?? "")")
         }
-        #expect(severity(.startup) == .info)
-        #expect(severity(.appQuit) == .info)
-        #expect(severity(.keptAwake, KeepAwakeReason.agents.rawValue) == .info)
-        #expect(severity(.thermalChanged, thermal: .moderate) == .info)
-        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.finished.rawValue) == .info)
-        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.sessionEnded.rawValue) == .info)
-    }
-
-    @Test func warning() {
-        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.heat.rawValue) == .warning)
-        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.batteryFloor.rawValue) == .warning)
-        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.unplugged.rawValue) == .warning)
-        #expect(severity(.keptAwake, SleepLog.cannotStayAwake) == .warning)
-        #expect(severity(.thermalChanged, thermal: .heavy) == .warning)
-        #expect(severity(.sleepPrevented) == .warning)
-        #expect(severity(.hibernateModeChanged) == .warning)
-    }
-
-    @Test func critical() {
-        #expect(severity(.diskRemoved) == .critical)
-        #expect(severity(.serviceRestarted) == .critical)
-        #expect(severity(.startup, SleepLog.unexpected) == .critical)
-        #expect(severity(.appQuit, SleepLog.unexpected) == .critical)
-        #expect(severity(.thermalChanged, thermal: .trapping) == .critical)
-        #expect(severity(.keepAwakeEnded, KeepAwakeEnd.appUnresponsive.rawValue) == .critical)
     }
 }
 

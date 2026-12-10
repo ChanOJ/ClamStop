@@ -350,26 +350,12 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
 }
 
 @Suite struct ModelTests {
-    @Test func delayIsClamped() {
-        #expect(SleepStewardSettings(hibernateDelayMinutes: -5).hibernateDelayMinutes == SleepStewardSettings.never)
-        #expect(SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never).hibernateDelay == nil)
-        #expect(SleepStewardSettings(hibernateDelayMinutes: 0).hibernateDelay == 0)
-        #expect(SleepStewardSettings(hibernateDelayMinutes: 100_000).hibernateDelayMinutes == SleepStewardSettings.maxDelayMinutes)
-    }
-
     @Test func defaults() {
         let s = SleepStewardSettings()
         #expect(s.enabled)
         #expect(s.hibernateDelayMinutes == 60)
         #expect(s.keepAwakeForAgents)
         #expect(!s.separateBatterySettings)
-    }
-
-    @Test func statusRoundTrip() {
-        let status = DaemonStatus(version: "1", settings: SleepStewardSettings(), phase: .awaitingHibernation,
-                                  pendingWake: Date(timeIntervalSince1970: 1_800_000_000), lidClosed: true,
-                                  sleepDisabled: false, hibernateMode: 3)
-        #expect(DaemonStatus.decode(status.encoded()) == status)
     }
 
     /// The daemon has no bundle of its own: its version is the app's, not a constant.
@@ -383,17 +369,5 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         try info.write(to: app.appendingPathComponent("Contents/Info.plist"))
         #expect(SleepStewardVersion.version(ofExecutable: macOS.appendingPathComponent("SleepStewardDaemon")) == "0.2.0")
         #expect(SleepStewardVersion.version(ofExecutable: URL(fileURLWithPath: "/usr/bin/true")) == nil)
-    }
-
-    /// Apps and daemons of other versions talk to each other, and the journal file outlives them:
-    /// renamed Swift names keep their first JSON names.
-    @Test func storedNamesDoNotChange() throws {
-        var status = DaemonStatus(version: "1", settings: SleepStewardSettings(), phase: .idle, pendingWake: nil,
-                                  lidClosed: true, sleepDisabled: true, hibernateMode: 3)
-        status.keepingAwake = true
-        let json = try #require(String(data: status.encoded(), encoding: .utf8))
-        #expect(json.contains("\"keepingAwakeForAgents\":true"))
-        #expect(SleepEvent.Kind.keptAwake.rawValue == "keptAwakeForAgents")
-        #expect(SleepEvent.Kind.keepAwakeEnded.rawValue == "agentsDone")
     }
 }

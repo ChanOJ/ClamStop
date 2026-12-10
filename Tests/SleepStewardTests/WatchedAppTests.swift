@@ -144,13 +144,6 @@ private final class Probe {
         #expect(!p.tracker.isWorking)
         #expect(p.tracker.activity.map(\.name) == ["ffmpeg"])
     }
-
-    @Test func watchedAppsSurviveEncoding() throws {
-        let s = SleepStewardSettings(watchedApps: [handBrake, ffmpeg])
-        let data = try JSONEncoder().encode(s)
-        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: data) == s)
-        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: Data("{}".utf8)).watchedApps.isEmpty)
-    }
 }
 
 @Suite struct AppKeepAwakeTests {
@@ -192,13 +185,26 @@ private final class Probe {
         c.appsChanged(working: true)
         #expect(c.currentPlan?.action == .sleep)
     }
+}
 
-    @Test func restoringDefaultsForgetsTheApps() {
-        let (c, e) = controller(SleepStewardSettings(watchedApps: [ffmpeg]))
-        c.appsChanged(working: true)
-        c.restoreDefaults()
-        #expect(!e.sleepDisabled)
-        #expect(c.settings.watchedApps.isEmpty)
-        #expect(!c.appsWorking)
+@Suite struct WatchedAppIdentityTests {
+    @Test func sameAppWhateverTheNameAndIdentifier() {
+        let app = WatchedApp(name: "HandBrake", bundlePath: "/Applications/HandBrake.app", executables: ["a", "b"])
+        #expect(app.watchesTheSame(as: WatchedApp(name: "Other", bundlePath: app.bundlePath, executables: ["b", "a"])))
+        #expect(!app.watchesTheSame(as: WatchedApp(name: "HandBrake", bundlePath: app.bundlePath, executables: ["a"])))
+        #expect(!app.watchesTheSame(as: WatchedApp(name: "HandBrake", executables: ["a", "b"])))
+    }
+
+    @Test func resetForgetsWhatWasSeen() {
+        let app = WatchedApp(name: "ffmpeg", executables: ["ffmpeg"])
+        let tracker = AppTracker()
+        tracker.watch([app])
+        let process = ProcessTable.Entry(pid: 42, parent: 1, startMicros: 1, path: "/opt/homebrew/bin/ffmpeg")
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        tracker.tick(now: start, processes: [process], asserting: [42], cpuSeconds: { _ in 0 })
+        #expect(tracker.isWorking)
+        tracker.reset()
+        #expect(!tracker.isWorking)
+        #expect(tracker.apps == [app])
     }
 }

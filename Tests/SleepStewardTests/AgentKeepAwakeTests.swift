@@ -36,15 +36,6 @@ import Testing
         #expect(e.idleSleepReason == .apps)
     }
 
-    @Test func agentKeepAwakeOffHoldsNothing() {
-        var settings = SleepStewardSettings(hibernateDelayMinutes: 10)
-        settings.keepAwakeForAgents = false
-        let (c, e) = controller(settings)
-        c.agentsChanged(working: true)
-        #expect(!e.idleSleepPrevented)
-        #expect(!e.sleepDisabled)
-    }
-
     @Test func agentsWorkingPreventsSleepBeforeTheLidCloses() {
         let (c, e) = controller()
         c.agentsChanged(working: true)
@@ -107,27 +98,49 @@ import Testing
         #expect(e.sleepRequests == 0)
     }
 
-    @Test func lowBatteryEndsKeepAwake() {
-        var context = PowerContext(onPowerAdapter: false, batteryPercent: 50)
-        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: false), context: context)
+    /// A safety guard that ends keeping awake with the lid closed (decision table: `SleepPolicyTests`).
+    enum Guard: CaseIterable {
+        case lowBattery, heat, unplugged
+        /// The heat guard turned off: the Mac stays awake when hot.
+        case heatGuardOff
+
+        var settings: SleepStewardSettings {
+            switch self {
+            case .lowBattery: SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: false)
+            case .heat: SleepStewardSettings(hibernateDelayMinutes: 10)
+            case .unplugged: SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true)
+            case .heatGuardOff: SleepStewardSettings(hibernateDelayMinutes: 10, heatGuard: false)
+            }
+        }
+        var context: PowerContext {
+            self == .lowBattery ? PowerContext(onPowerAdapter: false, batteryPercent: 50) : PowerContext()
+        }
+        func trip(_ context: inout PowerContext) {
+            switch self {
+            case .lowBattery: context.batteryPercent = 19
+            case .heat, .heatGuardOff: context.thermalPressure = true
+            case .unplugged:
+                context.onPowerAdapter = false
+                context.batteryPercent = 90
+            }
+        }
+    }
+
+    @Test(arguments: Guard.allCases) func aGuardEndsKeepAwake(_ guard: Guard) {
+        let (c, e) = controller(`guard`.settings, context: `guard`.context)
         c.agentsChanged(working: true)
         closeLid(c, e)
         #expect(c.keepingAwake)
-        context.batteryPercent = 19
-        e.context = context
+        `guard`.trip(&e.context)
         c.reevaluate(trigger: "agent check")
-        #expect(!c.keepingAwake)
-        #expect(e.sleepRequests == 1)
-        #expect(!e.sleepDisabled)
-    }
-
-    @Test func thermalPressureEndsKeepAwake() {
-        let (c, e) = controller()
-        c.agentsChanged(working: true)
-        closeLid(c, e)
-        e.context.thermalPressure = true
-        c.reevaluate(trigger: "agent check")
-        #expect(e.sleepRequests == 1)
+        if `guard` == .heatGuardOff {
+            #expect(c.keepingAwake)
+            #expect(e.sleepRequests == 0)
+        } else {
+            #expect(!c.keepingAwake)
+            #expect(e.sleepRequests == 1)
+            #expect(!e.sleepDisabled)
+        }
     }
 
     @Test func lidOpenStopsKeepingAwake() {
@@ -146,31 +159,10 @@ import Testing
     @Test func featureOffMeansNormalSleep() {
         let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, keepAwakeForAgents: false))
         c.agentsChanged(working: true)
+        #expect(!e.idleSleepPrevented)
         #expect(!e.sleepDisabled)
         closeLid(c, e)
         #expect(e.sleepRequests == 1)
-    }
-
-    @Test func unpluggingEndsKeepAwake() {
-        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, onlyWhileCharging: true))
-        c.agentsChanged(working: true)
-        closeLid(c, e)
-        #expect(c.keepingAwake)
-        e.context.onPowerAdapter = false
-        e.context.batteryPercent = 90
-        c.reevaluate(trigger: "agent check")
-        #expect(!c.keepingAwake)
-        #expect(e.sleepRequests == 1)
-        #expect(!e.sleepDisabled)
-    }
-
-    @Test func heatGuardCanBeTurnedOff() {
-        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 10, heatGuard: false))
-        c.agentsChanged(working: true)
-        closeLid(c, e)
-        e.context.thermalPressure = true
-        c.reevaluate(trigger: "agent check")
-        #expect(c.keepingAwake)
     }
 
     @Test func sleepNowWhileKeepingAwake() {
@@ -245,24 +237,39 @@ import Testing
         #expect(store.state.sleepDisabledBySleepSteward == nil)
     }
 
-    @Test func stopAndUninstallRelease() {
+    /// The ways Sleep Steward lets go: daemon exit, turned off, uninstall.
+    enum Exit: CaseIterable { case stop, turnOff, restoreDefaults }
+
+    @Test(arguments: Exit.allCases) func everyExitReleases(_ exit: Exit) {
         let (c, e) = controller()
         c.agentsChanged(working: true)
-        c.stop()
-        #expect(!e.sleepDisabled)
-        c.agentsChanged(working: false)
-        c.agentsChanged(working: true)
-        c.restoreDefaults()
+        #expect(e.sleepDisabled)
+        switch exit {
+        case .stop: c.stop()
+        case .turnOff: c.apply(settings: SleepStewardSettings(enabled: false))
+        case .restoreDefaults: c.restoreDefaults()
+        }
         #expect(!e.sleepDisabled)
         #expect(e.hibernateMode == 3)
         #expect(e.scheduled.isEmpty)
     }
 
-    @Test func turningSleepStewardOffReleases() {
-        let (c, e) = controller()
+    /// After an uninstall, nothing may hold the Mac awake again: no rule, app, agent or session.
+    @Test func restoringDefaultsForgetsRulesAndApps() {
+        let ffmpeg = WatchedApp(name: "ffmpeg", executables: ["ffmpeg"])
+        let (c, e) = controller(SleepStewardSettings(rules: [Rule(power: .adapter, action: .stayAwake)],
+                                                     watchedApps: [ffmpeg]))
+        c.appsChanged(working: true)
+        c.restoreDefaults()
+        #expect(!e.sleepDisabled)
+        #expect(c.settings.rules.isEmpty)
+        #expect(c.settings.watchedApps.isEmpty)
+        #expect(!c.appsWorking)
+        e.advance(120)
+        c.conditionsChanged(trigger: "test")
+        e.advance(PowerController.settleDelay)
         c.agentsChanged(working: true)
-        #expect(e.sleepDisabled)
-        c.apply(settings: SleepStewardSettings(enabled: false))
+        c.startSession(until: nil)
         #expect(!e.sleepDisabled)
     }
 

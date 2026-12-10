@@ -18,6 +18,8 @@ final class FakeEffects: PowerEffects {
     var hibernateModeReadFails = false
     var cancelAllCount = 0
     var setModeFails = false
+    /// Every wake request is refused (and none is recorded).
+    var scheduleWakeFails = false
     var timers: [(Date, () -> Void)] = []
     var idleTime: TimeInterval?
     var idleSleepDelay: TimeInterval?
@@ -33,7 +35,11 @@ final class FakeEffects: PowerEffects {
     func now() -> Date { clock }
     func isLidClosed() -> Bool { lidClosed }
     func requestSleep(after delay: TimeInterval) { sleepDelays.append(delay) }
-    func scheduleWake(at date: Date) -> Bool { scheduled.append(date); return true }
+    func scheduleWake(at date: Date) -> Bool {
+        guard !scheduleWakeFails else { return false }
+        scheduled.append(date)
+        return true
+    }
     func cancelWake(at date: Date) { scheduled.removeAll { $0 == date } }
     func cancelAllOwnWakes() { cancelAllCount += 1; scheduled.removeAll() }
     func currentHibernateMode() -> Int? { hibernateModeReadFails ? nil : hibernateMode }
