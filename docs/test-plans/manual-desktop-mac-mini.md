@@ -108,7 +108,9 @@ defaults write io.github.chanoj.sleepsteward sleepReportMinimumMinutes -int 2
 
    Open Sleep Steward again, Sleep Now (⌃⌘S), wait 2-3 minutes, wake with a key. The "While your
    Mac slept" notification (after unlocking, when the screen was locked) gives the times ("23:12–07:31") and how long the Mac slept (and
-   "hibernated" when it did) but neither "on power adapter" nor "battery ... %". Then remove the
+   "hibernated" when it did) but neither "on power adapter" nor "battery ... %". It may come up to
+   a minute after the wake: its duration and times are those of the journal's "Woke up" line
+   (macOS's sleep time from `pmset -g log`, not the time Sleep Now was asked). Then remove the
    test key:
 
 ```bash

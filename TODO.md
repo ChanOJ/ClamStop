@@ -79,6 +79,11 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-10, owner's suggestion (Mac mini): offer "Immediately" as a hibernation delay on a
+  desktop Mac too, so that every sleep hibernates, macOS's own included (desktops in
+  `hibernatemode` 0 or 3).
+- 2026-12-10, Mac mini rc.1: after Hibernate Now, the raw journal had a "sleep" with no cause 15 s
+  before the real sleep, and a wake with no `darkWakes`; the window showed it right. Not looked into.
 - 2026-12-10: website moved to its own repository, ChanOJ/SleepSteward-site, served by bunny.net
   since that day (same URLs, HTTP headers); this repository's GitHub Pages is unpublished. Left:
   the next final release is the first to start its Deploy through `SITE_TOKEN` (check that run).
@@ -116,6 +121,13 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Tests not run yet
 
+- Next candidate (2.0.1-rc.2), added 2026-12-10, from the Mac mini's rc.1 report: with "Lock the
+  screen when your Mac sleeps" on, Sleep Now journals "Sleep Now requested" before "Session
+  locked", once; with the sleep report at 2 minutes, the notification's duration and times match
+  the journal's "Woke up" line (the report now waits for `pmset -g log`, up to about a minute).
+  On the MacBook too. rc.1 on the Mac mini (2026-12-10): sections 3, 3b, 6, the raised hand and the
+  screen lock passed; the update from 2.0.0 took over the daemon by itself; "Old copy in the
+  Trash" not run (the app was replaced in the Finder).
 - Next candidate, Mac mini (`hibernatemode 25`), added 2026-12-10: after a night asleep, the journal
   reads "Hibernated" and the sleep report ends with "hibernated" (PR #218).
 - Next candidate, added 2026-12-10 (code review fixes): on a MacBook, music playing, close the lid

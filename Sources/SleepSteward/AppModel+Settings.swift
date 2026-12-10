@@ -65,6 +65,8 @@ extension AppModel {
     // MARK: Menu actions
 
     func sleepNow() {
+        // Dated when asked, before the screen locks (the daemon then does not journal it).
+        if Edition.current == .full { client.journal(AppJournalEvent(kind: .sleepRequested, date: Date())) }
         lockFirstIfAsked(reason: "Sleep Now") { [self] in update { try await $0.sleepNow() } }
     }
 
@@ -94,7 +96,7 @@ extension AppModel {
         hibernateConfirmationShown = true
         defer { hibernateConfirmationShown = false }
         // Dated when asked, not at the end of the countdown (the daemon then does not journal it).
-        if Edition.current == .full { client.journal(AppJournalEvent(kind: .hibernateRequested)) }
+        if Edition.current == .full { client.journal(AppJournalEvent(kind: .hibernateRequested, date: Date())) }
         // The Store edition does not hibernate.
         let disks = Edition.current == .full ? ExternalDisks() : nil
         // An encrypted disk asks for the keychain while it is unmounted: warn before the first dialog.

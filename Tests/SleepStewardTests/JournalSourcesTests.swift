@@ -302,10 +302,26 @@ private let macMiniLog = """
     @Test func hibernateRequestedByTheAppIsNotJournaledTwice() {
         let now = Date()
         let asked = [SleepEvent(date: now - 30, kind: .wake), SleepEvent(date: now - 10, kind: .hibernateRequested)]
-        #expect(SleepLog.hibernateRequestPending(in: asked, now: now))
-        #expect(!SleepLog.hibernateRequestPending(in: asked + [SleepEvent(date: now - 5, kind: .hibernateCancelled)], now: now))
-        #expect(!SleepLog.hibernateRequestPending(in: asked, now: now + 900))
-        #expect(!SleepLog.hibernateRequestPending(in: [SleepEvent(date: now - 30, kind: .wake)], now: now))
+        #expect(SleepLog.requestPending(.hibernateRequested, in: asked, now: now))
+        #expect(!SleepLog.requestPending(.hibernateRequested, in: asked + [SleepEvent(date: now - 5, kind: .hibernateCancelled)], now: now))
+        #expect(!SleepLog.requestPending(.hibernateRequested, in: asked, now: now + 900))
+        #expect(!SleepLog.requestPending(.hibernateRequested, in: [SleepEvent(date: now - 30, kind: .wake)], now: now))
+    }
+
+    /// Sleep Now with "Lock the screen when your Mac sleeps": the app journals the request at the
+    /// press, so it comes before "Session locked" (Mac mini, 2.0.1-rc.1), and the daemon does not
+    /// journal it again when the call arrives a second later.
+    @Test func sleepRequestedByTheAppIsNotJournaledTwice() {
+        let now = Date()
+        let asked = [SleepEvent(date: now - 30, kind: .wake), SleepEvent(date: now - 1.5, kind: .sleepRequested),
+                     SleepEvent(date: now - 1, kind: .screenLocked)]
+        #expect(SleepEvent.appJournalKinds.contains(.sleepRequested))
+        #expect(SleepLog.requestPending(.sleepRequested, in: asked, now: now))
+        // Not the other request, nor after the sleep.
+        #expect(!SleepLog.requestPending(.hibernateRequested, in: asked, now: now))
+        #expect(!SleepLog.requestPending(.sleepRequested, in: asked + [SleepEvent(date: now - 0.5, kind: .sleep)], now: now))
+        #expect(!SleepLog.requestPending(.hibernateRequested,
+                                         in: [SleepEvent(date: now - 9, kind: .hibernateRequested)] + asked, now: now))
     }
 
     @Test func appMaySendOnlyWhatItSees() {
