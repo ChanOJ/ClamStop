@@ -13,8 +13,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Changes that cannot affect the app (notes, docs, website, spikes, the other workflows) skip the
-  # macOS build: the required check "Build, test, package" is then reported as skipped, which
+  # The macOS build runs only when a change touches what it builds, tests or packages (the list
+  # below, kept in step with the build's steps and the scripts they call: AGENTS.md "Pull
+  # requests"). Otherwise the required check "Build, test, package" is reported as skipped, which
   # counts as passing. The website has its own check (pages.yml), the other workflows CodeQL's.
   changes:
     name: What changed
@@ -28,7 +29,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Files outside the docs?
+      - name: Files the app build uses?
         id: diff
         env:
           BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
@@ -40,13 +41,15 @@ jobs:
             exit 0
           fi
           files=$(git diff --name-only "$BASE...HEAD")
-          others=$(grep -v -E '^(docs/|site/|spike/|\.claude/|AGENTS\.md$|CLAUDE\.md$|CONTRIBUTING\.md$|README\.md$|SECURITY\.md$|LICENSE$|\.gitignore$|\.github/dependabot\.yml$|\.github/workflows/(codeql|pages|release|appstore|appstore-metadata)\.yml$)' <<<"$files" || true)
-          if [ -n "$others" ]; then
+          # What the build job reads: the package, code, tests, bundle resources, the bundled
+          # notices, this workflow, and the scripts its steps run (with the files they call).
+          app=$(grep -E '^(Package\.swift|Package\.resolved|Sources/|Tests/|Resources/|THIRD_PARTY_NOTICES\.md$|\.github/workflows/ci\.yml$|scripts/(lib\.sh|test\.sh|localization\.py|build-app\.sh|build-appstore\.sh|verify-app\.sh|verify-appstore\.sh|store-strings\.py|make-dmg\.sh|make-dmg-background\.swift|dmg-settings\.py|dmg-requirements\.txt)$)' <<<"$files" || true)
+          if [ -n "$app" ]; then
             echo "app=true" >>"$GITHUB_OUTPUT"
-            printf 'Files that need the build:\n%s\n' "$others"
+            printf 'Files that need the build:\n%s\n' "$app"
           else
             echo "app=false" >>"$GITHUB_OUTPUT"
-            echo "Only notes, docs or website: the build is skipped."
+            echo "Nothing the app build uses changed: the build is skipped."
           fi
 
   build:
