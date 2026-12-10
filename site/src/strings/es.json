@@ -33,6 +33,7 @@
 
   "shot.settings.alt": "Ventana de ajustes de Sleep Steward, pestaña General: al cerrar la tapa el Mac entra en reposo incluso con una pantalla conectada y, tras 1 hora, hiberna; debajo, los ajustes de la barra de menús.",
   "shot.settings.caption": "Ajustes para todas las necesidades.",
+  "shot.menu.alt": "El menú de Sleep Steward y, después, su ventana de ajustes. El menú: reposo impedido desde hace 17 min, activo mientras Claude Code termina, y luego Mantener activo, Reposo ahora e Hibernar ahora. Los ajustes, pestaña General: al cerrar la tapa el Mac entra en reposo incluso con una pantalla conectada y, tras 1 hora, hiberna.",
 
   "features.title": "Ejemplos de funciones",
   "features.clamshell.title": "Reposo, incluso con pantalla conectada",

@@ -33,6 +33,7 @@
 
   "shot.settings.alt": "Sleep Steward settings window, General tab: closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 1 hour; menu bar settings below.",
   "shot.settings.caption": "Settings to suit every need.",
+  "shot.menu.alt": "The Sleep Steward menu, then its settings window. The menu: sleep prevented for 17 minutes, staying awake while Claude Code finishes, then Stay Awake, Sleep Now and Hibernate Now. The settings, General tab: closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 1 hour.",
 
   "features.title": "Feature examples",
   "features.clamshell.title": "Sleep, even with a screen plugged in",

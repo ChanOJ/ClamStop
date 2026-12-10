@@ -20,11 +20,11 @@ Requires macOS 14 Sonoma or later (Apple silicon or Intel).
 Website: <https://sleepsteward.mach73.eu/>.
 
 <p align="center">
-<!-- Framed like a macOS window capture, refreshed by scripts/screenshots.sh. -->
+<!-- The menu, then the settings: scripts/menu-animation.sh. -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.png">
-  <img src="docs/images/settings-light.png" width="564"
-       alt="Sleep Steward settings, General tab: the Mac sleeps when the lid closes, even with a screen plugged in, then hibernates after 1 hour">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-settings-dark.png">
+  <img src="docs/images/menu-settings-light.png" width="440"
+       alt="The Sleep Steward menu, then its settings window. The menu: sleep prevented for 17 minutes, staying awake while Claude Code finishes, then Stay Awake, Sleep Now and Hibernate Now. The settings, General tab: closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 1 hour.">
 </picture>
 </p>
 

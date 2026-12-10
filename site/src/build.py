@@ -107,29 +107,43 @@ def png_size(path):
     return struct.unpack(">II", header[16:24])
 
 
-def localized_image(name, lang, suffix=""):
-    """Path (relative to site/) of img/<name>-<lang><suffix>.png, else the English one, else None."""
-    for code in (lang, DEFAULT_LANG):
+def localized_image(name, lang, suffix="", fallback=True):
+    """Path (relative to site/) of img/<name>-<lang><suffix>.png, else the English one (unless
+    fallback is False), else None."""
+    for code in (lang, DEFAULT_LANG) if fallback else (lang,):
         path = f"img/{name}-{code}{suffix}.png"
         if (SITE / path).is_file():
             return path
     return None
 
 
-def screenshot(name, lang, prefix, alt, caption):
-    """A <figure> that follows the color scheme, or nothing while the screenshots are missing."""
-    light = localized_image(name, lang, "-light")
-    dark = localized_image(name, lang, "-dark")
+def screenshot(name, lang, prefix, alt, caption, fallback=True, still=None):
+    """A <figure> that follows the color scheme, or nothing while the screenshots are missing.
+
+    still: for an animated image, the image shown instead when the visitor asks for reduced motion.
+    """
+    light = localized_image(name, lang, "-light", fallback)
+    dark = localized_image(name, lang, "-dark", fallback)
     if not light or not dark:
         return ""
-    # Screenshots are taken on a Retina display: shown at half their pixel size.
+
+    def source(media, path):
+        # Screenshots are taken on a Retina display: shown at half their pixel size.
+        width, height = (value // 2 for value in png_size(SITE / path))
+        return f'    <source media="{media}" srcset="{prefix}{path}" width="{width}" height="{height}">\n'
+
+    sources = ""
+    if still:
+        reduced = "(prefers-reduced-motion: reduce)"
+        sources += source(f"{reduced} and (prefers-color-scheme: dark)",
+                          localized_image(still, lang, "-dark"))
+        sources += source(reduced, localized_image(still, lang, "-light"))
+    sources += source("(prefers-color-scheme: dark)", dark)
     width, height = (value // 2 for value in png_size(SITE / light))
-    dark_width, dark_height = (value // 2 for value in png_size(SITE / dark))
     return (
         f'<figure class="shot shot-{name}">\n'
         f"  <picture>\n"
-        f'    <source media="(prefers-color-scheme: dark)" srcset="{prefix}{dark}" '
-        f'width="{dark_width}" height="{dark_height}">\n'
+        f"{sources}"
         f'    <img src="{prefix}{light}" width="{width}" height="{height}" '
         f'alt="{html.escape(alt)}">\n'
         f"  </picture>\n"
@@ -355,7 +369,13 @@ def main():
             "@hreflang": language_links(languages),
             "@switcher": language_switcher(languages, lang, prefix),
         }
+        # The menu, then the settings, as an animated PNG (img/menu-settings-<lang>-*.png, made by
+        # scripts/menu-animation.sh from a capture of the open menu in that language); the
+        # settings alone in a language without that capture.
         variables["@shot_settings"] = screenshot(
+            "menu-settings", lang, prefix, strings["shot.menu.alt"], strings["shot.settings.caption"],
+            fallback=False, still="settings",
+        ) or screenshot(
             "settings", lang, prefix, strings["shot.settings.alt"], strings["shot.settings.caption"]
         )
         variables["@structured_data"] = structured_data(
@@ -364,7 +384,7 @@ def main():
         )
 
         used = {"lang.name", "lang.switcher", "og.tagline",
-                "shot.settings.alt", "shot.settings.caption", "mail.at", "mail.dot"}
+                "shot.settings.alt", "shot.settings.caption", "shot.menu.alt", "mail.at", "mail.dot"}
         page = render(template, strings, variables, used)
         page = LITE_PART.sub("", page) if not LITE_ON_SALE else page.replace("<!-- lite -->", "").replace("<!-- /lite -->", "")
         pages = {"index.html": page}
