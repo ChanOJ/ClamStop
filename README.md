@@ -22,8 +22,8 @@ Website: <https://sleepsteward.mach73.eu/>.
 <p align="center">
 <!-- The menu, then the settings: scripts/menu-animation.sh. -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-settings-dark.png">
-  <img src="docs/images/menu-settings-light.png" width="440"
+  <source media="(prefers-color-scheme: dark)" srcset="site/img/menu-settings-en-dark.png">
+  <img src="site/img/menu-settings-en-light.png" width="440"
        alt="The Sleep Steward menu under the menu bar, then its settings window. The menu shows what keeps the Mac awake, such as Claude Code, then Stay Awake, Sleep Now and Hibernate Now. The settings, General tab: closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 1 hour.">
 </picture>
 </p>

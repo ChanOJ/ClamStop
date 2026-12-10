@@ -1,7 +1,7 @@
 #!/bin/bash
 # Makes the animated PNG that shows the menu bar and open menu, then the settings window:
-# site/img/menu-settings-<lang>-<appearance>.png (website, mach73.eu card) and, in English,
-# docs/images/menu-settings-<appearance>.png (README).
+# site/img/menu-settings-<lang>-<appearance>.png, used by the website, the README (English) and
+# the mach73.eu card (copies of en and fr in that repository).
 #
 #   scripts/menu-animation.sh [lang ...]    default: every language in site/src/menu/
 #
@@ -49,9 +49,6 @@ for lang in "$@"; do
         out=site/img/menu-settings-$lang-$appearance.png
         python3 -I scripts/apng.py "$out" "$WORK/menu.png:$HOLD_MS" "$WORK/fade.png:$FADE_MS" \
             "$WORK/settings.png:$HOLD_MS" "$WORK/fade.png:$FADE_MS"
-        if [ "$lang" = en ]; then
-            cp "$out" "docs/images/menu-settings-$appearance.png"
-        fi
         echo "$out"
     done
 done
