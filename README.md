@@ -17,7 +17,7 @@ One app for what usually takes several. Free, with every feature, and it will st
 
 Requires macOS 14 Sonoma or later (Apple silicon or Intel).
 
-Website: <https://sleepsteward.mach73.eu/>.
+Website: <https://sleepsteward.mach73.eu/>
 
 <p align="center">
 <!-- The menu, then the settings: scripts/menu-animation.sh. -->
