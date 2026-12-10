@@ -17,7 +17,7 @@ One app for what usually takes several. Free, with every feature, and it will st
 
 Requires macOS 14 Sonoma or later (Apple silicon or Intel).
 
-Website: <https://chanoj.github.io/SleepSteward/>.
+Website: <https://sleepsteward.mach73.eu/>.
 
 <p align="center">
 <!-- Framed like a macOS window capture, refreshed by scripts/screenshots.sh. -->

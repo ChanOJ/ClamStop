@@ -14,7 +14,7 @@ enum Links {
     /// guideline 3.1.1). A Stripe Payment Link in the name of the developer's company, where the
     /// donor chooses the amount.
     static let donation = URL(string: "https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200")!
-    static let website = URL(string: "https://chanoj.github.io/SleepSteward/")!
+    static let website = URL(string: "https://sleepsteward.mach73.eu/")!
     static let sourceCode = URL(string: "https://github.com/ChanOJ/SleepSteward")!
     /// "Vote for features" (full edition only): the feature ideas, most upvoted first.
     static let featureVote = URL(string: "https://github.com/ChanOJ/SleepSteward/discussions/categories/ideas?discussions_q=is%3Aopen+sort%3Atop")!
@@ -22,7 +22,7 @@ enum Links {
     /// "Report by Email…": an alias for Sleep Steward alone, so that it can be turned off if spammed.
     static let reportEmail = "sleepsteward@mach73.eu"
     /// Neutral help page (Store edition, spec section 6).
-    static let help = URL(string: "https://chanoj.github.io/SleepSteward/help/")!
+    static let help = URL(string: "https://sleepsteward.mach73.eu/help/")!
     /// Privacy policy, which App Review wants inside the app too (guideline 5.1.1). Store edition.
-    static let privacy = URL(string: "https://chanoj.github.io/SleepSteward/privacy/")!
+    static let privacy = URL(string: "https://sleepsteward.mach73.eu/privacy/")!
 }

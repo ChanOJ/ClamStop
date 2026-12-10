@@ -199,7 +199,7 @@ all), and the new daemon requires the Team ID.
 - Before the tag: check the site's texts against the app, `scripts/build-app.sh`,
   `scripts/screenshots.sh` (site screenshots and Open Graph images in every language, README
   illustration), `python3 site/src/build.py`, then merge.
-- Website (<https://chanoj.github.io/SleepSteward/>, variable `PUBLISH_SITE`): deployed by each final
+- Website (<https://sleepsteward.mach73.eu/>, variable `PUBLISH_SITE`): deployed by each final
   release, or by hand (Pages > Run workflow on `main`); merging `site/` changes alone publishes
   nothing.
 
