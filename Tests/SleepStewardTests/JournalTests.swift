@@ -90,6 +90,15 @@ private func event(_ seconds: TimeInterval, _ kind: SleepEvent.Kind, battery: In
         }
     }
 
+    /// macOS hibernated on its own (standby): the wake says it resumed from disk.
+    @Test func aWakeFromDiskMakesTheSessionHibernated() {
+        var wake = event(36_000, .wake)
+        wake.fromDisk = true
+        let sessions = SleepLog.sessions(from: [event(0, .sleep), wake])
+        #expect(sessions.first?.hibernated == true)
+        #expect(SleepLog.sessions(from: [event(0, .sleep), event(36_000, .wake)]).first?.hibernated == false)
+    }
+
     @Test func oldEntriesStillDecode() throws {
         let json = Data(#"[{"date":0,"kind":"wake","detail":"lid open"}]"#.utf8)
         let events = try JSONDecoder().decode([SleepEvent].self, from: json)

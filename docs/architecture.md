@@ -310,6 +310,11 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   `hibernationTimeout`, with no wake, cancel or other hibernation between) reads "Hibernated", and
   its session counts as hibernated, Hibernate Now included (the owner's request, 2026-12-09). A
   hibernation with no such sleep keeps its own "Hibernated" line.
+  In `hibernatemode 25` (the person's choice), macOS hibernates at every sleep: the daemon then
+  journals `.hibernate` just before each `.sleep` it did not ask to hibernate, so those sleeps
+  read "Hibernated" too (Mac mini, 2026-12-10: the sleep report said "asleep" for a night in
+  hibernation). A session also counts as hibernated when its closing wake resumed from disk
+  (`fromDisk`, from `pmset -g log`; macOS standby).
   At most 5 000 events, 30 days.
 - Since 1.1.0 (`SleepEvent.Kind`, pure logic in `JournalSources.swift`), only what macOS reports
   reliably without the unified log (`log show` is refused on a standard account):
