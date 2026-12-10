@@ -4,6 +4,16 @@
 
 <h1 align="center">Sleep Steward</h1>
 
+<!-- Translations: README.<lang>.md, one per app language. A change here goes into each of them in the same pull request. -->
+<p align="center">
+  <a href="README.md">English</a> |
+  <a href="README.de.md">Deutsch</a> |
+  <a href="README.es.md">Español</a> |
+  <a href="README.fr.md">Français</a> |
+  <a href="README.ja.md">日本語</a> |
+  <a href="README.zh-Hans.md">简体中文</a>
+</p>
+
 <!-- The lead and the short summary of docs/brand.md (sections 3 and 5b): change them there first. -->
 Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave
 long tasks running.
@@ -94,7 +104,7 @@ background service, which macOS asks you to approve.
    </picture>
 
 4. macOS may quit Sleep Steward at that moment: open it again from the Applications folder.
-   The status then shows "On" within a few seconds.
+   The status then updates within a few seconds.
 
 ## What it does
 

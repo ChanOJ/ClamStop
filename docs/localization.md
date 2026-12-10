@@ -157,3 +157,5 @@ interface names keep the app's terms.
   Erweiterungen" and "Apple Chip"; es "notarizadas" (developer.apple.com/es); zh 登录项与扩展;
   zh 节省电池 against 节省电量 (app and site together); search volumes of zh 掉电 against 耗电 and
   ja 外部ディスプレイ against 外部モニター.
+- ja (README review, 2026-12-10): the website's FAQ questions "...スリープさせないには？" read better
+  as "...スリープさせないようにするには？", as `README.ja.md` now writes them.

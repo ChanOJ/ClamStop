@@ -55,6 +55,9 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 - Public text does not promote the audio pause option (seen as a fix for unwanted behavior).
 - `README.md` opens with the lead and the summary of `docs/brand.md`; the ⓘ help popover
   (`LidHelpView` in `Sources/SleepSteward/SettingsView.swift`) opens with its lid explanation.
+- `README.<lang>.md` (de, es, fr, ja, zh-Hans) translate `README.md`: a change to it goes into
+  each of them in the same pull request (setting names as the app shows them in that language;
+  website links, menu image and FAQ link point to the language's page). Linked docs stay English.
 - The About tagline (`WelcomeView.swift`, full and Lite variants, every language) is also the lead
   of the website's home page and Lite help page. The website's build reads it from this
   repository at the latest final release tag: never copy it into the website's strings; the
@@ -125,7 +128,8 @@ then. Details: `docs/app-store-edition.md`.
   shown from a plain `String` needs `String(localized:)`; never build a sentence from translated
   pieces. No String Catalog (the Command Line Tools cannot compile one).
 - Terms follow macOS and the glossary; German, Spanish and Chinese use the informal "you", French
-  "vous". README, the diagnostics report and GitHub issues stay in English.
+  "vous". Docs other than the README translations, the diagnostics report and GitHub issues stay
+  in English.
 
 ## Features (design in `docs/architecture.md`)
 

@@ -285,7 +285,7 @@ For the in-app ⓘ help next to the lid setting and the website FAQ, never as th
 |---|---|
 | Website | tab title (1), slogan and headlines (2), lead (3), two lines (meta), summary in place of "Why Sleep Steward?" (5), feature order (6), social images (slogan), guides (7b) |
 | App | lead in About (already done), lid explanation in the ⓘ help (9) |
-| README | lead (3), short summary (5b), a short FAQ taken from the website's; no longer identical to the ⓘ help |
+| README | lead (3), short summary (5b), a short FAQ taken from the website's; no longer identical to the ⓘ help. `README.<lang>.md`: the app's About tagline as lead, the website's FAQ translations |
 | GitHub | two lines (description), keywords and search terms (topics, 20 at most) |
 | Homebrew tap | one line (cask `desc`), two lines (tap README) |
 | mach73.eu | tab title (card heading; page title with "free Mac app"), lead, summary, features (card); two lines (meta description, structured data) |
