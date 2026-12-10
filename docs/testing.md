@@ -18,7 +18,7 @@ checks has changed, so that merges do not wait for nothing.
 | Trigger | Unit tests and CI build | CodeQL Swift | UI plans | Manual |
 |---|---|---|---|---|
 | Pull request changing the app | yes | no (about 15 min) | when it changes the UI, texts or what an edition shows | — |
-| Pull request changing only docs, notes, website, spikes or other workflows | skipped (reported as passing) | no | — | — |
+| Pull request changing nothing the app build uses | skipped (reported as passing) | no | — | — |
 | Push to `main` | yes, when the app changed | no | — | — |
 | Weekly (Monday) | — | yes | — | — |
 | Release candidate tag (`v*-rc.*`) | yes (signed build) | — | both editions, before the tag | full edition, core run on the signed build |
@@ -60,10 +60,12 @@ on a macOS runner: pinned dependencies, build, unit tests, translations
 `verify-appstore.sh`), the full app (`build-app.sh`, `verify-app.sh`) and its DMG, kept 14 days as
 an artifact.
 
-The job "What changed" skips it when a change touches only `docs/`, `site/`, `spike/`, `.claude/`,
-`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `README.md`, `SECURITY.md`, `LICENSE`, `.gitignore`,
-`.github/dependabot.yml` or a workflow other than `ci.yml`. A skipped required check counts as
-passing.
+The job "What changed" runs it only when a change touches a file of its inclusion list (in
+`ci.yml`): `Package.swift`, `Package.resolved`, `Sources/`, `Tests/`, `Resources/`,
+`THIRD_PARTY_NOTICES.md`, `ci.yml` itself and the scripts the build's steps run, with the files they
+call. Anything else (docs, notes, website, `TODO.md`, other scripts and workflows) skips it; a
+skipped required check counts as passing. A new file the build reads joins that list in the same
+pull request (`AGENTS.md` "Pull requests").
 
 GitHub's macOS arm64 runners are sometimes saturated: a job that gets no runner within 15 minutes
 is cancelled ("not acquired by Runner of type hosted", seen 2026-11-30). Run it again later; it is

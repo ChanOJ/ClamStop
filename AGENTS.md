@@ -93,7 +93,10 @@ puts it back), or restore the file before committing.
 ## Pull requests
 
 `main` takes pull requests only, with the check "Build, test, package" required (ruleset without
-bypass; details in `docs/testing.md`). Squash merge only; auto-merge is allowed. Stacked pull
+bypass; details in `docs/testing.md`). That macOS build runs only for the files of the inclusion
+list in `.github/workflows/ci.yml` (job "What changed"): a change that adds a file or folder the
+build reads (a new script a build step calls, a new resource folder, a new package file) adds it
+to that list in the same pull request. Squash merge only; auto-merge is allowed. Stacked pull
 requests: auto-merge one at a time, in order, each after rebasing it on `main`. Start the next
 branch from `origin/main`.
 
