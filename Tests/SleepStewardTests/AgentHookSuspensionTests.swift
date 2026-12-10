@@ -14,8 +14,7 @@ import Testing
         private let suite: String
 
         init() throws {
-            home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-            try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
+            home = try temporaryFolder()
             // A path as the suite: its file goes into the temporary folder, not into
             // ~/Library/Preferences, where a named suite left one empty file per run (cfprefsd
             // writes it after `removePersistentDomain`; 960 had piled up by 2026-12-08).

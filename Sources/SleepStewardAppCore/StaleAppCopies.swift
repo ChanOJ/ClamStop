@@ -34,7 +34,7 @@ public enum StaleAppCopies {
 
     static func isStale(_ path: String, current: String, exists: (String) -> Bool) -> Bool {
         guard path.hasSuffix(".app"), standardized(path) != standardized(current) else { return false }
-        return path.contains("/.Trash/") || path.hasPrefix("/Volumes/") || !exists(path)
+        return isInTrash(path) || path.hasPrefix("/Volumes/") || !exists(path)
     }
 
     /// "path:     /Applications/A.app (0x6c14)" → "/Applications/A.app".

@@ -33,8 +33,7 @@ final class AudioPauser {
     private var rootPort: io_connect_t = 0
     private var powerPort: IONotificationPortRef?
     private var powerNotifier: io_object_t = 0
-    private var port: IONotificationPortRef?
-    private var notifier: io_object_t = 0
+    private let lid = LidMonitor()
 
     private typealias SendCommand = @convention(c) (UInt32, CFDictionary?) -> Bool
     private static let sendCommand: SendCommand? = {
@@ -46,20 +45,11 @@ final class AudioPauser {
     private static let commandPause: UInt32 = 1  // kMRPause
 
     func start() {
-        guard let port = IONotificationPortCreate(kIOMainPortDefault) else { return }
-        self.port = port
-        IONotificationPortSetDispatchQueue(port, .main)
-        let root = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
-        defer { IOObjectRelease(root) }
-        let context = Unmanaged.passUnretained(self).toOpaque()
-        // kIOPMMessageClamshellStateChange, bit 0 = closed (see the daemon's SystemPower.swift).
-        IOServiceAddInterestNotification(port, root, kIOGeneralInterest, { context, _, message, argument in
-            guard message == 0xE003_4100, let context else { return }
-            let closed = UInt(bitPattern: argument) & 1 != 0
-            let pauser = Unmanaged<AudioPauser>.fromOpaque(context).takeUnretainedValue()
-            MainActor.assumeIsolated { pauser.lidChanged(closed: closed) }
-        }, context, &notifier)
-        startWatchingSleep(context)
+        lid.onChange = { [weak self] closed in
+            MainActor.assumeIsolated { self?.lidChanged(closed: closed) }
+        }
+        lid.start()
+        startWatchingSleep(Unmanaged.passUnretained(self).toOpaque())
     }
 
     private func startWatchingSleep(_ context: UnsafeMutableRawPointer) {
@@ -97,7 +87,7 @@ final class AudioPauser {
 
     /// Whether a pause command went out. Later sleeps of the same closed lid find nothing playing.
     private func pause() -> Bool {
-        guard Self.lidClosed(), shouldPause() else { return false }
+        guard LidMonitor.isLidClosed, shouldPause() else { return false }
         guard Self.outputRunning() else {
             logger.notice("sleep with the lid closed: no audio playing")
             return false
@@ -110,13 +100,6 @@ final class AudioPauser {
         pausedByUs = pausedByUs || sent
         logger.notice("sleep with the lid closed: pause sent (\(sent, privacy: .public))")
         return sent
-    }
-
-    private static func lidClosed() -> Bool {
-        let root = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
-        defer { IOObjectRelease(root) }
-        return IORegistryEntryCreateCFProperty(root, "AppleClamshellState" as CFString, kCFAllocatorDefault, 0)?
-            .takeRetainedValue() as? Bool ?? false
     }
 
     private func lidChanged(closed: Bool) {

@@ -13,7 +13,8 @@ enum AssertionReader {
         var assertions: [PowerAssertion] = []
         var processes: [Int32: ProcessIdentity] = [:]
 
-        /// nil when the process is gone or unreadable and macOS gave no name for it.
+        /// Records `pid` in `processes`; false when the process is gone or unreadable and macOS gave
+        /// no name for it.
         func identify(_ pid: Int32, name: String?) -> Bool {
             if processes[pid] != nil { return true }
             let path = ProcessTable.entry(pid)?.path

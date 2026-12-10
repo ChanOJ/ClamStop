@@ -3,7 +3,6 @@
 import Foundation
 import Testing
 
-private let t0 = Date(timeIntervalSince1970: 1_800_000_000)
 private let delay = ServiceWait.reminderDelay
 
 @Suite struct ServiceWaitTests {

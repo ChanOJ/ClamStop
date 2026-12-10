@@ -15,7 +15,7 @@ let size = NSSize(width: 560, height: 348)
 let iconSize: CGFloat = 88
 let appCenter = NSPoint(x: 150, y: 170)
 let applicationsCenter = NSPoint(x: 410, y: 170)
-let instruction = "Drag ClamStop to Applications"
+let instruction = "Drag Sleep Steward to Applications"
 
 /// Converts a top-left point to the bottom-left coordinates AppKit draws in.
 func flip(_ point: NSPoint) -> NSPoint { NSPoint(x: point.x, y: size.height - point.y) }

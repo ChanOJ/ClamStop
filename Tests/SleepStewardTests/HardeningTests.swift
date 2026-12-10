@@ -49,7 +49,7 @@ import Testing
     }
 
     @Test func onlyTheOwnersFilesCountAsActivity() throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let folder = try temporaryFolder()
         try FileManager.default.createDirectory(at: folder.appendingPathComponent("s"),
                                                 withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }

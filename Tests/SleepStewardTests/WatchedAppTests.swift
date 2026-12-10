@@ -2,7 +2,6 @@ import Foundation
 import Testing
 @testable import SleepStewardShared
 
-private let t0 = Date(timeIntervalSince1970: 1_800_000_000)
 private let handBrake = WatchedApp(name: "HandBrake", bundlePath: "/Applications/HandBrake.app",
                                    executables: ["HandBrakeCLI"])
 private let ffmpeg = WatchedApp(name: "ffmpeg", executables: ["ffmpeg"])
@@ -155,22 +154,8 @@ private final class Probe {
 }
 
 @Suite struct AppKeepAwakeTests {
-    private func controller(_ settings: SleepStewardSettings = SleepStewardSettings(),
-                            context: PowerContext = PowerContext()) -> (PowerController, FakeEffects) {
-        let effects = FakeEffects()
-        effects.context = context
-        let c = PowerController(settings: settings, effects: effects, store: MemoryStore())
-        c.start()
-        return (c, effects)
-    }
-
-    private func closeLid(_ c: PowerController, _ e: FakeEffects) {
-        e.lidClosed = true
-        c.lidChanged(closed: true)
-    }
-
     @Test func aWorkingAppKeepsTheMacAwakeThenItSleeps() {
-        let (c, e) = controller(context: PowerContext(onPowerAdapter: true, externalDisplay: true))
+        let (c, e) = controller(SleepStewardSettings(), context: PowerContext(onPowerAdapter: true, externalDisplay: true))
         c.appsChanged(working: true)
         #expect(e.sleepDisabled)
         closeLid(c, e)
@@ -203,7 +188,7 @@ private final class Probe {
     }
 
     @Test func notPartOfThePlanWithoutSessionsAndAgents() {
-        let (c, _) = controller()
+        let (c, _) = controller(SleepStewardSettings())
         c.appsChanged(working: true)
         #expect(c.currentPlan?.action == .sleep)
     }

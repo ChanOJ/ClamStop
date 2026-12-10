@@ -8,18 +8,12 @@ import Testing
     private let claude = AgentHookTarget.all.first { $0.agent == .claude }!
     private let fm = FileManager.default
 
-    private func folder() throws -> URL {
-        let url = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        try fm.createDirectory(at: url, withIntermediateDirectories: true)
-        return url
-    }
-
     private func isLink(_ url: URL) -> Bool {
         (try? fm.destinationOfSymbolicLink(atPath: url.path)) != nil
     }
 
     @Test func writesThroughASymbolicLink() throws {
-        let home = try folder()
+        let home = try temporaryFolder()
         defer { try? fm.removeItem(at: home) }
         let real = home.appendingPathComponent("real.json")
         let link = home.appendingPathComponent("settings.json")
@@ -39,7 +33,7 @@ import Testing
     }
 
     @Test func writesThroughALinkToAFileNotThereYet() throws {
-        let home = try folder()
+        let home = try temporaryFolder()
         defer { try? fm.removeItem(at: home) }
         let link = home.appendingPathComponent("settings.json")
         try fm.createSymbolicLink(atPath: link.path, withDestinationPath: "later.json")
@@ -49,7 +43,7 @@ import Testing
     }
 
     @Test func anUnreadableFileAndItsBackupAreLeftAlone() throws {
-        let home = try folder()
+        let home = try temporaryFolder()
         defer { try? fm.removeItem(at: home) }
         let file = home.appendingPathComponent("settings.json")
         let backup = AgentHookFile.backup(of: file)
@@ -64,7 +58,7 @@ import Testing
     }
 
     @Test func theShellReadsThePathAsItIs() throws {
-        let home = try folder()
+        let home = try temporaryFolder()
         defer { try? fm.removeItem(at: home) }
         let path = home.appendingPathComponent(#"a "b" $HOME `id` \\ c"#).path
         let command = claude.command(executable: path, event: "Stop")

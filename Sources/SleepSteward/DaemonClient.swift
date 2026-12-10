@@ -9,11 +9,13 @@ enum DaemonClientError: Error {
     case badReply
 }
 
-/// XPC client of the privileged daemon.
+/// XPC client of the privileged daemon. Main actor: `connection` is read and written from the
+/// main thread only (XPC replies touch the continuation, never `connection`).
+@MainActor
 final class DaemonClient {
-    static let timeout: TimeInterval = 8
+    nonisolated static let timeout: TimeInterval = 8
     /// For the status of a service that is starting or not answering.
-    static let startingTimeout: TimeInterval = 2
+    nonisolated static let startingTimeout: TimeInterval = 2
     private var connection: NSXPCConnection?
 
     private func proxy(onError: @escaping (Error) -> Void) -> SleepStewardDaemonXPC? {
@@ -21,7 +23,7 @@ final class DaemonClient {
             let c = NSXPCConnection(machServiceName: SleepStewardID.machServiceName, options: .privileged)
             c.remoteObjectInterface = .sleepStewardDaemon()
             c.invalidationHandler = { [weak self] in
-                DispatchQueue.main.async { self?.connection = nil }
+                Task { @MainActor in self?.connection = nil }
             }
             c.resume()
             connection = c
