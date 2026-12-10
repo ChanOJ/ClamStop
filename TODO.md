@@ -21,7 +21,10 @@ followed on 2026-12-10). Design notes per feature live in
     downloads); the former site's pages redirect from `ClamStop/` in ChanOJ.github.io (the Lite
     listing links to `ClamStop/help/` and `ClamStop/privacy/`); links updated in the app, the site,
     the docs, the Homebrew tap, mach73.eu and `ci-unstick.sh`.
-  - Left: Search Console and Bing for `https://sleepsteward.mach73.eu/` (new property, sitemap); `appstore-metadata.swift` once Lite is approved.
+  - Done 2026-12-10: Search Console (domain property `mach73.eu`: sitemap submitted, indexing
+    requested for `/` and `/fr/`) and Bing (same) for `https://sleepsteward.mach73.eu/`. Review
+    both on 2026-12-15 (sitemap read, pages indexed).
+  - Left: `appstore-metadata.swift` once Lite is approved.
     Done 2026-12-10: local folder `~/Code/ClamStop` moved to `~/Code/SleepSteward` (worktrees
     repaired, `install.sh` run, `~/.vibe/local_projects.toml` updated, scheduled tasks' folder,
     prompts and titles updated); `~/Code/ClamStop-private` became `SleepSteward-private`. Stripe Payment Link renamed
