@@ -21,7 +21,7 @@ followed on 2026-12-10). Design notes per feature live in
     downloads); the former site's pages redirect from `ClamStop/` in ChanOJ.github.io (the Lite
     listing links to `ClamStop/help/` and `ClamStop/privacy/`); links updated in the app, the site,
     the docs, the Homebrew tap, mach73.eu and `ci-unstick.sh`.
-  - Left: the Google Search Console sitemap (`/SleepSteward/sitemap.xml`); `appstore-metadata.swift` once Lite is approved.
+  - Left: Search Console and Bing for `https://sleepsteward.mach73.eu/` (new property, sitemap); `appstore-metadata.swift` once Lite is approved.
     Done 2026-12-10: local folder `~/Code/ClamStop` moved to `~/Code/SleepSteward` (worktrees
     repaired, `install.sh` run, `~/.vibe/local_projects.toml` updated, scheduled tasks' folder,
     prompts and titles updated); `~/Code/ClamStop-private` became `SleepSteward-private`. Stripe Payment Link renamed
@@ -71,8 +71,9 @@ followed on 2026-12-10). Design notes per feature live in
 
 - 2026-12-10: website search work (plan in the private notes, `plan-seo.md`). English first; the
   de, es, fr, ja and zh-Hans texts written for it (tab title, FAQ questions battery, agents,
-  caffeinate, Macs) get one translation review at the end (owner's choice). Next: the
-  `sleepsteward.mach73.eu` domain, guided step by step.
+  caffeinate, Macs) get one translation review at the end (owner's choice). 2026-12-10: custom
+  domain `sleepsteward.mach73.eu` (`site/src/README.md`); left: the `ClamStop/` redirects of
+  ChanOJ.github.io and the mach73.eu card point to it.
 - Mac mini freeze (2026-12-09, `docs/macos-behavior.md` "Login window loop after a hibernation"):
   watch for it again; if it comes back, run the control test (Apple menu > Sleep in
   `hibernatemode 25`, keyboard wake) and, if macOS alone does it, say in the app or the user guide

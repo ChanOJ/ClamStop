@@ -27,8 +27,8 @@ ABOUT_VIEW = APP_SOURCES / "WelcomeView.swift"
 ABOUT_TAGLINES = re.compile(
     r'Text\(Edition\.current\.hasBackgroundService\s*\?\s*"([^"\\]+)"\s*:\s*"([^"\\]+)"\)')
 
-BASE_URL = "https://chanoj.github.io/SleepSteward/"
-BASE_PATH = "/SleepSteward/"
+BASE_URL = "https://sleepsteward.mach73.eu/"
+BASE_PATH = "/"
 REPO_URL = "https://github.com/ChanOJ/SleepSteward"
 DEFAULT_LANG = "en"
 # Stripe Payment Link, same as Links.donation in the app and the link in README.md.

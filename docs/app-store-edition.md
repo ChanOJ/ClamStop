@@ -135,10 +135,10 @@ in Proton Pass; commit none.
    links to it: no data collected, no network use, e-mail reports sent by the user only) and
    `https://chanoj.github.io/ClamStop/help/` (ClamStop Lite help with a contact address: the
    support URL). Neither links to a download or donation page. Check that both answer before
-   submitting. Since the repository became `ChanOJ/SleepSteward` (2026-12-09) they live at
-   `https://chanoj.github.io/SleepSteward/privacy/` and `.../help/`; the old addresses, still in
-   App Store Connect and in build 81, redirect there from the `ClamStop/` folder of the
-   `ChanOJ.github.io` repository. Both pages keep the name ClamStop Lite until Apple approves it.
+   submitting. Since 2026-12-10 they live at `https://sleepsteward.mach73.eu/privacy/` and
+   `.../help/` (custom domain; `chanoj.github.io/SleepSteward/...` redirects there). The old
+   addresses, still in App Store Connect and in build 81, redirect there from the `ClamStop/`
+   folder of the `ChanOJ.github.io` repository. Both pages keep the name ClamStop Lite until Apple approves it.
 2. Store strings: translated (they ship in the same `.lproj` folders).
 
 ### 1. Identifier, certificates, profile (developer.apple.com/account)

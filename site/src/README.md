@@ -1,7 +1,13 @@
 # Website
 
-Published at <https://chanoj.github.io/SleepSteward/> by `.github/workflows/pages.yml`, which runs
+Published at <https://sleepsteward.mach73.eu/> by `.github/workflows/pages.yml`, which runs
 the generator and deploys `site/` (without `src/`) from `main`.
+
+Custom domain since 2026-12-10: `sleepsteward.mach73.eu`, a CNAME to `chanoj.github.io` at
+Infomaniak (DNS of mach73.eu), verified for the ChanOJ account (TXT
+`_github-pages-challenge-ChanOJ.sleepsteward`: keep it) and set in **Settings > Pages > Custom
+domain** (no `CNAME` file: the site is deployed by a workflow). GitHub redirects
+`chanoj.github.io/SleepSteward/...` to it.
 
 ## When it is published
 
