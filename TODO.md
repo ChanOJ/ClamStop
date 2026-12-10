@@ -65,9 +65,8 @@ followed on 2026-12-10). Design notes per feature live in
   uninstall moved to `docs/user-guide.md`, building to `docs/building.md`. Left: a README in each
   language of the app (links at the top, like [opencode](https://github.com/anomalyco/opencode/));
   an animated image like [clamshut](https://github.com/IshaanChamoli/clamshut)'s showing what Sleep
-  Steward does (done 2026-12-10 in English: the open menu, then the settings, an animated PNG made
-  by `scripts/menu-animation.sh` for the README, the website and mach73.eu; left: a capture of the
-  open menu in de, es, fr, ja and zh-Hans, put in `site/src/menu/`); the Mac App Store edition under Install (first, with its badge) once Apple approves it.
+  Steward does (done 2026-12-10: the menu bar and open menu, then the settings, an animated PNG
+  made by `scripts/menu-animation.sh` in six languages, for the README, the website and mach73.eu); the Mac App Store edition under Install (first, with its badge) once Apple approves it.
 
 ## Later
 
