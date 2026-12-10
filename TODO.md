@@ -93,6 +93,8 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
 
 ## Tests not run yet
 
+- Next candidate, Mac mini (`hibernatemode 25`), added 2026-12-10: after a night asleep, the journal
+  reads "Hibernated" and the sleep report ends with "hibernated" (PR #218).
 - In a future candidate on an Intel desktop Mac: encrypted disk unmount and remount, Hibernate
   Now Cancel, power button wake.
 - `brew uninstall` from the tap (module "Hooks around a Homebrew removal" of
