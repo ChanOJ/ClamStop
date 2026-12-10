@@ -16,6 +16,7 @@ import html
 import json
 import re
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -46,6 +47,18 @@ LITE_PART = re.compile(r"<!-- lite -->.*?<!-- /lite -->\n?", re.S)
 # such in a page: see obfuscated_email.
 CONTACT_EMAIL = "sleepsteward@mach73.eu"
 PUBLISHER_URL = "https://www.mach73.eu/"
+# The author's Person on the publisher's site (its home page data), same as the mach73.eu card.
+AUTHOR_ID = "https://www.mach73.eu/#charles"
+# Other pages about the app, for search engines and AI assistants (schema.org sameAs).
+SAME_AS = (REPO_URL, "https://github.com/ChanOJ/homebrew-tap")
+# IndexNow (Bing, Yandex, Seznam...): the Pages workflow sends the sitemap's addresses after each
+# deployment, and the engines check that this key is served at the root, in <key>.txt. Public by
+# design: anyone may read it, it only proves that the site asked.
+INDEXNOW_KEY = "29aaca1703d45e53552c891ca0976768"
+# Features of the home page, in its order, for the app's schema.org featureList.
+FEATURES = ("clamshell", "hibernate", "awake", "agents", "rules", "safety", "journal", "menu",
+            "private")
+FINAL_TAG = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
 # Pages every language has: the home page ("") and one folder per template of this name. These
 # are ClamStop Lite's help and privacy pages (App Store rules: no download, no home page link).
 SUBPAGES = ("help", "privacy")
@@ -234,7 +247,19 @@ def json_ld(data):
     return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
 
-def structured_data(strings, lang, variables, screenshot_path, faq):
+def released_version():
+    """The latest final release (tag vX.Y.Z, not a release candidate), or None without tags (a
+    shallow clone): the site is published after each final release (release.yml)."""
+    try:
+        tags = subprocess.run(["git", "tag", "--list", "v*"], cwd=SITE.parent, capture_output=True,
+                              text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    versions = [tuple(map(int, m.groups())) for t in tags if (m := FINAL_TAG.fullmatch(t))]
+    return ".".join(map(str, max(versions))) if versions else None
+
+
+def structured_data(strings, lang, variables, screenshot_path, faq, version):
     """The app and its questions described for search engines and AI assistants (schema.org),
     on the home pages. No rating: there is none to report."""
     app = {
@@ -253,8 +278,13 @@ def structured_data(strings, lang, variables, screenshot_path, faq):
         "downloadUrl": variables["@download"],
         "license": f"{REPO_URL}/blob/main/LICENSE",
         "image": f"{BASE_URL}img/icon-256.png",
+        "featureList": [strings[f"features.{name}.title"] for name in FEATURES],
+        "sameAs": list(SAME_AS),
+        "author": {"@id": AUTHOR_ID},
         "publisher": {"@type": "Organization", "name": "MACH 73", "url": PUBLISHER_URL},
     }
+    if version:
+        app["softwareVersion"] = version
     if screenshot_path:
         app["screenshot"] = f"{BASE_URL}{screenshot_path}"
     data = {"@context": "https://schema.org", "@graph": [app, faq_page(lang, faq, app["@id"])]}
@@ -356,6 +386,31 @@ def check_local_files(page, folder):
             fail(f"broken link {target} in a page of {folder}")
 
 
+def llms_txt(strings, faq, version):
+    """The site for AI assistants (llmstxt.org): what the app is, its pages and its questions, in
+    English plain text, from the same strings as the home page."""
+    released = f" Current version: {version}." if version else ""
+    lines = [
+        "# Sleep Steward", "",
+        f"> {strings['meta.description']}", "",
+        f"{strings['meta.title']}. Free and open source (MIT), for macOS 14 or later, by MACH 73."
+        f" Formerly named ClamStop.{released}", "",
+        "## Pages", "",
+        f"- [Home page]({BASE_URL}): what the app does, install, questions and answers",
+        *(f"- [{strings[f'guide.{name}.h1']}]({BASE_URL}{name}/): "
+          f"{strings[f'guide.{name}.meta.description']}" for name in GUIDES),
+        f"- [Source code and releases]({REPO_URL})",
+        f"- [Homebrew tap]({SAME_AS[1]}): brew install --cask chanoj/tap/sleep-steward", "",
+        "## Features", "",
+        *(f"- {strings[f'features.{name}.title']}: {plain_text(strings[f'features.{name}.text'])}"
+          for name in FEATURES), "",
+        "## Questions and answers", "",
+    ]
+    for question, answer in faq:
+        lines += [f"### {question}", "", answer, ""]
+    return "\n".join(lines)
+
+
 def sitemap(languages):
     urls = []
     for page in ("", *(f"{name}/" for name in (*SUBPAGES, *GUIDES))):
@@ -401,6 +456,7 @@ def main():
     subpages = {name: (SRC / f"{name}.html").read_text(encoding="utf-8") for name in SUBPAGES}
     guide_template = (SRC / "guide.html").read_text(encoding="utf-8")
 
+    version = released_version()
     written = []
     for lang, strings in languages.items():
         for name in GUIDES:
@@ -444,8 +500,10 @@ def main():
         )
         variables["@structured_data"] = structured_data(
             strings, lang, variables, localized_image("settings", lang, "-light"),
-            faq_entries(template, strings, variables),
+            faq_entries(template, strings, variables), version,
         )
+        if lang == DEFAULT_LANG:
+            llms = llms_txt(strings, faq_entries(template, strings, variables), version)
 
         used = {"lang.name", "lang.switcher", "og.tagline",
                 "shot.settings.alt", "shot.settings.caption", "shot.menu.alt", "mail.at", "mail.dot"}
@@ -502,6 +560,12 @@ def main():
         print(f"{lang}: {(folder / 'index.html').relative_to(SITE.parent)}")
 
     (SITE / "sitemap.xml").write_text(sitemap(languages), encoding="utf-8")
+    (SITE / "llms.txt").write_text(llms, encoding="utf-8")
+    # One key file only: an older one would still prove the site's requests.
+    for old in SITE.glob("*.txt"):
+        if re.fullmatch(r"[0-9a-f]{32}", old.stem) and old.stem != INDEXNOW_KEY:
+            old.unlink()
+    (SITE / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (SITE / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}sitemap.xml\n", encoding="utf-8"
     )
