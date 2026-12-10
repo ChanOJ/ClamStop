@@ -77,11 +77,12 @@ followed on 2026-12-10). Design notes per feature live in
   since that day (same URLs, HTTP headers); this repository's GitHub Pages is unpublished. Left:
   the next final release is the first to start its Deploy through `SITE_TOKEN` (check that run).
   `SITE_TOKEN` (environment `website`) expires on 2027-12-10: regenerate it before then.
+  Sleep Steward 2.0.0 links to `chanoj.github.io/SleepSteward/` (website, help, privacy): those
+  pages redirect to the new host from ChanOJ.github.io (`SleepSteward/`) until 2.0.0 is gone.
 - 2026-12-10: website search work (plan in the private notes, `plan-seo.md`). English first; the
   de, es, fr, ja and zh-Hans texts written for it (tab title, FAQ questions battery, agents,
   caffeinate, Macs) get one translation review at the end (owner's choice). 2026-12-10: custom
-  domain `sleepsteward.mach73.eu`; since then in its own repository, ChanOJ/SleepSteward-site; left: the `ClamStop/` redirects of
-  ChanOJ.github.io and the mach73.eu card point to it.
+  domain `sleepsteward.mach73.eu`; since then in its own repository, ChanOJ/SleepSteward-site.
 - Mac mini freeze (2026-12-09, `docs/macos-behavior.md` "Login window loop after a hibernation"):
   watch for it again; if it comes back, run the control test (Apple menu > Sleep in
   `hibernatemode 25`, keyboard wake) and, if macOS alone does it, say in the app or the user guide
@@ -103,10 +104,6 @@ followed on 2026-12-10). Design notes per feature live in
   if it is not there.
 - Website wording leftovers: `features.*.text` fragments, `privacy.rights.text_html`.
 - Optional security: a minimum app build in the XPC requirement (decided not for v1).
-
-- 2026-12-10: the website is behind `main` (deployed by the 2.0.0 release): the `brew trust`
-  command (#216) and the uncut settings screenshots (#215) show after the next deploy (Deploy
-  workflow of ChanOJ/SleepSteward-site, or the next final release).
 - 2026-12-10, MacBook: four sleep and "DarkWake from Hibernate" cycles in 40 s at 04:40 (cause
   "lid IOPortFeatureLDCM.measurement"), then a normal sleep; not looked into. The night before,
   `cloudd` (iCloud) kept the Mac awake from 02:35 to 04:40, not Sleep Steward.
