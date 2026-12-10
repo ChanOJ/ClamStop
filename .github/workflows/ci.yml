@@ -16,7 +16,7 @@ jobs:
   # The macOS build runs only when a change touches what it builds, tests or packages (the list
   # below, kept in step with the build's steps and the scripts they call: AGENTS.md "Pull
   # requests"). Otherwise the required check "Build, test, package" is reported as skipped, which
-  # counts as passing. The website has its own check (pages.yml), the other workflows CodeQL's.
+  # counts as passing. The other workflows have CodeQL's.
   changes:
     name: What changed
     runs-on: ubuntu-latest

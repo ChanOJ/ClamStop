@@ -24,7 +24,7 @@ Mac must not run both (two root daemons).
 | Translation format, tooling and glossary | `docs/localization.md` |
 | Product spec (spec IDs such as C1) | `docs/functional-spec.md` |
 | Prompts of scheduled agent tasks (monthly AI agent check) | `docs/routines/` |
-| Website | `site/src/README.md` |
+| Website (its own repository, [ChanOJ/SleepSteward-site](https://github.com/ChanOJ/SleepSteward-site)) | its `README.md` |
 | What users read: settings, command line, uninstall; building from source | `docs/user-guide.md`, `docs/building.md` |
 
 Read the section of a feature in `docs/architecture.md` before changing it, and update it (and any
@@ -39,7 +39,8 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
   logic, `SleepPolicy`); any change here changes the daemon.
 - `Sources/SleepStewardDaemon`: root LaunchDaemon (`XPCServer`, `PowerController`, `SelfUpdate`).
 - `Tests/SleepStewardTests`: run with `scripts/test.sh`. `scripts/`: build, package, CI helpers.
-- `site/`: website, sources in `site/src` (`build.py`). `docs/`: design, tests, releases.
+- Website: repository `ChanOJ/SleepSteward-site` (clone it next to this one). `docs/`: design,
+  tests, releases.
 - `TODO.md`: open work, by version; update it when something is done or found.
 
 ## Texts that must stay in step
@@ -52,13 +53,12 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
   macOS keeps a MacBook awake on the power adapter with an external display, and that System
   Settings has no option to turn this off. Keep the power adapter condition in any such claim.
 - Public text does not promote the audio pause option (seen as a fix for unwanted behavior).
-- Website style: that of mach73.eu with Sleep Steward's colors; no pause button on the rotating titles. Check the mobile width first.
 - `README.md` opens with the lead and the summary of `docs/brand.md`; the ⓘ help popover
   (`LidHelpView` in `Sources/SleepSteward/SettingsView.swift`) opens with its lid explanation.
 - The About tagline (`WelcomeView.swift`, full and Lite variants, every language) is also the lead
-  of the website's home page and Lite help page. `site/src/build.py` reads it from the app: never
-  copy it into `site/src/strings/`; after changing it, run `python3 site/src/build.py` and commit
-  the pages.
+  of the website's home page and Lite help page. The website's build reads it from this
+  repository at the latest final release tag: never copy it into the website's strings; the
+  pages change at the next release (rebuild and commit them in ChanOJ/SleepSteward-site).
 
 ## Layout and identifiers (shared contract, do not rename without updating every user)
 

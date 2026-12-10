@@ -130,13 +130,13 @@ in Proton Pass; commit none.
 
 ### 0. Before App Store Connect
 
-1. Web pages (in `site/`, online since 2026-11-30; published at each final release or by
+1. Web pages (repository ChanOJ/SleepSteward-site, online since 2026-11-30; published at each final release or by
    hand): `https://chanoj.github.io/ClamStop/privacy/` (privacy policy, the app
    links to it: no data collected, no network use, e-mail reports sent by the user only) and
    `https://chanoj.github.io/ClamStop/help/` (ClamStop Lite help with a contact address: the
    support URL). Neither links to a download or donation page. Check that both answer before
    submitting. Since 2026-12-10 they live at `https://sleepsteward.mach73.eu/privacy/` and
-   `.../help/` (custom domain; `chanoj.github.io/SleepSteward/...` redirects there). The old
+   `.../help/` (custom domain, on bunny.net since 2026-12). The old
    addresses, still in App Store Connect and in build 81, redirect there from the `ClamStop/`
    folder of the `ChanOJ.github.io` repository. Both pages keep the name ClamStop Lite until Apple approves it.
 2. Store strings: translated (they ship in the same `.lproj` folders).
@@ -257,8 +257,8 @@ To check the uploaded build as installed by Apple's tools:
 ### 7. After approval
 
 1. App Store Connect: release the version (manual release).
-2. Set `APP_STORE_URL` in `site/src/build.py` to the product page (a placeholder leading to the
-   App Store's home until then), run `python3 site/src/build.py`, merge, then **Actions > Pages >
+2. In ChanOJ/SleepSteward-site, set `APP_STORE_URL` and `LITE_ON_SALE` in `src/build.py` (a
+   placeholder leading to the App Store's home until then), build, merge, then **Actions > Deploy >
    Run workflow** on `main`.
 3. Mention ClamStop Lite and its link on the publisher's site (repository `ChanOJ/mach73.eu`).
 

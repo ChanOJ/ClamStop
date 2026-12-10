@@ -4,14 +4,16 @@
 # the app renders its windows out of sight, in 2x.
 #
 #   scripts/screenshots.sh                  refresh the committed images (run at release time):
-#                                           site/img/settings-<lang>-<appearance>.png,
+#                                           in the website's clone (ChanOJ/SleepSteward-site,
+#                                           next to this repository's main checkout, or
+#                                           SLEEPSTEWARD_SITE) site/img/settings-<lang>-<appearance>.png,
 #                                           site/img/{stay-awake,safety}-<lang>-<appearance>.png
 #                                           (the website's guides),
 #                                           site/img/og-<lang>.png and, in English, the README's
 #                                           docs/images/settings-<appearance>.png (framed as a
 #                                           macOS window capture, scripts/window-frame.swift) and
 #                                           docs/images/allow-background-service-<appearance>.png
-#                                           then run scripts/menu-animation.sh (menu, then settings)
+#                                           then run the website's scripts/menu-animation.sh
 #   scripts/screenshots.sh --all <folder>   every window, into <folder>/<lang>/ (review, store)
 #
 # Options: --lang "fr ja", --appearance "light", --shots "general about" (with --all),
@@ -42,6 +44,11 @@ while [ $# -gt 0 ]; do
 done
 BINARY="$APP/Contents/MacOS/$APP_NAME"
 [ -x "$BINARY" ] || die "$BINARY not found (run scripts/build-app.sh first)"
+# The website's clone: next to the main checkout of this repository (also from a git worktree).
+if [ -z "$ALL" ]; then
+    SITE=${SLEEPSTEWARD_SITE:-$(cd "$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir)/../.." && pwd)/SleepSteward-site}
+    [ -d "$SITE/site/img" ] || die "$SITE is not a clone of ChanOJ/SleepSteward-site (or set SLEEPSTEWARD_SITE)"
+fi
 
 WORK=$(mktemp -d)
 PID=""
@@ -157,16 +164,16 @@ for language in $LANGUAGES; do
                 shot "$language" "$appearance" "$name" "$ALL/$language/$name-$appearance.png"
             done
         else
-            target="$ROOT/site/img/settings-$language-$appearance.png"
+            target="$SITE/site/img/settings-$language-$appearance.png"
             # One set of settings for power adapter and battery: with its battery section, the
             # General tab scrolls and the shot is cut at the bottom.
             shot "$language" "$appearance" general-single "$target"
             # The settings window is 640 points wide.
             [ "$(sips -g pixelWidth "$target" | awk '/pixelWidth/ { print $2 }')" = 1280 ] ||
                 die "$target is not 1280 pixels wide"
-            # The tabs shown by the website's guides (site/src/build.py, GUIDES).
-            shot "$language" "$appearance" sessions "$ROOT/site/img/stay-awake-$language-$appearance.png"
-            shot "$language" "$appearance" safety "$ROOT/site/img/safety-$language-$appearance.png"
+            # The tabs shown by the website's guides (its src/build.py, GUIDES).
+            shot "$language" "$appearance" sessions "$SITE/site/img/stay-awake-$language-$appearance.png"
+            shot "$language" "$appearance" safety "$SITE/site/img/safety-$language-$appearance.png"
             if [ "$language" = en ]; then
                 swift "$ROOT/scripts/window-frame.swift" "$target" \
                     "$ROOT/docs/images/settings-$appearance.png" "$appearance"
@@ -176,5 +183,5 @@ for language in $LANGUAGES; do
         fi
         log "$language, $appearance"
     done
-    [ -n "$ALL" ] || swift "$ROOT/site/src/og-image.swift" "$language" >&2
+    [ -n "$ALL" ] || swift "$SITE/src/og-image.swift" "$language" >&2
 done

@@ -197,10 +197,13 @@ all), and the new daemon requires the Team ID.
 - Candidates (`v<version>-rc.N`) are tested with `docs/test-plans/` before the final tag; local
   ad-hoc test builds are `<version>-adhoc.N`. The tags list every release (`git tag -l`).
 - Before the tag: check the site's texts against the app, `scripts/build-app.sh`,
-  `scripts/screenshots.sh` (site screenshots and Open Graph images in every language, README
-  illustration), `python3 site/src/build.py`, then merge.
-- Website (<https://sleepsteward.mach73.eu/>, variable `PUBLISH_SITE`): deployed by each final
-  release, or by hand (Pages > Run workflow on `main`); merging `site/` changes alone publishes
+  `scripts/screenshots.sh` (site screenshots and Open Graph images in every language, written into
+  the ChanOJ/SleepSteward-site clone, and the README illustration); merge the site's changes
+  there.
+- Website (<https://sleepsteward.mach73.eu/>, repository ChanOJ/SleepSteward-site): deployed by each
+  final release (job "Update the website", secret `SITE_TOKEN`), or by hand there (Deploy > Run
+  workflow on `main`); after the release, rebuild its `site/` (new version) and commit; merging
+  there alone publishes
   nothing.
 
 

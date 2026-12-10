@@ -311,7 +311,8 @@ struct AboutTab: View {
             Text("Version \(version)")
                 .foregroundStyle(.secondary)
             // The Store edition has no AI agents or watched apps: no long tasks.
-            // Also on the website: site/src/build.py reads this expression and its translations.
+            // Also on the website: ChanOJ/SleepSteward-site's src/build.py reads this expression and its
+            // translations (at the latest final release).
             Group {
                 if Mac.hasLid || !Edition.current.hasBackgroundService {
                     Text(Edition.current.hasBackgroundService

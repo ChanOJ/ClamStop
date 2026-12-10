@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="site/img/icon-256.png" width="128" height="128" alt="">
+  <img src="https://sleepsteward.mach73.eu/img/icon-256.png" width="128" height="128" alt="">
 </p>
 
 <h1 align="center">Sleep Steward</h1>
@@ -20,10 +20,10 @@ Requires macOS 14 Sonoma or later (Apple silicon or Intel).
 Website: <https://sleepsteward.mach73.eu/>
 
 <p align="center">
-<!-- The menu, then the settings: scripts/menu-animation.sh. -->
+<!-- The menu, then the settings: images of the website (ChanOJ/SleepSteward-site, scripts/menu-animation.sh). -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/img/menu-settings-en-dark.png">
-  <img src="site/img/menu-settings-en-light.png" width="440"
+  <source media="(prefers-color-scheme: dark)" srcset="https://sleepsteward.mach73.eu/img/menu-settings-en-dark.png">
+  <img src="https://sleepsteward.mach73.eu/img/menu-settings-en-light.png" width="440"
        alt="The Sleep Steward menu under the menu bar, then its settings window. The menu shows what keeps the Mac awake, such as Claude Code, then Stay Awake, Sleep Now and Hibernate Now. The settings, General tab: closing the lid puts the Mac to sleep even with a screen plugged in, and it hibernates after 1 hour.">
 </picture>
 </p>
@@ -115,7 +115,7 @@ How the code is organized: [docs/architecture.md](docs/architecture.md); to cont
 
 ## Questions and answers
 
-<!-- Shortened from the website's FAQ (site/src/strings/en.json, keys faq.*): keep them in step. -->
+<!-- Shortened from the website's FAQ (ChanOJ/SleepSteward-site, src/strings/en.json, keys faq.*): keep them in step. -->
 
 ### Why doesn't my MacBook sleep when I close the lid with an external monitor?
 
