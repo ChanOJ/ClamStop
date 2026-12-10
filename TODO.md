@@ -1,6 +1,7 @@
 # To do
 
-Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
+Open work after 2.0.0 (released 2026-12-09; Homebrew cask `sleep-steward` and the mach73.eu card
+followed on 2026-12-10). Design notes per feature live in
 [docs/architecture.md](docs/architecture.md); ideas open to votes are on GitHub Discussions.
 
 ## Next version (maybe 2.0.0)
@@ -20,10 +21,7 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
     downloads); the former site's pages redirect from `ClamStop/` in ChanOJ.github.io (the Lite
     listing links to `ClamStop/help/` and `ClamStop/privacy/`); links updated in the app, the site,
     the docs, the Homebrew tap, mach73.eu and `ci-unstick.sh`.
-  - Left: a `sleep-steward` cask in the Homebrew tap with 2.0.0 (the `clamstop` cask stays; the
-    README already shows `brew install --cask chanoj/tap/sleep-steward`), with the tap's AGENTS.md
-    naming Sleep Steward; the Sleep Steward card and AGENTS.md of mach73.eu; the Google Search
-    Console sitemap (`/SleepSteward/sitemap.xml`); `appstore-metadata.swift` once Lite is approved;
+  - Left: the Google Search Console sitemap (`/SleepSteward/sitemap.xml`); `appstore-metadata.swift` once Lite is approved;
     the local folder `~/Code/ClamStop` last, with no session open in it. Stripe Payment Link renamed
     by the owner on 2026-12-08 (checked: "A voluntary tip for Sleep Steward, the free app.").
   - After Lite's approval: its name, `CLAMSTOP_EDITION`, `Resources/AppStore/ClamStop.entitlements`; show it again on the website (`LITE_ON_SALE` in `site/src/build.py`) and in `SECURITY.md` (commented out).
@@ -90,6 +88,13 @@ Open work after 1.1.0 (released 2026-12-06). Design notes per feature live in
   if it is not there.
 - Website wording leftovers: `features.*.text` fragments, `privacy.rights.text_html`.
 - Optional security: a minimum app build in the XPC requirement (decided not for v1).
+
+- 2026-12-10: the website is behind `main` (deployed by the 2.0.0 release): the `brew trust`
+  command (#216) and the uncut settings screenshots (#215) show after the next deploy (Pages
+  workflow, or the next final release).
+- 2026-12-10, MacBook: four sleep and "DarkWake from Hibernate" cycles in 40 s at 04:40 (cause
+  "lid IOPortFeatureLDCM.measurement"), then a normal sleep; not looked into. The night before,
+  `cloudd` (iCloud) kept the Mac awake from 02:35 to 04:40, not Sleep Steward.
 
 ## Tests not run yet
 
