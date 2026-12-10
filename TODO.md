@@ -73,11 +73,10 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
-- 2026-12-10: website moved to its own repository, ChanOJ/SleepSteward-site, hosted on bunny.net
-  (same URLs, HTTP headers). Left: create the repository and its secrets, the zones (infra apply),
-  the CNAME of `sleepsteward.mach73.eu` to `sleepsteward.b-cdn.net`, then `attach_hostname`;
-  the `website` environment and `SITE_TOKEN` here (`docs/testing.md`); then unpublish this
-  repository's GitHub Pages (that repository's README, "Moving the DNS").
+- 2026-12-10: website moved to its own repository, ChanOJ/SleepSteward-site, served by bunny.net
+  since that day (same URLs, HTTP headers); this repository's GitHub Pages is unpublished. Left:
+  the next final release is the first to start its Deploy through `SITE_TOKEN` (check that run).
+  `SITE_TOKEN` (environment `website`) expires on 2027-12-10: regenerate it before then.
 - 2026-12-10: website search work (plan in the private notes, `plan-seo.md`). English first; the
   de, es, fr, ja and zh-Hans texts written for it (tab title, FAQ questions battery, agents,
   caffeinate, Macs) get one translation review at the end (owner's choice). 2026-12-10: custom
