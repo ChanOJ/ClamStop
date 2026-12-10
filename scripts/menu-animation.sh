@@ -11,7 +11,8 @@
 # the Sleep Steward icon, above the top of the screen, to past its right edge and below the menu.
 # scripts/menu-cutout.py keeps the menu bar and the menu, and makes the rest transparent.
 # The settings frame is site/img/settings-<lang>-<appearance>.png (scripts/screenshots.sh): run
-# that first. Needs ffmpeg (Homebrew).
+# that first. Needs ffmpeg (Homebrew). Then compress the outputs with TinyPNG (it keeps the
+# animation; about 1 MB down to 300 KB each) and check they still have 4 frames.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
