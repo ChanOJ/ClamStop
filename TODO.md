@@ -82,6 +82,13 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-10, owner's suggestion (Mac mini): offer "Immediately" as a hibernation delay on a
   desktop Mac too, so that every sleep hibernates, macOS's own included (desktops in
   `hibernatemode` 0 or 3).
+- 2026-12-11, Mac mini rc.1 (also in 2.0.0, not a regression): when the screens turn off and the
+  Mac idle-sleeps in the same moment, the raw journal keeps "sleep" at screen-off time without
+  cause=idle (21:30:47, while `pmset -g log` says "Idle Sleep" at 21:31:02), so the line has no
+  "Inactivity" detail and the sleep report starts 15 s early (11 h 25 min against 11 h 24 min in
+  the journal). Also on 2.0.0 lines of 2026-12-10 09:25:53 and 13:27:57; a sleep 50 s after
+  screen-off (13:15:08) was annotated right. Look at why `PowerLogAnnotation.apply` left that
+  sleep untouched (`PowerLog.sleep(after:)` window, `since`).
 - 2026-12-10, MacBook rc.1: a Sleep Now that only became a dark wake (system sleep prevented)
   left "Went to sleep" in the journal: the wake came with `capabilities=9` (dark), then turned
   into a full wake that the daemon did not see, so the "no sleep since" check never ran for it.
@@ -140,8 +147,10 @@ followed on 2026-12-10). Design notes per feature live in
   Passed the same evening (ModelsBenchmarks night run, 2026-12-10 21:49 to 2026-12-11 00:21, no
   `caffeinate`): the watched Ollama app kept the Mac awake on the power adapter, the daemon's
   "Watched apps at work" assertion held without a break, no sleep in `pmset -g log`.
-- Next candidate, Mac mini (`hibernatemode 25`), added 2026-12-10: after a night asleep, the journal
-  reads "Hibernated" and the sleep report ends with "hibernated" (PR #218).
+- Mac mini (`hibernatemode 25`), night of 2026-12-10, rc.1: passed. The journal reads "Hibernated",
+  the sleep report ends with "hibernated" (PR #218), and the power button wake reads "Power button"
+  (#185). `hibernatemode` 25 and no Sleep Steward wake after the night. All Mac mini rc.1 checks are
+  done.
 - Next candidate, added 2026-12-10 (code review fixes): on a MacBook, music playing, close the lid
   with the Mac set to sleep: the music pauses, and resumes after opening the lid (AudioPauser now
   uses `LidMonitor`). "Lock the screen when your Mac sleeps": in Safety on a MacBook and in General
