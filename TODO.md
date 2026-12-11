@@ -182,8 +182,9 @@ also publishes what `main` describes: check what is released first.
 Announcement 41; 42 A3, 43 B6, 44 C6, 45 C8, 46 D3, 47 D5, 48 F3, 49 I1 (Sleep Now and Hibernate
 Now shortcuts ship; a Stay Awake shortcut or custom keys are still asked), 50 I2, 51 I3, 52 I4, 53
 J4 (six languages ship; other languages asked), 144 end Stay Awake on Low Power Mode, 145 end Stay
-Awake on fast user switching, 146 pre-release updates channel. Other spec items not built: partial
-A2, A4, C1, C7 (OpenCode); low priority A6, A7, C9, D4, F4, G1, H6 ([docs/functional-spec.md](docs/functional-spec.md)).
+Awake on fast user switching, 146 pre-release updates channel, 244 D4 (wake for scheduled jobs,
+then sleep; report jobs missed while asleep). Other spec items not built: partial A2, A4, C1, C7
+(OpenCode); low priority A6, A7, C9, F4, G1, H6 ([docs/functional-spec.md](docs/functional-spec.md)).
 Pinning the announcement is manual; not confirmed done.
 
 ## Other
