@@ -83,7 +83,10 @@ everything:
   `kill -CONT <pid>`).
 - **Menu actions**: Sleep Now and Hibernate Now go through XPC (`sleepNow`, `hibernateNow`).
   Both release `disablesleep` and keep it off until the wake (`sleepPending`, not cleared by
-  "will sleep", which macOS can send without sleeping), or for 30 s if no sleep comes.
+  "will sleep", which macOS can send without sleeping), or for 30 s if no sleep comes. A lid
+  closed after "will sleep" (Sleep Now, then the lid) keeps nothing awake and schedules the
+  hibernation wake at once (at least 60 s): the returns to sleep from the dark wakes that follow
+  send no "will sleep" (`docs/macos-behavior.md`).
 
 ### Defaults restored on uninstall
 

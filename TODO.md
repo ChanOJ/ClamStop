@@ -144,6 +144,11 @@ followed on 2026-12-10). Design notes per feature live in
   the sleep report ends with "hibernated" (PR #218), and the power button wake reads "Power button"
   (#185). `hibernatemode` 25 and no Sleep Steward wake after the night. All Mac mini rc.1 checks are
   done.
+- rc.3, MacBook, added 2026-12-11: Sleep Now with the lid open, an agent at work, then close the
+  lid at once: the daemon log shows "lid closed while going to sleep" and "hibernation wake
+  scheduled" (rc.2 scheduled none: it kept "awake" for the agent through dark wakes, 16:27 to
+  17:33 on battery, dock unplugged). rc.2 on the MacBook (2026-12-11): installed over rc.1, the
+  daemon took over by itself.
 - rc.2, Mac mini, added 2026-12-11: after a night asleep, the idle sleep reads "Inactivity" at
   the time of `pmset -g log`'s "Idle Sleep", not at screen-off, and the sleep report shows the
   journal's duration. rc.1 and 2.0.0 left any sleep longer than 3 hours unread (the power log read

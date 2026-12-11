@@ -81,6 +81,9 @@ public final class PowerController {
     public static let missedDeadlineGrace: TimeInterval = 120
     /// Pause between a wake and the re-sleep into hibernation, to let the wake settle.
     public static let resleepDelay: TimeInterval = 1
+    /// The hibernation wake of a lid closed while the Mac is already going to sleep: not sooner
+    /// (an immediate hibernation then waits this long).
+    static let asleepHibernationMinimum: TimeInterval = 60
     /// A full-wake notification this soon after starting hibernation is the same wake, not a
     /// wake from hibernation (the deadline timer can fire before the notification arrives).
     public static let sameWakeWindow: TimeInterval = 30
@@ -374,6 +377,16 @@ public final class PowerController {
         }
         guard !lastLidClosed else { return }  // react only to open -> closed
         record(.lidClosed, nil)
+        if !awake {
+            // Closed after "will sleep" (Sleep Now, then the lid; MacBook 2026-12-11): the sleep is
+            // under way and its return from a dark wake sends no "will sleep", so nothing is kept
+            // awake and the hibernation is planned now.
+            log("lid closed while going to sleep")
+            lidClosedDecision = nil
+            guard settings.enabled, appRunning, state.phase == .idle else { return }
+            planHibernation(planned: nil, minimum: Self.asleepHibernationMinimum)
+            return
+        }
         let decision = decide()
         lastLidDecision = decision.summary
         log("lid closed: \(decision.summary)")
@@ -683,20 +696,26 @@ public final class PowerController {
                 log("will sleep: lid open, no hibernation scheduled")
                 return
             }
-            let delay: TimeInterval?
-            if !effects.hasLid {
-                delay = desktopHibernationDelay(planned: planned)
-            } else if let planned {
-                delay = planned
-            } else if case .sleep(let after, _) = decide(mayStayAwake: false) {
-                // Sleep Sleep Steward did not ask for (a Mac without display, the Apple menu).
-                delay = after == 0 ? 0 : (delayOverride ?? after)
-            } else {
-                delay = nil  // Sleep Steward off or an exception applies
-            }
-            guard let delay, delay > 0 else { return }
-            schedule(after: delay)
+            planHibernation(planned: planned)
         }
+    }
+
+    /// Schedules the hibernation wake of a sleep with the lid closed (or of a desktop Mac).
+    /// - Parameter minimum: the shortest delay; 0 leaves an immediate hibernation to `act`.
+    private func planHibernation(planned: TimeInterval??, minimum: TimeInterval = 0) {
+        let delay: TimeInterval?
+        if !effects.hasLid {
+            delay = desktopHibernationDelay(planned: planned)
+        } else if let planned {
+            delay = planned
+        } else if case .sleep(let after, _) = decide(mayStayAwake: false) {
+            // Sleep Sleep Steward did not ask for (a Mac without display, the Apple menu).
+            delay = after == 0 ? 0 : (delayOverride ?? after)
+        } else {
+            delay = nil  // Sleep Steward off or an exception applies
+        }
+        guard let delay, delay > 0 || minimum > 0 else { return }
+        schedule(after: max(delay, minimum))
     }
 
     /// - Parameter fullWake: display/graphics available (user wake). False for a dark wake, which
