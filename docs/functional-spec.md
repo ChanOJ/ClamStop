@@ -120,7 +120,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 | D1 | Rules: when conditions are true, apply a lid action, a hibernation delay or a session. Conditions: power adapter, battery level, external display connected or mirrored, Wi-Fi network, IP/VPN/DNS, USB or Bluetooth device, app running or frontmost, audio output in use, day and time | F+S | 1 (M: power, display, time) | | Amphetamine (triggers), Sleep Control Centre, Tazzina, Insomnio, Latch (conditions), Clapet |
 | D2 | ~~Exceptions to forced sleep during calls, presentations or a chosen app~~ dropped after the mockup review (2026-11-26): choosing "Do what macOS does" as the lid action, or a rule (D1), covers it | - | - | | Fermata, Amphetamine |
 | D3 | Schedules: sleep at a time, wake or turn on at a time (Apple removed this from System Settings) | F | 1 | `IOPMSchedulePowerEvent` (root) | LidAwake (Vladimir-Podgornyi), goguma, `pmset repeat` |
-| D4 | Wake before scheduled jobs (launchd, cron) and let the Mac sleep after | F | L | Job discovery | goguma |
+| D4 | Wake before scheduled jobs (launchd, cron) and let the Mac sleep after; report jobs missed while asleep (vote: Discussion 244) | F | L | Job discovery | goguma |
 | D5 | Presets that create rules in one click: "Desk with a screen", "Overnight work on power", "AI agents", "Home server" | F+S | 1 | | MacMiniMode modes, continuity-control |
 
 ### E. Safety guards (on by default)
