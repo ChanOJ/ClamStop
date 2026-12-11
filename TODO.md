@@ -79,6 +79,14 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-10, owner's suggestion (Mac mini): offer "Immediately" as a hibernation delay on a
+  desktop Mac too, so that every sleep hibernates, macOS's own included (desktops in
+  `hibernatemode` 0 or 3).
+- 2026-12-10, MacBook rc.1: a Sleep Now that only became a dark wake (system sleep prevented)
+  left "Went to sleep" in the journal: the wake came with `capabilities=9` (dark), then turned
+  into a full wake that the daemon did not see, so the "no sleep since" check never ran for it.
+- 2026-12-10, Mac mini rc.1: after Hibernate Now, the raw journal had a "sleep" with no cause 15 s
+  before the real sleep, and a wake with no `darkWakes`; the window showed it right. Not looked into.
 - 2026-12-10: website moved to its own repository, ChanOJ/SleepSteward-site, served by bunny.net
   since that day (same URLs, HTTP headers); this repository's GitHub Pages is unpublished. Left:
   the next final release is the first to start its Deploy through `SITE_TOKEN` (check that run).
@@ -116,8 +124,30 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Tests not run yet
 
-- Next candidate, Mac mini (`hibernatemode 25`), added 2026-12-10: after a night asleep, the journal
-  reads "Hibernated" and the sleep report ends with "hibernated" (PR #218).
+- Next candidate (2.0.1-rc.2), added 2026-12-10, from the Mac mini's rc.1 report: with "Lock the
+  screen when your Mac sleeps" on, Sleep Now journals "Sleep Now requested" before "Session
+  locked", once; with the sleep report at 2 minutes, the notification's duration and times match
+  the journal's "Woke up" line (the report now waits for `pmset -g log`, up to about a minute).
+  On the MacBook too. rc.1 on the Mac mini (2026-12-10): sections 3, 3b, 6, the raised hand and the
+  screen lock passed; the update from 2.0.0 took over the daemon by itself; "Old copy in the
+  Trash" not run (the app was replaced in the Finder).
+- MacBook, rc.1 (2026-12-10): installed over 2.0.0, the daemon took over by itself. Music pause
+  and resume and the screen lock before Sleep Now passed, but on the power adapter with another
+  session's `caffeinate -is` running, so the Mac never really slept (`docs/testing.md` "Test
+  machines"). Left for 2026-12-11, without that `caffeinate`: a real sleep, then the power button
+  wake reads "Power button" (#185), then the rc.2 checks above. The rc.1 order bug was seen there too
+  ("Session locked" 21:38:29, "Sleep Now requested" 21:38:30).
+  Passed the same evening (ModelsBenchmarks night run, 2026-12-10 21:49 to 2026-12-11 00:21, no
+  `caffeinate`): the watched Ollama app kept the Mac awake on the power adapter, the daemon's
+  "Watched apps at work" assertion held without a break, no sleep in `pmset -g log`.
+- Mac mini (`hibernatemode 25`), night of 2026-12-10, rc.1: passed. The journal reads "Hibernated",
+  the sleep report ends with "hibernated" (PR #218), and the power button wake reads "Power button"
+  (#185). `hibernatemode` 25 and no Sleep Steward wake after the night. All Mac mini rc.1 checks are
+  done.
+- rc.2, Mac mini, added 2026-12-11: after a night asleep, the idle sleep reads "Inactivity" at
+  the time of `pmset -g log`'s "Idle Sleep", not at screen-off, and the sleep report shows the
+  journal's duration. rc.1 and 2.0.0 left any sleep longer than 3 hours unread (the power log read
+  looked only 3 hours back).
 - Next candidate, added 2026-12-10 (code review fixes): on a MacBook, music playing, close the lid
   with the Mac set to sleep: the music pauses, and resumes after opening the lid (AudioPauser now
   uses `LidMonitor`). "Lock the screen when your Mac sleeps": in Safety on a MacBook and in General

@@ -26,6 +26,30 @@ private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 6
 }
 
 @Suite struct SleepReportTests {
+    /// The report waits until the service read `pmset -g log` for the wake: before that, the
+    /// sleep has the time it was asked for, 15 s before macOS slept (Mac mini, 2.0.1-rc.1: "3 min
+    /// asleep" while the journal said "asleep 2m").
+    @Test func waitsForThePowerLogTimes() throws {
+        var events = [event(-15, .sleepRequested), event(-15, .sleep, 80),
+                      event(3 * 60 - 7, .wake, 80, SleepLog.wakeLidOpen)]
+        func found(wait: Bool) -> SleepReport? {
+            SleepReport.latest(events: events, now: night + 200, lastReported: nil, minimumSleep: 60,
+                               portable: false, waitForPowerLog: wait)
+        }
+        #expect(found(wait: true) == nil)
+        #expect(found(wait: false)?.body.hasPrefix("3 min asleep") == true)  // the last look reports anyway
+        // The service read the log: the sleep moved to macOS's time, the wake has its dark wakes.
+        events[1].date = night
+        events[2].darkWakes = 0
+        let read = try #require(found(wait: true))
+        #expect(read.start == night)
+        #expect(read.body.hasPrefix("2 min asleep"))
+        // A sleep ended by the lid with no wake journaled has nothing to wait for.
+        #expect(report(nightOfSleep().filter { $0.kind != .wake }) != nil)
+        #expect(SleepReport.latest(events: nightOfSleep().filter { $0.kind != .wake }, now: night + 8 * hour + 19 * 60 + 10,
+                                   lastReported: nil, waitForPowerLog: true) != nil)
+    }
+
     @Test func afterANight() throws {
         let found = try #require(report(nightOfSleep()))
         #expect(found.start == night)

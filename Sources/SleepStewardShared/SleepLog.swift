@@ -60,7 +60,7 @@ public struct SleepEvent: Codable, Equatable, Sendable {
     /// What the app may add to the daemon's journal.
     public static let appJournalKinds: Set<Kind> = [.displaysOff, .displaysOn, .displayConnected,
                                                     .displayDisconnected, .screenLocked, .screenUnlocked,
-                                                    .hibernateCancelled, .hibernateRequested]
+                                                    .hibernateCancelled, .sleepRequested, .hibernateRequested]
 
     public var date: Date
     public var kind: Kind
@@ -300,13 +300,15 @@ public enum SleepLog {
     }
 
     /// By date, to the millisecond; events of the same time keep the order they were recorded in.
-    /// The app journaled "Hibernate Now requested" when it was asked (before its confirmation
-    /// and countdown), and no cancel, sleep or wake came since: the daemon does not journal it
-    /// again when the app then calls `hibernateNow`. An app before 2.0 sends nothing.
-    public static func hibernateRequestPending(in events: [SleepEvent], now: Date) -> Bool {
-        let ends: Set<SleepEvent.Kind> = [.hibernateRequested, .hibernateCancelled, .sleep, .wake, .hibernate]
+    /// The app journaled "Sleep Now requested" or "Hibernate Now requested" when it was asked
+    /// (before the screen lock, the confirmation and its countdown), and no other request, cancel,
+    /// sleep or wake came since: the daemon does not journal it again when the app then calls
+    /// `sleepNow` or `hibernateNow`. Apps before 2.0 (Hibernate Now) and 2.0.1 (Sleep Now) send nothing.
+    public static func requestPending(_ kind: SleepEvent.Kind, in events: [SleepEvent], now: Date) -> Bool {
+        let ends: Set<SleepEvent.Kind> = [.sleepRequested, .hibernateRequested, .hibernateCancelled, .sleep, .wake,
+                                          .hibernate]
         guard let last = events.last(where: { ends.contains($0.kind) }) else { return false }
-        return last.kind == .hibernateRequested && now.timeIntervalSince(last.date) < 600
+        return last.kind == kind && now.timeIntervalSince(last.date) < 600
     }
 
     public static func sorted(_ events: [SleepEvent]) -> [SleepEvent] {

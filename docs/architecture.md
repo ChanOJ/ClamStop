@@ -325,7 +325,8 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
     crash of the daemon. Shutdown and restart cannot be told apart.
   - `pmset -g log` (no administrator needed), read 15 s after each full wake and each "screens
     turned on" (one read at a time, up to 3 tries while a wake is missing, about 1 s of CPU, off
-    the main queue), for the events of the last 3 hours (`PowerLogAnnotation`):
+    the main queue), for the events of the last 3 hours, or from the last sleep not read yet, up
+    to 72 hours back (`PowerLogAnnotation`):
     - the real date of a sleep: its "Entering Sleep state" line, up to 16 s after "will sleep"
       (sent when the screens turn off), and its cause from the first sleep line's quotes
       (`SleepCause`): "Idle Sleep", "Clamshell Sleep", "Maintenance Sleep" / "… Back to Sleep",
@@ -351,7 +352,7 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
     `sleepNow` / `hibernateNow` (menu or shortcut; Lite: its own `sleepNow`). Since 2.0 the app
     journals "Hibernate Now requested" when asked, before its confirmation and countdown (an
     `appEvent`), and the daemon skips its own while that request is pending
-    (`SleepLog.hibernateRequestPending`); a cancel then follows it.
+    (`SleepLog.requestPending`; Sleep Now likewise since 2.0.1, before the screen lock); a cancel then follows it.
   - power adapter plugged in or unplugged: `kIOPSNotifyPowerSource`, only when the state changes.
   - `hibernatemode` changed by others: the SCDynamicStore key
     `State:/IOKit/PowerManagement/CurrentSettings` ("Hibernate Mode"); the values Sleep Steward sets

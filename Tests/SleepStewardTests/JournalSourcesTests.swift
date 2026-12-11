@@ -178,6 +178,29 @@ private let macMiniLog = """
         #expect(events[1].date < base + 3600)
     }
 
+    @Test func readsBackToASleepNotReadYet() {
+        // Mac mini, 2026-12-11: an idle sleep 11 hours before the wake kept its screen-off time
+        // and no cause, as the read looked only 3 hours back.
+        let now = date("2026-12-11 08:56:00 +0100")
+        let sleep = date("2026-12-10 21:30:47 +0100")
+        var events = [SleepEvent(date: sleep, kind: .sleep), SleepEvent(date: now - 15, kind: .wake)]
+        #expect(PowerLogAnnotation.since(events, now: now) == sleep)
+        let log = """
+            2026-12-10 21:31:02 +0100 Sleep               \tEntering Sleep state due to 'Idle Sleep':TCPKeepAlive=active Using AC 41207 secs
+            2026-12-11 08:55:48 +0100 Wake                \tWake from Standby [CDNVA] : due to EC.PowerButton/User Using AC
+            """
+        let since = PowerLogAnnotation.since(events, now: now)
+        #expect(PowerLogAnnotation.apply(to: &events, lines: lines(log), since: since) {
+            SleepCause.from($0, sleepStewardPIDs: []) { _ in nil }
+        })
+        #expect(events[0].date == date("2026-12-10 21:31:02 +0100"))
+        #expect(events[0].sleepCause == SleepCause.idle.rawValue)
+        // Once read, or too old, the last 3 hours only.
+        #expect(PowerLogAnnotation.since(events, now: now) == now - 3 * 3600)
+        events[0].sleepCause = nil
+        #expect(PowerLogAnnotation.since(events, now: sleep + 73 * 3600) == sleep + 70 * 3600)
+    }
+
     @Test func wakeNotInTheLogYet() {
         var events = [SleepEvent(date: date("2026-12-05 22:00:00 +0100"), kind: .sleep),
                       SleepEvent(date: date("2026-12-05 23:00:00 +0100"), kind: .wake)]
@@ -302,10 +325,26 @@ private let macMiniLog = """
     @Test func hibernateRequestedByTheAppIsNotJournaledTwice() {
         let now = Date()
         let asked = [SleepEvent(date: now - 30, kind: .wake), SleepEvent(date: now - 10, kind: .hibernateRequested)]
-        #expect(SleepLog.hibernateRequestPending(in: asked, now: now))
-        #expect(!SleepLog.hibernateRequestPending(in: asked + [SleepEvent(date: now - 5, kind: .hibernateCancelled)], now: now))
-        #expect(!SleepLog.hibernateRequestPending(in: asked, now: now + 900))
-        #expect(!SleepLog.hibernateRequestPending(in: [SleepEvent(date: now - 30, kind: .wake)], now: now))
+        #expect(SleepLog.requestPending(.hibernateRequested, in: asked, now: now))
+        #expect(!SleepLog.requestPending(.hibernateRequested, in: asked + [SleepEvent(date: now - 5, kind: .hibernateCancelled)], now: now))
+        #expect(!SleepLog.requestPending(.hibernateRequested, in: asked, now: now + 900))
+        #expect(!SleepLog.requestPending(.hibernateRequested, in: [SleepEvent(date: now - 30, kind: .wake)], now: now))
+    }
+
+    /// Sleep Now with "Lock the screen when your Mac sleeps": the app journals the request at the
+    /// press, so it comes before "Session locked" (Mac mini, 2.0.1-rc.1), and the daemon does not
+    /// journal it again when the call arrives a second later.
+    @Test func sleepRequestedByTheAppIsNotJournaledTwice() {
+        let now = Date()
+        let asked = [SleepEvent(date: now - 30, kind: .wake), SleepEvent(date: now - 1.5, kind: .sleepRequested),
+                     SleepEvent(date: now - 1, kind: .screenLocked)]
+        #expect(SleepEvent.appJournalKinds.contains(.sleepRequested))
+        #expect(SleepLog.requestPending(.sleepRequested, in: asked, now: now))
+        // Not the other request, nor after the sleep.
+        #expect(!SleepLog.requestPending(.hibernateRequested, in: asked, now: now))
+        #expect(!SleepLog.requestPending(.sleepRequested, in: asked + [SleepEvent(date: now - 0.5, kind: .sleep)], now: now))
+        #expect(!SleepLog.requestPending(.hibernateRequested,
+                                         in: [SleepEvent(date: now - 9, kind: .hibernateRequested)] + asked, now: now))
     }
 
     @Test func appMaySendOnlyWhatItSees() {

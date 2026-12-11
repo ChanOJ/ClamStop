@@ -125,6 +125,12 @@ CodeQL is not a required check.
   display lit during the hibernation wake? "Display is turned on" shows for about 2 s with
   `capabilities=9`, a dark wake). Settling it needs a test with the display plugged directly into
   the Mac over HDMI, which may still be blurred by the same bug.
+- Before a sleep test on a real Mac, run `pmset -g assertions`: a `PreventSystemSleep` held by
+  another process (for example `caffeinate -s` started by another agent session) keeps a Mac on
+  its power adapter from sleeping. Sleep Now then only turns it into a dark wake ("Entering
+  DarkWake state" in `pmset -g log`, the "Sleep/Wakes since boot" count unchanged), the daemon
+  rightly leaves that sleep and wake out of the journal, and no wake test means anything (MacBook,
+  2026-12-10). On battery the assertion does not hold.
 - A Mac mini (Intel 2018, macOS 15.8.3, `hibernatemode` 25 by the owner's choice, standard
   non-admin account: `log show` is refused) covers desktop Macs and Intel. Its external
   disk "Photos CS" is the owner's: ask before any disk test. Apple menu Sleep stays greyed for

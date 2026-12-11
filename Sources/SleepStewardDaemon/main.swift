@@ -291,7 +291,7 @@ final class DaemonService {
     private func readPowerLog(attempt: Int = 1) {
         guard attempt > 1 || !powerLogReadPending else { return }
         powerLogReadPending = true
-        let since = Date().addingTimeInterval(-3 * 3600)
+        let since = PowerLogAnnotation.since(sleepLog, now: Date())
         DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 15) {
             let (status, output) = SystemPower.pmset(["-g", "log"])
             let lines = status == 0 ? PowerLog.lines(output, from: since.addingTimeInterval(-600)) : []

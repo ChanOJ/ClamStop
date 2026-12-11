@@ -227,7 +227,8 @@ Flags: `--preview-settings --journal`
   in", "Hibernation cancelled", "Disk mounted" and "Disk removed without being ejected" with
   "Backup", "Sleep prevented" with "Kept awake by Transmission and VLC", "Session locked",
   "Session unlocked", "Screens turned off", "Screens turned on", "External screen connected" with
-  "DELL S2719DM", "Sleep Now requested in Sleep Steward", "Went to sleep" with "Asked by Sleep Steward" and
+  "DELL S2719DM", "Sleep Now requested in Sleep Steward" (before "Session locked" when the screen
+  locks before sleeping), "Went to sleep" with "Asked by Sleep Steward" and
   with "Lid closed", "Woke up" with "Keyboard, mouse or trackpad". Times have seconds. Every entry
   is visible without scrolling.
 - **F-JRN-4** MUST: ⚠️ before "Stopped staying awake", "Mac hot" and "Sleep prevented"; 🛑 before

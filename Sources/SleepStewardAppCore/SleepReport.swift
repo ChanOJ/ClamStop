@@ -33,14 +33,19 @@ public struct SleepReport: Equatable, Sendable {
 
     /// The newest long sleep that ended recently and after `lastReported` (the end of the sleep
     /// reported last).
+    /// - Parameter waitForPowerLog: nil while the service has not read `pmset -g log` for the wake
+    ///   that ended it yet (`powerLogRead`): the sleep still has the time it was asked for, which
+    ///   can be 15 s or more before macOS slept ("3 min asleep" against "asleep 2m" in the journal,
+    ///   Mac mini, 2.0.1-rc.1).
     public static func latest(events: [SleepEvent], now: Date, lastReported: Date?,
                               minimumSleep: TimeInterval = Self.minimumSleep,
-                              portable: Bool = true) -> SleepReport? {
+                              portable: Bool = true, waitForPowerLog: Bool = false) -> SleepReport? {
         for session in SleepLog.sessions(from: events) {
             guard let end = session.end, end.timeIntervalSince(session.start) >= minimumSleep,
                   now.timeIntervalSince(end) < maximumAge else { continue }
             // The journal keeps whole seconds.
             if let lastReported, end.timeIntervalSince(lastReported) < 1 { return nil }
+            if waitForPowerLog, !powerLogRead(end: end, in: events) { return nil }
             let asleep = events.first { $0.date == session.start && $0.kind == .sleep }
             let awake = events.first { $0.date == end && ($0.kind == .wake || $0.kind == .lidOpened) }
             return SleepReport(start: session.start, end: end, batteryBefore: asleep?.batteryPercent,
@@ -49,6 +54,16 @@ public struct SleepReport: Equatable, Sendable {
                                hibernated: session.hibernated, portable: portable)
         }
         return nil
+    }
+
+    /// The service read the power log for the wake at `end` (`PowerLogAnnotation` gives it its
+    /// dark wakes, about 15 s after the wake), so the sleep before it has the time macOS gave.
+    /// A sleep ended by the lid with no wake journaled has nothing to wait for.
+    static func powerLogRead(end: Date, in events: [SleepEvent]) -> Bool {
+        guard let wake = events.first(where: {
+            $0.kind == .wake && $0.date >= end.addingTimeInterval(-1) && $0.date.timeIntervalSince(end) < SleepLog.sameWakeDelay
+        }) else { return true }
+        return wake.darkWakes != nil
     }
 
     public static var title: String { String(localized: "While your Mac slept") }
