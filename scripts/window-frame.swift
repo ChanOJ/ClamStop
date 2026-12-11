@@ -12,8 +12,8 @@ guard args.count == 4, let source = NSImage(contentsOfFile: args[1]),
     exit(1)
 }
 let dark = args[3] == "dark"
-// Measured on a capture of the settings window (macOS 27, 2x), in pixels.
-let radius: CGFloat = 40, side: CGFloat = 112, top: CGFloat = 76, bottom: CGFloat = 150
+// Measured on a capture of the settings window (macOS 27, 2x), in pixels; the corner radius on 2026-12-11.
+let radius: CGFloat = 32, side: CGFloat = 112, top: CGFloat = 76, bottom: CGFloat = 150
 let window = CGSize(width: input.pixelsWide, height: input.pixelsHigh)
 let size = CGSize(width: window.width + 2 * side, height: window.height + top + bottom)
 
