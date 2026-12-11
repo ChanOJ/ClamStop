@@ -61,6 +61,23 @@ import Testing
         #expect(e.scheduled == [e.clock.addingTimeInterval(600)])
     }
 
+    @Test(arguments: [(10, 600.0), (0, 60.0)])
+    func lidClosedAfterSleepNowPlansTheHibernation(minutes: Int, delay: TimeInterval) {
+        // MacBook 2026-12-11: Sleep Now with the lid open, an agent at work, then the lid closed
+        // while the Mac goes to sleep. It kept "awake" for the agent through dark wakes, and the
+        // return to sleep sent no "will sleep": no hibernation was ever scheduled.
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: minutes))
+        c.agentsChanged(working: true)
+        c.sleepNow()
+        c.systemWillSleep()
+        #expect(c.state.phase == .idle)
+        closeLid(c, e)
+        #expect(!c.keepingAwake)
+        #expect(!e.sleepDisabled)
+        #expect(c.state.phase == .awaitingHibernation)
+        #expect(e.scheduled == [e.clock.addingTimeInterval(delay)])
+    }
+
     @Test func agentsDoneWithImmediateHibernation() {
         let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: 0))
         c.agentsChanged(working: true)

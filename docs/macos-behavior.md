@@ -81,6 +81,10 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
 - powerd publishes its settings at the SCDynamicStore key
   `State:/IOKit/PowerManagement/CurrentSettings` ("Hibernate Mode", "System Sleep Timer" in
   minutes), readable without spawning `pmset`.
+- Lid closed right after Sleep Now (MacBook, macOS 27, 2026-12-11): the daemon got "will sleep"
+  at 16:27:36, the lid message at 16:27:39 and macOS logged "Entering Sleep state" at 16:27:41.
+  Dark wakes followed every 10 to 20 minutes, and the daemon's `pmset sleepnow` in one of them
+  (16:37:39) sent it no "will sleep": a plan left for "will sleep" never ran.
 - `notifyutil -g com.apple.iokit.hid.displayStatus` read 0 with the screen on: not used for the
   screens.
 
