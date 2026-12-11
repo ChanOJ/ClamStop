@@ -325,7 +325,8 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
     crash of the daemon. Shutdown and restart cannot be told apart.
   - `pmset -g log` (no administrator needed), read 15 s after each full wake and each "screens
     turned on" (one read at a time, up to 3 tries while a wake is missing, about 1 s of CPU, off
-    the main queue), for the events of the last 3 hours (`PowerLogAnnotation`):
+    the main queue), for the events of the last 3 hours, or from the last sleep not read yet, up
+    to 72 hours back (`PowerLogAnnotation`):
     - the real date of a sleep: its "Entering Sleep state" line, up to 16 s after "will sleep"
       (sent when the screens turn off), and its cause from the first sleep line's quotes
       (`SleepCause`): "Idle Sleep", "Clamshell Sleep", "Maintenance Sleep" / "… Back to Sleep",

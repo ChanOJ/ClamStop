@@ -178,6 +178,29 @@ private let macMiniLog = """
         #expect(events[1].date < base + 3600)
     }
 
+    @Test func readsBackToASleepNotReadYet() {
+        // Mac mini, 2026-12-11: an idle sleep 11 hours before the wake kept its screen-off time
+        // and no cause, as the read looked only 3 hours back.
+        let now = date("2026-12-11 08:56:00 +0100")
+        let sleep = date("2026-12-10 21:30:47 +0100")
+        var events = [SleepEvent(date: sleep, kind: .sleep), SleepEvent(date: now - 15, kind: .wake)]
+        #expect(PowerLogAnnotation.since(events, now: now) == sleep)
+        let log = """
+            2026-12-10 21:31:02 +0100 Sleep               \tEntering Sleep state due to 'Idle Sleep':TCPKeepAlive=active Using AC 41207 secs
+            2026-12-11 08:55:48 +0100 Wake                \tWake from Standby [CDNVA] : due to EC.PowerButton/User Using AC
+            """
+        let since = PowerLogAnnotation.since(events, now: now)
+        #expect(PowerLogAnnotation.apply(to: &events, lines: lines(log), since: since) {
+            SleepCause.from($0, sleepStewardPIDs: []) { _ in nil }
+        })
+        #expect(events[0].date == date("2026-12-10 21:31:02 +0100"))
+        #expect(events[0].sleepCause == SleepCause.idle.rawValue)
+        // Once read, or too old, the last 3 hours only.
+        #expect(PowerLogAnnotation.since(events, now: now) == now - 3 * 3600)
+        events[0].sleepCause = nil
+        #expect(PowerLogAnnotation.since(events, now: sleep + 73 * 3600) == sleep + 70 * 3600)
+    }
+
     @Test func wakeNotInTheLogYet() {
         var events = [SleepEvent(date: date("2026-12-05 22:00:00 +0100"), kind: .sleep),
                       SleepEvent(date: date("2026-12-05 23:00:00 +0100"), kind: .wake)]

@@ -142,6 +142,21 @@ public enum PowerLogAnnotation {
         return offset >= 0 && offset < 1 ? recorded : log
     }
 
+    /// How far back a power log read looks by default.
+    static let recent: TimeInterval = 3 * 3600
+    /// The longest sleep whose date and cause are still read from the log.
+    static let longestSleep: TimeInterval = 72 * 3600
+
+    /// Where a power log read starts: the last 3 hours, or earlier for a sleep not read yet (an
+    /// idle sleep before an 11-hour night kept its screen-off time and no cause, Mac mini
+    /// 2026-12-11), up to 72 hours back.
+    public static func since(_ events: [SleepEvent], now: Date) -> Date {
+        let recent = now.addingTimeInterval(-Self.recent)
+        guard let sleep = events.last(where: { $0.kind == .sleep }), sleep.sleepCause == nil,
+              sleep.date >= now.addingTimeInterval(-longestSleep) else { return recent }
+        return min(recent, sleep.date)
+    }
+
     /// Annotates the events from `since` on, then sorts the journal by date (stable).
     /// - Returns: false when a wake is not in the log yet (read it again later).
     /// - Parameter hasLid: false on a desktop Mac, whose wakes name no lid.
