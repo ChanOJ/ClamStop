@@ -81,6 +81,12 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
 - powerd publishes its settings at the SCDynamicStore key
   `State:/IOKit/PowerManagement/CurrentSettings` ("Hibernate Mode", "System Sleep Timer" in
   minutes), readable without spawning `pmset`.
+- The battery percentage can rise during a sleep on battery (MacBook, macOS 27): 80 % to 82 %
+  over a 1 h 15 min lid-closed sleep with a hibernation (2026-12-12), 80 % to 84 % over a 1 h 4 min
+  one (2026-12-09). `pmset -g log` read "Charge:80%" at every dark wake and at the wake; macOS
+  showed 82 % right after it, while the raw capacity was 6402 of 8239 mAh (78 %). macOS
+  recalibrates its estimate after the battery rests; the journal and the sleep report show
+  macOS's percentage.
 - Lid closed right after Sleep Now (MacBook, macOS 27, 2026-12-11): the daemon got "will sleep"
   at 16:27:36, the lid message at 16:27:39 and macOS logged "Entering Sleep state" at 16:27:41.
   Dark wakes followed every 10 to 20 minutes, and the daemon's `pmset sleepnow` in one of them
