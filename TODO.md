@@ -57,8 +57,8 @@ followed on 2026-12-10). Design notes per feature live in
   ~/Library/Preferences (none on the Mac mini). Hooks arrive only at the welcome's Done.
 - Sleep journal and raised hand badge (checked on the MacBook 2026-12-08): screen times match
   `pmset -g log`, Hibernate Now requested then cancelled is journaled, the Touch ID wake comes
-  before the unlock, no app shows the hand all the time. Left: install a build with the power
-  button fix (#185, daemon changed) and check a power button wake reads "Power button".
+  before the unlock, no app shows the hand all the time. The power button wake reads "Power
+  button" (#185): Mac mini 2.0.1-rc.1 (2026-12-11) and MacBook rc.3 (2026-12-12).
 - AI agents (research of 2026-12-08, [docs/research/ai-agents-2026-12.md](docs/research/ai-agents-2026-12.md)):
   hooks for Factory Droid, Qwen Code and Auggie (Claude Code-like formats), then Devin CLI, Junie,
   Kimi and goose; each needs a real payload first. Check what the Claude Code hook does when
@@ -78,6 +78,14 @@ followed on 2026-12-10). Design notes per feature live in
   made by `scripts/menu-animation.sh` of ChanOJ/SleepSteward-site in six languages, for the README, the website and mach73.eu); the Mac App Store edition under Install (first, with its badge) once Apple approves it.
 
 ## Later
+
+- 2026-12-12, MacBook rc.3: after a hibernation, the wake logs "still awake 120 s after
+  requesting hibernation: restoring" (the check's timer fires at the wake); harmless, as
+  `hibernatemode` is restored, but the message reads like a failure. Skip it when a sleep or a
+  wake came since the request.
+- 2026-12-12, owner's request: a website FAQ question (ChanOJ/SleepSteward-site, six languages,
+  from `docs/brand.md`): why the battery can read higher after a sleep or a hibernation on battery
+  (macOS recalibrates its percentage after a rest; facts in `docs/macos-behavior.md`).
 
 - 2026-12-10, owner's suggestion (Mac mini): offer "Immediately" as a hibernation delay on a
   desktop Mac too, so that every sleep hibernates, macOS's own included (desktops in
@@ -110,9 +118,8 @@ followed on 2026-12-10). Design notes per feature live in
 - Chat apps (Claude's Chat tab, ChatGPT): check whether the app holds a sleep assertion during a
   long answer or a research; if it does, offer it as an AI app watched while the switch is on.
 - Permission prompts may not pause an agent (not checked).
-- Watched apps on the GPU (done 2026-12-08): check with Ollama on the MacBook that a run alone
-  (no agent, no Stay Awake) keeps the Mac awake all night (2026-12-08's night had Stay Awake on);
-  see the GPU reason once (Ollama was always caught by its processor time first). The Intel Mac
+- Watched apps on the GPU (done 2026-12-08; an Ollama run alone kept the MacBook awake on
+  2026-12-10, see "Tests not run yet"): see the GPU reason once (Ollama was always caught by its processor time first). The Intel Mac
   mini publishes `accumulatedGPUTime` (12 entries, 2026-12-08).
 - Document the "Disk Not Ejected Properly" behavior in [docs/macos-behavior.md](docs/macos-behavior.md)
   if it is not there.
@@ -144,20 +151,20 @@ followed on 2026-12-10). Design notes per feature live in
   the sleep report ends with "hibernated" (PR #218), and the power button wake reads "Power button"
   (#185). `hibernatemode` 25 and no Sleep Steward wake after the night. All Mac mini rc.1 checks are
   done.
-- rc.3, MacBook, added 2026-12-11: Sleep Now with the lid open, an agent at work, then close the
-  lid at once: the daemon log shows "lid closed while going to sleep" and "hibernation wake
-  scheduled" (rc.2 scheduled none: it kept "awake" for the agent through dark wakes, 16:27 to
-  17:33 on battery, dock unplugged). rc.2 on the MacBook (2026-12-11): installed over rc.1, the
-  daemon took over by itself.
+- MacBook, rc.2 (2026-12-11) and rc.3 (2026-12-12): passed. Each installed over the previous
+  candidate, the daemon took over by itself. "Sleep Now requested" comes before "Session locked"
+  (five times); the sleep report's times match the journal; an idle sleep of 5 h 47 min kept
+  "Inactivity" (the 3-hour read fixed in rc.2); the lid closed 1.9 s after Sleep Now's "will
+  sleep" logged "lid closed while going to sleep" and scheduled the hibernation wake (rc.2
+  scheduled none, 2026-12-11 16:27 to 17:33); a lid-closed sleep of 1 h 15 min hibernated after
+  60 min and resumed from disk, `hibernatemode` back to 3; the power button wake reads "Power
+  button" (Touch ID also unlocked the session). No Sleep Steward wake left.
+- Before the final 2.0.1, optional on the Mac mini (rc.3 moved the will-sleep scheduling into
+  `planHibernation`; the desktop tests cover it): a sleep still schedules the hibernation wake.
 - rc.2, Mac mini, added 2026-12-11: after a night asleep, the idle sleep reads "Inactivity" at
   the time of `pmset -g log`'s "Idle Sleep", not at screen-off, and the sleep report shows the
   journal's duration. rc.1 and 2.0.0 left any sleep longer than 3 hours unread (the power log read
   looked only 3 hours back).
-- Next candidate, added 2026-12-10 (code review fixes): on a MacBook, music playing, close the lid
-  with the Mac set to sleep: the music pauses, and resumes after opening the lid (AudioPauser now
-  uses `LidMonitor`). "Lock the screen when your Mac sleeps": in Safety on a MacBook and in General
-  on the Mac mini, turning it on in one shows it on after reopening Settings, and the Mac locks
-  before sleeping (one shared `LockBeforeSleepRow`).
 - In a future candidate on an Intel desktop Mac: encrypted disk unmount and remount, Hibernate
   Now Cancel, power button wake.
 - `brew uninstall` from the tap (module "Hooks around a Homebrew removal" of
