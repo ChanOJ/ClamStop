@@ -333,6 +333,6 @@ For the in-app ⓘ help next to the lid setting and the website FAQ, never as th
 | README | lead (3), short summary (5b), a short FAQ taken from the website's; no longer identical to the ⓘ help. `README.<lang>.md`: the same blocks in that language, the website's FAQ translations |
 | GitHub | two lines (description), keywords and search terms (topics, 20 at most) |
 | Homebrew tap | one line (cask `desc`), two lines (tap README) |
-| mach73.eu | page title (tab title (1) with "free Mac app"), card heading "Sleep Steward" then the slogan and rotating headlines (2), lead, summary, features (card); two lines (meta description, structured data) |
+| mach73.eu | page title (tab title (1) with "free Mac app"), card heading "Sleep Steward" then the slogan and rotating headlines (2), short summary with its offer paragraph (5b, owner's choice of 2026-12-12: half as long), features (card); two lines (meta description, structured data) |
 | Mac App Store | section 8 |
 | Directories, awesome lists | one line, two lines, keywords |
