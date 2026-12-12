@@ -27,6 +27,9 @@ closes, 3. spare the battery and stay safe.
 - No claim about macOS versions. The "Since macOS 26 Tahoe" sentence is retired: false as worded.
 - Staying awake with the lid closed is always bounded by safety guards (power adapter by default).
 - Neutral, inclusive wording; address the reader directly.
+- Search words go in titles and descriptions (tab title, meta, guides: sections 1, 7 and 7b).
+  The headlines that carry the why (slogan and rotating headlines, section 2) never change for
+  search engines (owner's rule, 2026-12-12).
 
 ## 1. Browser tab title (website)
 
@@ -43,7 +46,8 @@ Carries the words people search for ("keep awake", "lid closed"), awake first (c
 - EN: Awake while there's work. Asleep when it's done.
 - FR: Allumé tant qu'il y a du travail. En veille quand c'est terminé.
 
-**Rotating headlines**, after the slogan, in this order:
+**Rotating headlines**, after the slogan, in this order (the website's hero and the mach73.eu
+card show them in turn, with a fade, the slogan first):
 
 | EN | FR |
 |---|---|
@@ -329,6 +333,6 @@ For the in-app ⓘ help next to the lid setting and the website FAQ, never as th
 | README | lead (3), short summary (5b), a short FAQ taken from the website's; no longer identical to the ⓘ help. `README.<lang>.md`: the same blocks in that language, the website's FAQ translations |
 | GitHub | two lines (description), keywords and search terms (topics, 20 at most) |
 | Homebrew tap | one line (cask `desc`), two lines (tap README) |
-| mach73.eu | tab title (card heading; page title with "free Mac app"), lead, summary, features (card); two lines (meta description, structured data) |
+| mach73.eu | page title (tab title (1) with "free Mac app"), card heading "Sleep Steward" then the slogan and rotating headlines (2), lead, summary, features (card); two lines (meta description, structured data) |
 | Mac App Store | section 8 |
 | Directories, awesome lists | one line, two lines, keywords |
