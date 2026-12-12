@@ -6,6 +6,10 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Next version (2.0.1)
 
+- 2026-12-12: **2.0.1 released** (build 230, after rc.1 to rc.3). Sparkle offered it to rc.3 on
+  the MacBook and installed it; the daemon binary was the same as rc.3's (same cdhash), so no
+  takeover. Its website job failed (environment `website` allowed `main` only, fixed with a `v*`
+  tag rule), then ran: the site shows 2.0.1. Move what is left below to the next version.
 - 2026-12-10: scope chosen by the owner: 2.0.1 (fixes since 2.0.0, no new feature), first
   candidate `v2.0.1-rc.1`: the changes merged since 2.0.0, the daemon and hook tests, a README in
   each language of the app (separate branch), notes in `docs/release-notes/2.0.1.md`. Before the
@@ -79,6 +83,14 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-12, release checklist: `scripts/screenshots.sh` reads the Mac's own settings (the
+  Safety shots showed "Lock the screen when your Mac sleeps" on, the author's choice), and it
+  writes uncompressed images over the website's compressed ones (ChanOJ/SleepSteward-site #6).
+  Make the screenshot runs use default settings, and compress the site images in the script.
+  The 2.0.1 run was discarded (no UI change since 2.0.0).
+- 2026-12-12: Sparkle's update window is too short for the 2.0.1 notes (the owner made it taller
+  to read them all); see whether its height can be set, or keep the notes shorter.
+
 - 2026-12-12, MacBook rc.3: after a hibernation, the wake logs "still awake 120 s after
   requesting hibernation: restoring" (the check's timer fires at the wake); harmless, as
   `hibernatemode` is restored, but the message reads like a failure. Skip it when a sleep or a
@@ -96,9 +108,8 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-10, Mac mini rc.1: after Hibernate Now, the raw journal had a "sleep" with no cause 15 s
   before the real sleep, and a wake with no `darkWakes`; the window showed it right. Not looked into.
 - 2026-12-10: website moved to its own repository, ChanOJ/SleepSteward-site, served by bunny.net
-  since that day (same URLs, HTTP headers); this repository's GitHub Pages is unpublished. Left:
-  the next final release is the first to start its Deploy through `SITE_TOKEN` (check that run).
-  `SITE_TOKEN` (environment `website`) expires on 2027-12-10: regenerate it before then.
+  since that day (same URLs, HTTP headers); this repository's GitHub Pages is unpublished. 2.0.1
+  (2026-12-12) was the first release to start its Deploy through `SITE_TOKEN`. `SITE_TOKEN` (environment `website`) expires on 2027-12-10: regenerate it before then.
   Sleep Steward 2.0.0 links to `chanoj.github.io/SleepSteward/` (website, help, privacy): those
   pages redirect to the new host from ChanOJ.github.io (`SleepSteward/`) until 2.0.0 is gone.
 - 2026-12-10: website search work (plan in the private notes, `plan-seo.md`). English first; the
@@ -159,8 +170,8 @@ followed on 2026-12-10). Design notes per feature live in
   scheduled none, 2026-12-11 16:27 to 17:33); a lid-closed sleep of 1 h 15 min hibernated after
   60 min and resumed from disk, `hibernatemode` back to 3; the power button wake reads "Power
   button" (Touch ID also unlocked the session). No Sleep Steward wake left.
-- Before the final 2.0.1, optional on the Mac mini (rc.3 moved the will-sleep scheduling into
-  `planHibernation`; the desktop tests cover it): a sleep still schedules the hibernation wake.
+- Next Mac mini test (rc.3 and 2.0.1 moved the will-sleep scheduling into `planHibernation`; the
+  desktop tests cover it): a sleep still schedules the hibernation wake.
 - rc.2, Mac mini, added 2026-12-11: after a night asleep, the idle sleep reads "Inactivity" at
   the time of `pmset -g log`'s "Idle Sleep", not at screen-off, and the sleep report shows the
   journal's duration. rc.1 and 2.0.0 left any sleep longer than 3 hours unread (the power log read
