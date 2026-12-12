@@ -201,7 +201,9 @@ all), and the new daemon requires the Team ID.
   the ChanOJ/SleepSteward-site clone, and the README illustration); merge the site's changes
   there.
 - Website (<https://sleepsteward.mach73.eu/>, repository ChanOJ/SleepSteward-site): deployed by each
-  final release (job "Update the website", secret `SITE_TOKEN`), or by hand there (Deploy > Run
+  final release (job "Update the website", secret `SITE_TOKEN` of the environment `website`, which
+  must allow `v*` tags as well as `main`: without that rule GitHub refused the job of 2.0.1 before
+  it started, "Tag ... is not allowed to deploy to website"), or by hand there (Deploy > Run
   workflow on `main`); after the release, rebuild its `site/` (new version) and commit; merging
   there alone publishes
   nothing.
